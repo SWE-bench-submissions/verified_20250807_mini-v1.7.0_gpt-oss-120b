@@ -1,0 +1,36 @@
+diff --git a/sympy/vector/point.py b/sympy/vector/point.py
+index ea81c51568..56ce42d22c 100644
+--- a/sympy/vector/point.py
++++ b/sympy/vector/point.py
+@@ -154,3 +154,31 @@ def __str__(self, printer=None):
+ 
+     __repr__ = __str__
+     _sympystr = __str__
++
++    def distance(self, other):
++        """Return the Euclidean distance between this point and ``other``.
++
++        The distance is calculated as the magnitude of the vector difference
++        between the two points' absolute positions. This works for points that
++        are not directly related by a parent hierarchy.
++
++        Raises
++        ------
++        TypeError
++            If ``other`` is not an instance of :class:`Point`.
++        """
++        if not isinstance(other, Point):
++            raise TypeError("distance can only be computed between two Points")
++        # Compute absolute position of self
++        pos_self = self._pos
++        parent = self._parent
++        while parent is not None:
++            pos_self += parent._pos
++            parent = parent._parent
++        # Compute absolute position of other
++        pos_other = other._pos
++        parent = other._parent
++        while parent is not None:
++            pos_other += parent._pos
++            parent = parent._parent
++        return (pos_self - pos_other).magnitude()

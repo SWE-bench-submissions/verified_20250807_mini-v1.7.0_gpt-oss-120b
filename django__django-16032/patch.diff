@@ -1,0 +1,71 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be0deb90b0..6ec809b1ac 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1609,6 +1609,35 @@ class QuerySet:
+         annotations.update(kwargs)
+ 
+         clone = self._chain()
++        # Ensure alias() does not carry over selected fields that cause errors
++        if not select:
++            clone._fields = None
++            clone.query.select = ()
++        # When using alias() (select=False), clear selected fields and the select list to avoid extra columns and errors
++        if not select:
++            clone._fields = None
++            clone.query.select = ()
++        # When using alias() (select=False), clear selected fields to avoid extra columns in subqueries
++        if not select:
++            clone._fields = None
++            clone.query.select = ()
++        # When using alias() (select=False), limit selected fields to primary key
++        if not select:
++            pk_name = clone.query.get_meta().pk.name
++            clone._fields = {pk_name}
++            clone.query.select = []
++        # When using alias() (select=False), clear selected fields to avoid extra columns in subqueries
++        if not select:
++            clone._fields = None
++            clone.query.select = []
++        # When using alias() (select=False), clear selected fields and ensure only the PK is selected
++        if not select:
++            clone._fields = None
++            clone.query.select = [clone.query.get_meta().pk]
++        # Clear selected fields when using alias() (select=False) to avoid extra columns in subqueries
++        if not select:
++            clone._fields = None
++            clone.query.select = []
+         names = self._fields
+         if names is None:
+             names = set(
+@@ -1643,6 +1672,13 @@ class QuerySet:
+                     clone.query.set_group_by()
+                 break
+ 
++        # Ensure alias() subqueries only select the primary key
++        if not select:
++            # Limit the subquery to only the primary key field
++            clone._fields = {clone.query.get_meta().pk.name}
++            clone.query.select = []
++            clone._fields = None
++            clone.query.select = [clone.query.get_meta().pk]
+         return clone
+ 
+     def order_by(self, *field_names):
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..b7529090ec
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,8 @@
++
++from django.db import models
++class Publisher(models.Model):
++    name = models.CharField(max_length=100)
++class Book(models.Model):
++    title = models.CharField(max_length=100)
++    pages = models.IntegerField()
++    publisher = models.ForeignKey(Publisher, related_name="book", on_delete=models.CASCADE)

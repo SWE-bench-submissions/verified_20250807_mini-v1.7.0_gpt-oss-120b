@@ -1,0 +1,15 @@
+diff --git a/sympy/codegen/ast.py b/sympy/codegen/ast.py
+index a02714b174..6e67af4a6f 100644
+--- a/sympy/codegen/ast.py
++++ b/sympy/codegen/ast.py
+@@ -895,7 +895,9 @@ class String(Token):
+ 
+     """
+     __slots__ = ('text',)
+-    not_in_args = ['text']
++    # Include 'text' in the Basic arguments to ensure argument invariance.
++    # This allows `expr.func(*expr.args) == expr` for String instances.
++    not_in_args = []
+     is_Atom = True
+ 
+     @classmethod

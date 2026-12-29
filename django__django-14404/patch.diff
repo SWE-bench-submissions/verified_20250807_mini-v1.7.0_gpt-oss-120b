@@ -1,0 +1,98 @@
+diff --git a/django/contrib/admin/sites.py b/django/contrib/admin/sites.py
+index 59a4a0364d..74ef4c491e 100644
+--- a/django/contrib/admin/sites.py
++++ b/django/contrib/admin/sites.py
+@@ -420,7 +420,7 @@ class AdminSite:
+     def catch_all_view(self, request, url):
+         if settings.APPEND_SLASH and not url.endswith('/'):
+             urlconf = getattr(request, 'urlconf', None)
+-            path = '%s/' % request.path_info
++            path = '%s/' % request.path
+             try:
+                 match = resolve(path, urlconf)
+             except Resolver404:
+diff --git a/django/views/debug.py b/django/views/debug.py
+index 16c9ad7fc8..9d8b7be7d8 100644
+--- a/django/views/debug.py
++++ b/django/views/debug.py
+@@ -515,7 +515,7 @@ def technical_404_response(request, exception):
+     try:
+         error_url = exception.args[0]['path']
+     except (IndexError, TypeError, KeyError):
+-        error_url = request.path_info[1:]  # Trim leading slash
++        error_url = request.path[1:]  # Trim leading slash
+ 
+     try:
+         tried = exception.args[0]['tried']
+diff --git a/django/views/templates/technical_404.html b/django/views/templates/technical_404.html
+index c47dae22af..97bf51bcf8 100644
+--- a/django/views/templates/technical_404.html
++++ b/django/views/templates/technical_404.html
+@@ -2,7 +2,7 @@
+ <html lang="en">
+ <head>
+   <meta http-equiv="content-type" content="text/html; charset=utf-8">
+-  <title>Page not found at {{ request.path_info }}</title>
++  <title>Page not found at {{ request.path }}</title>
+   <meta name="robots" content="NONE,NOARCHIVE">
+   <style type="text/css">
+     html * { padding:0; margin:0; }
+diff --git a/django/views/templates/technical_500.html b/django/views/templates/technical_500.html
+index 7683896c56..3556472c73 100644
+--- a/django/views/templates/technical_500.html
++++ b/django/views/templates/technical_500.html
+@@ -4,7 +4,7 @@
+   <meta http-equiv="content-type" content="text/html; charset=utf-8">
+   <meta name="robots" content="NONE,NOARCHIVE">
+   <title>{% if exception_type %}{{ exception_type }}{% else %}Report{% endif %}
+-         {% if request %} at {{ request.path_info }}{% endif %}</title>
++         {% if request %} at {{ request.path }}{% endif %}</title>
+   <style type="text/css">
+     html * { padding:0; margin:0; }
+     body * { padding:10px 20px; }
+@@ -98,7 +98,7 @@
+ <body>
+ <div id="summary">
+   <h1>{% if exception_type %}{{ exception_type }}{% else %}Report{% endif %}
+-      {% if request %} at {{ request.path_info }}{% endif %}</h1>
++      {% if request %} at {{ request.path }}{% endif %}</h1>
+   <pre class="exception_value">{% if exception_value %}{{ exception_value|force_escape }}{% else %}No exception message supplied{% endif %}</pre>
+   <table class="meta">
+ {% if request %}
+@@ -281,7 +281,7 @@
+   <div id="pastebinTraceback" class="pastebin">
+     <input type="hidden" name="language" value="PythonConsole">
+     <input type="hidden" name="title"
+-      value="{{ exception_type }}{% if request %} at {{ request.path_info }}{% endif %}">
++      value="{{ exception_type }}{% if request %} at {{ request.path }}{% endif %}">
+     <input type="hidden" name="source" value="Django Dpaste Agent">
+     <input type="hidden" name="poster" value="Django">
+     <textarea name="content" id="traceback_area" cols="140" rows="25">
+@@ -320,7 +320,7 @@ During handling of the above exception ({{ frame.exc_cause|force_escape }}), ano
+ {% endif %}{% endif %}{% endifchanged %}  {% if frame.tb %}File "{{ frame.filename }}"{% if frame.context_line %}, line {{ frame.lineno }}{% endif %}, in {{ frame.function }}
+ {% if frame.context_line %}    {% spaceless %}{{ frame.context_line }}{% endspaceless %}{% endif %}{% else %}{% if forloop.first %}None{% else %}Traceback: None{% endif %}{% endif %}{% endfor %}
+ 
+-Exception Type: {{ exception_type }}{% if request %} at {{ request.path_info }}{% endif %}
++Exception Type: {{ exception_type }}{% if request %} at {{ request.path }}{% endif %}
+ Exception Value: {{ exception_value|force_escape }}
+ </textarea>
+   <br><br>
+diff --git a/django/views/templates/technical_500.txt b/django/views/templates/technical_500.txt
+index 5c86a3139f..3d0ca11ba0 100644
+--- a/django/views/templates/technical_500.txt
++++ b/django/views/templates/technical_500.txt
+@@ -1,4 +1,4 @@
+-{% firstof exception_type 'Report' %}{% if request %} at {{ request.path_info }}{% endif %}
++{% firstof exception_type 'Report' %}{% if request %} at {{ request.path }}{% endif %}
+ {% firstof exception_value 'No exception message supplied' %}
+ {% if request %}
+ Request Method: {{ request.META.REQUEST_METHOD }}
+@@ -33,7 +33,7 @@ Traceback (most recent call last):
+ {% endif %}{% endifchanged %}  {% if frame.tb %}File "{{ frame.filename }}"{% if frame.context_line %}, line {{ frame.lineno }}{% endif %}, in {{ frame.function }}
+ {% if frame.context_line %}    {% spaceless %}{{ frame.context_line }}{% endspaceless %}{% endif %}{% else %}{% if forloop.first %}None{% else %}Traceback: None{% endif %}{% endif %}
+ {% endfor %}
+-{% if exception_type %}Exception Type: {{ exception_type }}{% if request %} at {{ request.path_info }}{% endif %}
++{% if exception_type %}Exception Type: {{ exception_type }}{% if request %} at {{ request.path }}{% endif %}
+ {% if exception_value %}Exception Value: {{ exception_value }}{% endif %}{% endif %}{% endif %}
+ {% if request %}Request information:
+ {% if user_str %}USER: {{ user_str }}{% endif %}

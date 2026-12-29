@@ -1,0 +1,50 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index 395ba6e404..43d3435bdd 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -581,6 +581,11 @@ class QuerySet(AltersData):
+                 raise TypeError("Complex aggregates require an alias")
+             kwargs[arg.default_alias] = arg
+ 
++        # If any annotation contains a window function, aggregating directly on the original queryset would produce SQL like `SUM(<window_expr>)` which is rejected by PostgreSQL ("aggregate function calls cannot contain window function calls"). To support this use‑case we perform the aggregation on a subquery that first materialises the annotations. `values()` forces the queryset to select the annotated columns, turning the query into a subquery when `aggregate()` is subsequently called.
++        # This mirrors the behaviour of Django's `QuerySet.annotate` followed by `aggregate` in earlier versions where the ORM would automatically wrap the aggregation in a subquery. The check is inexpensive – we only inspect the `annotations` dict that stores the expressions added via `annotate()`.
++        if any(getattr(expr, "contains_over_clause", False) for expr in self.query.annotations.values()):
++            subqs = self.values(*self.query.annotation_select)
++            return subqs.query.chain().get_aggregation(self.db, kwargs)
+         return self.query.chain().get_aggregation(self.db, kwargs)
+ 
+     async def aaggregate(self, *args, **kwargs):
+diff --git a/fix_window_agg.patch b/fix_window_agg.patch
+new file mode 100644
+index 0000000000..37416e7eca
+--- /dev/null
++++ b/fix_window_agg.patch
+@@ -0,0 +1,25 @@
++diff --git a/django/db/models/query.py b/django/db/models/query.py
++--- a/django/db/models/query.py
+++++ b/django/db/models/query.py
++@@
++-        return self.query.chain().get_aggregation(self.db, kwargs)
+++        # If any annotation contains a window function, aggregating directly on the
+++        # original queryset would produce SQL like ``SUM(<window_expr>)`` which is
+++        # rejected by PostgreSQL ("aggregate function calls cannot contain window
+++        # function calls").  To support this use‑case we perform the aggregation
+++        # on a subquery that first materialises the annotations.  ``values()`` 
+++        # forces the queryset to select the annotated columns, turning the query
+++        # into a subquery when ``aggregate()`` is subsequently called.
+++        #
+++        # This mirrors the behaviour of Django's ``QuerySet.annotate`` followed
+++        # by ``aggregate`` in earlier versions where the ORM would automatically
+++        # wrap the aggregation in a subquery.  The check is inexpensive – we only
+++        # inspect the ``annotations`` dict that stores the expressions added via
+++        # ``annotate()``.
+++        if any(getattr(expr, "contains_over_clause", False) for expr in self.query.annotations.values()):
+++            # ``values(*self.query.annotation_select)`` selects all annotated
+++            # fields (including those without a window clause) and returns a
+++            # ValuesQuerySet.  Aggregating on that queryset generates the needed
+++            # subquery without altering the original queryset semantics.
+++            return self.values(*self.query.annotation_select).aggregate(*args, **kwargs)
+++        return self.query.chain().get_aggregation(self.db, kwargs)
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2

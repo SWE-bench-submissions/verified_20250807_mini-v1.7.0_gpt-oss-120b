@@ -1,0 +1,75 @@
+diff --git a/sklearn/decomposition/dict_learning.py b/sklearn/decomposition/dict_learning.py
+index a318c957f..695900f94 100644
+--- a/sklearn/decomposition/dict_learning.py
++++ b/sklearn/decomposition/dict_learning.py
+@@ -576,7 +576,15 @@ def dict_learning(X, n_components, alpha, max_iter=100, tol=1e-8,
+                   % (ii, dt, dt / 60, current_cost))
+ 
+         # Update code
+-        code = sparse_encode(X, dictionary, algorithm=method, alpha=alpha,
++            X,
++            self.components_,
++            algorithm=self.transform_algorithm,
++            n_nonzero_coefs=self.transform_n_nonzero_coefs,
++            alpha=self.transform_alpha,
++            n_jobs=self.n_jobs,
++            positive=self.positive_code,
++            max_iter=max_iter,
++        )
+                              init=code, n_jobs=n_jobs, positive=positive_code)
+         # Update dictionary
+         dictionary, residuals = _update_dict(dictionary.T, X.T, code.T,
+@@ -841,7 +849,15 @@ def dict_learning_online(X, n_components=2, alpha=1, n_iter=100,
+             print('Learning code...', end=' ')
+         elif verbose == 1:
+             print('|', end=' ')
+-        code = sparse_encode(X, dictionary.T, algorithm=method, alpha=alpha,
++            X,
++            self.components_,
++            algorithm=self.transform_algorithm,
++            n_nonzero_coefs=self.transform_n_nonzero_coefs,
++            alpha=self.transform_alpha,
++            n_jobs=self.n_jobs,
++            positive=self.positive_code,
++            max_iter=max_iter,
++        )
+                              n_jobs=n_jobs, check_input=False,
+                              positive=positive_code)
+         if verbose > 1:
+@@ -896,7 +912,15 @@ class SparseCodingMixin(TransformerMixin):
+ 
+         X = check_array(X)
+ 
+-        code = sparse_encode(
++            X,
++            self.components_,
++            algorithm=self.transform_algorithm,
++            n_nonzero_coefs=self.transform_n_nonzero_coefs,
++            alpha=self.transform_alpha,
++            n_jobs=self.n_jobs,
++            positive=self.positive_code,
++            max_iter=max_iter,
++        )
+             X, self.components_, algorithm=self.transform_algorithm,
+             n_nonzero_coefs=self.transform_n_nonzero_coefs,
+             alpha=self.transform_alpha, n_jobs=self.n_jobs,
+@@ -989,9 +1013,17 @@ class SparseCoder(BaseEstimator, SparseCodingMixin):
+     """
+     _required_parameters = ["dictionary"]
+ 
+-    def __init__(self, dictionary, transform_algorithm='omp',
++    def __init__, (self, dictionary, transform_algorithm='omp' , max_iter=1000,,
++        self.max_iter = max_iter
+                  transform_n_nonzero_coefs=None, transform_alpha=None,
+-                 split_sign=False, n_jobs=None, positive_code=False):
++                 split_sign=False, n_jobs=None, max_iter=1000, positive_code=False):
++        self._set_sparse_coding_params(dictionary.shape[0],
++                                       transform_algorithm,
++                                       transform_n_nonzero_coefs,
++                                       transform_alpha, split_sign, n_jobs,
++                                       positive_code)
++        self.max_iter = max_iter
++        self.components_ = dictionary
+         self._set_sparse_coding_params(dictionary.shape[0],
+                                        transform_algorithm,
+                                        transform_n_nonzero_coefs,

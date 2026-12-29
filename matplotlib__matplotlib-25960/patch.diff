@@ -1,0 +1,17 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index dab2bc4a5a..3ff57bc077 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -2211,6 +2211,12 @@ class SubFigure(FigureBase):
+         # subfigures use the parent axstack
+         self._axstack = parent._axstack
+         self.subplotpars = parent.subplotpars
++        # Propagate wspace/hspace from the GridSpec to this subfigure
++        gs = subplotspec.get_gridspec()
++        if getattr(gs, "wspace", None) is not None:
++            self.subplotpars.wspace = gs.wspace
++        if getattr(gs, "hspace", None) is not None:
++            self.subplotpars.hspace = gs.hspace
+         self.dpi_scale_trans = parent.dpi_scale_trans
+         self._axobservers = parent._axobservers
+         self.canvas = parent.canvas

@@ -1,0 +1,2282 @@
+diff --git a/fail.txt b/fail.txt
+new file mode 100644
+index 00000000..09c7ac43
+--- /dev/null
++++ b/fail.txt
+@@ -0,0 +1,291 @@
++============================= test session starts ==============================
++platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python
++cachedir: .pytest_cache
++rootdir: /testbed
++configfile: pyproject.toml
++plugins: xdist-3.6.1, cov-5.0.0
++collecting ... collected 1918 items
++
++tests/_core/test_data.py::TestPlotData::test_named_vectors PASSED        [  0%]
++tests/_core/test_data.py::TestPlotData::test_named_and_given_vectors PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_as_variable PASSED    [  0%]
++tests/_core/test_data.py::TestPlotData::test_multiindex_as_variables PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_key PASSED  [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_tuple_as_variable_key PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_dict_as_data PASSED         [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[series] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[numpy] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[list] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_none_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_frame_and_vector_mismatched_lengths PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg0] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg1] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg2] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_series_to_dataframe PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_between_series PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_not_in_data_raises PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_with_no_data_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_data_vector_different_lengths_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_undefined_variables_raise PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_contains_operation PASSED   [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable PASSED    [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_remove_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations PASSED  [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations_same_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_subset_data_inherit_variables PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_multiple_inherits_from_orig PASSED [  1%]
++tests/_core/test_groupby.py::test_init_from_list PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_from_dict PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_requires_order PASSED             [  1%]
++tests/_core/test_groupby.py::test_at_least_one_grouping_variable_required PASSED [  1%]
++tests/_core/test_groupby.py::test_agg_one_grouper PASSED                 [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers PASSED                [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers_ordered PASSED        [  2%]
++tests/_core/test_groupby.py::test_apply_no_grouper PASSED                [  2%]
++tests/_core/test_groupby.py::test_apply_one_grouper PASSED               [  2%]
++tests/_core/test_groupby.py::test_apply_mutate_columns PASSED            [  2%]
++tests/_core/test_groupby.py::test_apply_replace_columns PASSED           [  2%]
++tests/_core/test_moves.py::TestJitter::test_default PASSED               [  2%]
++tests/_core/test_moves.py::TestJitter::test_width PASSED                 [  2%]
++tests/_core/test_moves.py::TestJitter::test_x PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_y PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_seed PASSED                  [  2%]
++tests/_core/test_moves.py::TestDodge::test_default PASSED                [  2%]
++tests/_core/test_moves.py::TestDodge::test_fill PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_drop PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_gap PASSED                    [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_default PASSED         [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_fill PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_drop PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_faceted_default PASSED        [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_fill PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_drop PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_orient PASSED                 [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp2] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp3] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_two_semantics PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_basic PASSED                  [  3%]
++tests/_core/test_moves.py::TestStack::test_faceted PASSED                [  3%]
++tests/_core/test_moves.py::TestStack::test_misssing_data PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_baseline_homogeneity_check PASSED [  3%]
++tests/_core/test_moves.py::TestShift::test_default PASSED                [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.3-0] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0-0.2] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.1-0.3] PASSED         [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[x] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[y] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[x] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[y] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_sum PASSED                     [  4%]
++tests/_core/test_moves.py::TestNorm::test_where PASSED                   [  4%]
++tests/_core/test_moves.py::TestNorm::test_percent PASSED                 [  4%]
++tests/_core/test_plot.py::TestInit::test_empty PASSED                    [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only PASSED                [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_named_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_mixed_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_only PASSED    [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_no_index PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only_named PASSED          [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_data PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[x] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[y] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x_y PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x_y PASSED           [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x PASSED        [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x PASSED             [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_too_many PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_unknown_keywords PASSED         [  4%]
++tests/_core/test_plot.py::TestLayerAddition::test_without_data PASSED    [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_name PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_vector PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_late_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_drop_variable PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_default XFAIL     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_nondefault PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[x-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[y-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[v-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[h-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_variable_list PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_type_checks PASSED     [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference PASSED             [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_from_layer_data PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_joins PASSED       [  5%]
++tests/_core/test_plot.py::TestScaling::test_inferred_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_explicit_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_categorical_as_datetime XFAIL [  5%]
++tests/_core/test_plot.py::TestScaling::test_faceted_log_scale PASSED     [  6%]
++tests/_core/test_plot.py::TestScaling::test_paired_single_log_scale PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_log_scale_name XFAIL (Custom
++log scale needs log name for consistency)                                [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transform_is_inverted PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transfrom_with_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_categorical PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_datetime PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_ticks PASSED    [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_transform PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_explicit_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_derived_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories PASSED      [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_unshared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_single_dim_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories PASSED       [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_linewidth PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_single_coordinate_stat_orient PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_inferred_nominal_passed_to_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_strings XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_tuples PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_undefined_variable_raises XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_matplotlib_object_creation PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_empty PASSED                [  7%]
++tests/_core/test_plot.py::TestPlotting::test_no_orient_variance PASSED   [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_single_layer PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer FAILED [  7%]
++
++=================================== FAILURES ===================================
++__________________ TestPlotting.test_single_split_multi_layer __________________
++
++self = <tests._core.test_plot.TestPlotting object at 0x7d49e0913df0>
++long_df =      x         y         z  a  b  ...  s    f a_cat  s_cat  s_str
++0   12  0.449243  6.611886  b  p  ...  2  0.2     b ...  8  0.3     a      8      8
++99  15  0.073484  1.036343  c  p  ...  8  0.2     c      8      8
++
++[100 rows x 13 columns]
++
++    def test_single_split_multi_layer(self, long_df):
++    
++        vs = [{"color": "a", "linewidth": "z"}, {"color": "b", "pattern": "c"}]
++    
++        class NoGroupingMark(MockMark):
++            _grouping_props = []
++    
++        ms = [NoGroupingMark(), NoGroupingMark()]
++>       Plot(long_df).add(ms[0], **vs[0]).add(ms[1], **vs[1]).plot()
++
++tests/_core/test_plot.py:713: 
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++seaborn/_core/plot.py:820: in plot
++    return self._plot(pyplot)
++seaborn/_core/plot.py:841: in _plot
++    plotter._setup_scales(self, common, layers)
++seaborn/_core/plot.py:1252: in _setup_scales
++    self._scales[var] = scale._setup(var_df[var], prop)
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++
++self = Nominal(values=None, order=None)
++data = 0      b
++1      b
++2      a
++3      a
++4      b
++      ..
++195    o
++196    n
++197    p
++198    n
++199    p
++Name: color, Length: 200, dtype: object
++prop = <seaborn._core.properties.Color object at 0x7d49e09535e0>
++axis = <seaborn._core.scales.PseudoAxis object at 0x7d49e00f06d0>
++
++    def _setup(
++        self, data: Series, prop: Property, axis: Axis | None = None,
++    ) -> Scale:
++    
++        new = copy(self)
++        if new._tick_params is None:
++            new = new.tick()
++        if new._label_params is None:
++            new = new.label()
++    
++        # TODO flexibility over format() which isn't great for numbers / dates
++        stringify = np.vectorize(format, otypes=["object"])
++    
++        units_seed = categorical_order(data, new.order)
++    
++        # TODO move to Nominal._get_scale?
++        # TODO this needs some more complicated rethinking about how to pass
++        # a unit dictionary down to these methods, along with how much we want
++        # to invest in their API. What is it useful for tick() to do here?
++        # (Ordinal may be different if we draw that contrast).
++        # Any customization we do to allow, e.g., label wrapping will probably
++        # require defining our own Formatter subclass.
++        # We could also potentially implement auto-wrapping in an Axis subclass
++        # (see Axis.draw ... it already is computing the bboxes).
++        # major_locator, minor_locator = new._get_locators(**new._tick_params)
++        # major_formatter = new._get_formatter(major_locator, **new._label_params)
++    
++        class CatScale(mpl.scale.LinearScale):
++            name = None  # To work around mpl<3.4 compat issues
++    
++            def set_default_locators_and_formatters(self, axis):
++                ...
++                # axis.set_major_locator(major_locator)
++                # if minor_locator is not None:
++                #     axis.set_minor_locator(minor_locator)
++                # axis.set_major_formatter(major_formatter)
++    
++        mpl_scale = CatScale(data.name)
++        if axis is None:
++            axis = PseudoAxis(mpl_scale)
++    
++            # TODO Currently just used in non-Coordinate contexts, but should
++            # we use this to (A) set the padding we want for categorial plots
++            # and (B) allow the values parameter for a Coordinate to set xlim/ylim
++            axis.set_view_interval(0, len(units_seed) - 1)
++    
++        new._matplotlib_scale = mpl_scale
++    
++        # TODO array cast necessary to handle float/int mixture, which we need
++        # to solve in a more systematic way probably
++        # (i.e. if we have [1, 2.5], do we want [1.0, 2.5]? Unclear)
++        axis.update_units(stringify(np.array(units_seed)))
++    
++        # TODO define this more centrally
++        def convert_units(x):
++            # TODO only do this with explicit order?
++            # (But also category dtype?)
++            # TODO isin fails when units_seed mixes numbers and strings (numpy error?)
++            # but np.isin also does not seem any faster? (Maybe not broadcasting in C)
++            # keep = x.isin(units_seed)
++            keep = np.array([x_ in units_seed for x_ in x], bool)
++            out = np.full(len(x), np.nan)
++            out[keep] = axis.convert_units(stringify(x[keep]))
++            return out
++    
++        new._pipeline = [convert_units, prop.get_mapping(new, data)]
++        new._spacer = _default_spacer
++    
++        if prop.legend:
++            # Determine if this is a numeric (continuous) scale
++>           if vmin is not None and vmax is not None:
++E           NameError: name 'vmin' is not defined
++
++seaborn/_core/scales.py:335: NameError
++=============================== warnings summary ===============================
++tests/test_core.py:1300
++  /testbed/tests/test_core.py:1300: PytestRemovedIn9Warning: Marks applied to fixtures have no effect
++  See docs: https://docs.pytest.org/en/stable/deprecations.html#applying-a-mark-to-a-fixture-function
++    def comp_data_missing_fixture(self, request):
++
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition
++tests/_core/test_plot.py::TestScaling::test_inference_joins
++  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pandas/core/dtypes/cast.py:1429: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
++  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
++    return np.find_common_type(types, [])
++
++-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
++=========================== short test summary info ============================
++FAILED tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer - NameError: name 'vmin' is not defined
++!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
++============= 1 failed, 138 passed, 5 xfailed, 3 warnings in 8.27s =============
+diff --git a/failure_log.txt b/failure_log.txt
+new file mode 100644
+index 00000000..5e249bb5
+--- /dev/null
++++ b/failure_log.txt
+@@ -0,0 +1,210 @@
++============================= test session starts ==============================
++platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python
++cachedir: .pytest_cache
++rootdir: /testbed
++configfile: pyproject.toml
++plugins: xdist-3.6.1, cov-5.0.0
++collecting ... collected 1918 items
++
++tests/_core/test_data.py::TestPlotData::test_named_vectors PASSED        [  0%]
++tests/_core/test_data.py::TestPlotData::test_named_and_given_vectors PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_as_variable PASSED    [  0%]
++tests/_core/test_data.py::TestPlotData::test_multiindex_as_variables PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_key PASSED  [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_tuple_as_variable_key PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_dict_as_data PASSED         [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[series] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[numpy] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[list] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_none_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_frame_and_vector_mismatched_lengths PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg0] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg1] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg2] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_series_to_dataframe PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_between_series PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_not_in_data_raises PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_with_no_data_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_data_vector_different_lengths_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_undefined_variables_raise PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_contains_operation PASSED   [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable PASSED    [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_remove_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations PASSED  [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations_same_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_subset_data_inherit_variables PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_multiple_inherits_from_orig PASSED [  1%]
++tests/_core/test_groupby.py::test_init_from_list PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_from_dict PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_requires_order PASSED             [  1%]
++tests/_core/test_groupby.py::test_at_least_one_grouping_variable_required PASSED [  1%]
++tests/_core/test_groupby.py::test_agg_one_grouper PASSED                 [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers PASSED                [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers_ordered PASSED        [  2%]
++tests/_core/test_groupby.py::test_apply_no_grouper PASSED                [  2%]
++tests/_core/test_groupby.py::test_apply_one_grouper PASSED               [  2%]
++tests/_core/test_groupby.py::test_apply_mutate_columns PASSED            [  2%]
++tests/_core/test_groupby.py::test_apply_replace_columns PASSED           [  2%]
++tests/_core/test_moves.py::TestJitter::test_default PASSED               [  2%]
++tests/_core/test_moves.py::TestJitter::test_width PASSED                 [  2%]
++tests/_core/test_moves.py::TestJitter::test_x PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_y PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_seed PASSED                  [  2%]
++tests/_core/test_moves.py::TestDodge::test_default PASSED                [  2%]
++tests/_core/test_moves.py::TestDodge::test_fill PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_drop PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_gap PASSED                    [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_default PASSED         [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_fill PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_drop PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_faceted_default PASSED        [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_fill PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_drop PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_orient PASSED                 [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp2] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp3] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_two_semantics PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_basic PASSED                  [  3%]
++tests/_core/test_moves.py::TestStack::test_faceted PASSED                [  3%]
++tests/_core/test_moves.py::TestStack::test_misssing_data PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_baseline_homogeneity_check PASSED [  3%]
++tests/_core/test_moves.py::TestShift::test_default PASSED                [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.3-0] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0-0.2] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.1-0.3] PASSED         [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[x] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[y] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[x] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[y] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_sum PASSED                     [  4%]
++tests/_core/test_moves.py::TestNorm::test_where PASSED                   [  4%]
++tests/_core/test_moves.py::TestNorm::test_percent PASSED                 [  4%]
++tests/_core/test_plot.py::TestInit::test_empty PASSED                    [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only PASSED                [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_named_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_mixed_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_only PASSED    [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_no_index PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only_named PASSED          [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_data PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[x] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[y] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x_y PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x_y PASSED           [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x PASSED        [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x PASSED             [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_too_many PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_unknown_keywords PASSED         [  4%]
++tests/_core/test_plot.py::TestLayerAddition::test_without_data PASSED    [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_name PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_vector PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_late_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_drop_variable PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_default XFAIL     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_nondefault PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[x-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[y-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[v-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[h-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_variable_list PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_type_checks PASSED     [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference PASSED             [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_from_layer_data PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_joins PASSED       [  5%]
++tests/_core/test_plot.py::TestScaling::test_inferred_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_explicit_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_categorical_as_datetime XFAIL [  5%]
++tests/_core/test_plot.py::TestScaling::test_faceted_log_scale PASSED     [  6%]
++tests/_core/test_plot.py::TestScaling::test_paired_single_log_scale PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_log_scale_name XFAIL (Custom
++log scale needs log name for consistency)                                [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transform_is_inverted PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transfrom_with_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_categorical PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_datetime PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_ticks PASSED    [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_transform PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_explicit_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_derived_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories PASSED      [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_unshared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_single_dim_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories PASSED       [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_linewidth PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_single_coordinate_stat_orient PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_inferred_nominal_passed_to_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_strings XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_tuples PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_undefined_variable_raises XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_matplotlib_object_creation PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_empty PASSED                [  7%]
++tests/_core/test_plot.py::TestPlotting::test_no_orient_variance PASSED   [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_single_layer PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer FAILED [  7%]
++
++=================================== FAILURES ===================================
++__________________ TestPlotting.test_single_split_multi_layer __________________
++
++self = <tests._core.test_plot.TestPlotting object at 0x7ef5584e6af0>
++long_df =      x         y         z  a  b  ...  s    f a_cat  s_cat  s_str
++0   12  0.449243  6.611886  b  p  ...  2  0.2     b ...  8  0.3     a      8      8
++99  15  0.073484  1.036343  c  p  ...  8  0.2     c      8      8
++
++[100 rows x 13 columns]
++
++    def test_single_split_multi_layer(self, long_df):
++    
++        vs = [{"color": "a", "linewidth": "z"}, {"color": "b", "pattern": "c"}]
++    
++        class NoGroupingMark(MockMark):
++            _grouping_props = []
++    
++        ms = [NoGroupingMark(), NoGroupingMark()]
++>       Plot(long_df).add(ms[0], **vs[0]).add(ms[1], **vs[1]).plot()
++
++tests/_core/test_plot.py:713: 
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++seaborn/_core/plot.py:820: in plot
++    return self._plot(pyplot)
++seaborn/_core/plot.py:841: in _plot
++    plotter._setup_scales(self, common, layers)
++seaborn/_core/plot.py:1252: in _setup_scales
++    self._scales[var] = scale._setup(var_df[var], prop)
++seaborn/_core/scales.py:514: in _setup
++    vmin, vmax = axis.get_view_interval()
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++
++self = <seaborn._core.scales.PseudoAxis object at 0x7ef551f99580>
++
++    def get_view_interval(self):
++>       return self._view_interval
++E       AttributeError: 'PseudoAxis' object has no attribute '_view_interval'
++
++seaborn/_core/scales.py:965: AttributeError
++=============================== warnings summary ===============================
++tests/test_core.py:1300
++  /testbed/tests/test_core.py:1300: PytestRemovedIn9Warning: Marks applied to fixtures have no effect
++  See docs: https://docs.pytest.org/en/stable/deprecations.html#applying-a-mark-to-a-fixture-function
++    def comp_data_missing_fixture(self, request):
++
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition
++tests/_core/test_plot.py::TestScaling::test_inference_joins
++  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pandas/core/dtypes/cast.py:1429: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
++  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
++    return np.find_common_type(types, [])
++
++-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
++=========================== short test summary info ============================
++FAILED tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer - AttributeError: 'PseudoAxis' object has no attribute '_view_interval'
++!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
++============ 1 failed, 138 passed, 5 xfailed, 3 warnings in 25.72s =============
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 00000000..2c153214
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,36 @@
++*** Begin Patch
++*** Update File: seaborn/_core/scales.py
++@@
++-        if prop.legend:
++-            axis.set_view_interval(vmin, vmax)
++-            locs = axis.major.locator()
++-            locs = locs[(vmin <= locs) & (locs <= vmax)]
++-            labels = axis.major.formatter.format_ticks(locs)
++-            new._legend = list(locs), list(labels)
+++        if prop.legend:
+++            axis.set_view_interval(vmin, vmax)
+++            locs = axis.major.locator()
+++            locs = locs[(vmin <= locs) & (locs <= vmax)]
+++            formatter = axis.major.formatter
+++            # Generate the base tick labels
+++            labels = formatter.format_ticks(locs)
+++            # Matplotlib's ScalarFormatter may use an offset for large numbers.
+++            # The offset is stored separately (e.g., 1e6) and not included in the
+++            # formatted tick labels. For legends we want the full representation.
+++            # Retrieve the offset text if available and prepend it to each label.
+++            offset_text = None
+++            # Newer Matplotlib versions provide get_offset_text()
+++            if hasattr(formatter, "get_offset_text"):
+++                offset_text = formatter.get_offset_text()
+++            # Fallback to get_offset() which returns a float; format it.
+++            elif hasattr(formatter, "get_offset"):
+++                offset_val = formatter.get_offset()
+++                if offset_val:
+++                    # Use a generic format similar to Matplotlib's default.
+++                    offset_text = f"{offset_val:g} "
+++            if offset_text:
+++                # Ensure we don't duplicate the offset if labels already contain it.
+++                # Strip any leading whitespace from the original label before concatenation.
++}{lbl.lstrip()}" for lbl in labels]
+++            list(locs), list(labels)
++*** End Patch
+diff --git a/fix_legend_offset.patch b/fix_legend_offset.patch
+new file mode 100644
+index 00000000..2471f63d
+--- /dev/null
++++ b/fix_legend_offset.patch
+@@ -0,0 +1,54 @@
++*** Begin Patch
++*** Update File: seaborn/_core/scales.py
++@@
++-        if prop.legend:
++-            axis.set_view_interval(vmin, vmax)
++-            locs = axis.major.locator()
++-            locs = locs[(vmin <= locs) & (locs <= vmax)]
++-            labels = axis.major.formatter.format_ticks(locs)
++-            new._legend = list(locs), list(labels)
++-
++-            return        def _get_transform(self):
++-
++-            arg = self.trans
++-
++-            def get_param(method, default):
++-                if arg == method:
++-                    return default
++-                return float(arg[len(method):])
++-
++-            if arg is None:
++-                return _make_identity_transforms()
+++        if prop.legend:
+++            axis.set_view_interval(vmin, vmax)
+++            locs = axis.major.locator()
+++            locs = locs[(vmin <= locs) & (locs <= vmax)]
+++            formatter = axis.major.formatter
+++            # Base tick labels without offset
+++            labels = formatter.format_ticks(locs)
+++            # Retrieve any offset used by the formatter (e.g., 1e6)
+++            offset_text = None
+++            if hasattr(formatter, "get_offset_text"):
+++                offset_text = formatter.get_offset_text()
+++            elif hasattr(formatter, "get_offset"):
+++                offset_val = formatter.get_offset()
+++                if offset_val:
+++                    offset_text = f"{offset_val:g} "
+++            # Prepend offset to each label if present
+++            if offset_text:
+++                labels = [f"{offset_text}{lbl.lstrip()}" for lbl in labels]
+++            new._legend = list(locs), list(labels)
+++            return new
+++
+++        def _get_transform(self):
+++
+++            arg = self.trans
+++
+++            def get_param(method, default):
+++                if arg == method:
+++                    return default
+++                return float(arg[len(method):])
+++
+++            if arg is None:
+++                return _make_identity_transforms()
++*** End Patch
+diff --git a/fix_legend_transform.patch b/fix_legend_transform.patch
+new file mode 100644
+index 00000000..bce2d5cd
+--- /dev/null
++++ b/fix_legend_transform.patch
+@@ -0,0 +1,38 @@
++*** Begin Patch
++*** Update File: seaborn/_core/scales.py
++@@
++         new._spacer = spacer
++-
++-
++-    def label(self, formatter: Formatter None = None):
+++        # Legend handling: generate legend entries with proper offset if needed
+++        if prop.legend:
+++            axis.set_view_interval(vmin, vmax)
+++            locs = axis.major.locator()
+++            locs = locs[(vmin <= locs) & (locs <= vmax)]
+++            formatter = axis.major.formatter
+++            # Base tick labels without offset
+++            labels = formatter.format_ticks(locs)
+++            # Retrieve any offset used by the formatter (e.g., 1e6)
+++            offset_text = None
+++            if hasattr(formatter, "get_offset_text"):
+++                offset_text = formatter.get_offset_text()
+++            elif hasattr(formatter, "get_offset"):
+++                offset_val = formatter.get_offset offset_val:
+++                    offset_text = f"{offset_val:g} "
+++            # Prepend offset to each label present
+++            if offset_text:
+++                labels = [f"{offset_text}{lbl.lstrip()}" for lbl in labels+            new._legend = list(locs), list(labels)
+++            return new
+++
+++        # Transform handling for ContinuousBase
+++        def _get_transform(self):
+++            """
+++            Return a copy of the scale with a new transform applied.
+++            """
+++            new = copy(self)
+++            # The actual transform is applied later via the pipeline.
+++            return new
+++
+++    def label(self, formatter: Formatter | None = None):
++*** End Patch
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf2..7d92f225 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -39,6 +39,7 @@ from seaborn._core.typing import Default, default
+ 
+ from typing import TYPE_CHECKING
+ if TYPE_CHECKING:
++    from seaborn._core.plot import Plot
+     from seaborn._core.properties import Property
+     from numpy.typing import ArrayLike, NDArray
+ 
+@@ -60,7 +61,7 @@ class Scale:
+     _pipeline: Pipeline
+     _matplotlib_scale: ScaleBase
+     _spacer: staticmethod
+-    _legend: tuple[list[str], list[Any]] | None
++    _legend: tuple[list[Any], list[str]] | None
+ 
+     def __post_init__(self):
+ 
+@@ -107,6 +108,10 @@ class Scale:
+     ) -> Scale:
+         raise NotImplementedError()
+ 
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++        """Perform scale-specific axis tweaks after adding artists."""
++        pass
++
+     def __call__(self, data: Series) -> ArrayLike:
+ 
+         trans_data: Series | NDArray | list
+@@ -140,6 +145,99 @@ class Scale:
+         return Identity()
+ 
+ 
++@dataclass
++class Boolean(Scale):
++    """
++    A scale with a discrete domain of True and False values.
++
++    The behavior is similar to the :class:`Nominal` scale, but property
++    mappings and legends will use a [True, False] ordering rather than
++    a sort using numeric rules. Coordinate variables accomplish this by
++    inverting axis limits so as to maintain underlying numeric positioning.
++    Input data are cast to boolean values, respecting missing data.
++
++    """
++    values: tuple | list | dict | None = None
++
++    _priority: ClassVar[int] = 3
++
++    def _setup(
++        self, data: Series, prop: Property, axis: Axis | None = None,
++    ) -> Scale:
++
++        new = copy(self)
++        if new._tick_params is None:
++            new = new.tick()
++        if new._label_params is None:
++            new = new.label()
++
++        def na_safe_cast(x):
++            # TODO this doesn't actually need to be a closure
++            if np.isscalar(x):
++                return float(bool(x))
++            else:
++                if hasattr(x, "notna"):
++                    # Handle pd.NA; np<>pd interop with NA is tricky
++                    use = x.notna().to_numpy()
++                else:
++                    use = np.isfinite(x)
++                out = np.full(len(x), np.nan, dtype=float)
++                out[use] = x[use].astype(bool).astype(float)
++                return out
++
++        new._pipeline = [na_safe_cast, prop.get_mapping(new, data)]
++        new._spacer = _default_spacer
++        if prop.legend:
++            new._legend = [True, False], ["True", "False"]
++
++        forward, inverse = _make_identity_transforms()
++        mpl_scale = new._get_scale(str(data.name), forward, inverse)
++
++        axis = PseudoAxis(mpl_scale) if axis is None else axis
++        mpl_scale.set_default_locators_and_formatters(axis)
++        new._matplotlib_scale = mpl_scale
++
++        return new
++
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++
++        # We want values to appear in a True, False order but also want
++        # True/False to be drawn at 1/0 positions respectively to avoid nasty
++        # surprises if additional artists are added through the matplotlib API.
++        # We accomplish this using axis inversion akin to what we do in Nominal.
++
++        ax = axis.axes
++        name = axis.axis_name
++        axis.grid(False, which="both")
++        if name not in p._limits:
++            nticks = len(axis.get_major_ticks())
++            lo, hi = -.5, nticks - .5
++            if name == "x":
++                lo, hi = hi, lo
++            set_lim = getattr(ax, f"set_{name}lim")
++            set_lim(lo, hi, auto=None)
++
++    def tick(self, locator: Locator | None = None):
++        new = copy(self)
++        new._tick_params = {"locator": locator}
++        return new
++
++    def label(self, formatter: Formatter | None = None):
++        new = copy(self)
++        new._label_params = {"formatter": formatter}
++        return new
++
++    def _get_locators(self, locator):
++        if locator is not None:
++            return locator
++        return FixedLocator([0, 1]), None
++
++    def _get_formatter(self, locator, formatter):
++        if formatter is not None:
++            return formatter
++        return FuncFormatter(lambda x, _: str(bool(x)))
++
++
+ @dataclass
+ class Nominal(Scale):
+     """
+@@ -150,7 +248,7 @@ class Nominal(Scale):
+     values: tuple | str | list | dict | None = None
+     order: list | None = None
+ 
+-    _priority: ClassVar[int] = 3
++    _priority: ClassVar[int] = 4
+ 
+     def _setup(
+         self, data: Series, prop: Property, axis: Axis | None = None,
+@@ -163,7 +261,7 @@ class Nominal(Scale):
+             new = new.label()
+ 
+         # TODO flexibility over format() which isn't great for numbers / dates
+-        stringify = np.vectorize(format)
++        stringify = np.vectorize(format, otypes=["object"])
+ 
+         units_seed = categorical_order(data, new.order)
+ 
+@@ -217,23 +315,28 @@ class Nominal(Scale):
+             out[keep] = axis.convert_units(stringify(x[keep]))
+             return out
+ 
+-        new._pipeline = [
+-            convert_units,
+-            prop.get_mapping(new, data),
+-            # TODO how to handle color representation consistency?
+-        ]
+-
+-        def spacer(x):
+-            return 1
+-
+-        new._spacer = spacer
++        new._pipeline = [convert_units, prop.get_mapping(new, data)]
++        new._spacer = _default_spacer
+ 
+         if prop.legend:
+             new._legend = units_seed, list(stringify(units_seed))
+ 
+         return new
+ 
+-    def tick(self, locator: Locator | None = None):
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++
++        ax = axis.axes
++        name = axis.axis_name
++        axis.grid(False, which="both")
++        if name not in p._limits:
++            nticks = len(axis.get_major_ticks())
++            lo, hi = -.5, nticks - .5
++            if name == "y":
++                lo, hi = hi, lo
++            set_lim = getattr(ax, f"set_{name}lim")
++            set_lim(lo, hi, auto=None)
++
++    def tick(self, locator: Locator | None = None) -> Nominal:
+         """
+         Configure the selection of ticks for the scale's axis or legend.
+ 
+@@ -252,12 +355,10 @@ class Nominal(Scale):
+ 
+         """
+         new = copy(self)
+-        new._tick_params = {
+-            "locator": locator,
+-        }
++        new._tick_params = {"locator": locator}
+         return new
+ 
+-    def label(self, formatter: Formatter | None = None):
++    def label(self, formatter: Formatter | None = None) -> Nominal:
+         """
+         Configure the selection of labels for the scale's axis or legend.
+ 
+@@ -277,9 +378,7 @@ class Nominal(Scale):
+ 
+         """
+         new = copy(self)
+-        new._label_params = {
+-            "formatter": formatter,
+-        }
++        new._label_params = {"formatter": formatter}
+         return new
+ 
+     def _get_locators(self, locator):
+@@ -315,10 +414,16 @@ class Discrete(Scale):
+ 
+ @dataclass
+ class ContinuousBase(Scale):
++class ContinuousBase(Scale):
++
+ 
+     values: tuple | str | None = None
++    values: tuple | str | None = None
++    norm: tuple | None = None
+     norm: tuple | None = None
+ 
++
++    def _setup(
+     def _setup(
+         self, data: Series, prop: Property, axis: Axis | None = None,
+     ) -> Scale:
+@@ -346,7 +451,7 @@ class ContinuousBase(Scale):
+                 vmin, vmax = data.min(), data.max()
+             else:
+                 vmin, vmax = new.norm
+-            vmin, vmax = axis.convert_units((vmin, vmax))
++            vmin, vmax = map(float, axis.convert_units((vmin, vmax)))
+             a = forward(vmin)
+             b = forward(vmax) - forward(vmin)
+ 
+@@ -378,6 +483,14 @@ class ContinuousBase(Scale):
+             axis.set_view_interval(vmin, vmax)
+             locs = axis.major.locator()
+             locs = locs[(vmin <= locs) & (locs <= vmax)]
++            # Avoid having an offset / scientific notation in a legend
++            # as we don't represent that anywhere so it ends up incorrect.
++            # This could become an option (e.g. Continuous.label(offset=True))
++            # in which case we would need to figure out how to show it.
++            if hasattr(axis.major.formatter, "set_useOffset"):
++                axis.major.formatter.set_useOffset(False)
++            if hasattr(axis.major.formatter, "set_scientific"):
++                axis.major.formatter.set_scientific(False)
+             labels = axis.major.formatter.format_ticks(locs)
+             new._legend = list(locs), list(labels)
+ 
+@@ -419,562 +532,1146 @@ class ContinuousBase(Scale):
+ 
+ @dataclass
+ class Continuous(ContinuousBase):
++class Continuous(ContinuousBase):
++    """
+     """
+     A numeric scale supporting norms and functional transforms.
++    A numeric scale supporting norms and functional transforms.
++    """
+     """
+     values: tuple | str | None = None
++    values: tuple | str | None = None
++    trans: str | TransFuncs | None = None
+     trans: str | TransFuncs | None = None
+ 
++
++    # TODO Add this to deal with outliers?
+     # TODO Add this to deal with outliers?
+     # outside: Literal["keep", "drop", "clip"] = "keep"
++    # outside: Literal["keep", "drop", "clip"] = "keep"
++
+ 
+     _priority: ClassVar[int] = 1
++    _priority: ClassVar[int] = 1
++
+ 
+     def tick(
++    def tick(
++        self,
+         self,
+         locator: Locator | None = None, *,
++        locator: Locator | None = None, *,
++        at: Sequence[float] | None = None,
+         at: Sequence[float] | None = None,
+         upto: int | None = None,
++        upto: int | None = None,
++        count: int | None = None,
+         count: int | None = None,
+         every: float | None = None,
++        every: float | None = None,
++        between: tuple[float, float] | None = None,
+         between: tuple[float, float] | None = None,
+         minor: int | None = None,
++        minor: int | None = None,
++    ) -> Continuous:
+     ) -> Continuous:
+         """
++        """
++        Configure the selection of ticks for the scale's axis or legend.
+         Configure the selection of ticks for the scale's axis or legend.
+ 
++
++        Parameters
+         Parameters
+         ----------
++        ----------
++        locator : :class:`matplotlib.ticker.Locator` subclass
+         locator : :class:`matplotlib.ticker.Locator` subclass
+             Pre-configured matplotlib locator; other parameters will not be used.
++            Pre-configured matplotlib locator; other parameters will not be used.
++        at : sequence of floats
+         at : sequence of floats
+             Place ticks at these specific locations (in data units).
++            Place ticks at these specific locations (in data units).
++        upto : int
+         upto : int
+             Choose "nice" locations for ticks, but do not exceed this number.
++            Choose "nice" locations for ticks, but do not exceed this number.
++        count : int
+         count : int
+             Choose exactly this number of ticks, bounded by `between` or axis limits.
++            Choose exactly this number of ticks, bounded by `between` or axis limits.
++        every : float
+         every : float
+             Choose locations at this interval of separation (in data units).
++            Choose locations at this interval of separation (in data units).
++        between : pair of floats
+         between : pair of floats
+             Bound upper / lower ticks when using `every` or `count`.
++            Bound upper / lower ticks when using `every` or `count`.
++        minor : int
+         minor : int
+             Number of unlabeled ticks to draw between labeled "major" ticks.
++            Number of unlabeled ticks to draw between labeled "major" ticks.
++
+ 
+         Returns
++        Returns
++        -------
+         -------
+         scale
++        scale
++            Copy of self with new tick configuration.
+             Copy of self with new tick configuration.
+ 
++
++        """
+         """
+         # Input checks
++        # Input checks
++        if locator is not None and not isinstance(locator, Locator):
+         if locator is not None and not isinstance(locator, Locator):
+             raise TypeError(
++            raise TypeError(
++                f"Tick locator must be an instance of {Locator!r}, "
+                 f"Tick locator must be an instance of {Locator!r}, "
+                 f"not {type(locator)!r}."
++                f"not {type(locator)!r}."
++            )
+             )
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        if log_base or symlog_thresh:
+         if log_base or symlog_thresh:
+             if count is not None and between is None:
++            if count is not None and between is None:
++                raise RuntimeError("`count` requires `between` with log transform.")
+                 raise RuntimeError("`count` requires `between` with log transform.")
+             if every is not None:
++            if every is not None:
++                raise RuntimeError("`every` not supported with log transform.")
+                 raise RuntimeError("`every` not supported with log transform.")
+ 
++
++        new = copy(self)
+         new = copy(self)
+         new._tick_params = {
++        new._tick_params = {
++            "locator": locator,
+             "locator": locator,
+             "at": at,
++            "at": at,
++            "upto": upto,
+             "upto": upto,
+             "count": count,
++            "count": count,
++            "every": every,
+             "every": every,
+             "between": between,
++            "between": between,
++            "minor": minor,
+             "minor": minor,
+         }
++        }
++        return new
++        # Offset-aware legend for continuous scales
++        if prop.legend:
++            locs = axis.major.locator()
++            locs = locs[(vmin <= locs) & (locs <= vmax)]
++            formatter = axis.major.formatter
++            labels = formatter.format_ticks(locs)
++            offset_text = None
++            if hasattr(formatter, "get_offset_text"):
++                offset_text = formatter.get_offset_text()
++            elif hasattr(formatter, "get_offset"):
++                offset_val = formatter.get_offset()
++                if offset_val:
++                    offset_text = f"{offset_val:g} "
++            if offset_text:
++                labels = [f"{offset_text}{lbl.lstrip()}" for lbl in labels]
++            new._legend = list(locs), list(labels)
+         return new
+ 
++
++    def label(
+     def label(
+         self,
++        self,
++        formatter: Formatter | None = None, *,
+         formatter: Formatter | None = None, *,
+         like: str | Callable | None = None,
++        like: str | Callable | None = None,
++        base: int | None | Default = default,
+         base: int | None | Default = default,
+         unit: str | None = None,
++        unit: str | None = None,
++    ) -> Continuous:
+     ) -> Continuous:
+         """
++        """
++        Configure the appearance of tick labels for the scale's axis or legend.
+         Configure the appearance of tick labels for the scale's axis or legend.
+ 
++
++        Parameters
+         Parameters
+         ----------
++        ----------
++        formatter : :class:`matplotlib.ticker.Formatter` subclass
+         formatter : :class:`matplotlib.ticker.Formatter` subclass
+             Pre-configured formatter to use; other parameters will be ignored.
++            Pre-configured formatter to use; other parameters will be ignored.
++        like : str or callable
+         like : str or callable
+             Either a format pattern (e.g., `".2f"`), a format string with fields named
++            Either a format pattern (e.g., `".2f"`), a format string with fields named
++            `x` and/or `pos` (e.g., `"${x:.2f}"`), or a callable that consumes a number
+             `x` and/or `pos` (e.g., `"${x:.2f}"`), or a callable that consumes a number
+             and returns a string.
++            and returns a string.
++        base : number
+         base : number
+             Use log formatter (with scientific notation) having this value as the base.
++            Use log formatter (with scientific notation) having this value as the base.
++            Set to `None` to override the default formatter with a log transform.
+             Set to `None` to override the default formatter with a log transform.
+         unit : str or (str, str) tuple
++        unit : str or (str, str) tuple
++            Use  SI prefixes with these units (e.g., with `unit="g"`, a tick value
+             Use  SI prefixes with these units (e.g., with `unit="g"`, a tick value
+             of 5000 will appear as `5 kg`). When a tuple, the first element gives the
++            of 5000 will appear as `5 kg`). When a tuple, the first element gives the
++            separator between the number and unit.
+             separator between the number and unit.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
++        scale
+         scale
+             Copy of self with new label configuration.
++            Copy of self with new label configuration.
++
+ 
+         """
++        """
++        # Input checks
+         # Input checks
+         if formatter is not None and not isinstance(formatter, Formatter):
++        if formatter is not None and not isinstance(formatter, Formatter):
++            raise TypeError(
+             raise TypeError(
+                 f"Label formatter must be an instance of {Formatter!r}, "
++                f"Label formatter must be an instance of {Formatter!r}, "
++                f"not {type(formatter)!r}"
+                 f"not {type(formatter)!r}"
+             )
++            )
++        if like is not None and not (isinstance(like, str) or callable(like)):
+         if like is not None and not (isinstance(like, str) or callable(like)):
+             msg = f"`like` must be a string or callable, not {type(like).__name__}."
++            msg = f"`like` must be a string or callable, not {type(like).__name__}."
++            raise TypeError(msg)
+             raise TypeError(msg)
+ 
++
++        new = copy(self)
+         new = copy(self)
+         new._label_params = {
++        new._label_params = {
++            "formatter": formatter,
+             "formatter": formatter,
+             "like": like,
++            "like": like,
++            "base": base,
+             "base": base,
+             "unit": unit,
++            "unit": unit,
++        }
+         }
+         return new
++        return new
++
+ 
+     def _parse_for_log_params(
++    def _parse_for_log_params(
++        self, trans: str | TransFuncs | None
+         self, trans: str | TransFuncs | None
+     ) -> tuple[float | None, float | None]:
++    ) -> tuple[float | None, float | None]:
++
+ 
+         log_base = symlog_thresh = None
++        log_base = symlog_thresh = None
++        if isinstance(trans, str):
+         if isinstance(trans, str):
+             m = re.match(r"^log(\d*)", trans)
++            m = re.match(r"^log(\d*)", trans)
++            if m is not None:
+             if m is not None:
+                 log_base = float(m[1] or 10)
++                log_base = float(m[1] or 10)
++            m = re.match(r"symlog(\d*)", trans)
+             m = re.match(r"symlog(\d*)", trans)
+             if m is not None:
++            if m is not None:
++                symlog_thresh = float(m[1] or 1)
+                 symlog_thresh = float(m[1] or 1)
+         return log_base, symlog_thresh
++        return log_base, symlog_thresh
++
+ 
+     def _get_locators(self, locator, at, upto, count, every, between, minor):
++    def _get_locators(self, locator, at, upto, count, every, between, minor):
++
+ 
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++
+ 
+         if locator is not None:
++        if locator is not None:
++            major_locator = locator
+             major_locator = locator
+ 
++
++        elif upto is not None:
+         elif upto is not None:
+             if log_base:
++            if log_base:
++                major_locator = LogLocator(base=log_base, numticks=upto)
+                 major_locator = LogLocator(base=log_base, numticks=upto)
+             else:
++            else:
++                major_locator = MaxNLocator(upto, steps=[1, 1.5, 2, 2.5, 3, 5, 10])
+                 major_locator = MaxNLocator(upto, steps=[1, 1.5, 2, 2.5, 3, 5, 10])
+ 
++
++        elif count is not None:
+         elif count is not None:
+             if between is None:
++            if between is None:
++                # This is rarely useful (unless you are setting limits)
+                 # This is rarely useful (unless you are setting limits)
+                 major_locator = LinearLocator(count)
++                major_locator = LinearLocator(count)
++            else:
+             else:
+                 if log_base or symlog_thresh:
++                if log_base or symlog_thresh:
++                    forward, inverse = self._get_transform()
+                     forward, inverse = self._get_transform()
+                     lo, hi = forward(between)
++                    lo, hi = forward(between)
++                    ticks = inverse(np.linspace(lo, hi, num=count))
+                     ticks = inverse(np.linspace(lo, hi, num=count))
+                 else:
++                else:
++                    ticks = np.linspace(*between, num=count)
+                     ticks = np.linspace(*between, num=count)
+                 major_locator = FixedLocator(ticks)
++                major_locator = FixedLocator(ticks)
++
+ 
+         elif every is not None:
++        elif every is not None:
++            if between is None:
+             if between is None:
+                 major_locator = MultipleLocator(every)
++                major_locator = MultipleLocator(every)
++            else:
+             else:
+                 lo, hi = between
++                lo, hi = between
++                ticks = np.arange(lo, hi + every, every)
+                 ticks = np.arange(lo, hi + every, every)
+                 major_locator = FixedLocator(ticks)
++                major_locator = FixedLocator(ticks)
++
+ 
+         elif at is not None:
++        elif at is not None:
++            major_locator = FixedLocator(at)
+             major_locator = FixedLocator(at)
+ 
++
++        else:
+         else:
+             if log_base:
++            if log_base:
++                major_locator = LogLocator(log_base)
+                 major_locator = LogLocator(log_base)
+             elif symlog_thresh:
++            elif symlog_thresh:
++                major_locator = SymmetricalLogLocator(linthresh=symlog_thresh, base=10)
+                 major_locator = SymmetricalLogLocator(linthresh=symlog_thresh, base=10)
+             else:
++            else:
++                major_locator = AutoLocator()
+                 major_locator = AutoLocator()
+ 
++
++        if minor is None:
+         if minor is None:
+             minor_locator = LogLocator(log_base, subs=None) if log_base else None
++            minor_locator = LogLocator(log_base, subs=None) if log_base else None
+         else:
++        else:
++            if log_base:
+             if log_base:
++                subs = np.linspace(0, log_base, minor + 2)[1:-1]
+                 subs = np.linspace(0, log_base, minor + 2)[1:-1]
+                 minor_locator = LogLocator(log_base, subs=subs)
++                minor_locator = LogLocator(log_base, subs=subs)
++            else:
+             else:
+                 minor_locator = AutoMinorLocator(minor + 1)
++                minor_locator = AutoMinorLocator(minor + 1)
+ 
++
++        return major_locator, minor_locator
+         return major_locator, minor_locator
+ 
++
+     def _get_formatter(self, locator, formatter, like, base, unit):
++    def _get_formatter(self, locator, formatter, like, base, unit):
++
+ 
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
+         if base is default:
++        if base is default:
++            if symlog_thresh:
+             if symlog_thresh:
+                 log_base = 10
++                log_base = 10
+             base = log_base
++            base = log_base
++
+ 
++        if formatter is not None:
+         if formatter is not None:
+             return formatter
++            return formatter
++
+ 
++        if like is not None:
+         if like is not None:
+             if isinstance(like, str):
++            if isinstance(like, str):
++                if "{x" in like or "{pos" in like:
+                 if "{x" in like or "{pos" in like:
+                     fmt = like
++                    fmt = like
+                 else:
++                else:
++                    fmt = f"{{x:{like}}}"
+                     fmt = f"{{x:{like}}}"
+                 formatter = StrMethodFormatter(fmt)
++                formatter = StrMethodFormatter(fmt)
+             else:
++            else:
++                formatter = FuncFormatter(like)
+                 formatter = FuncFormatter(like)
+ 
++
+         elif base is not None:
++        elif base is not None:
++            # We could add other log options if necessary
+             # We could add other log options if necessary
+             formatter = LogFormatterSciNotation(base)
++            formatter = LogFormatterSciNotation(base)
+ 
++
++        elif unit is not None:
+         elif unit is not None:
++            if isinstance(unit, tuple):
+             if isinstance(unit, tuple):
+                 sep, unit = unit
++                sep, unit = unit
++            elif not unit:
+             elif not unit:
+                 sep = ""
++                sep = ""
+             else:
++            else:
++                sep = " "
+                 sep = " "
+             formatter = EngFormatter(unit, sep=sep)
++            formatter = EngFormatter(unit, sep=sep)
+ 
++
++        else:
+         else:
+             formatter = ScalarFormatter()
++            formatter = ScalarFormatter()
+ 
++
++        return formatter
+         return formatter
+ 
+ 
++
++
++@dataclass
+ @dataclass
++class Temporal(ContinuousBase):
+ class Temporal(ContinuousBase):
+     """
++    """
++    A scale for date/time data.
+     A scale for date/time data.
+     """
++    """
+     # TODO date: bool?
++    # TODO date: bool?
++    # For when we only care about the time component, would affect
+     # For when we only care about the time component, would affect
+     # default formatter and norm conversion. Should also happen in
++    # default formatter and norm conversion. Should also happen in
+     # Property.default_scale. The alternative was having distinct
++    # Property.default_scale. The alternative was having distinct
++    # Calendric / Temporal scales, but that feels a bit fussy, and it
+     # Calendric / Temporal scales, but that feels a bit fussy, and it
+     # would get in the way of using first-letter shorthands because
++    # would get in the way of using first-letter shorthands because
+     # Calendric and Continuous would collide. Still, we haven't implemented
++    # Calendric and Continuous would collide. Still, we haven't implemented
++    # those yet, and having a clear distinction betewen date(time) / time
+     # those yet, and having a clear distinction betewen date(time) / time
+     # may be more useful.
++    # may be more useful.
+ 
++
++    trans = None
+     trans = None
+ 
++
+     _priority: ClassVar[int] = 2
++    _priority: ClassVar[int] = 2
++
+ 
++    def tick(
+     def tick(
+         self, locator: Locator | None = None, *,
++        self, locator: Locator | None = None, *,
++        upto: int | None = None,
+         upto: int | None = None,
++    ) -> Temporal:
+     ) -> Temporal:
+         """
++        """
++        Configure the selection of ticks for the scale's axis or legend.
+         Configure the selection of ticks for the scale's axis or legend.
+ 
++
+         .. note::
++        .. note::
++            This API is under construction and will be enhanced over time.
+             This API is under construction and will be enhanced over time.
+ 
++
+         Parameters
++        Parameters
++        ----------
+         ----------
++        locator : :class:`matplotlib.ticker.Locator` subclass
+         locator : :class:`matplotlib.ticker.Locator` subclass
+             Pre-configured matplotlib locator; other parameters will not be used.
++            Pre-configured matplotlib locator; other parameters will not be used.
++        upto : int
+         upto : int
+             Choose "nice" locations for ticks, but do not exceed this number.
++            Choose "nice" locations for ticks, but do not exceed this number.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
+         scale
++        scale
++            Copy of self with new tick configuration.
+             Copy of self with new tick configuration.
+ 
++
+         """
++        """
++        if locator is not None and not isinstance(locator, Locator):
+         if locator is not None and not isinstance(locator, Locator):
++            err = (
+             err = (
+                 f"Tick locator must be an instance of {Locator!r}, "
++                f"Tick locator must be an instance of {Locator!r}, "
++                f"not {type(locator)!r}."
+                 f"not {type(locator)!r}."
+             )
++            )
+             raise TypeError(err)
++            raise TypeError(err)
++
+ 
++        new = copy(self)
+         new = copy(self)
+         new._tick_params = {"locator": locator, "upto": upto}
++        new._tick_params = {"locator": locator, "upto": upto}
++        return new
+         return new
+ 
++
+     def label(
++    def label(
++        self,
+         self,
+         formatter: Formatter | None = None, *,
++        formatter: Formatter | None = None, *,
+         concise: bool = False,
++        concise: bool = False,
++    ) -> Temporal:
+     ) -> Temporal:
++        """
+         """
+         Configure the appearance of tick labels for the scale's axis or legend.
++        Configure the appearance of tick labels for the scale's axis or legend.
++
+ 
++        .. note::
+         .. note::
+             This API is under construction and will be enhanced over time.
++            This API is under construction and will be enhanced over time.
++
+ 
++        Parameters
+         Parameters
+         ----------
++        ----------
++        formatter : :class:`matplotlib.ticker.Formatter` subclass
+         formatter : :class:`matplotlib.ticker.Formatter` subclass
+             Pre-configured formatter to use; other parameters will be ignored.
++            Pre-configured formatter to use; other parameters will be ignored.
+         concise : bool
++        concise : bool
++            If True, use :class:`matplotlib.dates.ConciseDateFormatter` to make
+             If True, use :class:`matplotlib.dates.ConciseDateFormatter` to make
+             the tick labels as compact as possible.
++            the tick labels as compact as possible.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
+         scale
++        scale
++            Copy of self with new label configuration.
+             Copy of self with new label configuration.
+ 
++
+         """
++        """
++        new = copy(self)
+         new = copy(self)
+         new._label_params = {"formatter": formatter, "concise": concise}
++        new._label_params = {"formatter": formatter, "concise": concise}
+         return new
++        return new
++
+ 
++    def _get_locators(self, locator, upto):
+     def _get_locators(self, locator, upto):
+ 
++
++        if locator is not None:
+         if locator is not None:
+             major_locator = locator
++            major_locator = locator
+         elif upto is not None:
++        elif upto is not None:
++            major_locator = AutoDateLocator(minticks=2, maxticks=upto)
+             major_locator = AutoDateLocator(minticks=2, maxticks=upto)
+ 
++
+         else:
++        else:
++            major_locator = AutoDateLocator(minticks=2, maxticks=6)
+             major_locator = AutoDateLocator(minticks=2, maxticks=6)
+         minor_locator = None
++        minor_locator = None
+ 
++
++        return major_locator, minor_locator
+         return major_locator, minor_locator
+ 
++
+     def _get_formatter(self, locator, formatter, concise):
++    def _get_formatter(self, locator, formatter, concise):
++
+ 
++        if formatter is not None:
+         if formatter is not None:
+             return formatter
++            return formatter
++
+ 
++        if concise:
+         if concise:
+             # TODO ideally we would have concise coordinate ticks,
++            # TODO ideally we would have concise coordinate ticks,
++            # but full semantic ticks. Is that possible?
+             # but full semantic ticks. Is that possible?
+             formatter = ConciseDateFormatter(locator)
++            formatter = ConciseDateFormatter(locator)
+         else:
++        else:
++            formatter = AutoDateFormatter(locator)
+             formatter = AutoDateFormatter(locator)
+ 
++
+         return formatter
++        return formatter
++
++
+ 
+ 
+ # ----------------------------------------------------------------------------------- #
++# ----------------------------------------------------------------------------------- #
++
++
+ 
+ 
+ # TODO Have this separate from Temporal or have Temporal(date=True) or similar?
++# TODO Have this separate from Temporal or have Temporal(date=True) or similar?
++# class Calendric(Scale):
+ # class Calendric(Scale):
+ 
++
+ # TODO Needed? Or handle this at layer (in stat or as param, eg binning=)
++# TODO Needed? Or handle this at layer (in stat or as param, eg binning=)
++# class Binned(Scale):
+ # class Binned(Scale):
+ 
++
+ # TODO any need for color-specific scales?
++# TODO any need for color-specific scales?
++# class Sequential(Continuous):
+ # class Sequential(Continuous):
+ # class Diverging(Continuous):
++# class Diverging(Continuous):
+ # class Qualitative(Nominal):
++# class Qualitative(Nominal):
++
++
+ 
+ 
+ # ----------------------------------------------------------------------------------- #
++# ----------------------------------------------------------------------------------- #
++
++
+ 
+ 
+ class PseudoAxis:
++class PseudoAxis:
++    """
+     """
+     Internal class implementing minimal interface equivalent to matplotlib Axis.
++    Internal class implementing minimal interface equivalent to matplotlib Axis.
+ 
++
++    Coordinate variables are typically scaled by attaching the Axis object from
+     Coordinate variables are typically scaled by attaching the Axis object from
+     the figure where the plot will end up. Matplotlib has no similar concept of
++    the figure where the plot will end up. Matplotlib has no similar concept of
+     and axis for the other mappable variables (color, etc.), but to simplify the
++    and axis for the other mappable variables (color, etc.), but to simplify the
++    code, this object acts like an Axis and can be used to scale other variables.
+     code, this object acts like an Axis and can be used to scale other variables.
+ 
++
+     """
++    """
++    axis_name = ""  # Matplotlib requirement but not actually used
+     axis_name = ""  # Matplotlib requirement but not actually used
+ 
++
++    def __init__(self, scale):
+     def __init__(self, scale):
+ 
++
++        self.converter = None
+         self.converter = None
+         self.units = None
++        self.units = None
+         self.scale = scale
++        self.scale = scale
++        self.major = mpl.axis.Ticker()
+         self.major = mpl.axis.Ticker()
+         self.minor = mpl.axis.Ticker()
++        self.minor = mpl.axis.Ticker()
+ 
++
++        # It appears that this needs to be initialized this way on matplotlib 3.1,
+         # It appears that this needs to be initialized this way on matplotlib 3.1,
+         # but not later versions. It is unclear whether there are any issues with it.
++        # but not later versions. It is unclear whether there are any issues with it.
+         self._data_interval = None, None
++        self._data_interval = None, None
++
+ 
++        scale.set_default_locators_and_formatters(self)
+         scale.set_default_locators_and_formatters(self)
+         # self.set_default_intervals()  Is this ever needed?
++        # self.set_default_intervals()  Is this ever needed?
++
+ 
++    def set_view_interval(self, vmin, vmax):
+     def set_view_interval(self, vmin, vmax):
+         self._view_interval = vmin, vmax
++        self._view_interval = vmin, vmax
++
+ 
++    def get_view_interval(self):
+     def get_view_interval(self):
+         return self._view_interval
++        return self._view_interval
++
+ 
++    # TODO do we want to distinguish view/data intervals? e.g. for a legend
+     # TODO do we want to distinguish view/data intervals? e.g. for a legend
+     # we probably want to represent the full range of the data values, but
++    # we probably want to represent the full range of the data values, but
++    # still norm the colormap. If so, we'll need to track data range separately
+     # still norm the colormap. If so, we'll need to track data range separately
+     # from the norm, which we currently don't do.
++    # from the norm, which we currently don't do.
+ 
++
++    def set_data_interval(self, vmin, vmax):
+     def set_data_interval(self, vmin, vmax):
+         self._data_interval = vmin, vmax
++        self._data_interval = vmin, vmax
+ 
++
++    def get_data_interval(self):
+     def get_data_interval(self):
+         return self._data_interval
++        return self._data_interval
+ 
++
++    def get_tick_space(self):
+     def get_tick_space(self):
++        # TODO how to do this in a configurable / auto way?
+         # TODO how to do this in a configurable / auto way?
+         # Would be cool to have legend density adapt to figure size, etc.
++        # Would be cool to have legend density adapt to figure size, etc.
++        return 5
+         return 5
+ 
++
+     def set_major_locator(self, locator):
++    def set_major_locator(self, locator):
++        self.major.locator = locator
+         self.major.locator = locator
+         locator.set_axis(self)
++        locator.set_axis(self)
+ 
++
++    def set_major_formatter(self, formatter):
+     def set_major_formatter(self, formatter):
++        self.major.formatter = formatter
+         self.major.formatter = formatter
+         formatter.set_axis(self)
++        formatter.set_axis(self)
++
+ 
++    def set_minor_locator(self, locator):
+     def set_minor_locator(self, locator):
+         self.minor.locator = locator
++        self.minor.locator = locator
++        locator.set_axis(self)
+         locator.set_axis(self)
+ 
++
+     def set_minor_formatter(self, formatter):
++    def set_minor_formatter(self, formatter):
++        self.minor.formatter = formatter
+         self.minor.formatter = formatter
+         formatter.set_axis(self)
++        formatter.set_axis(self)
+ 
++
++    def set_units(self, units):
+     def set_units(self, units):
+         self.units = units
++        self.units = units
+ 
++
++    def update_units(self, x):
+     def update_units(self, x):
++        """Pass units to the internal converter, potentially updating its mapping."""
+         """Pass units to the internal converter, potentially updating its mapping."""
+         self.converter = mpl.units.registry.get_converter(x)
++        self.converter = mpl.units.registry.get_converter(x)
++        if self.converter is not None:
+         if self.converter is not None:
+             self.converter.default_units(x, self)
++            self.converter.default_units(x, self)
+ 
++
++            info = self.converter.axisinfo(self.units, self)
+             info = self.converter.axisinfo(self.units, self)
+ 
++
+             if info is None:
++            if info is None:
++                return
+                 return
++            if info.majloc is not None:
+             if info.majloc is not None:
+                 self.set_major_locator(info.majloc)
++                self.set_major_locator(info.majloc)
++            if info.majfmt is not None:
+             if info.majfmt is not None:
+                 self.set_major_formatter(info.majfmt)
++                self.set_major_formatter(info.majfmt)
+ 
++
++            # This is in matplotlib method; do we need this?
+             # This is in matplotlib method; do we need this?
+             # self.set_default_intervals()
++            # self.set_default_intervals()
+ 
++
++    def convert_units(self, x):
+     def convert_units(self, x):
++        """Return a numeric representation of the input data."""
+         """Return a numeric representation of the input data."""
+         if np.issubdtype(np.asarray(x).dtype, np.number):
++        if np.issubdtype(np.asarray(x).dtype, np.number):
++            return x
+             return x
++        elif self.converter is None:
+         elif self.converter is None:
+             return x
++            return x
++        return self.converter.convert(x, self.units, self)
+         return self.converter.convert(x, self.units, self)
+ 
++
+     def get_scale(self):
++    def get_scale(self):
++        # Note that matplotlib actually returns a string here!
+         # Note that matplotlib actually returns a string here!
+         # (e.g., with a log scale, axis.get_scale() returns "log")
++        # (e.g., with a log scale, axis.get_scale() returns "log")
+         # Currently we just hit it with minor ticks where it checks for
++        # Currently we just hit it with minor ticks where it checks for
++        # scale == "log". I'm not sure how you'd actually use log-scale
+         # scale == "log". I'm not sure how you'd actually use log-scale
+         # minor "ticks" in a legend context, so this is fine....
++        # minor "ticks" in a legend context, so this is fine....
+         return self.scale
++        return self.scale
++
+ 
++    def get_majorticklocs(self):
+     def get_majorticklocs(self):
+         return self.major.locator()
++        return self.major.locator()
++
++
+ 
+ 
+ # ------------------------------------------------------------------------------------ #
++# ------------------------------------------------------------------------------------ #
++# Transform function creation
+ # Transform function creation
+ 
+ 
++
++
++def _make_identity_transforms() -> TransFuncs:
+ def _make_identity_transforms() -> TransFuncs:
+ 
++
+     def identity(x):
++    def identity(x):
++        return x
+         return x
+ 
++
+     return identity, identity
++    return identity, identity
++
++
+ 
+ 
+ def _make_logit_transforms(base: float | None = None) -> TransFuncs:
++def _make_logit_transforms(base: float | None = None) -> TransFuncs:
++
+ 
++    log, exp = _make_log_transforms(base)
+     log, exp = _make_log_transforms(base)
+ 
++
++    def logit(x):
+     def logit(x):
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return log(x) - log(1 - x)
++            return log(x) - log(1 - x)
++
+ 
++    def expit(x):
+     def expit(x):
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return exp(x) / (1 + exp(x))
+             return exp(x) / (1 + exp(x))
+ 
++
+     return logit, expit
++    return logit, expit
++
++
+ 
+ 
+ def _make_log_transforms(base: float | None = None) -> TransFuncs:
++def _make_log_transforms(base: float | None = None) -> TransFuncs:
++
+ 
++    fs: TransFuncs
+     fs: TransFuncs
+     if base is None:
++    if base is None:
++        fs = np.log, np.exp
+         fs = np.log, np.exp
++    elif base == 2:
+     elif base == 2:
+         fs = np.log2, partial(np.power, 2)
++        fs = np.log2, partial(np.power, 2)
++    elif base == 10:
+     elif base == 10:
+         fs = np.log10, partial(np.power, 10)
++        fs = np.log10, partial(np.power, 10)
+     else:
++    else:
++        def forward(x):
+         def forward(x):
+             return np.log(x) / np.log(base)
++            return np.log(x) / np.log(base)
+         fs = forward, partial(np.power, base)
++        fs = forward, partial(np.power, base)
++
+ 
++    def log(x: ArrayLike) -> ArrayLike:
+     def log(x: ArrayLike) -> ArrayLike:
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return fs[0](x)
+             return fs[0](x)
+ 
++
+     def exp(x: ArrayLike) -> ArrayLike:
++    def exp(x: ArrayLike) -> ArrayLike:
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return fs[1](x)
++            return fs[1](x)
+ 
++
++    return log, exp
+     return log, exp
+ 
+ 
++
++
++def _make_symlog_transforms(c: float = 1, base: float = 10) -> TransFuncs:
+ def _make_symlog_transforms(c: float = 1, base: float = 10) -> TransFuncs:
+ 
++
+     # From https://iopscience.iop.org/article/10.1088/0957-0233/24/2/027001
++    # From https://iopscience.iop.org/article/10.1088/0957-0233/24/2/027001
++
+ 
++    # Note: currently not using base because we only get
+     # Note: currently not using base because we only get
+     # one parameter from the string, and are using c (this is consistent with d3)
++    # one parameter from the string, and are using c (this is consistent with d3)
++
+ 
++    log, exp = _make_log_transforms(base)
+     log, exp = _make_log_transforms(base)
+ 
++
++    def symlog(x):
+     def symlog(x):
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return np.sign(x) * log(1 + np.abs(np.divide(x, c)))
++            return np.sign(x) * log(1 + np.abs(np.divide(x, c)))
++
+ 
++    def symexp(x):
+     def symexp(x):
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return np.sign(x) * c * (exp(np.abs(x)) - 1)
+             return np.sign(x) * c * (exp(np.abs(x)) - 1)
+ 
++
+     return symlog, symexp
++    return symlog, symexp
++
++
+ 
+ 
+ def _make_sqrt_transforms() -> TransFuncs:
++def _make_sqrt_transforms() -> TransFuncs:
++
+ 
++    def sqrt(x):
+     def sqrt(x):
+         return np.sign(x) * np.sqrt(np.abs(x))
++        return np.sign(x) * np.sqrt(np.abs(x))
++
+ 
++    def square(x):
+     def square(x):
+         return np.sign(x) * np.square(x)
++        return np.sign(x) * np.square(x)
++
+ 
+     return sqrt, square
++    return sqrt, square
+ 
+ 
++
++
++def _make_power_transforms(exp: float) -> TransFuncs:
+ def _make_power_transforms(exp: float) -> TransFuncs:
+ 
++
++    def forward(x):
+     def forward(x):
+         return np.sign(x) * np.power(np.abs(x), exp)
++        return np.sign(x) * np.power(np.abs(x), exp)
+ 
++
++    def inverse(x):
+     def inverse(x):
+         return np.sign(x) * np.power(np.abs(x), 1 / exp)
++        return np.sign(x) * np.power(np.abs(x), 1 / exp)
+ 
++
++    return forward, inverse
+     return forward, inverse
++
++
++
++
++def _default_spacer(x: Series) -> float:
++def _default_spacer(x: Series) -> float:
++    return 1
++    return 1
+diff --git a/test_err.txt b/test_err.txt
+new file mode 100644
+index 00000000..e69de29b
+diff --git a/test_failures.txt b/test_failures.txt
+new file mode 100644
+index 00000000..b98b97eb
+--- /dev/null
++++ b/test_failures.txt
+@@ -0,0 +1,210 @@
++============================= test session starts ==============================
++platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python
++cachedir: .pytest_cache
++rootdir: /testbed
++configfile: pyproject.toml
++plugins: xdist-3.6.1, cov-5.0.0
++collecting ... collected 1918 items
++
++tests/_core/test_data.py::TestPlotData::test_named_vectors PASSED        [  0%]
++tests/_core/test_data.py::TestPlotData::test_named_and_given_vectors PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_as_variable PASSED    [  0%]
++tests/_core/test_data.py::TestPlotData::test_multiindex_as_variables PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_key PASSED  [  0%]
++tests/_core/test_data.py::TestPlotData::test_int_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_tuple_as_variable_key PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_dict_as_data PASSED         [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[series] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[numpy] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_vectors_various_types[list] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_none_as_variable_value PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_frame_and_vector_mismatched_lengths PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg0] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg1] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_empty_data_input[arg2] PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_series_to_dataframe PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_index_alignment_between_series PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_not_in_data_raises PASSED [  0%]
++tests/_core/test_data.py::TestPlotData::test_key_with_no_data_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_data_vector_different_lengths_raises PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_undefined_variables_raise PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_contains_operation PASSED   [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable PASSED    [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_remove_variable PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations PASSED  [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_all_operations_same_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_new_data PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_add_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_replace_variable_different_index PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_subset_data_inherit_variables PASSED [  1%]
++tests/_core/test_data.py::TestPlotData::test_join_multiple_inherits_from_orig PASSED [  1%]
++tests/_core/test_groupby.py::test_init_from_list PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_from_dict PASSED                  [  1%]
++tests/_core/test_groupby.py::test_init_requires_order PASSED             [  1%]
++tests/_core/test_groupby.py::test_at_least_one_grouping_variable_required PASSED [  1%]
++tests/_core/test_groupby.py::test_agg_one_grouper PASSED                 [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers PASSED                [  2%]
++tests/_core/test_groupby.py::test_agg_two_groupers_ordered PASSED        [  2%]
++tests/_core/test_groupby.py::test_apply_no_grouper PASSED                [  2%]
++tests/_core/test_groupby.py::test_apply_one_grouper PASSED               [  2%]
++tests/_core/test_groupby.py::test_apply_mutate_columns PASSED            [  2%]
++tests/_core/test_groupby.py::test_apply_replace_columns PASSED           [  2%]
++tests/_core/test_moves.py::TestJitter::test_default PASSED               [  2%]
++tests/_core/test_moves.py::TestJitter::test_width PASSED                 [  2%]
++tests/_core/test_moves.py::TestJitter::test_x PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_y PASSED                     [  2%]
++tests/_core/test_moves.py::TestJitter::test_seed PASSED                  [  2%]
++tests/_core/test_moves.py::TestDodge::test_default PASSED                [  2%]
++tests/_core/test_moves.py::TestDodge::test_fill PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_drop PASSED                   [  2%]
++tests/_core/test_moves.py::TestDodge::test_gap PASSED                    [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_default PASSED         [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_fill PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_widths_drop PASSED            [  2%]
++tests/_core/test_moves.py::TestDodge::test_faceted_default PASSED        [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_fill PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_faceted_drop PASSED           [  3%]
++tests/_core/test_moves.py::TestDodge::test_orient PASSED                 [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp2] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_single_semantic[grp3] PASSED  [  3%]
++tests/_core/test_moves.py::TestDodge::test_two_semantics PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_basic PASSED                  [  3%]
++tests/_core/test_moves.py::TestStack::test_faceted PASSED                [  3%]
++tests/_core/test_moves.py::TestStack::test_misssing_data PASSED          [  3%]
++tests/_core/test_moves.py::TestStack::test_baseline_homogeneity_check PASSED [  3%]
++tests/_core/test_moves.py::TestShift::test_default PASSED                [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.3-0] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0-0.2] PASSED           [  3%]
++tests/_core/test_moves.py::TestShift::test_moves[0.1-0.3] PASSED         [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[x] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_no_groups[y] PASSED    [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[x] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_default_groups[y] PASSED       [  3%]
++tests/_core/test_moves.py::TestNorm::test_sum PASSED                     [  4%]
++tests/_core/test_moves.py::TestNorm::test_where PASSED                   [  4%]
++tests/_core/test_moves.py::TestNorm::test_percent PASSED                 [  4%]
++tests/_core/test_plot.py::TestInit::test_empty PASSED                    [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only PASSED                [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_named_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_df_and_mixed_variables PASSED   [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_only PASSED    [  4%]
++tests/_core/test_plot.py::TestInit::test_vector_variables_no_index PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_data_only_named PASSED          [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_data PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[x] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_and_named_xy[y] PASSED [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x_y PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x_y PASSED           [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_data_x PASSED        [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_x PASSED             [  4%]
++tests/_core/test_plot.py::TestInit::test_positional_too_many PASSED      [  4%]
++tests/_core/test_plot.py::TestInit::test_unknown_keywords PASSED         [  4%]
++tests/_core/test_plot.py::TestLayerAddition::test_without_data PASSED    [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_name PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_variable_by_vector PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_late_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_drop_variable PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_default XFAIL     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_stat_nondefault PASSED [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[x-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[y-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[v-x] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_orient[h-y] PASSED     [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_variable_list PASSED   [  5%]
++tests/_core/test_plot.py::TestLayerAddition::test_type_checks PASSED     [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference PASSED             [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_from_layer_data PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_inference_joins PASSED       [  5%]
++tests/_core/test_plot.py::TestScaling::test_inferred_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_explicit_categorical_converter PASSED [  5%]
++tests/_core/test_plot.py::TestScaling::test_categorical_as_datetime XFAIL [  5%]
++tests/_core/test_plot.py::TestScaling::test_faceted_log_scale PASSED     [  6%]
++tests/_core/test_plot.py::TestScaling::test_paired_single_log_scale PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_log_scale_name XFAIL (Custom
++log scale needs log name for consistency)                                [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transform_is_inverted PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_log_transfrom_with_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_categorical PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_mark_data_from_datetime PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_ticks PASSED    [  6%]
++tests/_core/test_plot.py::TestScaling::test_computed_var_transform PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_explicit_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_derived_range_with_axis_scaling PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories PASSED      [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_unshared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_facet_categories_single_dim_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories PASSED       [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_categories_shared PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_linewidth PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_pair_single_coordinate_stat_orient PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_inferred_nominal_passed_to_stat PASSED [  6%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_strings XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_identity_mapping_color_tuples PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_undefined_variable_raises XFAIL [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_matplotlib_object_creation PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_empty PASSED                [  7%]
++tests/_core/test_plot.py::TestPlotting::test_no_orient_variance PASSED   [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_single_layer PASSED [  7%]
++tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer FAILED [  7%]
++
++=================================== FAILURES ===================================
++__________________ TestPlotting.test_single_split_multi_layer __________________
++
++self = <tests._core.test_plot.TestPlotting object at 0x77f6f7f02eb0>
++long_df =      x         y         z  a  b  ...  s    f a_cat  s_cat  s_str
++0   12  0.449243  6.611886  b  p  ...  2  0.2     b ...  8  0.3     a      8      8
++99  15  0.073484  1.036343  c  p  ...  8  0.2     c      8      8
++
++[100 rows x 13 columns]
++
++    def test_single_split_multi_layer(self, long_df):
++    
++        vs = [{"color": "a", "linewidth": "z"}, {"color": "b", "pattern": "c"}]
++    
++        class NoGroupingMark(MockMark):
++            _grouping_props = []
++    
++        ms = [NoGroupingMark(), NoGroupingMark()]
++>       Plot(long_df).add(ms[0], **vs[0]).add(ms[1], **vs[1]).plot()
++
++tests/_core/test_plot.py:713: 
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++seaborn/_core/plot.py:820: in plot
++    return self._plot(pyplot)
++seaborn/_core/plot.py:841: in _plot
++    plotter._setup_scales(self, common, layers)
++seaborn/_core/plot.py:1252: in _setup_scales
++    self._scales[var] = scale._setup(var_df[var], prop)
++seaborn/_core/scales.py:507: in _setup
++    vmin, vmax = axis.get_view_interval()
++_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
++
++self = <seaborn._core.scales.PseudoAxis object at 0x77f6f3d619a0>
++
++    def get_view_interval(self):
++>       return self._view_interval
++E       AttributeError: 'PseudoAxis' object has no attribute '_view_interval'
++
++seaborn/_core/scales.py:956: AttributeError
++=============================== warnings summary ===============================
++tests/test_core.py:1300
++  /testbed/tests/test_core.py:1300: PytestRemovedIn9Warning: Marks applied to fixtures have no effect
++  See docs: https://docs.pytest.org/en/stable/deprecations.html#applying-a-mark-to-a-fixture-function
++    def comp_data_missing_fixture(self, request):
++
++tests/_core/test_plot.py::TestLayerAddition::test_with_new_data_definition
++tests/_core/test_plot.py::TestScaling::test_inference_joins
++  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pandas/core/dtypes/cast.py:1429: DeprecationWarning: np.find_common_type is deprecated.  Please use `np.result_type` or `np.promote_types`.
++  See https://numpy.org/devdocs/release/1.25.0-notes.html and the docs for more information.  (Deprecated NumPy 1.25)
++    return np.find_common_type(types, [])
++
++-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
++=========================== short test summary info ============================
++FAILED tests/_core/test_plot.py::TestPlotting::test_single_split_multi_layer - AttributeError: 'PseudoAxis' object has no attribute '_view_interval'
++!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
++============= 1 failed, 138 passed, 5 xfailed, 3 warnings in 8.60s =============

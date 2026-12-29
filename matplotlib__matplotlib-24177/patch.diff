@@ -1,0 +1,34 @@
+diff --git a/lib/matplotlib/axes/_axes.py b/lib/matplotlib/axes/_axes.py
+index 2412f815cd..f2684be935 100644
+--- a/lib/matplotlib/axes/_axes.py
++++ b/lib/matplotlib/axes/_axes.py
+@@ -6882,20 +6882,23 @@ such objects
+                     facecolor=c,
+                     edgecolor=None if fill else c,
+                     fill=fill if fill else None,
++            # If None, make all labels None (via zip_longest below); otherwise,
++            # cast each element to str, but keep a single str as it.
++            labels = [] if label is None else np.atleast_1d(np.asarray(label, str))
+                     zorder=None if fill else mlines.Line2D.zorder))
+             for patch_list in patches:
+                 for patch in patch_list:
+-                    if orientation == 'vertical':
++                    if orientation == "vertical":
+                         patch.sticky_edges.y.append(0)
+-                    elif orientation == 'horizontal':
++                        # ensure autoscaling includes the top of the step histogram
++                        patch.sticky_edges.y.append(patch.get_path().vertices[:, 1].max())
++                    elif orientation == "horizontal":
+                         patch.sticky_edges.x.append(0)
++                        # ensure autoscaling includes the rightmost point of the step histogram
++                        patch.sticky_edges.x.append(patch.get_path().vertices[:, 0].max())
+ 
+             # we return patches, so put it back in the expected order
+             patches.reverse()
+-
+-        # If None, make all labels None (via zip_longest below); otherwise,
+-        # cast each element to str, but keep a single str as it.
+-        labels = [] if label is None else np.atleast_1d(np.asarray(label, str))
+         for patch, lbl in itertools.zip_longest(patches, labels):
+             if patch:
+                 p = patch[0]

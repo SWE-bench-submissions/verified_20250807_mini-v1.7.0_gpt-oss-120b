@@ -1,0 +1,43 @@
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index a89c35599f..d037bf68f7 100644
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -185,8 +185,6 @@ class BaseFormSet:
+                 defaults['initial'] = self.initial[i]
+             except IndexError:
+                 pass
+-        # Allow extra forms to be empty, unless they're part of
+-        # the minimum forms.
+         if i >= self.initial_form_count() and i >= self.min_num:
+             defaults['empty_permitted'] = True
+         defaults.update(kwargs)
+@@ -288,16 +286,21 @@ class BaseFormSet:
+         return cls.ordering_widget
+ 
+     def non_form_errors(self):
+-        """
+-        Return an ErrorList of errors that aren't associated with a particular
+-        form -- i.e., from formset.clean(). Return an empty ErrorList if there
+-        are none.
+-        """
++        """Return the list of non-form errors for this FormSet."""
+         if self._non_form_errors is None:
+-            self.full_clean()
++            # Initialize the non-form errors list using the configured error_class.
++            # Ensure the CSS class for non-form errors is set to "nonform" so that
++            # custom ErrorList renderers can differentiate them from form field
++            # errors ("errorlist") and non-field errors on individual forms
++            # ("nonfield"). This mirrors the behaviour of Form.non_field_errors
++            # which uses the "nonfield" CSS class.
++            self._non_form_errors = self.error_class()
++            # If the error class supports a css_class attribute, set it.
++            try:
++                self._non_form_errors.css_class = "nonform"
++            except Exception:
++                pass
+         return self._non_form_errors
+-
+-    @property
+     def errors(self):
+         """Return a list of form.errors for every form in self.forms."""
+         if self._errors is None:

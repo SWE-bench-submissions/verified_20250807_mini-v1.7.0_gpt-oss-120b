@@ -1,0 +1,57 @@
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index fb6639793a..c76521a215 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -1631,10 +1631,26 @@ class Prefetch:
+     def __getstate__(self):
+         obj_dict = self.__dict__.copy()
+         if self.queryset is not None:
++
+             queryset = self.queryset._chain()
++
++            # Reset deferred loading state for the cloned queryset
++
++            if hasattr(queryset, "deferred_loading"):
++
++                queryset.deferred_loading = False
++
++            if hasattr(queryset, "deferred_fields"):
++
++                queryset.deferred_fields = set()
++
+             # Prevent the QuerySet from being evaluated
++
+             queryset._result_cache = []
++
+             queryset._prefetch_done = True
++
++
+             obj_dict['queryset'] = queryset
+         return obj_dict
+ 
+diff --git a/run_test.py b/run_test.py
+new file mode 100644
+index 0000000000..88b1d3f14e
+--- /dev/null
++++ b/run_test.py
+@@ -0,0 +1,20 @@
++import sys
++import django
++from django.conf import settings
++
++if not settings.configured:
++    settings.configure(
++        DEBUG=False,
++        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++            'tests.select_related_onetoone',
++        ],
++        MIDDLEWARE=[],
++    )
++django.setup()
++from django.test.runner import DiscoverRunner
++test_runner = DiscoverRunner(verbosity=0, interactive=False)
++failures = test_runner.run_tests(['tests.select_related_onetoone'])
++sys.exit(bool(failures))

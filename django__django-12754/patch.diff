@@ -1,0 +1,87 @@
+diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py
+index 30616c0172..73cfa9e1c3 100644
+--- a/django/db/migrations/autodetector.py
++++ b/django/db/migrations/autodetector.py
+@@ -571,6 +571,23 @@ class MigrationAutodetector:
+                     None,
+                     True
+                 ))
++            # Ensure fields moved from parent models are removed before creating subclass
++
++            for field in model_opts.local_fields:
++
++                field_name = field.name
++
++                for parent in model_opts.get_parent_list():
++
++                    parent_app_label = parent._meta.app_label
++
++                    parent_model_name = parent._meta.model_name
++
++                    old_parent_state = self.from_state.models.get((parent_app_label, parent_model_name))
++
++                    if old_parent_state and field_name in old_parent_state.fields:
++
++                        dependencies.append((parent_app_label, parent_model_name, field_name, False))
+             # Generate creation operation
+             self.add_operation(
+                 app_label,
+@@ -692,6 +709,23 @@ class MigrationAutodetector:
+                 if isinstance(base, str) and "." in base:
+                     base_app_label, base_name = base.split(".", 1)
+                     dependencies.append((base_app_label, base_name, None, True))
++            # Ensure fields moved from parent models are removed before creating subclass
++
++            for field in model_opts.local_fields:
++
++                field_name = field.name
++
++                for parent in model_opts.get_parent_list():
++
++                    parent_app_label = parent._meta.app_label
++
++                    parent_model_name = parent._meta.model_name
++
++                    old_parent_state = self.from_state.models.get((parent_app_label, parent_model_name))
++
++                    if old_parent_state and field_name in old_parent_state.fields:
++
++                        dependencies.append((parent_app_label, parent_model_name, field_name, False))
+             # Generate creation operation
+             self.add_operation(
+                 app_label,
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..f91488b7d6
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,29 @@
++*** Begin Patch
++*** Update File: django/db/migrations/autodetector.py
++@@
++             # Depend on the deletion of any possible proxy version of us
++             dependencies = [
++                 (app_label, model_name, None, False),
++             ]
+++            # Ensure that fields moved from a parent model are removed from the
+++            # parent before creating the subclass. This avoids a clash where the
+++            # field exists on both the base and the new subclass during migration.
+++            # For each local field on the new model, check if the same field name
+++            # existed on any parent model in the previous state. If so, add a
+++            # dependency on the removal of that field from the parent.
+++            for field in model_opts.local_fields:
+++                field_name = field.name
+++                # Iterate over all parent models (including abstract bases)
+++                for parent in model_opts.get_parent_list():
+++                    parent_app_label = parent._meta.app_label
+++                    parent_model_name = parent._meta.model_name
+++                    # Retrieve the old state of the parent model, if it existed.
+++                    old_parent_state = self.from_state.models.get(
+++                        (parent_app_label, parent_model_name)
+++                    )
+++                    if old_parent_state and field_name in old_parent_state.fields:
+++                        # Add a dependency that the field must be removed from the parent.
+++                        dependencies.append(
+++                            (parent_app_label, parent_model_name, field_name, False)
+++                        )
++*** End Patch

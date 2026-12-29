@@ -1,0 +1,114 @@
+diff --git a/django/utils/numberformat.py b/django/utils/numberformat.py
+index 88b35fc435..4e72e5b5ca 100644
+--- a/django/utils/numberformat.py
++++ b/django/utils/numberformat.py
+@@ -30,6 +30,9 @@ def format(number, decimal_sep, decimal_pos=None, grouping=0, thousand_sep='',
+         # Format values with more than 200 digits (an arbitrary cutoff) using
+         # scientific notation to avoid high memory usage in {:f}'.format().
+         _, digits, exponent = number.as_tuple()
++        sign = '-' if number.is_signed() else ''
++        if decimal_pos is not None and exponent < 0 and -exponent > decimal_pos:
++            return sign + '0' + decimal_sep + ('0' * decimal_pos)
+         if abs(exponent) + len(digits) > 200:
+             number = '{:e}'.format(number)
+             coefficient, exponent = number.split('e')
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..901ea9201c
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,44 @@
++--- a/django/utils/numberformat.py
+++++ b/django/utils/numberformat.py
++@@
++-    if isinstance(number, Decimal):
++-        # Format values with more than 200 digits (an arbitrary cutoff) using
++-        # scientific notation to avoid high memory usage in {:f}'.format().
++-        _, digits, exponent = number.as_tuple()
++-        if abs(exponent) + len(digits) > 200:
++-            number = '{:e}'.format(number)
++-            coefficient, exponent = number.split('e')
++-            # Format the coefficient.
++-            coefficient = format(
++-                coefficient, decimal_sep, decimal_pos, grouping,
++-                thousand_sep, force_grouping, use_l10n,
++-            )
++-            return '{}e{}'.format(coefficient, exponent)
++-        else:
++-            str_number = '{:f}'.format(number)
+++    if isinstance(number, Decimal):
+++        # Handle Decimal numbers, with special handling for very small values
+++        # when a decimal_pos is provided. If the absolute value is smaller than
+++        # can be represented with the given number of decimal places, return
+++        # a zero string with the appropriate number of decimal places instead
+++        # of falling back to scientific notation.
+++        _, digits, exponent = number.as_tuple()
+++        # Determine sign for early return if needed
+++        sign = '-' if number.is_signed() else ''
+++        if decimal_pos is not None and exponent < 0 and -exponent > decimal_pos:
+++            # Number is too small to represent with the requested precision.
+++            # Return zero with the required decimal places.
+++            return sign + '0' + decimal_sep + ('0' * decimal_pos)
+++        # Format values with more than 200 digits (an arbitrary cutoff) using
+++        # scientific notation to avoid high memory usage in {:f}'.format().
+++        if abs(exponent) + len(digits) > 200:
+++            number = '{:e}'.format(number)
+++            coefficient, exponent = number.split('e')
+++            # Format the coefficient.
+++            coefficient = format(
+++                coefficient, decimal_sep, decimal_pos, grouping,
+++                thousand_sep, force_grouping, use_l10n,
+++            )
+++            return '{}e{}'.format(coefficient, exponent)
+++        else:
+++            str_number = '{:f}'.format(number)
+diff --git a/fix_numberformat.patch b/fix_numberformat.patch
+new file mode 100644
+index 0000000000..b4a7e861f2
+--- /dev/null
++++ b/fix_numberformat.patch
+@@ -0,0 +1,44 @@
++diff --git a/django/utils/numberformat.py b/django/utils/numberformat.py
++index 0000000..0000000 100644
++--- a/django/utils/numberformat.py
+++++ b/django/utils/numberformat.py
++@@
++-    if isinstance(number, Decimal):
++-        # Format values with more than 200 digits (an arbitrary cutoff) using
++-        # scientific notation to avoid high memory usage in {:f}'.format().
++-        _, digits, exponent = number.as_tuple()
++-        if abs(exponent) + len(digits) > 200:
++-            number = '{:e}'.format(number)
++-            coefficient, exponent = number.split('e')
++-            # Format the coefficient.
++-            coefficient = format(
++-                coefficient, decimal_sep, decimal_pos, grouping,
++-                thousand_sep, force_grouping, use_l10n,
++-            )
++-            return '{}e{}'.format(coefficient, exponent)
++-        else:
++-            str_number = '{:f}'.format(number)
+++    if isinstance(number, Decimal):
+++        # Handle Decimal numbers, with special handling for very small values
+++        # when a decimal_pos is provided. If the absolute value is smaller than
+++        # can be represented with the given number of decimal places, return
+++        # a zero string with the appropriate number of decimal places instead
+++        # of falling back to scientific notation.
+++        _, digits, exponent = number.as_tuple()
+++        # Determine sign for early return if needed
+++        sign = '-' if number.is_signed() else ''
+++        if decimal_pos is not None and exponent < 0 and -exponent > decimal_pos:
+++            # Number is too small to represent with the requested precision.
+++            # Return zero with the required decimal places.
+++            return sign + '0' + decimal_sep + ('0' * decimal_pos)
+++        # Format values with more than 200 digits (an arbitrary cutoff) using
+++        # scientific notation to avoid high memory usage in {:f}'.format().
+++        if abs(exponent) + len(digits) > 200:
+++            number = '{:e}'.format(number)
+++            coefficient, exponent = number.split('e')
+++            # Format the coefficient.
+++            coefficient = format(
+++                coefficient, decimal_sep, decimal_pos, grouping,
+++                thousand_sep, force_grouping, use_l10n,
+++            )
+++            return str = '{:f}'.format(number)

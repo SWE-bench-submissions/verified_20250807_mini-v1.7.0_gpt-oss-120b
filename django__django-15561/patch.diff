@@ -1,0 +1,36 @@
+diff --git a/django/db/backends/sqlite3/schema.py b/django/db/backends/sqlite3/schema.py
+index b3a2f4282b..80aea87ea2 100644
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -173,6 +173,31 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
+         else:
+             super().alter_field(model, old_field, new_field, strict=strict)
+ 
++
++    # SQLite historically rebuilds the whole table for many column changes.
++    # Changing only the ``choices`` attribute does not affect the database
++    # schema, so we treat it as a no‑op.
++    def _field_should_be_altered(self, old_field, new_field):
++        """
++        Return False if the only difference between ``old_field`` and
++        ``new_field`` is the ``choices`` attribute. Otherwise defer
++        to the base implementation.
++        """
++        # Honor the base decision if it already says no alteration is needed.
++        base_decision = super()._field_should_be_altered(old_field, new_field)
++        if not base_decision:
++            return False
++
++        # Compare field definitions ignoring ``choices``.
++        old_path, old_args, old_kwargs = old_field.deconstruct()
++        new_path, new_args, new_kwargs = new_field.deconstruct()
++        old_kwargs = {k: v for k, v in old_kwargs.items() if k != "choices"}
++        new_kwargs = {k: v for k, v in new_kwargs.items() if k != "choices"}
++
++        # If everything else matches, the change is choices‑only.
++        if old_path == new_path and old_args == new_args and old_kwargs == new_kwargs:
++            return False
++        return True
+     def _remake_table(
+         self, model, create_field=None, delete_field=None, alter_field=None
+     ):

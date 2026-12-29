@@ -1,0 +1,30 @@
+diff --git a/fix_in_bulk.patch b/fix_in_bulk.patch
+new file mode 100644
+index 0000000000..40df41ffb6
+--- /dev/null
++++ b/fix_in_bulk.patch
+@@ -0,0 +1,24 @@
++*** Begin Patch
++*** Update File: django/db/models/query.py
++@@
++-        if field_name != 'pk' and not self.model._meta.get_field(field_name).unique:
++-            raise ValueError("in_bulk()'s field_name must be a unique field but %r isn't." % field_name)
+++        # Allow fields that are either marked as unique=True or have a
+++        # single-field UniqueConstraint without a condition.
+++        if field_name != 'pk':
+++            field = self.model._meta.get_field(field_name)
+++            if not field.unique:
+++                # Check for an unconditional UniqueConstraint on this field.
+++                from django.db import models as _models
+++                has_unique_constraint = any(
+++                    isinstance(constraint, _models.UniqueConstraint) and
+++                    constraint.fields == [field_name] and
+++                    constraint.condition is None
+++                    for constraint in self.model._meta.constraints
+++                )
+++                if not has_unique_constraint:
+++                    raise ValueError(
+++                        "in_bulk()'s field_name must be a unique field but %r isn't."
+++                        % field_name
+++                    )
++*** End Patch

@@ -1,0 +1,50 @@
+diff --git a/django/db/migrations/loader.py b/django/db/migrations/loader.py
+index 8c308621d2..b65c96c744 100644
+--- a/django/db/migrations/loader.py
++++ b/django/db/migrations/loader.py
+@@ -85,11 +85,13 @@ class MigrationLoader:
+                 raise
+             else:
+                 # Empty directories are namespaces.
+-                # getattr() needed on PY36 and older (replace w/attribute access).
+-                if getattr(module, '__file__', None) is None:
+-                    self.unmigrated_apps.add(app_config.label)
+-                    continue
+-                # Module is not a package (e.g. migrations.py).
++                else:
++                    # Skip modules that are not packages (e.g. a plain migrations.py file).
++                    # Namespace packages (without an __init__.py) have no __file__ attribute
++                    # but do have a __path__ attribute, so we only need to check for __path__.
++                    if not hasattr(module, "__path__"):
++                        self.unmigrated_apps.add(app_config.label)
++                        continue
+                 if not hasattr(module, '__path__'):
+                     self.unmigrated_apps.add(app_config.label)
+                     continue
+diff --git a/fix_loader.patch b/fix_loader.patch
+new file mode 100644
+index 0000000000..a617ce00dc
+--- /dev/null
++++ b/fix_loader.patch
+@@ -0,0 +1,21 @@
++*** Begin Patch
++*** Update File: django/db/migrations/loader.py
++@@
++-                else:
++-                    # Empty directories are namespaces.
++-                    # getattr() needed on PY36 and older (replace w/attribute access).
++-                    if getattr(module, '__file__', None) is None:
++-                        self.unmigrated_apps.add(app_config.label)
++-                        continue
++-                    # Module is not a package (e.g. migrations.py).
++-                    if not hasattr(module, '__path__'):
++-                        self.unmigrated_apps.add(app_config.label)
++-                        continue
+++                else:
+++                    # Skip modules that are not packages (e.g. a plain migrations.py file).
+++                    # Namespace packages (without an __init__.py) have no __file__ attribute
+++                    # but do have a __path__ attribute, so we only need to check for __path__.
+++                    if not hasattr(module, '__path__'):
+++                        self.unmigrated_apps.add(app_config.label)
+++                        continue
++*** End Patch

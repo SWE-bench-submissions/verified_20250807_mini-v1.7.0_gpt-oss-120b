@@ -1,0 +1,45 @@
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index c268a56724..af3a1e1bb5 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -1095,7 +1095,7 @@ def rc_context(rc=None, fname=None):
+             rcParams.update(rc)
+         yield
+     finally:
+-        dict.update(rcParams, orig)  # Revert to the original rcs.
++        rc_to_restore = {k: v for k, v in orig.items() if k != "backend"}; dict.update(rcParams, rc_to_restore)  # Revert rcParams while preserving backend
+ 
+ 
+ def use(backend, *, force=True):
+@@ -1169,10 +1169,10 @@ if os.environ.get('MPLBACKEND'):
+ 
+ def get_backend():
+     """
+-    Return the name of the current backend.
+-
+-    See Also
+-    --------
++    # Return the backend name without triggering backend import.
++    # Access the internal rcParams dictionary directly to avoid
++    # validation that may import the backend and clear Gcf.figs.
++    return rcParams._rc_params.get("backend", rcParams["backend"])
+     matplotlib.use
+     """
+     return rcParams['backend']
+diff --git a/rc_context.patch b/rc_context.patch
+new file mode 100644
+index 0000000000..4909e12cf1
+--- /dev/null
++++ b/rc_context.patch
+@@ -0,0 +1,11 @@
++*** Begin Patch
++*** Update File: lib/matplotlib/__init__.py
++@@
++-        dict.update(rcParams, orig)  # Revert to the original rcs.
+++        # Revert rcParams while preserving the current backend.
+++        # Restoring the 'backend' entry can trigger a backend import
+++        # that clears the figure manager registry (Gcf.figs). We therefore
+++        # update all other rcParams but leave the backend unchanged.
+++        rc_to_restore = {k: v for k, v in orig.items() if k != 'backend'}
+++        dict.update(rcParams, rc_to_restore)
++*** End Patch

@@ -1,0 +1,69 @@
+diff --git a/fix_dagger_mul.patch b/fix_dagger_mul.patch
+new file mode 100644
+index 0000000000..25fed9dd22
+--- /dev/null
++++ b/fix_dagger_mul.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: sympy/physics/quantum/dagger.py
++@@
++         if obj is not None:
++             return obj
++         return Expr.__new__(cls, arg)
+++
+++    def __mul__(self, other):
+++        """
+++        Multiplication with the identity operator should return the original
+++        Dagger expression unchanged. This mirrors the behavior of
+++        Operator.__mul__ which simplifies ``A * IdentityOperator()`` to ``A``.
+++        """
+++        from sympy.physics.quantum.operator import IdentityOperator
+++        if isinstance(other, IdentityOperator):
+++            return self
+++        from sympy import Mul
+++        return Mul(self, other)
++*** End Patch
+diff --git a/fix_dagger_mul_syntax.patch b/fix_dagger_mul_syntax.patch
+new file mode 100644
+index 0000000000..18cfe4d911
+--- /dev/null
++++ b/fix_dagger_mul_syntax.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: sympy/physics/quantum/dagger.py
++@@
++-        return Expr.__new__(cls, arg)
++-
++-    def __mul__(self, other):\n        """Multiplication with IdentityOperator returns self unchanged."""\n        from sympy.physics.quantum.operator import IdentityOperator\n        if isinstance(other, IdentityOperator):\n            return self\n        from sympy import Mul\n        return Mul(self, other)
+++        return Expr.__new__(cls, arg)
+++
+++    def __mul__(self, other):
+++        """
+++        Multiplication with the identity operator should return the original
+++        Dagger expression unchanged. This mirrors themul__ which simplifies ``A * IdentityOperator()`` to ``A``.
+++        """
+++        from sympy.physics.quantum.operator import IdentityOperator
+++        if isinstance(other, IdentityOperator):
+++            return self
+++        from sympy import Mul
+++        return Mul(self, other)
++*** End Patch
+diff --git a/sympy/physics/quantum/dagger.py b/sympy/physics/quantum/dagger.py
+index 17da3cfd2c..8daf8641f0 100644
+--- a/sympy/physics/quantum/dagger.py
++++ b/sympy/physics/quantum/dagger.py
+@@ -85,5 +85,14 @@ def __new__(cls, arg):
+             return obj
+         return Expr.__new__(cls, arg)
+ 
++    def __mul__(self, other):
++        """Multiplication with IdentityOperator returns self unchanged."""
++        from sympy.physics.quantum.operator import IdentityOperator
++        if isinstance(other, IdentityOperator):
++            return self
++        from sympy import Mul
++        return Mul(self, other)
++
++
+ adjoint.__name__ = "Dagger"
+ adjoint._sympyrepr = lambda a, b: "Dagger(%s)" % b._print(a.args[0])

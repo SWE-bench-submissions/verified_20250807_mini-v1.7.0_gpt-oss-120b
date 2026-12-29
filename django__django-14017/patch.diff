@@ -1,0 +1,31 @@
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index c957ffa564..2835eea6cc 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -70,6 +70,26 @@ class Q(tree.Node):
+         obj.negate()
+         return obj
+ 
++    # NOTE: ``Q`` objects are often combined with other ``Expression``
++    # subclasses (e.g. ``Exists``) using the ``&`` and ``|`` operators.
++    # Python falls back to the reflected methods ``__rand__``/``__ror__``
++    # when the left operand cannot handle a ``Q``. Adding these methods
++    # restores commutativity.
++    def __rand__(self, other):
++        """Reflected ``&`` operator.
++
++        Delegates to ``__and__`` so that ``Q() & <Expression>`` works the same
++        as ``<Expression> & Q()``.
++        """
++        return self.__and__(other)
++
++    def __ror__(self, other):
++        """Reflected ``|`` operator.
++
++        Mirrors ``__or__`` for the same reason as ``__rand__``.
++        """
++        return self.__or__(other)
++
+     def resolve_expression(self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False):
+         # We must promote any new joins to left outer joins so that when Q is
+         # used as an expression, rows aren't filtered due to joins.

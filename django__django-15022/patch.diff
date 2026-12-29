@@ -1,0 +1,42 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 66f3396a6b..b39ca71f03 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -1029,20 +1029,24 @@ class ModelAdmin(BaseModelAdmin):
+         may_have_duplicates = False
+         search_fields = self.get_search_fields(request)
+         if search_fields and search_term:
+-            orm_lookups = [construct_search(str(search_field))
+-                           for search_field in search_fields]
+-            for bit in smart_split(search_term):
+-                if bit.startswith(('"', "'")) and bit[0] == bit[-1]:
++            orm_lookups = [construct_search(str(search_field)) for search_field in search_fields]
++            # Split the search term into individual bits (words)
++            bits = [b for b in smart_split(search_term) if b]
++            term_qs = []
++            for bit in bits:
++                if bit.startswith(("'", '"')) and bit[0] == bit[-1]:
+                     bit = unescape_string_literal(bit)
+-                or_queries = models.Q(
+-                    *((orm_lookup, bit) for orm_lookup in orm_lookups),
+-                    _connector=models.Q.OR,
+-                )
+-                queryset = queryset.filter(or_queries)
+-            may_have_duplicates |= any(
+-                lookup_spawns_duplicates(self.opts, search_spec)
+-                for search_spec in orm_lookups
+-            )
++                # OR across all lookups for this bit
++                or_q = models.Q(*((orm_lookup, bit) for orm_lookup in orm_lookups), _connector=models.Q.OR)
++                term_qs.append(or_q)
++            if term_qs:
++                # AND all term Q objects together
++                final_q = term_qs[0]
++                for q in term_qs[1:]:
++                    final_q &= q
++                queryset = queryset.filter(final_q)
++            # Determine if any of the lookups may cause duplicate rows.
++            may_have_duplicates = any(lookup_spawns_duplicates(self.opts, search_spec) for search_spec in orm_lookups)
+         return queryset, may_have_duplicates
+ 
+     def get_preserved_filters(self, request):

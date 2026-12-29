@@ -1,0 +1,182 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 5f07a4208a..77c54d3465 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -37,6 +37,7 @@ from django.core.exceptions import (
+ )
+ from django.core.paginator import Paginator
+ from django.db import models, router, transaction
++from django.db import transaction
+ from django.db.models.constants import LOOKUP_SEP
+ from django.forms.formsets import DELETION_FIELD_NAME, all_valid
+ from django.forms.models import (
+@@ -1760,24 +1761,24 @@ class ModelAdmin(BaseModelAdmin):
+         if add:
+             if not self.has_add_permission(request):
+                 raise PermissionDenied
+-            obj = None
+-
+-        else:
++                obj = None
++    
++            else:
+             obj = self.get_object(request, unquote(object_id), to_field)
+ 
+             if request.method == "POST":
+                 if not self.has_change_permission(request, obj):
+                     raise PermissionDenied
+-            else:
+-                if not self.has_view_or_change_permission(request, obj):
+-                    raise PermissionDenied
+-
+-            if obj is None:
+-                return self._get_obj_does_not_exist_redirect(
+-                    request, self.opts, object_id
+-                )
+-
+-        fieldsets = self.get_fieldsets(request, obj)
++                else:
++                    if not self.has_view_or_change_permission(request, obj):
++                        raise PermissionDenied
++    
++                if obj is None:
++                    return self._get_obj_does_not_exist_redirect(
++                        request, self.opts, object_id
++                    )
++    
++            fieldsets = self.get_fieldsets(request, obj)
+         ModelForm = self.get_form(
+             request, obj, change=not add, fields=flatten_fieldsets(fieldsets)
+         )
+@@ -1920,8 +1921,8 @@ class ModelAdmin(BaseModelAdmin):
+         app_label = self.opts.app_label
+         if not self.has_view_or_change_permission(request):
+             raise PermissionDenied
+-
+-        try:
++    
++            try:
+             cl = self.get_changelist_instance(request)
+         except IncorrectLookupParameters:
+             # Wacky lookup parameters were given, so redirect to the main
+@@ -2000,40 +2001,41 @@ class ModelAdmin(BaseModelAdmin):
+ 
+         # Handle POSTed bulk-edit data.
+         if request.method == "POST" and cl.list_editable and "_save" in request.POST:
++                with transaction.atomic():
+             if not self.has_change_permission(request):
+                 raise PermissionDenied
+-            FormSet = self.get_changelist_formset(request)
+-            modified_objects = self._get_list_editable_queryset(
+-                request, FormSet.get_default_prefix()
+-            )
+-            formset = cl.formset = FormSet(
+-                request.POST, request.FILES, queryset=modified_objects
+-            )
+-            if formset.is_valid():
+-                changecount = 0
+-                for form in formset.forms:
+-                    if form.has_changed():
+-                        obj = self.save_form(request, form, change=True)
+-                        self.save_model(request, obj, form, change=True)
+-                        self.save_related(request, form, formsets=[], change=True)
+-                        change_msg = self.construct_change_message(request, form, None)
+-                        self.log_change(request, obj, change_msg)
+-                        changecount += 1
+-
+-                if changecount:
+-                    msg = ngettext(
+-                        "%(count)s %(name)s was changed successfully.",
+-                        "%(count)s %(name)s were changed successfully.",
+-                        changecount,
+-                    ) % {
+-                        "count": changecount,
+-                        "name": model_ngettext(self.opts, changecount),
+-                    }
+-                    self.message_user(request, msg, messages.SUCCESS)
+-
+-                return HttpResponseRedirect(request.get_full_path())
+-
+-        # Handle GET -- construct a formset for display.
++                FormSet = self.get_changelist_formset(request)
++                modified_objects = self._get_list_editable_queryset(
++                    request, FormSet.get_default_prefix()
++                )
++                formset = cl.formset = FormSet(
++                    request.POST, request.FILES, queryset=modified_objects
++                )
++                if formset.is_valid():
++                    changecount = 0
++                    for form in formset.forms:
++                        if form.has_changed():
++                            obj = self.save_form(request, form, change=True)
++                            self.save_model(request, obj, form, change=True)
++                            self.save_related(request, form, formsets=[], change=True)
++                            change_msg = self.construct_change_message(request, form, None)
++                            self.log_change(request, obj, change_msg)
++                            changecount += 1
++    
++                    if changecount:
++                        msg = ngettext(
++                            "%(count)s %(name)s was changed successfully.",
++                            "%(count)s %(name)s were changed successfully.",
++                            changecount,
++                        ) % {
++                            "count": changecount,
++                            "name": model_ngettext(self.opts, changecount),
++                        }
++                        self.message_user(request, msg, messages.SUCCESS)
++    
++                    return HttpResponseRedirect(request.get_full_path())
++    
++            # Handle GET -- construct a formset for display.
+         elif cl.list_editable and self.has_change_permission(request):
+             FormSet = self.get_changelist_formset(request)
+             formset = cl.formset = FormSet(queryset=cl.result_list)
+@@ -2116,8 +2118,8 @@ class ModelAdmin(BaseModelAdmin):
+ 
+         if not self.has_delete_permission(request, obj):
+             raise PermissionDenied
+-
+-        if obj is None:
++    
++            if obj is None:
+             return self._get_obj_does_not_exist_redirect(request, self.opts, object_id)
+ 
+         # Populate deleted_objects, a data structure of all related objects that
+@@ -2132,15 +2134,15 @@ class ModelAdmin(BaseModelAdmin):
+         if request.POST and not protected:  # The user has confirmed the deletion.
+             if perms_needed:
+                 raise PermissionDenied
+-            obj_display = str(obj)
+-            attr = str(to_field) if to_field else self.opts.pk.attname
+-            obj_id = obj.serializable_value(attr)
+-            self.log_deletion(request, obj, obj_display)
+-            self.delete_model(request, obj)
+-
+-            return self.response_delete(request, obj_display, obj_id)
+-
+-        object_name = str(self.opts.verbose_name)
++                obj_display = str(obj)
++                attr = str(to_field) if to_field else self.opts.pk.attname
++                obj_id = obj.serializable_value(attr)
++                self.log_deletion(request, obj, obj_display)
++                self.delete_model(request, obj)
++    
++                return self.response_delete(request, obj_display, obj_id)
++    
++            object_name = str(self.opts.verbose_name)
+ 
+         if perms_needed or protected:
+             title = _("Cannot delete %(name)s") % {"name": object_name}
+@@ -2182,8 +2184,8 @@ class ModelAdmin(BaseModelAdmin):
+ 
+         if not self.has_view_or_change_permission(request, obj):
+             raise PermissionDenied
+-
+-        # Then get the history for this object.
++    
++            # Then get the history for this object.
+         app_label = self.opts.app_label
+         action_list = (
+             LogEntry.objects.filter(

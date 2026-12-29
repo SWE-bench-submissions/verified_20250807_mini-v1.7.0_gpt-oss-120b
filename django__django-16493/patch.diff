@@ -1,0 +1,131 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index 7a99b12691..d6f04ba4e9 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -289,14 +289,32 @@ class FileField(Field):
+             ]
+         else:
+             return []
+-
+     def deconstruct(self):
++        """
++        Return a deconstructed representation of the field for migrations.
++
++        The original implementation only added the ``storage`` kwarg when the
++        field's ``storage`` attribute was not ``default_storage``. When a
++        callable is supplied that returns ``default_storage`` (e.g. a function
++        that randomly selects between ``default_storage`` and another storage
++        backend), ``self.storage`` is evaluated during ``__init__`` and ends
++        up being ``default_storage``. Consequently, the ``storage`` kwarg
++        was omitted from the deconstruction, causing migrations to
++        lose the reference to the original callable.
++
++        The fix is to prioritize the stored callable (saved as
++        ``_storage_callable``) when present. If no callable was used,
++        we fall back to the original behaviour of checking against
++        ``default_storage``.
++        """
+         name, path, args, kwargs = super().deconstruct()
+         if kwargs.get("max_length") == 100:
+             del kwargs["max_length"]
+         kwargs["upload_to"] = self.upload_to
+-        if self.storage is not default_storage:
+-            kwargs["storage"] = getattr(self, "_storage_callable", self.storage)
++        if hasattr(self, "_storage_callable"):
++            kwargs["storage"] = self._storage_callable
++        elif self.storage is not default_storage:
++            kwargs["storage"] = self.storage
+         return name, path, args, kwargs
+ 
+     def get_internal_type(self):
+@@ -426,13 +444,32 @@ class ImageField(FileField):
+             ]
+         else:
+             return []
+-
+     def deconstruct(self):
++        """
++        Return a deconstructed representation of the field for migrations.
++
++        The original implementation only added the ``storage`` kwarg when the
++        field's ``storage`` attribute was not ``default_storage``. When a
++        callable is supplied that returns ``default_storage`` (e.g. a function
++        that randomly selects between ``default_storage`` and another storage
++        backend), ``self.storage`` is evaluated during ``__init__`` and ends
++        up being ``default_storage``. Consequently, the ``storage`` kwarg
++        was omitted from the deconstruction, causing migrations to
++        lose the reference to the original callable.
++
++        The fix is to prioritize the stored callable (saved as
++        ``_storage_callable``) when present. If no callable was used,
++        we fall back to the original behaviour of checking against
++        ``default_storage``.
++        """
+         name, path, args, kwargs = super().deconstruct()
+-        if self.width_field:
+-            kwargs["width_field"] = self.width_field
+-        if self.height_field:
+-            kwargs["height_field"] = self.height_field
++        if kwargs.get("max_length") == 100:
++            del kwargs["max_length"]
++        kwargs["upload_to"] = self.upload_to
++        if hasattr(self, "_storage_callable"):
++            kwargs["storage"] = self._storage_callable
++        elif self.storage is not default_storage:
++            kwargs["storage"] = self.storage
+         return name, path, args, kwargs
+ 
+     def contribute_to_class(self, cls, name, **kwargs):
+diff --git a/django/db/models/fields/files.py.tmp b/django/db/models/fields/files.py.tmp
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/fix_storage_deconstruct.patch b/fix_storage_deconstruct.patch
+new file mode 100644
+index 0000000000..e25a96ec41
+--- /dev/null
++++ b/fix_storage_deconstruct.patch
+@@ -0,0 +1,44 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/files.py
++@@
++-    def deconstruct(self):
++-        name, path, args, kwargs = super().deconstruct()
++-        if kwargs.get("max_length") == 100:
++-            del kwargs["max_length"]
++-        kwargs["upload_to"] = self.upload_to
++-        if self.storage is not default_storage:
++-            kwargs["storage"] = getattr(self, "_storage_callable", self.storage)
++-        return name, path, args, kwargs
+++    def deconstruct(self):
+++        """
+++        Return a deconstructed representation of the field for migrations.
+++
+++        The original implementation only added the ``storage`` kwarg when the
+++        field's ``storage`` attribute was not ``default_storage``. When a
+++        callable is supplied that returns ``default_storage`` (e.g. a function
+++        that randomly selects between ``default_storage`` and another storage
+++        backend), ``self.storage`` is evaluated during ``__init__`` and ends
+++        up being ``default_storage``. Consequently, the ``storage`` kwarg
+++        was omitted from the deconstruction, causing migrations to
+++        lose the reference to the original callable.
+++
+++        The fix is to prioritize the stored callable (saved as
+++        ``_storage_callable``) when present. If no callable was used,
+++        we fall back to the original behaviour of checking against
+++        ``default_storage``.
+++        """
+++        name, path, args, kwargs = super().deconstruct()
+++        # Remove the default ``max_length`` if it wasn't explicitly set.
+++        if kwargs.get("max_length") == 100:
+++            del kwargs["max_length"]
+++        # Always include ``upload_to`` as it may be the default empty string.
+++        kwargs["upload_to"] = self.upload_to
+++        # Preserve the storage callable if one was provided, even when it
+++        # returns ``default_storage``. Otherwise, include the storage
+++        # instance only when it differs from ``default_storage``.
+++        if hasattr(self, "_storage_callable"):
+++            kwargs["storage"] = self._storage_callable
+++        elif self.storage is not default_storage:
+++            kwargs["storage"] = self.storage
+++        return name, path, args, kwargs
++*** End Patch

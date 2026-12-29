@@ -1,0 +1,57 @@
+diff --git a/fix_get_feature_names.patch b/fix_get_feature_names.patch
+new file mode 100644
+index 000000000..66b6ba1c0
+--- /dev/null
++++ b/fix_get_feature_names.patch
+@@ -0,0 +1,51 @@
++*** Begin Patch
++*** Update File: sklearn/feature_extraction/text.py
++@@
++-    def get_feature_names(self):
++-        """Array mapping from feature integer indices to feature name."""
++-        if not hasattr(self, "vocabulary_"):
++-            raise NotFittedError(
++-                "CountVectorizer - Vocabulary wasn't fitted."
++-            )
++-        # Inverse mapping for feature names
++-        return [term for term, idx in sorted(six.iteritems(self.vocabulary_),
++-                                         key=lambda x: x[1])]
+++    def get_feature_names(self):
+++        """Array mapping from feature integer indices to feature name.
+++
+++        Historically ``CountVectorizer`` raised a ``NotFittedError`` when
+++        ``vocabulary_`` was not present, even if the user supplied a
+++        ``vocabulary`` at construction time.  In that case the estimator
+++        can already provide feature names without an explicit ``fit`` call,
+++        because the provided mapping fully defines the feature space.
+++
+++        This method now returns the feature names when either
+++        ``self.vocabulary_`` (set after fitting) **or** ``self.vocabulary``
+++        (the user‑provided mapping) is available.  If a plain iterable was
+++        passed as ``vocabulary`` during initialization, it is converted to a
+++        dictionary mapping terms to indices during ``fit``.  To support the
+++        pre‑fit case we mimic that conversion here when ``vocabulary_`` is
+++        missing but ``self.vocabulary`` is present.
+++        """
+++        # Prefer the fitted vocabulary if available
+++        if hasattr(self, "vocabulary_"):
+++            vocab = self.vocabulary_
+++        elif self.vocabulary is not None:
+++            # ``self.vocabulary`` may be a dict or an iterable.
+++            # If it's a dict, we can use it directly.  If it's an iterable,
+++            # we need to build the mapping of term -> index in the order
+++            # provided (as done in ``fit``).
+++            if isinstance(self.vocabulary, dict):
+++                vocab = self.vocabulary
+++            else:
+++                # Convert iterable to dict with consecutive indices
+++                vocab = {term: idx for idx, term in enumerate(self.vocabulary)}
+++        else:
+++            raise NotFittedError(
+++                "CountVectorizer - Vocabulary wasn't fitted."
+++            )
+++
+++        # Inverse mapping for feature names sorted by index
+++        return [term for term, idx in sorted(six.iteritems(vocab),
+++                                            key=lambda x: x[1])]
++*** End Patch

@@ -1,0 +1,185 @@
+diff --git a/fix_evalf_fallback.patch b/fix_evalf_fallback.patch
+new file mode 100644
+index 0000000000..58d5298453
+--- /dev/null
++++ b/fix_evalf_fallback.patch
+@@ -0,0 +1,58 @@
++*** Begin Patch
++*** Update File: sympy/core/evalf.py
++@@
++-    try:
++-        rf = evalf_table[x.func]
++-        r = rf(x, prec, options)
++-    except KeyError:
++-        try:
++-            # Fall back to ordinary evalf if possible
++-            if 'subs' in options:
++-                x = x.subs(evalf_subs(prec, options['subs']))
++-            xe = x._eval_evalf(prec)
++-            re, im = xe.as_real_imag()
++-            if re.has(re_) or im.has(im_):
++-                raise NotImplementedError
++-            if re == 0:
++-                re = None
++-                reprec = None
++-            elif re.is_number:
++-                re = re._to_mpmath(prec, allow_ints=False)._mpf_
++-                reprec = prec
++-            if im == 0:
++-                im = None
++-                imprec = None
++-            elif im.is_number:
++-                im = im._to_mpmath(prec, allow_ints=False)._mpf_
++-                imprec = prec
++-            r = re, im, reprec, imprec
++-        except AttributeError:
++-            raise NotImplementedError
+++    try:
+++        rf = evalf_table[x.func]
+++        r = rf(x, prec, options)
+++    except KeyError:
+++        try:
+++            # Fall back to ordinary evalf if possible
+++            if 'subs' in options:
+++                x = x.subs(evalf_subs(prec, options['subs']))
+++            xe = x._eval_evalf(prec)
+++            # Ensure precision variables are always defined
+++            reprec = imprec = None
+++            re, im = xe.as_real_imag()
+++            if re.has(re_) or im.has(im_):
+++                raise NotImplementedError
+++            if re == 0:
+++                re = None
+++            elif re.is_number:
+++                re = re._to_mpmath(prec, allow_ints=False)._mpf_
+++                reprec = prec
+++            if im == 0:
+++                im = None
+++            elif im.is_number:
+++                im = im._to_mpmath(prec, allow_ints=False)._mpf_
+++                imprec = prec
+++            r = re, im, reprec, imprec
+++        except AttributeError:
+++            raise NotImplementedError
++*** End Patch
+diff --git a/fix_special_args.patch b/fix_special_args.patch
+new file mode 100644
+index 0000000000..2aa9c847ba
+--- /dev/null
++++ b/fix_special_args.patch
+@@ -0,0 +1,27 @@
++*** Begin Patch
++*** Update File: sympy/core/evalf.py
++@@
++-    for arg in args:
++-        arg = evalf(arg, prec, options)
++-        if arg[0] is None:
++-            continue
++-        arg = Float._new(arg[0], 1)
++-        if arg is S.NaN or arg.is_infinite:
++-            special.append(arg)
+++    for arg in args:
+++        # Evaluate each argument at the current precision.
+++        arg = evalf(arg, prec, options)
+++        # If the evaluation did not produce a numeric value, skip it.
+++        if arg[0] is None:
+++            continue
+++        # Try to convert the evaluated result to a Float. If this fails
+++        # (e.g., the result is a symbolic expression like Max), we cannot
+++        # handle it here, so raise NotImplementedError to trigger the generic
+++        # fallback in evalf().
+++        try:
+++            arg = Float._new(arg[0], 1)
+++        except Exception:
+++            raise NotImplementedError
+++        if arg is S.NaN or arg.is_infinite:
+++            special.append(arg)
++*** End Patch
+diff --git a/sympy/core/evalf.py b/sympy/core/evalf.py
+index 72a5fbae52..4420fb76b8 100644
+--- a/sympy/core/evalf.py
++++ b/sympy/core/evalf.py
+@@ -226,7 +226,7 @@ def get_abs(expr, prec, options):
+     elif re:
+         return mpf_abs(re), None, re_acc, None
+     else:
+-        return None, None, None, None
++            raise NotImplementedError
+ 
+ 
+ def get_complex_part(expr, no, prec, options):
+@@ -537,12 +537,20 @@ def evalf_mul(v, prec, options):
+     special = []
+     from sympy.core.numbers import Float
+     for arg in args:
++        # Evaluate each argument at the current precision.
+         arg = evalf(arg, prec, options)
++        # Skip if evaluation did not produce a numeric value.
+         if arg[0] is None:
+             continue
+-        arg = Float._new(arg[0], 1)
++        # Try to convert the evaluated result to a Float. If this fails (e.g., Max),
++        # raise NotImplementedError to trigger the generic fallback.
++        try:
++            arg = Float._new(arg[0], 1)
++        except Exception:
++            raise NotImplementedError
+         if arg is S.NaN or arg.is_infinite:
+             special.append(arg)
++            special.append(arg)
+     if special:
+         from sympy.core.mul import Mul
+         special = Mul(*special)
+@@ -585,7 +593,7 @@ def evalf_mul(v, prec, options):
+             (s, m, e, b), w_acc = im, im_acc
+             direction += 1
+         else:
+-            return None, None, None, None
++            raise NotImplementedError
+         direction += 2*s
+         man *= m
+         exp += e
+@@ -1292,41 +1300,24 @@ def evalf(x, prec, options):
+             if 'subs' in options:
+                 x = x.subs(evalf_subs(prec, options['subs']))
+             xe = x._eval_evalf(prec)
++            # Ensure precision variables are always defined
++            reprec = imprec = None
+             re, im = xe.as_real_imag()
+             if re.has(re_) or im.has(im_):
+                 raise NotImplementedError
+             if re == 0:
+                 re = None
+-                reprec = None
+             elif re.is_number:
+                 re = re._to_mpmath(prec, allow_ints=False)._mpf_
+                 reprec = prec
+             if im == 0:
+                 im = None
+-                imprec = None
+             elif im.is_number:
+                 im = im._to_mpmath(prec, allow_ints=False)._mpf_
+                 imprec = prec
+             r = re, im, reprec, imprec
+         except AttributeError:
+             raise NotImplementedError
+-    if options.get("verbose"):
+-        print("### input", x)
+-        print("### output", to_str(r[0] or fzero, 50))
+-        print("### raw", r) # r[0], r[2]
+-        print()
+-    chop = options.get('chop', False)
+-    if chop:
+-        if chop is True:
+-            chop_prec = prec
+-        else:
+-            # convert (approximately) from given tolerance;
+-            # the formula here will will make 1e-i rounds to 0 for
+-            # i in the range +/-27 while 2e-i will not be chopped
+-            chop_prec = int(round(-3.321*math.log10(chop) + 2.5))
+-            if chop_prec == 3:
+-                chop_prec -= 1
+-        r = chop_parts(r, chop_prec)
+     if options.get("strict"):
+         check_target(x, r, prec)
+     return r

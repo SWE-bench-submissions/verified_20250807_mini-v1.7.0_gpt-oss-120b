@@ -1,0 +1,101 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 04e430a42e..19b36d2e96 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -128,8 +128,17 @@ class SQLCompiler:
+         for expr, (sql, params, is_ref) in order_by:
+             # Skip References to the select clause, as all expressions in the
+             # select clause are already part of the group by.
+-            if not is_ref:
+-                expressions.extend(expr.get_group_by_cols())
++            if is_ref:
++                continue
++            # ``order_by("?")`` generates a ``Random`` expression. Including
++            # this in the GROUP BY clause is incorrect because the random
++            # function does not correspond to a column and forces grouping by
++            # a non‑deterministic value, breaking aggregation semantics.
++            # Therefore we filter out any ``Random`` instances from the
++            # columns derived from the order_by expression.
++            cols = expr.get_group_by_cols()
++            filtered_cols = [c for c in cols if not isinstance(c, Random)]
++            expressions.extend(filtered_cols)
+         having_group_by = self.having.get_group_by_cols() if self.having else ()
+         for expr in having_group_by:
+             expressions.append(expr)
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..396f3536fd
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,22 @@
++--- a/django/db/models/sql/compiler.py
+++++ b/django/db/models/sql/compiler.py
++@@
++-        for expr, (sql, params, is_ref) in order_by:
++-            # Skip References to the select clause, as all expressions in the
++-            # select clause are already part of the group by.
++-            if not is_ref:
++-                expressions.extend(expr.get_group_by_cols())
+++        for expr, (sql, params, is_ref) in order_by:
+++            # Skip References to the select clause, as all expressions in the
+++            # select clause are already part of the group by.
+++            if is_ref:
+++                continue
+++            # ``order_by('?')`` generates a ``Random`` expression. Including
+++            # this in the GROUP BY clause is incorrect because the random
+++            # function does not correspond to a column and forces grouping by
+++            # a non‑deterministic value, breaking aggregation semantics.
+++            # Therefore we filter out any ``Random`` instances from the
+++            # columns derived from the order_by expression.
+++            cols = expr.get_group_by_cols()
+++            filtered_cols = [c for c in cols if not isinstance(c, Random)]
+++            expressions.extend(filtered_cols)
+diff --git a/repro.py b/repro.py
+new file mode 100644
+index 0000000000..3cd21235b5
+--- /dev/null
++++ b/repro.py
+@@ -0,0 +1,24 @@
++import os
++import django
++from django.conf import settings
++
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++        INSTALLED_APPS=('testapp',),
++        SECRET_KEY='test',
++    )
++django.setup()
++
++from testapp.models import Thing, Related
++from django.core.management import call_command
++call_command('migrate', '--run-syncdb', verbosity=0)
++
++t = Thing.objects.create()
++Related.objects.create(thing=t)
++Related.objects.create(thing=t)
++
++from django.db.models import Count
++qs = Thing.objects.annotate(rc=Count('related')).order_by('?').values('id', 'rc')
++print(list(qs))
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..ff6acf3142
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,10 @@
++from django.db import models
++
++class Thing(models.Model):
++    class Meta:
++        app_label = 'testapp'
++
++class Related(models.Model):
++    thing = models.ForeignKey(Thing, related_name='related', on_delete=models.CASCADE)
++    class Meta:
++        app_label = 'testapp'

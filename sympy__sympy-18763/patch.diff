@@ -1,0 +1,54 @@
+diff --git a/fix_subs_latex.patch b/fix_subs_latex.patch
+new file mode 100644
+index 0000000000..faa7b23d81
+--- /dev/null
++++ b/fix_subs_latex.patch
+@@ -0,0 +1,35 @@
++diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
++--- a/sympy/printing/latex.py
+++++ b/sympy/printing/latex.py
++@@
++-    def _print_Subs(self, subs):
++-        expr, old, new = subs.args
++-        latex_expr = self._print(expr)
++-        latex_old = (self._print(e) for e in old)
++-        latex_new = (self._print(e) for e in new)
++-        latex_subs = r'\\ '.join(
++-            e[0] + '=' + e[1] for e in zip(latex_old, latex_new))
++-        return r'\left. %s \right|_{\substack{ %s }}' % (latex_expr,
++-                                                         latex_subs)
+++    def _print_Subs(self, subs):
+++        """
+++        Print a ``Subs`` object in LaTeX.
+++
+++        The original implementation printed the inner expression without any
+++        surrounding parentheses, which could lead to ambiguous output for
+++        expressions involving addition or subtraction (e.g. ``-x + y``). To
+++        ensure the LaTeX representation is unambiguous and matches the
+++        expected format, the inner expression is now wrapped in parentheses
+++        using the ``parenthesize`` helper. This adds parentheses only when
+++        required based on operator precedence, preserving existing behaviour
+++        for simple expressions while fixing the ambiguous cases.
+++        """
+++        expr, old, new = subs.args
+++        # Parenthesize the expression to avoid ambiguity (e.g., sums).
+++        latex_expr = self.parenthesize(expr, PRECEDENCE["Add"])
+++        latex_old = (self._print(e) for e in old)
+++        latex_new = (self._print(e) for e in new)
+++        latex_subs = r'\\ '.join(
+++            e[0] + '=' + e[1] for e in zip(latex_old, latex_new))
+++        return r'\left. %s \right|_{\substack{ %s }}' % (latex_expr,
+++                                                         latex_subs)
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 8743723ea0..501288e30a 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -698,7 +698,7 @@ def _print_Derivative(self, expr):
+ 
+     def _print_Subs(self, subs):
+         expr, old, new = subs.args
+-        latex_expr = self._print(expr)
++        latex_expr = self.parenthesize(expr, PRECEDENCE["Add"])
+         latex_old = (self._print(e) for e in old)
+         latex_new = (self._print(e) for e in new)
+         latex_subs = r'\\ '.join(

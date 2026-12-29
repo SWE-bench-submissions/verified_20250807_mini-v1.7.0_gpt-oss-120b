@@ -1,0 +1,84 @@
+diff --git a/django/apps/config.py b/django/apps/config.py
+index 2728503d62..87dfa23810 100644
+--- a/django/apps/config.py
++++ b/django/apps/config.py
+@@ -28,7 +28,7 @@ class AppConfig:
+         # Last component of the Python path to the application e.g. 'admin'.
+         # This value must be unique across a Django project.
+         if not hasattr(self, 'label'):
+-            self.label = app_name.rpartition(".")[2]
++            self.label = app_name.rpartition(".")[2].lower()
+ 
+         # Human-readable name for the application e.g. "Admin".
+         if not hasattr(self, 'verbose_name'):
+diff --git a/temp_proj/DJ_RegLogin/apps.py b/temp_proj/DJ_RegLogin/apps.py
+new file mode 100644
+index 0000000000..97cde102fa
+--- /dev/null
++++ b/temp_proj/DJ_RegLogin/apps.py
+@@ -0,0 +1,5 @@
++from django.apps import AppConfig
++class DJ_RegLoginConfig(AppConfig):
++    label = "dj_reglogin"
++    name = 'DJ_RegLogin'
++    verbose_name = "Contents"
+diff --git a/temp_proj/DJ_RegLogin/models.py b/temp_proj/DJ_RegLogin/models.py
+new file mode 100644
+index 0000000000..c050d2bc4b
+--- /dev/null
++++ b/temp_proj/DJ_RegLogin/models.py
+@@ -0,0 +1,35 @@
++from django.db import models
++from django.urls import reverse
++from django.contrib.auth.models import User
++from django.contrib.sites.models import Site
++
++class Category(models.Model):
++    title = models.CharField(max_length=100, db_index=True)
++    slug = models.SlugField(max_length=100, db_index=True)
++
++    class Meta:
++        verbose_name = 'Category'
++        verbose_name_plural = 'Categories'
++
++    def __str__(self):
++        return self.title
++
++    def get_absolute_url(self):
++        return reverse('view_blog_category', kwargs={'slug': self.slug})
++
++class Content(models.Model):
++    title = models.CharField(max_length=100, unique=True)
++    slug = models.SlugField(max_length=100, unique=True)
++    body = models.TextField()
++    posted = models.DateTimeField(db_index=True, auto_now_add=True)
++    sites = models.ManyToManyField(Site)
++    ip = models.GenericIPAddressField(editable=False)
++    category = models.ForeignKey(Category, on_delete=models.CASCADE)
++    user = models.ForeignKey(User, on_delete=models.CASCADE, editable=False)
++    status = models.CharField(max_length=10, default='draft')
++
++    def __str__(self):
++        return self.title
++
++    def get_absolute_url(self):
++        return reverse('view_blog_post', kwargs={'slug': self.slug})
+diff --git a/temp_proj/__init__.py b/temp_proj/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/temp_proj/settings.py b/temp_proj/settings.py
+new file mode 100644
+index 0000000000..4ee5596e1f
+--- /dev/null
++++ b/temp_proj/settings.py
+@@ -0,0 +1,10 @@
++SECRET_KEY = "test"
++INSTALLED_APPS = [
++    "dj_reglogin",
++    "django.contrib.auth",
++    "django.contrib.contenttypes",
++    "django.contrib.sites",
++]
++DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
++SITE_ID = 1
++USE_TZ = True

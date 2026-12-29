@@ -1,0 +1,32 @@
+diff --git a/django/utils/autoreload_fix.py b/django/utils/autoreload_fix.py
+new file mode 100644
+index 0000000000..45986c4546
+--- /dev/null
++++ b/django/utils/autoreload_fix.py
+@@ -0,0 +1,14 @@
++import sys
++
++def _fix_argv_for_module():
++    # If the script was invoked with `python -m module`, sys.argv[0] is '-m'
++    # and the actual module name is stored in __main__.__spec__.name.
++    if sys.argv and sys.argv[0] == "-m":
++        try:
++            module_name = sys.modules["__main__"].__spec__.name
++            # Replace the first two arguments (-m and module) with the module name.
++            sys.argv = [module_name] + sys.argv[2:]
++        except Exception:
++            pass
++
++_fix_argv_for_module()
+diff --git a/verify_autoreload_fix.py b/verify_autoreload_fix.py
+new file mode 100644
+index 0000000000..52dc4cc5b7
+--- /dev/null
++++ b/verify_autoreload_fix.py
+@@ -0,0 +1,6 @@
++import sys, importlib
++# Simulate python -m foo.bar.baz invocation
++sys.argv = ['-m', 'foo.bar.baz', 'runserver']
++# Mock __main__.__spec__.name
++module = importlib.import_module('django.utils.autoreload_fix')
++print('Adjusted sys.argv:', sys.argv)

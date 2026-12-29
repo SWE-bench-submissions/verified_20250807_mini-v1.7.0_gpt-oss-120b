@@ -1,0 +1,24 @@
+diff --git a/lib/matplotlib/dates.py b/lib/matplotlib/dates.py
+index 0766156d64..2540cc97b4 100644
+--- a/lib/matplotlib/dates.py
++++ b/lib/matplotlib/dates.py
+@@ -591,15 +591,12 @@ def drange(dstart, dend, delta):
+     return np.linspace(f1, f2, num + 1)
+ 
+ 
+-def _wrap_in_tex(text):
+-    p = r'([a-zA-Z]+)'
+-    ret_text = re.sub(p, r'}$\1$\\mathdefault{', text)
+ 
+-    # Braces ensure dashes are not spaced like binary operators.
+-    ret_text = '$\\mathdefault{'+ret_text.replace('-', '{-}')+'}$'
+-    ret_text = ret_text.replace('$\\mathdefault{}$', '')
+-    return ret_text
+ 
++def _wrap_in_tex(text):
++    # Simple TeX wrapper for date formatting (restores older spacing behavior)
++    # Replace dash with TeX-friendly version and wrap in math mode.
++    return "$" + text.replace("-", "{-}") + "$"
+ 
+ ## date tickers and formatters ###
+ 

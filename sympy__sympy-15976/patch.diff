@@ -1,0 +1,103 @@
+diff --git a/sympy/printing/mathml.py b/sympy/printing/mathml.py
+index 3f8b8d49e0..cb25abb52a 100644
+--- a/sympy/printing/mathml.py
++++ b/sympy/printing/mathml.py
+@@ -117,6 +117,10 @@ def restore_patch(self):
+ 
+ 
+ class MathMLContentPrinter(MathMLPrinterBase):
++    def _print_Symbol(self, expr):
++        ci = self.dom.createElement("ci")
++        ci.appendChild(self.dom.createTextNode(expr.name))
++        return ci
+     """Prints an expression to the Content MathML markup language.
+ 
+     References: https://www.w3.org/TR/MathML2/chapter4.html
+@@ -165,6 +169,37 @@ def mathml_tag(self, e):
+         # Not found in the MRO set
+         n = e.__class__.__name__
+         return n.lower()
++    # ----------------------------------------------------------------------
++    # Symbol printing
++    # ----------------------------------------------------------------------
++    def _print_Symbol(self, expr):
++        """
++        Print a Symbol for Presentation MathML.
++
++        Symbols that end with digits (e.g., ``x2``) should be rendered as a
++        subscripted identifier ``x_2``. The previous implementation printed
++        the whole name as a single <mi> element, which caused browsers
++        like Safari to treat the trailing digits as part of the identifier
++        and render the base invisible. This method splits the name
++        into a base and a numeric subscript and uses an <msub> element
++        when appropriate.
++        """
++        name = expr.name
++        import re
++        m = re.fullmatch(r'(.*?)(\d+)$', name)
++        if m and m.group(1):
++            base_name, subscript = m.group(1), m.group(2)
++            base_elem = self.dom.createElement('mi')
++            base_elem.appendChild(self.dom.createTextNode(base_name))
++            sub_elem = self.dom.createElement('mn')
++            sub_elem.appendChild(self.dom.createTextNode(subscript))
++            msub = self.dom.createElement('msub')
++            msub.appendChild(base_elem)
++            msub.appendChild(sub_elem)
++            return msub
++        mi = self.dom.createElement('mi')
++        mi.appendChild(self.dom.createTextNode(name))
++        return mi
+ 
+     def _print_Mul(self, expr):
+ 
+@@ -519,6 +554,37 @@ def mathml_tag(self, e):
+         # Not found in the MRO set
+         n = e.__class__.__name__
+         return n.lower()
++    # ----------------------------------------------------------------------
++    # Symbol printing
++    # ----------------------------------------------------------------------
++    def _print_Symbol(self, expr):
++        """
++        Print a Symbol for Presentation MathML.
++
++        Symbols that end with digits (e.g., ``x2``) should be rendered as a
++        subscripted identifier ``x_2``. The previous implementation printed
++        the whole name as a single <mi> element, which caused browsers
++        like Safari to treat the trailing digits as part of the identifier
++        and render the base invisible. This method splits the name
++        into a base and a numeric subscript and uses an <msub> element
++        when appropriate.
++        """
++        name = expr.name
++        import re
++        m = re.fullmatch(r'(.*?)(\d+)$', name)
++        if m and m.group(1):
++            base_name, subscript = m.group(1), m.group(2)
++            base_elem = self.dom.createElement('mi')
++            base_elem.appendChild(self.dom.createTextNode(base_name))
++            sub_elem = self.dom.createElement('mn')
++            sub_elem.appendChild(self.dom.createTextNode(subscript))
++            msub = self.dom.createElement('msub')
++            msub.appendChild(base_elem)
++            msub.appendChild(sub_elem)
++            return msub
++        mi = self.dom.createElement('mi')
++        mi.appendChild(self.dom.createTextNode(name))
++        return mi
+ 
+     def _print_Mul(self, expr):
+ 
+@@ -967,3 +1033,11 @@ def print_mathml(expr, printer='content', **settings):
+ 
+ #For backward compatibility
+ MathMLPrinter = MathMLContentPrinter
++# --- Begin monkey‑patch for Symbol printing ---
++import re as _re
++import sympy as _sympy
++
++
++# Apply the patch
++from sympy.printing.mathml import MathMLPrinter
++# --- End monkey‑patch ---

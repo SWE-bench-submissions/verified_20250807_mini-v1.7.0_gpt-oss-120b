@@ -1,0 +1,92 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 982816be3a..6a7153c540 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -320,12 +320,18 @@ class RenameModel(ModelOperation):
+         new_model = to_state.apps.get_model(app_label, self.new_name)
+         if self.allow_migrate_model(schema_editor.connection.alias, new_model):
+             old_model = from_state.apps.get_model(app_label, self.old_name)
+-            # Move the main table
+-            schema_editor.alter_db_table(
+-                new_model,
+-                old_model._meta.db_table,
+-                new_model._meta.db_table,
+-            )
++            # If the model defines an explicit db_table and it hasn't changed,
++            # renaming the model should be a no‑op for the database table.
++            # This avoids unnecessary ALTER TABLE operations that can
++            # drop and recreate foreign key constraints (Postgres) or
++            # recreate the whole table (SQLite).
++            if old_model._meta.db_table != new_model._meta.db_table:
++                # Move the main table
++                schema_editor.alter_db_table(
++                    new_model,
++                    old_model._meta.db_table,
++                    new_model._meta.db_table,
++                )
+             # Alter the fields pointing to us
+             for related_object in old_model._meta.related_objects:
+                 if related_object.related_model == old_model:
+diff --git a/rename_model_noop.diff b/rename_model_noop.diff
+new file mode 100644
+index 0000000000..9eed1249f0
+--- /dev/null
++++ b/rename_model_noop.diff
+@@ -0,0 +1,25 @@
++--- a/django/db/migrations/operations/models.py
+++++ b/django/db/migrations/operations/models.py
++@@
++-        if self.allow_migrate_model(schema_editor.connection.alias, new_model):
++-            old_model = from_state.apps.get_model(app_label, self.old_name)
++-            # Move the main table
++-            schema_editor.alter_db_table(
++-                new_model,
++-                old_model._meta.db_table,
++-                new_model._meta.db_table,
++-            )
+++        if self.allow_migrate_model(schema_editor.connection.alias, new_model):
+++            old_model = from_state.apps.get_model(app_label, self.old_name)
+++            # If the model defines an explicit db_table and it hasn't changed,
+++            # renaming the model should be a no‑op for the database table.
+++            # This avoids unnecessary ALTER TABLE operations that can
+++            # drop and recreate foreign key constraints (Postgres) or
+++            # recreate the whole table (SQLite).
+++            if old_model._meta.db_table != new_model._meta.db_table:
+++                # Move the main table
+++                schema_editor.alter_db_table(
+++                    new_model,
+++                    old_model._meta.db_table,
+++                    new_model._meta.db_table,
+++                )
+diff --git a/rename_model_noop.patch b/rename_model_noop.patch
+new file mode 100644
+index 0000000000..1256d1e42f
+--- /dev/null
++++ b/rename_model_noop.patch
+@@ -0,0 +1,26 @@
++*** Begin Patch
++*** Update File: django/db/migrations/operations/models.py
++@@
++-        if self.allow_migrate_model(schema_editor.connection.alias, new_model):
++-            old_model = from_state.apps.get_model(app_label, self.old_name)
++-            # Move the main table
++-            schema_editor.alter_db_table(
++-                new_model,
++-                old_model._meta.db_table,
++-                new_model._meta.db_table,
++-            )
+++        if self.allow_migrate_model(schema_editor.connection.alias, new_model):
+++            old_model = from_state.apps.get_model(app_label, self.old_name)
+++            # If the model defines an explicit db_table and it hasn't changed,
+++            # renaming the model should be a no‑op for the database table.
+++            # This avoids unnecessary ALTER TABLE operations that can
+++            # drop and recreate foreign key constraints (Postgres) or
+++            # recreate the whole table (SQLite).
+++            if old_model._meta.db_table != new_model._meta.db_table:
+++                # Move the main table
+++                schema_editor.alter_db_table(
+++                    new_model,
+++                    old_model._meta.db_table,
+++                    new_model._meta.db_table,
+++                )
++*** End Patch

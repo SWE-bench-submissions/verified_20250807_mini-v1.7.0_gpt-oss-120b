@@ -1,0 +1,516 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/__init__.py
+	modified:   django/db/models/sql/query.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	django/db/models/sql/query.py.tmp
+	django/patches.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit bc04941bf811d1ea2c79fb7fc20457ed2c7e3410
+Author: Hasan Ramezani <hasan.r67@gmail.com>
+Date:   Mon Mar 15 14:27:18 2021 +0100
+
+    Fixed #32536 -- Added links to BaseDetailView/BaseListView.get() methods in CBV docs.
+
+diff --git a/docs/ref/class-based-views/flattened-index.txt b/docs/ref/class-based-views/flattened-index.txt
+index 62972ef24e..92020eb384 100644
+--- a/docs/ref/class-based-views/flattened-index.txt
++++ b/docs/ref/class-based-views/flattened-index.txt
+@@ -114,7 +114,7 @@ Detail Views
+ 
+ * :meth:`~django.views.generic.base.View.as_view`
+ * :meth:`~django.views.generic.base.View.dispatch`
+-* ``get()``
++* :meth:`~django.views.generic.detail.BaseDetailView.get`
+ * :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_data`
+ * :meth:`~django.views.generic.detail.SingleObjectMixin.get_object`
+ * ``head()``
+diff --git a/docs/ref/class-based-views/generic-display.txt b/docs/ref/class-based-views/generic-display.txt
+index 9126c6c50a..4bcca91bac 100644
+--- a/docs/ref/class-based-views/generic-display.txt
++++ b/docs/ref/class-based-views/generic-display.txt
+@@ -34,7 +34,7 @@ many projects they are typically the most commonly used views.
+     #. :meth:`~django.views.generic.detail.SingleObjectMixin.get_object()`
+     #. :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_object_name()`
+     #. :meth:`~django.views.generic.detail.SingleObjectMixin.get_context_data()`
+-    #. ``get()``
++    #. :meth:`~django.views.generic.detail.BaseDetailView.get`
+     #. :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response()`
+ 
+     **Example myapp/views.py**::
+@@ -123,7 +123,7 @@ many projects they are typically the most commonly used views.
+     #. :meth:`~django.views.generic.list.MultipleObjectMixin.get_queryset()`
+     #. :meth:`~django.views.generic.list.MultipleObjectMixin.get_context_object_name()`
+     #. :meth:`~django.views.generic.list.MultipleObjectMixin.get_context_data()`
+-    #. ``get()``
++    #. :meth:`~django.views.generic.list.BaseListView.get`
+     #. :meth:`~django.views.generic.base.TemplateResponseMixin.render_to_response()`
+ 
+     **Example views.py**::
++ git -c core.fileMode=false diff bc04941bf811d1ea2c79fb7fc20457ed2c7e3410
+diff --git a/django/__init__.py b/django/__init__.py
+index 78c5cae6bc..3dbd52a384 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -22,3 +22,5 @@ def setup(set_prefix=True):
+             '/' if settings.FORCE_SCRIPT_NAME is None else settings.FORCE_SCRIPT_NAME
+         )
+     apps.populate(settings.INSTALLED_APPS)
++
++import django.patches
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 6c728d17bf..17d955c411 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2035,7 +2035,24 @@ class Query(BaseExpression):
+                     alias = None
+                 group_by_cols = annotation.get_group_by_cols(alias=alias)
+                 group_by.extend(group_by_cols)
+-        self.group_by = tuple(group_by)
++        # Build the initial GROUP BY tuple.
++        raw_group_by = tuple(group_by)
++        # Determine ordering column names (may be OrderBy objects or strings)
++        ordering_names = set()
++        for ob in getattr(self, 'order_by', ()):
++            name = getattr(ob, 'name', None) or getattr(ob, 'target', None) or str(ob)
++            ordering_names.add(name)
++        # Filter out any GROUP BY entry whose column name matches an ordering name.
++        filtered = []
++        for col in raw_group_by:
++            col_name = getattr(col, 'target', None)
++            if col_name is not None:
++                col_name = getattr(col_name, 'column', None) or getattr(col, 'name', None)
++            else:
++                col_name = getattr(col, 'name', None) or str(col)
++            if col_name not in ordering_names:
++                filtered.append(col)
++        self.group_by = tuple(filtered)
+ 
+     def add_select_related(self, fields):
+         """
+@@ -2223,7 +2240,24 @@ class Query(BaseExpression):
+                 if isinstance(expr, Ref) and expr.refs not in selected:
+                     expr = self.annotations[expr.refs]
+                 group_by.append(expr)
+-            self.group_by = tuple(group_by)
++        # Build the initial GROUP BY tuple.
++        raw_group_by = tuple(group_by)
++        # Determine ordering column names (may be OrderBy objects or strings)
++        ordering_names = set()
++        for ob in getattr(self, 'order_by', ()):
++            name = getattr(ob, 'name', None) or getattr(ob, 'target', None) or str(ob)
++            ordering_names.add(name)
++        # Filter out any GROUP BY entry whose column name matches an ordering name.
++        filtered = []
++        for col in raw_group_by:
++            col_name = getattr(col, 'target', None)
++            if col_name is not None:
++                col_name = getattr(col_name, 'column', None) or getattr(col, 'name', None)
++            else:
++                col_name = getattr(col, 'name', None) or str(col)
++            if col_name not in ordering_names:
++                filtered.append(col)
++        self.group_by = tuple(filtered)
+ 
+         self.values_select = tuple(field_names)
+         self.add_fields(field_names, True)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  Ã Preparing editable metadata (pyproject.toml) did not run successfully.
+  â exit code: 1
+  â°â> [94 lines of output]
+      /tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/dist.py:495: SetuptoolsDeprecationWarning: Invalid dash-separated options
+      !!
+      
+              ********************************************************************************
+              Usage of dash-separated 'install-script' will not be supported in future
+              versions. Please use the underscore name 'install_script' instead.
+      
+              This deprecation is overdue, please update your project and remove deprecated
+              calls to avoid build errors in the future.
+      
+              See https://setuptools.pypa.io/en/latest/userguide/declarative_config.html for details.
+              ********************************************************************************
+      
+      !!
+        opt = self.warn_dash_deprecation(opt, section)
+      Traceback (most recent call last):
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 69, in __getattr__
+          return next(
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 70, in <genexpr>
+          ast.literal_eval(value)
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/ast.py", line 99, in literal_eval
+          return _convert(node_or_string)
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/ast.py", line 98, in _convert
+          return _convert_signed_num(node)
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/ast.py", line 75, in _convert_signed_num
+          return _convert_num(node)
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/ast.py", line 66, in _convert_num
+          _raise_malformed_node(node)
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/ast.py", line 63, in _raise_malformed_node
+          raise ValueError(f'malformed node or string: {node!r}')
+      ValueError: malformed node or string: <_ast.Call object at 0x7fbb05bb5eb0>
+      
+      The above exception was the direct cause of the following exception:
+      
+      Traceback (most recent call last):
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 183, in read_attr
+          return getattr(StaticModule(module_name, spec), attr_name)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 75, in __getattr__
+          raise AttributeError(f"{self.name} has no attribute {attr}") from e
+      AttributeError: django has no attribute __version__
+      
+      During handling of the above exception, another exception occurred:
+      
+      Traceback (most recent call last):
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+          main()
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+          json_out['return_val'] = hook(**hook_input['kwargs'])
+        File "/opt/miniconda3/envs/testbed/lib/python3.8/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 181, in prepare_metadata_for_build_editable
+          return hook(metadata_directory, config_settings)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/build_meta.py", line 487, in prepare_metadata_for_build_editable
+          return self.prepare_metadata_for_build_wheel(
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/build_meta.py", line 376, in prepare_metadata_for_build_wheel
+          self.run_setup()
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/build_meta.py", line 521, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/build_meta.py", line 319, in run_setup
+          exec(code, locals())
+        File "<string>", line 55, in <module>
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/__init__.py", line 117, in setup
+          return distutils.core.setup(**attrs)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/_distutils/core.py", line 157, in setup
+          dist.parse_config_files()
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/dist.py", line 651, in parse_config_files
+          setupcfg.parse_configuration(
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 199, in parse_configuration
+          meta.parse()
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 512, in parse
+          section_parser_method(section_options)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 487, in parse_section
+          self[name] = value
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 305, in __setitem__
+          parsed = self.parsers.get(option_name, lambda x: x)(value)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 604, in _parse_version
+          return expand.version(self._parse_attr(value, self.package_dir, self.root_dir))
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/setupcfg.py", line 429, in _parse_attr
+          return expand.read_attr(attr_desc, package_dir, root_dir)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 186, in read_attr
+          module = _load_spec(spec, module_name)
+        File "/tmp/pip-build-env-fkqglr_7/overlay/lib/python3.8/site-packages/setuptools/config/expand.py", line 207, in _load_spec
+          spec.loader.exec_module(module)
+        File "<frozen importlib._bootstrap_external>", line 843, in exec_module
+        File "<frozen importlib._bootstrap>", line 219, in _call_with_frames_removed
+        File "/testbed/django/__init__.py", line 26, in <module>
+          import django.patches
+        File "/testbed/django/patches.py", line 2, in <module>
+          from django.db.models.sql import query as sql_query
+        File "/testbed/django/db/__init__.py", line 2, in <module>
+          from django.db.utils import (
+        File "/testbed/django/db/utils.py", line 7, in <module>
+          from django.utils.connection import ConnectionDoesNotExist  # NOQA: F401
+        File "/testbed/django/utils/connection.py", line 1, in <module>
+          from asgiref.local import Local
+      ModuleNotFoundError: No module named 'asgiref'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: metadata-generation-failed
+
+Ã Encountered error while generating package metadata.
+â°â> See above for output.
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
++ git checkout bc04941bf811d1ea2c79fb7fc20457ed2c7e3410 tests/ordering/tests.py
+Updated 0 paths from 9f4d51a713
++ git apply -v -
+Checking patch tests/ordering/tests.py...
+Applied patch tests/ordering/tests.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 ordering.tests
+Traceback (most recent call last):
+  File "./tests/runtests.py", line 14, in <module>
+    import django
+  File "/testbed/django/__init__.py", line 26, in <module>
+    import django.patches
+  File "/testbed/django/patches.py", line 5, in <module>
+    _original_add_group_by = sql_query.Query.add_group_by
+AttributeError: type object 'Query' has no attribute 'add_group_by'
++ : '>>>>> End Test Output'
++ git checkout bc04941bf811d1ea2c79fb7fc20457ed2c7e3410 tests/ordering/tests.py
+Updated 1 path from 9f4d51a713

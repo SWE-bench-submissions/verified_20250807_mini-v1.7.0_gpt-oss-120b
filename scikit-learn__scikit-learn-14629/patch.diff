@@ -1,0 +1,80 @@
+diff --git a/fix_multioutput_classes.diff b/fix_multioutput_classes.diff
+new file mode 100644
+index 000000000..83f8f07c9
+--- /dev/null
++++ b/fix_multioutput_classes.diff
+@@ -0,0 +1,40 @@
++*** Begin Patch
++*** Update File: sklearn/model_selection/_validation.py
++@@
++-    if method in ['decision_function', 'predict_proba', 'predict_log_proba']:
++-        if isinstance(predictions, list):
++-            predictions = [_enforce_prediction_order(
++-                estimator.classes_[i_label], predictions[i_label],
++-                n_classes=len(set(y[:, i_label])), method=method)
++-                for i_label in range(len(predictions))]
++-        else:
++-            # A 2D y array should be a binary label indicator matrix
++-            n_classes = len(set(y)) if y.ndim == 1 else y.shape[1]
++-            predictions = _enforce_prediction_order(
++-                estimator.classes_, predictions, n_classes, method)
+++    if method in ['decision_function', 'predict_proba', 'predict_log_proba']:
+++        # Helper to fetch the correct ``classes_`` attribute. For meta‑estimators
+++        # like ``MultiOutputClassifier`` the attribute lives on the individual
+++        # estimators stored in ``estimators_``.
+++        def _get_classes(est, i_label=None):
+++            if i_label is None:
+++                # Single estimator
+++                return getattr(est, "classes_", None)
+++            # Multi‑output case: try to fetch from the sub‑estimator if it
+++            # exists; otherwise fall back to the top‑level attribute.
+++            if hasattr(est, "estimators_"):
+++                sub_est = est.estimators_[i_label]
+++                return getattr(sub_est, "classes_", None)
+++            return getattr(est, "classes_", None)
+++
+++        if isinstance(predictions, list):
+++            predictions = [_enforce_prediction_order(
+++                _get_classes(estimator, i_label), predictions[i_label],
+++                n_classes=len(set(y[:, i_label])), method=method)
+++                for i_label in range(len(predictions))]
+++        else:
+++            # A 2D y array should be a binary label indicator matrix
+++            n_classes = len(set(y)) if y.ndim == 1 else y.shape[1]
+++            predictions = _enforce_prediction_order(
+++                _get_classes(estimator), predictions, n_classes, method)
++*** End Patch
+diff --git a/sklearn/model_selection/_validation.py b/sklearn/model_selection/_validation.py
+index 95669a212..3532d4fab 100644
+--- a/sklearn/model_selection/_validation.py
++++ b/sklearn/model_selection/_validation.py
+@@ -854,16 +854,26 @@ def _fit_and_predict(estimator, X, y, train, test, verbose, fit_params,
+     func = getattr(estimator, method)
+     predictions = func(X_test)
+     if method in ['decision_function', 'predict_proba', 'predict_log_proba']:
++        # Helper to fetch the correct ``classes_`` attribute. For meta‑estimators
++        # like ``MultiOutputClassifier`` the attribute lives on the individual
++        # estimators stored in ``estimators_``.
++        def _get_classes(est, i_label=None):
++            if i_label is None:
++                return getattr(est, "classes_", None)
++            if hasattr(est, "estimators_"):
++                sub_est = est.estimators_[i_label]
++                return getattr(sub_est, "classes_", None)
++            return getattr(est, "classes_", None)
++
+         if isinstance(predictions, list):
+             predictions = [_enforce_prediction_order(
+-                estimator.classes_[i_label], predictions[i_label],
++                _get_classes(estimator, i_label), predictions[i_label],
+                 n_classes=len(set(y[:, i_label])), method=method)
+                 for i_label in range(len(predictions))]
+         else:
+-            # A 2D y array should be a binary label indicator matrix
+             n_classes = len(set(y)) if y.ndim == 1 else y.shape[1]
+             predictions = _enforce_prediction_order(
+-                estimator.classes_, predictions, n_classes, method)
++                _get_classes(estimator), predictions, n_classes, method)
+     return predictions, test
+ 
+ 

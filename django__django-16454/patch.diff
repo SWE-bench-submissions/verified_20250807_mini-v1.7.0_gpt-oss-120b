@@ -1,0 +1,39 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79a15..8f5a7d9623 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -71,6 +71,34 @@ class CommandParser(ArgumentParser):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, **kwargs):
++        """
++        Return a sub‑parsers action that creates parsers inheriting the
++        ``missing_args_message`` and ``called_from_command_line`` values
++        from this parser.
++
++        The default ``ArgumentParser.add_subparsers`` returns a
++        ``_SubParsersAction`` whose ``_parser_class`` attribute is used
++        to construct each sub‑parser. By overriding that attribute with a
++        factory that instantiates ``CommandParser`` with the same error
++        handling configuration, sub‑parsers will display human‑readable
++        usage errors instead of raw tracebacks.
++        """
++        subparsers_action = super().add_subparsers(**kwargs)
++        parent_missing = self.missing_args_message
++        parent_called = self.called_from_command_line
++
++        def _command_parser_factory(*parser_args, **parser_kwargs):
++            return CommandParser(
++                *parser_args,
++                missing_args_message=parent_missing,
++                called_from_command_line=parent_called,
++                **parser_kwargs,
++            )
++
++        subparsers_action._parser_class = _command_parser_factory
++        return subparsers_action
++
+ 
+ def handle_default_options(options):
+     """

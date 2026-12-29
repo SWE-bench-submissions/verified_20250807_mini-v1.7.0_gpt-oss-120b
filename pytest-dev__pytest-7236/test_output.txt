@@ -1,0 +1,576 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   src/_pytest/unittest.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	fix_testcasefunction.patch
+	fix_unittest_skip.patch
+	test_repro.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit c98bc4cd3d687fe9b392d8eecd905627191d4f06
+Merge: 1af3c115a fa6a13a7c
+Author: Bruno Oliveira <nicoddemus@gmail.com>
+Date:   Wed May 20 17:51:06 2020 -0300
+
+    Merge pull request #7234 from mcsitter/master
+
++ git -c core.fileMode=false diff c98bc4cd3d687fe9b392d8eecd905627191d4f06
+diff --git a/src/_pytest/unittest.py b/src/_pytest/unittest.py
+index 773f545af..14303c9c1 100644
+--- a/src/_pytest/unittest.py
++++ b/src/_pytest/unittest.py
+@@ -81,167 +81,6 @@ class UnitTestCase(Class):
+             cls.__pytest_method_setup = method_fixture
+ 
+ 
+-def _make_xunit_fixture(obj, setup_name, teardown_name, scope, pass_self):
+-    setup = getattr(obj, setup_name, None)
+-    teardown = getattr(obj, teardown_name, None)
+-    if setup is None and teardown is None:
+-        return None
+-
+-    @pytest.fixture(scope=scope, autouse=True)
+-    def fixture(self, request):
+-        if getattr(self, "__unittest_skip__", None):
+-            reason = self.__unittest_skip_why__
+-            pytest.skip(reason)
+-        if setup is not None:
+-            if pass_self:
+-                setup(self, request.function)
+-            else:
+-                setup()
+-        yield
+-        if teardown is not None:
+-            if pass_self:
+-                teardown(self, request.function)
+-            else:
+-                teardown()
+-
+-    return fixture
+-
+-
+-class TestCaseFunction(Function):
+-    nofuncargs = True
+-    _excinfo = None
+-    _testcase = None
+-
+-    def setup(self):
+-        # a bound method to be called during teardown() if set (see 'runtest()')
+-        self._explicit_tearDown = None
+-        self._testcase = self.parent.obj(self.name)
+-        self._obj = getattr(self._testcase, self.name)
+-        if hasattr(self, "_request"):
+-            self._request._fillfixtures()
+-
+-    def teardown(self):
+-        if self._explicit_tearDown is not None:
+-            self._explicit_tearDown()
+-            self._explicit_tearDown = None
+-        self._testcase = None
+-        self._obj = None
+-
+-    def startTest(self, testcase):
+-        pass
+-
+-    def _addexcinfo(self, rawexcinfo):
+-        # unwrap potential exception info (see twisted trial support below)
+-        rawexcinfo = getattr(rawexcinfo, "_rawexcinfo", rawexcinfo)
+-        try:
+-            excinfo = _pytest._code.ExceptionInfo(rawexcinfo)
+-            # invoke the attributes to trigger storing the traceback
+-            # trial causes some issue there
+-            excinfo.value
+-            excinfo.traceback
+-        except TypeError:
+-            try:
+-                try:
+-                    values = traceback.format_exception(*rawexcinfo)
+-                    values.insert(
+-                        0,
+-                        "NOTE: Incompatible Exception Representation, "
+-                        "displaying natively:
+
+",
+-                    )
+-                    fail("".join(values), pytrace=False)
+-                except (fail.Exception, KeyboardInterrupt):
+-                    raise
+-                except BaseException:
+-                    fail(
+-                        "ERROR: Unknown Incompatible Exception "
+-                        "representation:
+%r" % (rawexcinfo,),
+-                        pytrace=False,
+-                    )
+-            except KeyboardInterrupt:
+-                raise
+-            except fail.Exception:
+-                excinfo = _pytest._code.ExceptionInfo.from_current()
+-        self.__dict__.setdefault("_excinfo", []).append(excinfo)
+-
+-    def addError(self, testcase, rawexcinfo):
+-        try:
+-            if isinstance(rawexcinfo[1], exit.Exception):
+-                exit(rawexcinfo[1].msg)
+-        except TypeError:
+-            pass
+-        self._addexcinfo(rawexcinfo)
+-
+-    def addFailure(self, testcase, rawexcinfo):
+-        self._addexcinfo(rawexcinfo)
+-
+-    def addSkip(self, testcase, reason):
+-        try:
+-            skip(reason)
+-        except skip.Exception:
+-            self._store[skipped_by_mark_key] = True
+-            self._addexcinfo(sys.exc_info())
+-
+-    def addExpectedFailure(self, testcase, rawexcinfo, reason=""):
+-        try:
+-            xfail(str(reason))
+-        except xfail.Exception:
+-            self._addexcinfo(sys.exc_info())
+-
+-    def addUnexpectedSuccess(self, testcase, reason=""):
+-        self._store[unexpectedsuccess_key] = reason
+-
+-    def addSuccess(self, testcase):
+-        pass
+-
+-    def stopTest(self, testcase):
+-        pass
+-
+-    def _expecting_failure(self, test_method) -> bool:
+-        """Return True if the given unittest method (or the entire class) is marked
+-        with @expectedFailure"""
+-        expecting_failure_method = getattr(
+-            test_method, "__unittest_expecting_failure__", False
+-        )
+-        expecting_failure_class = getattr(self, "__unittest_expecting_failure__", False)
+-        return bool(expecting_failure_class or expecting_failure_method)
+-
+-    def runtest(self):
+-        from _pytest.debugging import maybe_wrap_pytest_function_for_tracing
+-
+-        maybe_wrap_pytest_function_for_tracing(self)
+-
+-        # let the unittest framework handle async functions
+-        if is_async_function(self.obj):
+-            self._testcase(self)
+-        else:
+-            # when --pdb is given, we want to postpone calling tearDown() otherwise
+-            # when entering the pdb prompt, tearDown() would have probably cleaned up
+-            # instance variables, which makes it difficult to debug
+-            # arguably we could always postpone tearDown(), but this changes the moment where the
+-            # TestCase instance interacts with the results object, so better to only do it
+-            # when absolutely needed
+-            if self.config.getoption("usepdb"):
+-                self._explicit_tearDown = self._testcase.tearDown
+-                setattr(self._testcase, "tearDown", lambda *args: None)
+-
+-            # we need to update the actual bound method with self.obj, because
+-            # wrap_pytest_function_for_tracing replaces self.obj by a wrapper
+-            setattr(self._testcase, self.name, self.obj)
+-            try:
+-                self._testcase(result=self)
+-            finally:
+-                delattr(self._testcase, self.name)
+-
+-    def _prunetraceback(self, excinfo):
+-        Function._prunetraceback(self, excinfo)
+-        traceback = excinfo.traceback.filter(
+-            lambda x: not x.frame.f_globals.get("__unittest")
+-        )
+-        if traceback:
+-            excinfo.traceback = traceback
+-
+-
+-@hookimpl(tryfirst=True)
+ def pytest_runtest_makereport(item, call):
+     if isinstance(item, TestCaseFunction):
+         if item._excinfo:
+@@ -301,3 +140,42 @@ def check_testcase_implements_trial_reporter(done=[]):
+ 
+     classImplements(TestCaseFunction, IReporter)
+     done.append(1)
++
++
++def _make_xunit_fixture(obj, setup_name, teardown_name, scope, pass_self):
++    """Create an autouse fixture that runs the appropriate setUp/tearDown methods for unittest style tests.
++
++    The fixture name is derived from the setup method name to avoid name collisions when both
++    classâlevel and methodâlevel fixtures are generated."""
++    setup = getattr(obj, setup_name, None)
++    teardown = getattr(obj, teardown_name, None)
++    if setup is None and teardown is None:
++        return None
++
++    @pytest.fixture(scope=scope, autouse=True)
++    def fixture(self, request):
++        # Check for classâlevel skip
++        class_skip = getattr(self, "__unittest_skip__", None)
++        # Check for methodâlevel skip if request has a function attribute
++        method_skip = None
++        method_skip_why = ""
++        if hasattr(request, "function"):
++            method_skip = getattr(request.function, "__unittest_skip__", None)
++            method_skip_why = getattr(request.function, "__unittest_skip_why__", "")
++        if class_skip or method_skip:
++            reason = getattr(self, "__unittest_skip_why__", None) or method_skip_why
++            pytest.skip(reason)
++        if setup is not None:
++            if pass_self:
++                # request.function is only available for functionâscoped fixtures
++                setup(self, request.function)
++            else:
++                setup()
++        yield
++        if teardown is not None:
++            if pass_self:
++                teardown(self, request.function)
++            else:
++                teardown()
++    fixture.__name__ = f"{setup_name}_fixture"
++    return fixture
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: py>=1.5.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (1.11.0)
+Requirement already satisfied: packaging in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (23.1)
+Requirement already satisfied: attrs>=17.4.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (23.1.0)
+Requirement already satisfied: more-itertools>=4.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (10.1.0)
+Requirement already satisfied: pluggy<1.0,>=0.12 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (0.13.1)
+Requirement already satisfied: wcwidth in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest==5.4.1.dev338+gc98bc4cd3.d20250808) (0.2.13)
+Building wheels for collected packages: pytest
+  Building editable for pytest (pyproject.toml): started
+  Building editable for pytest (pyproject.toml): finished with status 'done'
+  Created wheel for pytest: filename=pytest-5.4.1.dev338+gc98bc4cd3.d20250808-0.editable-py3-none-any.whl size=8189 sha256=b11ab0d523ce619f04c3d761b31f3ec677cdc4f9c12c49439a2099005a57c8ac
+  Stored in directory: /tmp/pip-ephem-wheel-cache-8_9yac8t/wheels/7d/66/67/70d1ee2124ccf21d601c352e25cdca10f611f7c8b3f9ffb9e4
+Successfully built pytest
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 5.4.1.dev338+gc98bc4cd3
+    Uninstalling pytest-5.4.1.dev338+gc98bc4cd3:
+      Successfully uninstalled pytest-5.4.1.dev338+gc98bc4cd3
+Successfully installed pytest-5.4.1.dev338+gc98bc4cd3.d20250808
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout c98bc4cd3d687fe9b392d8eecd905627191d4f06 testing/test_unittest.py
+Updated 0 paths from 51f5b7995
++ git apply -v -
+Checking patch testing/test_unittest.py...
+Applied patch testing/test_unittest.py cleanly.
++ : '>>>>> Start Test Output'
++ pytest -rA testing/test_unittest.py
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-5.4.1.dev338+gc98bc4cd3.d20250808, py-1.11.0, pluggy-0.13.1
+rootdir: /testbed, inifile: tox.ini
+collected 61 items
+INTERNALERROR> Traceback (most recent call last):
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 191, in wrap_session
+INTERNALERROR>     session.exitstatus = doit(config, session) or 0
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 247, in _main
+INTERNALERROR>     config.hook.pytest_runtestloop(session=session)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/hooks.py", line 286, in __call__
+INTERNALERROR>     return self._hookexec(self, self.get_hookimpls(), kwargs)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/manager.py", line 93, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook, methods, kwargs)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/manager.py", line 84, in <lambda>
+INTERNALERROR>     self._inner_hookexec = lambda hook, methods, kwargs: hook.multicall(
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 208, in _multicall
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 80, in get_result
+INTERNALERROR>     raise ex[1].with_traceback(ex[2])
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 187, in _multicall
+INTERNALERROR>     res = hook_impl.function(*args)
+INTERNALERROR>   File "/testbed/src/_pytest/main.py", line 272, in pytest_runtestloop
+INTERNALERROR>     item.config.hook.pytest_runtest_protocol(item=item, nextitem=nextitem)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/hooks.py", line 286, in __call__
+INTERNALERROR>     return self._hookexec(self, self.get_hookimpls(), kwargs)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/manager.py", line 93, in _hookexec
+INTERNALERROR>     return self._inner_hookexec(hook, methods, kwargs)
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/manager.py", line 84, in <lambda>
+INTERNALERROR>     self._inner_hookexec = lambda hook, methods, kwargs: hook.multicall(
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 208, in _multicall
+INTERNALERROR>     return outcome.get_result()
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 80, in get_result
+INTERNALERROR>     raise ex[1].with_traceback(ex[2])
+INTERNALERROR>   File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pluggy/callers.py", line 182, in _multicall
+INTERNALERROR>     next(gen)  # first yield
+INTERNALERROR>   File "/testbed/src/_pytest/unittest.py", line 107, in pytest_runtest_protocol
+INTERNALERROR>     if isinstance(item, TestCaseFunction) and "twisted.trial.unittest" in sys.modules:
+INTERNALERROR> NameError: name 'TestCaseFunction' is not defined
+
+============================ no tests ran in 0.04s =============================
++ : '>>>>> End Test Output'
++ git checkout c98bc4cd3d687fe9b392d8eecd905627191d4f06 testing/test_unittest.py
+Updated 1 path from 51f5b7995

@@ -1,0 +1,36 @@
+diff --git a/fix_sparse_fit.patch b/fix_sparse_fit.patch
+new file mode 100644
+index 000000000..c10057de6
+--- /dev/null
++++ b/fix_sparse_fit.patch
+@@ -0,0 +1,30 @@
++*** Begin Patch
++*** Update File: sklearn/svm/base.py
++@@
++-        n_SV = self.support_vectors_.shape[0]
++-
++-        dual_coef_indices = np.tile(np.arange(n_SV), n_class)
++-        dual_coef_indptr = np.arange(0, dual_coef_indices.size + 1,
++-                                     dual_coef_indices.size / n_class)
++-        self.dual_coef_ = sp.csr_matrix(
++-            (dual_coef_data, dual_coef_indices, dual_coef_indptr),
++-            (n_class, n_SV))
+++        n_SV = self.support_vectors_.shape[0]
+++
+++        # Handle the case where there are no support vectors.
+++        # The original implementation used a step size of
+++        # ``dual_coef_indices.size / n_class`` which becomes zero when
+++        # ``n_SV == 0`` and raises a ZeroDivisionError. For an empty
+++        # support set we create an empty CSR matrix with the correct shape.
+++        if n_SV == 0:
+++            dual_coef_indices = np.empty(0, dtype=int)
+++            # ``indptr`` must have ``n_class + 1`` entries; all zeros.
+++            dual_coef_indptr = np.arange(n_class + 1, dtype=int)
+++        else:
+++            dual_coef_indices = np.tile(np.arange(n_SV), n_class)
+++            dual_coef_indptr = np.arange(0, dual_coef_indices.size + 1,
+++                                         dual_coef_indices.size / n_class)
+++        self.dual_coef_ = sp.csr_matrix(
+++            (dual_coef_data, dual_coef_indices, dual_coef_indptr),
+++            (n_class, n_SV))
++*** End Patch

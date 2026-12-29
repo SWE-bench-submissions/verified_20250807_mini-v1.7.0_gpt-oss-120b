@@ -1,0 +1,54 @@
+diff --git a/sympy/sets/sets.py b/sympy/sets/sets.py
+index 3c4aa86e36..396847b88f 100644
+--- a/sympy/sets/sets.py
++++ b/sympy/sets/sets.py
+@@ -859,6 +859,24 @@ def _measure(self):
+             measure *= s.measure
+         return measure
+ 
++    def is_subset(self, other):
++        """
++        Return True if this Cartesian product is a subset of ``other``.
++
++        For finite Cartesian products we construct an explicit ``FiniteSet`` of
++        tuples representing the product and delegate the subset check to that
++        set.  If any component set is infinite we fall back to the generic
++        ``Set.is_subset`` implementation.
++        """
++        from sympy.sets.fancysets import FiniteSet
++        from sympy.utilities.iterables import product as cartesian_product
++        if all(s.is_finite_set for s in self.sets):
++            elements = [list(s) for s in self.sets]
++            tuples = [Tuple(*t) for t in cartesian_product(*elements)]
++            explicit = FiniteSet(*tuples)
++            return explicit.is_subset(other)
++        return super().is_subset(other)
++
+     def __len__(self):
+         return reduce(lambda a, b: a*b, (len(s) for s in self.args))
+ 
+@@ -1261,6 +1279,24 @@ def _measure(self):
+             parity *= -1
+         return measure
+ 
++    def is_subset(self, other):
++        """
++        Return True if this Cartesian product is a subset of ``other``.
++
++        For finite Cartesian products we construct an explicit ``FiniteSet`` of
++        tuples representing the product and delegate the subset check to that
++        set.  If any component set is infinite we fall back to the generic
++        ``Set.is_subset`` implementation.
++        """
++        from sympy.sets.fancysets import FiniteSet
++        from sympy.utilities.iterables import product as cartesian_product
++        if all(s.is_finite_set for s in self.sets):
++            elements = [list(s) for s in self.sets]
++            tuples = [Tuple(*t) for t in cartesian_product(*elements)]
++            explicit = FiniteSet(*tuples)
++            return explicit.is_subset(other)
++        return super().is_subset(other)
++
+     @property
+     def _boundary(self):
+         def boundary_of_set(i):

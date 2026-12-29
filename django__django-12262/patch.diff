@@ -1,0 +1,37 @@
+diff --git a/django/template/library.py b/django/template/library.py
+index 20bc86dac8..2f74556268 100644
+--- a/django/template/library.py
++++ b/django/template/library.py
+@@ -261,7 +261,7 @@ def parse_bits(parser, bits, params, varargs, varkw, defaults,
+         if kwarg:
+             # The kwarg was successfully extracted
+             param, value = kwarg.popitem()
+-            if param not in params and param not in unhandled_kwargs and varkw is None:
++            if param not in params and param not in kwonly and varkw is None:
+                 # An unexpected keyword argument was supplied
+                 raise TemplateSyntaxError(
+                     "'%s' received unexpected keyword argument '%s'" %
+diff --git a/fix_template_kwonly.patch b/fix_template_kwonly.patch
+new file mode 100644
+index 0000000000..e62631279b
+--- /dev/null
++++ b/fix_template_kwonly.patch
+@@ -0,0 +1,18 @@
++*** Begin Patch
++*** Update File: django/template/library.py
++@@
++-            if param not in params and param not in unhandled_kwargs and varkw is None:
++-                # An unexpected keyword argument was supplied
++-                raise TemplateSyntaxError(
++-                    "'%s' received unexpected keyword argument '%s'" %
++-                    (name, param))
+++            # An unexpected keyword argument is supplied only when the
+++            # name is not a positional parameter, not a keyword‑only
+++            # parameter (regardless of whether it has a default), and the
+++            # tag does not accept **kwargs (varkw is None).
+++            if param not in params and param not in kwonly and varkw is None:
+++                # An unexpected keyword argument was supplied
+++                raise TemplateSyntaxError(
+++                    "'%s' received unexpected keyword argument '%s'" %
+++                    (name, param))
++*** End Patch

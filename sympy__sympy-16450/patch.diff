@@ -1,0 +1,28 @@
+diff --git a/sympy/simplify/simplify.py b/sympy/simplify/simplify.py
+index c6b511f206..d58ff073a2 100644
+--- a/sympy/simplify/simplify.py
++++ b/sympy/simplify/simplify.py
+@@ -251,8 +251,21 @@ def posify(eq):
+             eq[i] = e.subs(reps)
+         return f(eq), {r: s for s, r in reps.items()}
+ 
+-    reps = {s: Dummy(s.name, positive=True)
+-                 for s in eq.free_symbols if s.is_positive is None}
++    # Preserve existing assumptions (e.g., finite, integer, even, odd, etc.)
++    # when creating positive dummy symbols. The original implementation
++    # discarded all other assumptions, causing properties like
++    # ``is_finite`` to be lost. We now copy the original symbol's
++    # assumptions dictionary, set ``positive`` to ``True``, and pass
++    # the full set of assumptions to ``Dummy``.
++    reps = {}
++    for s in eq.free_symbols:
++        if s.is_positive is None:
++            # ``s.assumptions0`` holds the internal assumptions dictionary.
++            # Make a shallow copy to avoid mutating the original.
++            assumptions = dict(s.assumptions0)
++            # Ensure the dummy is marked positive.
++            assumptions['positive'] = True
++            reps[s] = Dummy(s.name, **assumptions)
+     eq = eq.subs(reps)
+     return eq, {r: s for s, r in reps.items()}
+ 

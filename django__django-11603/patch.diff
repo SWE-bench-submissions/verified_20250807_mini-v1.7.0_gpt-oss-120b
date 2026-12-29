@@ -1,0 +1,79 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+index da4ff928aa..759e864902 100644
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -97,6 +97,7 @@ class Aggregate(Func):
+ 
+ 
+ class Avg(FixDurationInputMixin, NumericOutputFieldMixin, Aggregate):
++    allow_distinct = True
+     function = 'AVG'
+     name = 'Avg'
+ 
+@@ -140,6 +141,7 @@ class StdDev(NumericOutputFieldMixin, Aggregate):
+ 
+ 
+ class Sum(FixDurationInputMixin, Aggregate):
++    allow_distinct = True
+     function = 'SUM'
+     name = 'Sum'
+ 
+diff --git a/run_agg_test.py b/run_agg_test.py
+new file mode 100644
+index 0000000000..e45d56b6b1
+--- /dev/null
++++ b/run_agg_test.py
+@@ -0,0 +1,24 @@
++import os
++import django
++
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'test_settings')
++django.setup()
++
++from django.db import models, connection
++from django.db.models import Avg
++
++class Item(models.Model):
++    value = models.IntegerField()
++    class Meta:
++        app_label = 'testapp'
++
++# Create the table for the model
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Item)
++
++# Insert sample data
++Item.objects.bulk_create([Item(value=v) for v in [1, 2, 2, 3]])
++
++# Perform Avg aggregation with distinct=True
++result = Item.objects.aggregate(avg_distinct=Avg('value', distinct=True))
++print(result)
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..14e9d79ff3
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,16 @@
++import os
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++SECRET_KEY = 'test-secret-key'
++DEBUG = True
++ALLOWED_HOSTS = ['*']
++ROOT_URLCONF = "test_urls"
++DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}
++INSTALLED_APPS = [
++    'django.contrib.contenttypes',
++    'django.contrib.auth',
++    'django.contrib.sessions',
++    'django.contrib.messages',
++    'django.contrib.staticfiles',
++    'django',
++]
++MIDDLEWARE = []
+diff --git a/test_urls.py b/test_urls.py
+new file mode 100644
+index 0000000000..637600f58a
+--- /dev/null
++++ b/test_urls.py
+@@ -0,0 +1 @@
++urlpatterns = []

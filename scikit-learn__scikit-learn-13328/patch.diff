@@ -1,0 +1,30 @@
+diff --git a/huber_fix.patch b/huber_fix.patch
+new file mode 100644
+index 000000000..f7eebff59
+--- /dev/null
++++ b/huber_fix.patch
+@@ -0,0 +1,11 @@
++*** Begin Patch
++*** Update File: sklearn/linear_model/huber.py
++@@
++-    X_non_outliers = -axis0_safe_slice(X, ~outliers_mask, n_non_outliers)
+++    # Use multiplication by -1 instead of unary minus to avoid TypeError
+++    # when `axis0_safe_slice` returns a boolean array (e.g., when X is bool).
+++    # The unary minus operator is not defined for boolean ndarrays, but
+++    # multiplying by -1 safely casts the result to a numeric type while
+++    # preserving the intended sign for the gradient computation.
+++    X_non_outliers = -1 * axis0_safe_slice(X, ~outliers_mask, n_non_outliers)
++*** End Patch
+diff --git a/sklearn/linear_model/huber.py b/sklearn/linear_model/huber.py
+index 65c686400..a875d90c4 100644
+--- a/sklearn/linear_model/huber.py
++++ b/sklearn/linear_model/huber.py
+@@ -90,7 +90,7 @@ def _huber_loss_and_gradient(w, X, y, epsilon, alpha, sample_weight=None):
+         grad = np.zeros(n_features + 1)
+ 
+     # Gradient due to the squared loss.
+-    X_non_outliers = -axis0_safe_slice(X, ~outliers_mask, n_non_outliers)
++    X_non_outliers = -1 * axis0_safe_slice(X, ~outliers_mask, n_non_outliers)
+     grad[:n_features] = (
+         2. / sigma * safe_sparse_dot(weighted_non_outliers, X_non_outliers))
+ 

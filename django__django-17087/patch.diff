@@ -1,0 +1,14 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index f958589bea..5bb9d997e0 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -625,6 +625,9 @@ class Field(RegisterLookupMixin):
+         equals_comparison = {"choices", "validators"}
+         for name, default in possibles.items():
+             value = getattr(self, attr_overrides.get(name, name))
++            if name == "default" and self.has_default():
++                if callable(value):
++                    value = f"{value.__module__}.{value.__qualname__}"
+             # Unroll anything iterable for choices into a concrete list
+             if name == "choices" and isinstance(value, collections.abc.Iterable):
+                 value = list(value)

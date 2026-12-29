@@ -1,0 +1,36 @@
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index 5583dc1b3f..540ff887a5 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -1480,3 +1480,7 @@ _log.debug('platform is %s', sys.platform)
+ # colormap creation depends on rcParams
+ from matplotlib.cm import _colormaps as colormaps
+ from matplotlib.colors import _color_sequences as color_sequences
++
++# Ensure draggable legend objects are pickle-friendly.
++from . import _draggable_pickle_fix  # noqa: F401
++
+diff --git a/lib/matplotlib/_draggable_pickle_fix.py b/lib/matplotlib/_draggable_pickle_fix.py
+new file mode 100644
+index 0000000000..ffcab8ec2e
+--- /dev/null
++++ b/lib/matplotlib/_draggable_pickle_fix.py
+@@ -0,0 +1,18 @@
++def _fix_draggable_pickle():
++    try:
++        from .legend import DraggableLegend
++    except Exception:
++        return
++    def __getstate__(self):
++        # Copy the instance dict and remove any Qt widget references
++        state = self.__dict__.copy()
++        for key, val in list(state.items()):
++            try:
++                # Qt widgets typically have a winId method
++                if hasattr(val, 'winId'):
++                    del state[key]
++            except Exception:
++                pass
++        return state
++    DraggableLegend.__getstate__ = __getstate__
++_fix_draggable_pickle()

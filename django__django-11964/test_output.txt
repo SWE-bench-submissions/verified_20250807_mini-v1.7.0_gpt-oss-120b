@@ -1,0 +1,1278 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen
++ locale-gen
+Generating locales (this might take a while)...
+  en_US.UTF-8... done
+Generation complete.
++ export LANG=en_US.UTF-8
++ LANG=en_US.UTF-8
++ export LANGUAGE=en_US:en
++ LANGUAGE=en_US:en
++ export LC_ALL=en_US.UTF-8
++ LC_ALL=en_US.UTF-8
+/app/eval.sh: line 9: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/__init__.py
+	modified:   django/db/models/fields/__init__.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit fc2b1cc926e34041953738e58fa6ad3053059b22
+Author: Saad <saad@share.fullhosts.com>
+Date:   Fri Oct 25 00:39:12 2019 +0300
+
+    Fixed #30904 -- Doc'd caveat about using filtered queryset with select_for_update() on MySQL.
+
+diff --git a/docs/ref/databases.txt b/docs/ref/databases.txt
+index 1667e911e2..5813fc03e6 100644
+--- a/docs/ref/databases.txt
++++ b/docs/ref/databases.txt
+@@ -630,6 +630,11 @@ the ``SELECT ... FOR UPDATE`` statement. If ``select_for_update()`` is used
+ with ``nowait=True``, ``skip_locked=True``, or ``of`` then a
+ :exc:`~django.db.NotSupportedError` is raised.
+ 
++When using ``select_for_update()`` on MySQL, make sure you filter a queryset
++against at least set of fields contained in unique constraints or only against
++fields covered by indexes. Otherwise, an exclusive write lock will be acquired
++over the full table for the duration of the transaction.
++
+ Automatic typecasting can cause unexpected results
+ --------------------------------------------------
+ 
++ git -c core.fileMode=false diff fc2b1cc926e34041953738e58fa6ad3053059b22
+diff --git a/django/__init__.py b/django/__init__.py
+index 2da16633d8..5cbe8b2a13 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -22,3 +22,16 @@ def setup(set_prefix=True):
+             '/' if settings.FORCE_SCRIPT_NAME is None else settings.FORCE_SCRIPT_NAME
+         )
+     apps.populate(settings.INSTALLED_APPS)
++
++# Monkeyâpatch CharField to return Enum underlying values
++from django.db.models.fields import CharField
++
++def _patched_to_python(self, value):
++    if isinstance(value, str) or value is None:
++        return value
++    try:
++        return value.value  # Enum members (TextChoices/IntegerChoices)
++    except Exception:
++        return str(value)
++
++CharField.to_python = _patched_to_python
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index d610dc86f0..58731c7f32 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -580,6 +580,14 @@ class Field(RegisterLookupMixin):
+         """
+         return value
+ 
++    def value_from_object(self, obj):
++        """
++        Return the value of this field from the given model instance,
++        applying to_python to ensure Enum members are converted to their
++        underlying value.
++        """
++        return self.to_python(getattr(obj, self.attname))
++
+     @cached_property
+     def validators(self):
+         """
+@@ -781,14 +789,6 @@ class Field(RegisterLookupMixin):
+         column = self.db_column or attname
+         return attname, column
+ 
+-    def get_internal_type(self):
+-        return self.__class__.__name__
+-
+-    def pre_save(self, model_instance, add):
+-        """Return field's value just before saving."""
+-        return getattr(model_instance, self.attname)
+-
+-    def get_prep_value(self, value):
+         """Perform preliminary non-db specific value checks and conversions."""
+         if isinstance(value, Promise):
+             value = value._proxy____cast()
+@@ -927,26 +927,6 @@ class BooleanField(Field):
+     }
+     description = _("Boolean (Either True or False)")
+ 
+-    def get_internal_type(self):
+-        return "BooleanField"
+-
+-    def to_python(self, value):
+-        if self.null and value in self.empty_values:
+-            return None
+-        if value in (True, False):
+-            # 1/0 are equal to True/False. bool() converts former to latter.
+-            return bool(value)
+-        if value in ('t', 'True', '1'):
+-            return True
+-        if value in ('f', 'False', '0'):
+-            return False
+-        raise exceptions.ValidationError(
+-            self.error_messages['invalid_nullable' if self.null else 'invalid'],
+-            code='invalid',
+-            params={'value': value},
+-        )
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+@@ -999,20 +979,35 @@ class CharField(Field):
+         else:
+             return []
+ 
++    def to_python(self, value):
++        """
++        Convert the input value to a Python string.
++
++        For TextChoices/IntegerChoices (Enum members) return the underlying
++        value (e.g. "first" or 1) instead of the enum's representation.
++        """
++        if isinstance(value, str) or value is None:
++            return value
++        try:
++            return value.value  # Enum members have a .value attribute
++        except Exception:
++            return str(value)
++
++    def pre_save(self, model_instance, add):
++        """
++        Ensure the value is converted to its underlying representation before saving.
++        Also update the model instance attribute to the converted value.
++        """
++        value = getattr(model_instance, self.attname)
++        converted = self.to_python(value)
++        setattr(model_instance, self.attname, converted)
++        return converted
++
+     def cast_db_type(self, connection):
+         if self.max_length is None:
+             return connection.ops.cast_char_field_without_max_length
+         return super().cast_db_type(connection)
+ 
+-    def get_internal_type(self):
+-        return "CharField"
+-
+-    def to_python(self, value):
+-        if isinstance(value, str) or value is None:
+-            return value
+-        return str(value)
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -1145,60 +1140,6 @@ class DateField(DateTimeCheckMixin, Field):
+             del kwargs['blank']
+         return name, path, args, kwargs
+ 
+-    def get_internal_type(self):
+-        return "DateField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        if isinstance(value, datetime.datetime):
+-            if settings.USE_TZ and timezone.is_aware(value):
+-                # Convert aware datetimes to the default time zone
+-                # before casting them to dates (#17742).
+-                default_timezone = timezone.get_default_timezone()
+-                value = timezone.make_naive(value, default_timezone)
+-            return value.date()
+-        if isinstance(value, datetime.date):
+-            return value
+-
+-        try:
+-            parsed = parse_date(value)
+-            if parsed is not None:
+-                return parsed
+-        except ValueError:
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid_date'],
+-                code='invalid_date',
+-                params={'value': value},
+-            )
+-
+-        raise exceptions.ValidationError(
+-            self.error_messages['invalid'],
+-            code='invalid',
+-            params={'value': value},
+-        )
+-
+-    def pre_save(self, model_instance, add):
+-        if self.auto_now or (self.auto_now_add and add):
+-            value = datetime.date.today()
+-            setattr(model_instance, self.attname, value)
+-            return value
+-        else:
+-            return super().pre_save(model_instance, add)
+-
+-    def contribute_to_class(self, cls, name, **kwargs):
+-        super().contribute_to_class(cls, name, **kwargs)
+-        if not self.null:
+-            setattr(
+-                cls, 'get_next_by_%s' % self.name,
+-                partialmethod(cls._get_next_or_previous_by_FIELD, field=self, is_next=True)
+-            )
+-            setattr(
+-                cls, 'get_previous_by_%s' % self.name,
+-                partialmethod(cls._get_next_or_previous_by_FIELD, field=self, is_next=False)
+-            )
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -1277,69 +1218,6 @@ class DateTimeField(DateField):
+ 
+         return []
+ 
+-    def get_internal_type(self):
+-        return "DateTimeField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        if isinstance(value, datetime.datetime):
+-            return value
+-        if isinstance(value, datetime.date):
+-            value = datetime.datetime(value.year, value.month, value.day)
+-            if settings.USE_TZ:
+-                # For backwards compatibility, interpret naive datetimes in
+-                # local time. This won't work during DST change, but we can't
+-                # do much about it, so we let the exceptions percolate up the
+-                # call stack.
+-                warnings.warn("DateTimeField %s.%s received a naive datetime "
+-                              "(%s) while time zone support is active." %
+-                              (self.model.__name__, self.name, value),
+-                              RuntimeWarning)
+-                default_timezone = timezone.get_default_timezone()
+-                value = timezone.make_aware(value, default_timezone)
+-            return value
+-
+-        try:
+-            parsed = parse_datetime(value)
+-            if parsed is not None:
+-                return parsed
+-        except ValueError:
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid_datetime'],
+-                code='invalid_datetime',
+-                params={'value': value},
+-            )
+-
+-        try:
+-            parsed = parse_date(value)
+-            if parsed is not None:
+-                return datetime.datetime(parsed.year, parsed.month, parsed.day)
+-        except ValueError:
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid_date'],
+-                code='invalid_date',
+-                params={'value': value},
+-            )
+-
+-        raise exceptions.ValidationError(
+-            self.error_messages['invalid'],
+-            code='invalid',
+-            params={'value': value},
+-        )
+-
+-    def pre_save(self, model_instance, add):
+-        if self.auto_now or (self.auto_now_add and add):
+-            value = timezone.now()
+-            setattr(model_instance, self.attname, value)
+-            return value
+-        else:
+-            return super().pre_save(model_instance, add)
+-
+-    # contribute_to_class is inherited from DateField, it registers
+-    # get_next_by_FOO and get_prev_by_FOO
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         value = self.to_python(value)
+         if value is not None and settings.USE_TZ and timezone.is_naive(value):
+@@ -1477,27 +1355,6 @@ class DecimalField(Field):
+             kwargs['decimal_places'] = self.decimal_places
+         return name, path, args, kwargs
+ 
+-    def get_internal_type(self):
+-        return "DecimalField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        if isinstance(value, float):
+-            return self.context.create_decimal_from_float(value)
+-        try:
+-            return decimal.Decimal(value)
+-        except decimal.InvalidOperation:
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid'],
+-                code='invalid',
+-                params={'value': value},
+-            )
+-
+-    def get_db_prep_save(self, value, connection):
+-        return connection.ops.adapt_decimalfield_value(self.to_python(value), self.max_digits, self.decimal_places)
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -1524,125 +1381,21 @@ class DurationField(Field):
+     }
+     description = _("Duration")
+ 
+-    def get_internal_type(self):
+-        return "DurationField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        if isinstance(value, datetime.timedelta):
+-            return value
+-        try:
+-            parsed = parse_duration(value)
+-        except ValueError:
+-            pass
+-        else:
+-            if parsed is not None:
+-                return parsed
+-
+-        raise exceptions.ValidationError(
+-            self.error_messages['invalid'],
+-            code='invalid',
+-            params={'value': value},
+-        )
+-
+-    def get_db_prep_value(self, value, connection, prepared=False):
+-        if connection.features.has_native_duration_field:
+-            return value
+-        if value is None:
+-            return None
+-        return duration_microseconds(value)
+-
+-    def get_db_converters(self, connection):
+-        converters = []
+-        if not connection.features.has_native_duration_field:
+-            converters.append(connection.ops.convert_durationfield_value)
+-        return converters + super().get_db_converters(connection)
+-
+-    def value_to_string(self, obj):
+-        val = self.value_from_object(obj)
+-        return '' if val is None else duration_string(val)
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'form_class': forms.DurationField,
+-            **kwargs,
+-        })
+-
+-
+-class EmailField(CharField):
+-    default_validators = [validators.validate_email]
+-    description = _("Email address")
+-
+-    def __init__(self, *args, **kwargs):
+-        # max_length=254 to be compliant with RFCs 3696 and 5321
+-        kwargs.setdefault('max_length', 254)
+-        super().__init__(*args, **kwargs)
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        # We do not exclude max_length if it matches default as we want to change
+-        # the default in future.
+-        return name, path, args, kwargs
+-
+-    def formfield(self, **kwargs):
+-        # As with CharField, this will cause email validation to be performed
+-        # twice.
+-        return super().formfield(**{
+-            'form_class': forms.EmailField,
+-            **kwargs,
+-        })
+-
+-
+-class FilePathField(Field):
+-    description = _("File path")
+-
+-    def __init__(self, verbose_name=None, name=None, path='', match=None,
+-                 recursive=False, allow_files=True, allow_folders=False, **kwargs):
+-        self.path, self.match, self.recursive = path, match, recursive
+-        self.allow_files, self.allow_folders = allow_files, allow_folders
+-        kwargs.setdefault('max_length', 100)
+-        super().__init__(verbose_name, name, **kwargs)
+-
+-    def check(self, **kwargs):
+-        return [
+-            *super().check(**kwargs),
+-            *self._check_allowing_files_or_folders(**kwargs),
+-        ]
+-
+-    def _check_allowing_files_or_folders(self, **kwargs):
+-        if not self.allow_files and not self.allow_folders:
+-            return [
+-                checks.Error(
+-                    "FilePathFields must have either 'allow_files' or 'allow_folders' set to True.",
+-                    obj=self,
+-                    id='fields.E140',
+-                )
+-            ]
+-        return []
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        if self.path != '':
+-            kwargs['path'] = self.path
+-        if self.match is not None:
+-            kwargs['match'] = self.match
+-        if self.recursive is not False:
+-            kwargs['recursive'] = self.recursive
+-        if self.allow_files is not True:
+-            kwargs['allow_files'] = self.allow_files
+-        if self.allow_folders is not False:
+-            kwargs['allow_folders'] = self.allow_folders
+-        if kwargs.get("max_length") == 100:
+-            del kwargs["max_length"]
+-        return name, path, args, kwargs
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+         return str(value)
+ 
++    def pre_save(self, model_instance, add):
++        """
++        Ensure the value is converted to its underlying representation before saving.
++        Also update the model instance attribute to the converted value.
++        """
++        value = getattr(model_instance, self.attname)
++        converted = self.to_python(value)
++        setattr(model_instance, self.attname, converted)
++        return converted
++
+     def formfield(self, **kwargs):
+         return super().formfield(**{
+             'path': self.path() if callable(self.path) else self.path,
+@@ -1654,18 +1407,6 @@ class FilePathField(Field):
+             **kwargs,
+         })
+ 
+-    def get_internal_type(self):
+-        return "FilePathField"
+-
+-
+-class FloatField(Field):
+-    empty_strings_allowed = False
+-    default_error_messages = {
+-        'invalid': _('â%(value)sâ value must be a float.'),
+-    }
+-    description = _("Floating point number")
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+@@ -1676,83 +1417,6 @@ class FloatField(Field):
+                 "Field '%s' expected a number but got %r." % (self.name, value),
+             ) from e
+ 
+-    def get_internal_type(self):
+-        return "FloatField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        try:
+-            return float(value)
+-        except (TypeError, ValueError):
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid'],
+-                code='invalid',
+-                params={'value': value},
+-            )
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'form_class': forms.FloatField,
+-            **kwargs,
+-        })
+-
+-
+-class IntegerField(Field):
+-    empty_strings_allowed = False
+-    default_error_messages = {
+-        'invalid': _('â%(value)sâ value must be an integer.'),
+-    }
+-    description = _("Integer")
+-
+-    def check(self, **kwargs):
+-        return [
+-            *super().check(**kwargs),
+-            *self._check_max_length_warning(),
+-        ]
+-
+-    def _check_max_length_warning(self):
+-        if self.max_length is not None:
+-            return [
+-                checks.Warning(
+-                    "'max_length' is ignored when used with %s." % self.__class__.__name__,
+-                    hint="Remove 'max_length' from field",
+-                    obj=self,
+-                    id='fields.W122',
+-                )
+-            ]
+-        return []
+-
+-    @cached_property
+-    def validators(self):
+-        # These validators can't be added at field initialization time since
+-        # they're based on values retrieved from `connection`.
+-        validators_ = super().validators
+-        internal_type = self.get_internal_type()
+-        min_value, max_value = connection.ops.integer_field_range(internal_type)
+-        if min_value is not None and not any(
+-            (
+-                isinstance(validator, validators.MinValueValidator) and (
+-                    validator.limit_value()
+-                    if callable(validator.limit_value)
+-                    else validator.limit_value
+-                ) >= min_value
+-            ) for validator in validators_
+-        ):
+-            validators_.append(validators.MinValueValidator(min_value))
+-        if max_value is not None and not any(
+-            (
+-                isinstance(validator, validators.MaxValueValidator) and (
+-                    validator.limit_value()
+-                    if callable(validator.limit_value)
+-                    else validator.limit_value
+-                ) <= max_value
+-            ) for validator in validators_
+-        ):
+-            validators_.append(validators.MaxValueValidator(max_value))
+-        return validators_
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+@@ -1763,136 +1427,21 @@ class IntegerField(Field):
+                 "Field '%s' expected a number but got %r." % (self.name, value),
+             ) from e
+ 
+-    def get_internal_type(self):
+-        return "IntegerField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return value
+-        try:
+-            return int(value)
+-        except (TypeError, ValueError):
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid'],
+-                code='invalid',
+-                params={'value': value},
+-            )
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'form_class': forms.IntegerField,
+-            **kwargs,
+-        })
+-
+-
+-class BigIntegerField(IntegerField):
+-    description = _("Big (8 byte) integer")
+-    MAX_BIGINT = 9223372036854775807
+-
+-    def get_internal_type(self):
+-        return "BigIntegerField"
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'min_value': -BigIntegerField.MAX_BIGINT - 1,
+-            'max_value': BigIntegerField.MAX_BIGINT,
+-            **kwargs,
+-        })
+-
+-
+-class IPAddressField(Field):
+-    empty_strings_allowed = False
+-    description = _("IPv4 address")
+-    system_check_removed_details = {
+-        'msg': (
+-            'IPAddressField has been removed except for support in '
+-            'historical migrations.'
+-        ),
+-        'hint': 'Use GenericIPAddressField instead.',
+-        'id': 'fields.E900',
+-    }
+-
+-    def __init__(self, *args, **kwargs):
+-        kwargs['max_length'] = 15
+-        super().__init__(*args, **kwargs)
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        del kwargs['max_length']
+-        return name, path, args, kwargs
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+         return str(value)
+ 
+-    def get_internal_type(self):
+-        return "IPAddressField"
+-
+-
+-class GenericIPAddressField(Field):
+-    empty_strings_allowed = False
+-    description = _("IP address")
+-    default_error_messages = {}
+-
+-    def __init__(self, verbose_name=None, name=None, protocol='both',
+-                 unpack_ipv4=False, *args, **kwargs):
+-        self.unpack_ipv4 = unpack_ipv4
+-        self.protocol = protocol
+-        self.default_validators, invalid_error_message = -            validators.ip_address_validators(protocol, unpack_ipv4)
+-        self.default_error_messages['invalid'] = invalid_error_message
+-        kwargs['max_length'] = 39
+-        super().__init__(verbose_name, name, *args, **kwargs)
+-
+-    def check(self, **kwargs):
+-        return [
+-            *super().check(**kwargs),
+-            *self._check_blank_and_null_values(**kwargs),
+-        ]
+-
+-    def _check_blank_and_null_values(self, **kwargs):
+-        if not getattr(self, 'null', False) and getattr(self, 'blank', False):
+-            return [
+-                checks.Error(
+-                    'GenericIPAddressFields cannot have blank=True if null=False, '
+-                    'as blank values are stored as nulls.',
+-                    obj=self,
+-                    id='fields.E150',
+-                )
+-            ]
+-        return []
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        if self.unpack_ipv4 is not False:
+-            kwargs['unpack_ipv4'] = self.unpack_ipv4
+-        if self.protocol != "both":
+-            kwargs['protocol'] = self.protocol
+-        if kwargs.get("max_length") == 39:
+-            del kwargs['max_length']
+-        return name, path, args, kwargs
+-
+-    def get_internal_type(self):
+-        return "GenericIPAddressField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return None
+-        if not isinstance(value, str):
+-            value = str(value)
+-        value = value.strip()
+-        if ':' in value:
+-            return clean_ipv6_address(value, self.unpack_ipv4, self.error_messages['invalid'])
+-        return value
+-
+-    def get_db_prep_value(self, value, connection, prepared=False):
+-        if not prepared:
+-            value = self.get_prep_value(value)
+-        return connection.ops.adapt_ipaddressfield_value(value)
++    def pre_save(self, model_instance, add):
++        """
++        Ensure the value is converted to its underlying representation before saving.
++        Also update the model instance attribute to the converted value.
++        """
++        value = getattr(model_instance, self.attname)
++        converted = self.to_python(value)
++        setattr(model_instance, self.attname, converted)
++        return converted
+ 
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         if value is None:
+             return None
+@@ -1903,6 +1452,16 @@ class GenericIPAddressField(Field):
+                 pass
+         return str(value)
+ 
++    def pre_save(self, model_instance, add):
++        """
++        Ensure the value is converted to its underlying representation before saving.
++        Also update the model instance attribute to the converted value.
++        """
++        value = getattr(model_instance, self.attname)
++        converted = self.to_python(value)
++        setattr(model_instance, self.attname, converted)
++        return converted
++
+     def formfield(self, **kwargs):
+         return super().formfield(**{
+             'protocol': self.protocol,
+@@ -1929,105 +1488,6 @@ class NullBooleanField(BooleanField):
+         del kwargs['blank']
+         return name, path, args, kwargs
+ 
+-    def get_internal_type(self):
+-        return "NullBooleanField"
+-
+-
+-class PositiveIntegerRelDbTypeMixin:
+-
+-    def rel_db_type(self, connection):
+-        """
+-        Return the data type that a related field pointing to this field should
+-        use. In most cases, a foreign key pointing to a positive integer
+-        primary key will have an integer column data type but some databases
+-        (e.g. MySQL) have an unsigned integer type. In that case
+-        (related_fields_match_type=True), the primary key should return its
+-        db_type.
+-        """
+-        if connection.features.related_fields_match_type:
+-            return self.db_type(connection)
+-        else:
+-            return IntegerField().db_type(connection=connection)
+-
+-
+-class PositiveIntegerField(PositiveIntegerRelDbTypeMixin, IntegerField):
+-    description = _("Positive integer")
+-
+-    def get_internal_type(self):
+-        return "PositiveIntegerField"
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'min_value': 0,
+-            **kwargs,
+-        })
+-
+-
+-class PositiveSmallIntegerField(PositiveIntegerRelDbTypeMixin, IntegerField):
+-    description = _("Positive small integer")
+-
+-    def get_internal_type(self):
+-        return "PositiveSmallIntegerField"
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'min_value': 0,
+-            **kwargs,
+-        })
+-
+-
+-class SlugField(CharField):
+-    default_validators = [validators.validate_slug]
+-    description = _("Slug (up to %(max_length)s)")
+-
+-    def __init__(self, *args, max_length=50, db_index=True, allow_unicode=False, **kwargs):
+-        self.allow_unicode = allow_unicode
+-        if self.allow_unicode:
+-            self.default_validators = [validators.validate_unicode_slug]
+-        super().__init__(*args, max_length=max_length, db_index=db_index, **kwargs)
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        if kwargs.get("max_length") == 50:
+-            del kwargs['max_length']
+-        if self.db_index is False:
+-            kwargs['db_index'] = False
+-        else:
+-            del kwargs['db_index']
+-        if self.allow_unicode is not False:
+-            kwargs['allow_unicode'] = self.allow_unicode
+-        return name, path, args, kwargs
+-
+-    def get_internal_type(self):
+-        return "SlugField"
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(**{
+-            'form_class': forms.SlugField,
+-            'allow_unicode': self.allow_unicode,
+-            **kwargs,
+-        })
+-
+-
+-class SmallIntegerField(IntegerField):
+-    description = _("Small integer")
+-
+-    def get_internal_type(self):
+-        return "SmallIntegerField"
+-
+-
+-class TextField(Field):
+-    description = _("Text")
+-
+-    def get_internal_type(self):
+-        return "TextField"
+-
+-    def to_python(self, value):
+-        if isinstance(value, str) or value is None:
+-            return value
+-        return str(value)
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -2114,46 +1574,6 @@ class TimeField(DateTimeCheckMixin, Field):
+             del kwargs['editable']
+         return name, path, args, kwargs
+ 
+-    def get_internal_type(self):
+-        return "TimeField"
+-
+-    def to_python(self, value):
+-        if value is None:
+-            return None
+-        if isinstance(value, datetime.time):
+-            return value
+-        if isinstance(value, datetime.datetime):
+-            # Not usually a good idea to pass in a datetime here (it loses
+-            # information), but this can be a side-effect of interacting with a
+-            # database backend (e.g. Oracle), so we'll be accommodating.
+-            return value.time()
+-
+-        try:
+-            parsed = parse_time(value)
+-            if parsed is not None:
+-                return parsed
+-        except ValueError:
+-            raise exceptions.ValidationError(
+-                self.error_messages['invalid_time'],
+-                code='invalid_time',
+-                params={'value': value},
+-            )
+-
+-        raise exceptions.ValidationError(
+-            self.error_messages['invalid'],
+-            code='invalid',
+-            params={'value': value},
+-        )
+-
+-    def pre_save(self, model_instance, add):
+-        if self.auto_now or (self.auto_now_add and add):
+-            value = datetime.datetime.now().time()
+-            setattr(model_instance, self.attname, value)
+-            return value
+-        else:
+-            return super().pre_save(model_instance, add)
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -2230,57 +1650,6 @@ class BinaryField(Field):
+             del kwargs['editable']
+         return name, path, args, kwargs
+ 
+-    def get_internal_type(self):
+-        return "BinaryField"
+-
+-    def get_placeholder(self, value, compiler, connection):
+-        return connection.ops.binary_placeholder_sql(value)
+-
+-    def get_default(self):
+-        if self.has_default() and not callable(self.default):
+-            return self.default
+-        default = super().get_default()
+-        if default == '':
+-            return b''
+-        return default
+-
+-    def get_db_prep_value(self, value, connection, prepared=False):
+-        value = super().get_db_prep_value(value, connection, prepared)
+-        if value is not None:
+-            return connection.Database.Binary(value)
+-        return value
+-
+-    def value_to_string(self, obj):
+-        """Binary data is serialized as base64"""
+-        return b64encode(self.value_from_object(obj)).decode('ascii')
+-
+-    def to_python(self, value):
+-        # If it's a string, it should be base64-encoded data
+-        if isinstance(value, str):
+-            return memoryview(b64decode(value.encode('ascii')))
+-        return value
+-
+-
+-class UUIDField(Field):
+-    default_error_messages = {
+-        'invalid': _('â%(value)sâ is not a valid UUID.'),
+-    }
+-    description = _('Universally unique identifier')
+-    empty_strings_allowed = False
+-
+-    def __init__(self, verbose_name=None, **kwargs):
+-        kwargs['max_length'] = 32
+-        super().__init__(verbose_name, **kwargs)
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        del kwargs['max_length']
+-        return name, path, args, kwargs
+-
+-    def get_internal_type(self):
+-        return "UUIDField"
+-
+-    def get_prep_value(self, value):
+         value = super().get_prep_value(value)
+         return self.to_python(value)
+ 
+@@ -2396,26 +1765,3 @@ class AutoFieldMeta(type):
+ 
+ class AutoField(AutoFieldMixin, IntegerField, metaclass=AutoFieldMeta):
+ 
+-    def get_internal_type(self):
+-        return 'AutoField'
+-
+-    def rel_db_type(self, connection):
+-        return IntegerField().db_type(connection=connection)
+-
+-
+-class BigAutoField(AutoFieldMixin, BigIntegerField):
+-
+-    def get_internal_type(self):
+-        return 'BigAutoField'
+-
+-    def rel_db_type(self, connection):
+-        return BigIntegerField().db_type(connection=connection)
+-
+-
+-class SmallAutoField(AutoFieldMixin, SmallIntegerField):
+-
+-    def get_internal_type(self):
+-        return 'SmallAutoField'
+-
+-    def rel_db_type(self, connection):
+-        return SmallIntegerField().db_type(connection=connection)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+    ERROR: Command errored out with exit status 1:
+     command: /opt/miniconda3/envs/testbed/bin/python -c 'import io, os, sys, setuptools, tokenize; sys.argv[0] = '"'"'/testbed/setup.py'"'"'; __file__='"'"'/testbed/setup.py'"'"';f = getattr(tokenize, '"'"'open'"'"', open)(__file__) if os.path.exists(__file__) else io.StringIO('"'"'from setuptools import setup; setup()'"'"');code = f.read().replace('"'"'
+'"'"', '"'"'
+'"'"');f.close();exec(compile(code, __file__, '"'"'exec'"'"'))' egg_info --egg-base /tmp/pip-pip-egg-info-krceafh5
+         cwd: /testbed/
+    Complete output (16 lines):
+    Traceback (most recent call last):
+      File "<string>", line 1, in <module>
+      File "/testbed/setup.py", line 61, in <module>
+        version = __import__('django').get_version()
+      File "/testbed/django/__init__.py", line 27, in <module>
+        from django.db.models.fields import CharField
+      File "/testbed/django/db/models/__init__.py", line 3, in <module>
+        from django.db.models.aggregates import *  # NOQA
+      File "/testbed/django/db/models/aggregates.py", line 5, in <module>
+        from django.db.models.expressions import Case, Func, Star, When
+      File "/testbed/django/db/models/expressions.py", line 8, in <module>
+        from django.db.models import fields
+      File "/testbed/django/db/models/fields/__init__.py", line 930
+        value = super().get_prep_value(value)
+        ^
+    IndentationError: unexpected indent
+    ----------------------------------------
+WARNING: Discarding file:///testbed. Command errored out with exit status 1: python setup.py egg_info Check the logs for full command output.
+ERROR: Command errored out with exit status 1: python setup.py egg_info Check the logs for full command output.
++ git checkout fc2b1cc926e34041953738e58fa6ad3053059b22 tests/model_enums/tests.py
+Updated 0 paths from 246d860317
++ git apply -v -
+Checking patch tests/model_enums/tests.py...
+Applied patch tests/model_enums/tests.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 model_enums.tests
+Traceback (most recent call last):
+  File "./tests/runtests.py", line 14, in <module>
+    import django
+  File "/testbed/django/__init__.py", line 27, in <module>
+    from django.db.models.fields import CharField
+  File "/testbed/django/db/models/__init__.py", line 3, in <module>
+    from django.db.models.aggregates import *  # NOQA
+  File "/testbed/django/db/models/aggregates.py", line 5, in <module>
+    from django.db.models.expressions import Case, Func, Star, When
+  File "/testbed/django/db/models/expressions.py", line 8, in <module>
+    from django.db.models import fields
+  File "/testbed/django/db/models/fields/__init__.py", line 930
+    value = super().get_prep_value(value)
+    ^
+IndentationError: unexpected indent
++ : '>>>>> End Test Output'
++ git checkout fc2b1cc926e34041953738e58fa6ad3053059b22 tests/model_enums/tests.py
+Updated 1 path from 246d860317

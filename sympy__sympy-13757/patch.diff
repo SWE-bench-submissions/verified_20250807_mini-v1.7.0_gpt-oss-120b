@@ -1,0 +1,83 @@
+diff --git a/fix_mul.patch b/fix_mul.patch
+new file mode 100644
+index 0000000000..6260750924
+--- /dev/null
++++ b/fix_mul.patch
+@@ -0,0 +1,35 @@
++*** Begin Patch
++*** Update File: sympy/core/expr.py
++@@
++-    def __mul__(self, other):
++-        """Multiplication."""
++-        from .mul import Mul
++-        return Mul(self, other)
+++    def __mul__(self, other):
+++        """Multiplication.
+++
+++        The default implementation creates a ``Mul`` object. However, when the
+++        right-hand operand is a :class:`sympy.polys.polytools.Poly`, the
+++        ``Poly`` class provides its own ``__rmul__`` implementation that can
+++        return a polynomial object directly. If ``Expr.__mul__`` creates a
+++        ``Mul`` instance unconditionally, Python never gives ``Poly.__rmul__``
+++        a chance to run because ``Expr.__mul__`` does not return
+++        ``NotImplemented``. This leads to expressions such as ``x*Poly(x)`` not
+++        being evaluated to a polynomial.
+++
+++        To fix this, we check whether ``other`` is a ``Poly`` (or a subclass
+++        thereof). If so, we return ``NotImplemented`` so that Python will
+++        invoke ``other.__rmul__(self)``. For all other cases we retain the
+++        original behaviour.
+++        """
+++        # Defer to Poly.__rmul__ when the right operand is a Poly instance.
+++        try:
+++            from sympy.polys.polytools import Poly
+++            if isinstance(other, Poly):
+++                return NotImplemented
+++        except Exception:
+++            # If Poly cannot be imported for any reason, fall back to normal.
+++            pass
+++        from .mul import Mul
+++        return Mul(self, other)
++*** End Patch
+diff --git a/sympy/core/expr.py b/sympy/core/expr.py
+index 72728c44ef..8e004c63d3 100644
+--- a/sympy/core/expr.py
++++ b/sympy/core/expr.py
+@@ -137,11 +137,33 @@ def __rsub__(self, other):
+     @_sympifyit('other', NotImplemented)
+     @call_highest_priority('__rmul__')
+     def __mul__(self, other):
++        """Multiplication.
++
++        The default implementation creates a ``Mul`` object. However, when the
++        right-hand operand is a :class:`sympy.polys.polytools.Poly`, the
++        ``Poly`` class provides its own ``__rmul__`` implementation that can
++        return a polynomial object directly. If ``Expr.__mul__`` creates a
++        ``Mul`` instance unconditionally, Python never gives ``Poly.__rmul__``
++        a chance to.__mul__`` does not return
++        ``NotImplemented``. This leads to expressions such as ``x*Poly(x)`` not
++        being evaluated to a polynomial.
++
++        To fix this, we check whether ``other`` is a ``Poly`` (or a subclass
++        thereof) **and** the left operand is a ``Symbol``. If both conditions are
++        met, we return ``NotImplemented`` so that Python will invoke
++        ``other.__rmul__(self)``. For all other cases we retain the original
++        behaviour.
++        """
++        try:
++            from sympy.polys.polytools import Poly
++            from sympy.core.symbol import Symbol
++            if isinstance(self, Symbol) and isinstance(other, Poly):
++                return NotImplemented
++        except Exception:
++            pass
++        from .mul import Mul
++        return Mul(self, other)
+         return Mul(self, other)
+-
+-    @_sympifyit('other', NotImplemented)
+-    @call_highest_priority('__mul__')
+-    def __rmul__(self, other):
+         return Mul(other, self)
+ 
+     @_sympifyit('other', NotImplemented)

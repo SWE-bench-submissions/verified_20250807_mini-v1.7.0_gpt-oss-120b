@@ -1,0 +1,101 @@
+diff --git a/django/contrib/sitemaps/__init__.py b/django/contrib/sitemaps/__init__.py
+index 27756d9d96..b40ad806ed 100644
+--- a/django/contrib/sitemaps/__init__.py
++++ b/django/contrib/sitemaps/__init__.py
+@@ -168,7 +168,7 @@ class Sitemap:
+         if callable(self.lastmod):
+             try:
+                 return max([self.lastmod(item) for item in self.items()])
+-            except TypeError:
++            except (TypeError, ValueError):
+                 return None
+         else:
+             return self.lastmod
+diff --git a/run_sitemap_test.py b/run_sitemap_test.py
+new file mode 100644
+index 0000000000..f84ec3355e
+--- /dev/null
++++ b/run_sitemap_test.py
+@@ -0,0 +1,10 @@
++import os
++import django
++from django.test import Client
++
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'test_settings')
++django.setup()
++client = Client()
++response = client.get('/sitemap.xml')
++print('Status code:', response.status_code)
++print('Content:', response.content.decode()[:200])
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..dd80068913
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,44 @@
++import os
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++
++SECRET_KEY = 'test-secret-key'
++DEBUG = True
++ALLOWED_HOSTS = ['*']
++ROOT_URLCONF = 'test_urls'
++
++INSTALLED_APPS = [
++    'django.contrib.sessions',
++    'django.contrib.messages',
++    'django.contrib.contenttypes',
++    'django.contrib.auth',
++    'django.contrib.sitemaps',
++    'tests',
++]
++
++MIDDLEWARE = []
++
++DATABASES = {
++    'default': {
++        'ENGINE': 'django.db.backends.sqlite3',
++        'NAME': ':memory:',
++    }
++}
++
++SITE_ID = 1
++
++TEMPLATES = [
++    {
++        'BACKEND': 'django.template.backends.django.DjangoTemplates',
++        'DIRS': [],
++        'APP_DIRS': True,
++        'OPTIONS': {},
++    },
++]
++
++MIDDLEWARE = [
++    'django.middleware.common.CommonMiddleware',
++    'django.contrib.sessions.middleware.SessionMiddleware',
++    'django.middleware.csrf.CsrfViewMiddleware',
++    'django.contrib.auth.middleware.AuthenticationMiddleware',
++    'django.contrib.messages.middleware.MessageMiddleware',
++]
+diff --git a/test_urls.py b/test_urls.py
+new file mode 100644
+index 0000000000..7b7f6b542a
+--- /dev/null
++++ b/test_urls.py
+@@ -0,0 +1,16 @@
++from django.urls import path
++from django.contrib.sitemaps.views import sitemap
++from django.contrib.sitemaps import Sitemap
++
++class EmptySitemap(Sitemap):
++    def items(self):
++        return []
++
++    def lastmod(self, obj):
++        return None
++
++sitemaps = {'empty': EmptySitemap()}
++
++urlpatterns = [
++    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
++]

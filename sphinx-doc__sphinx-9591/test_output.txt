@@ -1,0 +1,3525 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   setup.py
+	modified:   sphinx/ext/autodoc/__init__.py
+	modified:   tox.ini
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	setup.py.rej
+	tox.ini.rej
+	"{ann}\
+        except Exception:\
+            pass\
+        return \
+"
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 9ed054279aeffd5b1d0642e2d24a8800389de29f
+Merge: a4a0b9783 6fb8d1c80
+Author: Takeshi KOMIYA <i.tkomiya@gmail.com>
+Date:   Sun Aug 29 23:54:31 2021 +0900
+
+    Merge pull request #9549 from tk0miya/9524_SphinxTestApp_outdir
+    
+    Close #9524: test: SphinxTestApp can take ``builddir`` as an argument
+
++ git -c core.fileMode=false diff 9ed054279aeffd5b1d0642e2d24a8800389de29f
+diff --git a/setup.py b/setup.py
+index 4a1d5aeed..3faa58e79 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 6):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp>=2.0.0',
+-    'sphinxcontrib-serializinghtml>=1.1.5',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp>=2.0.0,<=2.0.4',
++    'sphinxcontrib-serializinghtml>=1.1.5,<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.14,<0.18',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 938f976cd..516d4e9cc 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -80,6 +80,22 @@ class _Empty:
+     def __contains__(self, item: Any) -> bool:
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+ 
+ ALL = _All()
+ EMPTY = _Empty()
+@@ -96,26 +112,6 @@ def members_option(arg: Any) -> Union[object, List[str]]:
+         return None
+     else:
+         return [x.strip() for x in arg.split(',') if x.strip()]
+-
+-
+-def members_set_option(arg: Any) -> Union[object, Set[str]]:
+-    """Used to convert the :members: option to auto directives."""
+-    warnings.warn("members_set_option() is deprecated.",
+-                  RemovedInSphinx50Warning, stacklevel=2)
+-    if arg is None:
+-        return ALL
+-    return {x.strip() for x in arg.split(',') if x.strip()}
+-
+-
+-def exclude_members_option(arg: Any) -> Union[object, Set[str]]:
+-    """Used to convert the :exclude-members: option."""
+-    if arg in (None, True):
+-        return EMPTY
+-    return {x.strip() for x in arg.split(',') if x.strip()}
+-
+-
+-def inherited_members_option(arg: Any) -> Union[object, Set[str]]:
+-    """Used to convert the :members: option to auto directives."""
+     if arg in (None, True):
+         return 'object'
+     else:
+@@ -402,6 +398,22 @@ class Documenter:
+                            type='autodoc')
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+         # support explicit module and class name separation via ::
+         if explicit_modname is not None:
+             modname = explicit_modname[:-2]
+@@ -416,6 +428,22 @@ class Documenter:
+         if not self.modname:
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+         self.args = args
+         self.retann = retann
+         self.fullname = ((self.modname or '') +
+@@ -445,6 +473,22 @@ class Documenter:
+                     self.env.note_reread()
+                     return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def get_real_modname(self) -> str:
+         """Get the real module name of an object to document.
+ 
+@@ -464,6 +508,22 @@ class Documenter:
+         modname = self.get_attr(subject, '__module__', None)
+         if modname and modname != self.modname:
+             return False
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         return True
+ 
+     def format_args(self, **kwargs: Any) -> str:
+@@ -654,6 +714,22 @@ class Documenter:
+         if not want_all:
+             if not self.options.members:
+                 return False, []  # type: ignore
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+             # specific members given
+             selected = []
+             for name in self.options.members:  # type: str
+@@ -663,10 +739,58 @@ class Documenter:
+                     logger.warning(__('missing attribute %s in object %s') %
+                                    (name, self.fullname), type='autodoc')
+             return False, selected
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         elif self.options.inherited_members:
+             return False, [(m.name, m.value) for m in members.values()]
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         else:
+             return False, [(m.name, m.value) for m in members.values()
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+                            if m.directly_defined]
+ 
+     def filter_members(self, members: ObjectMembers, want_all: bool
+@@ -692,13 +816,77 @@ class Documenter:
+                         return True
+                     elif name in cls.__dict__:
+                         return False
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+                     elif name in self.get_attr(cls, '__annotations__', {}):
+                         return False
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+                     elif isinstance(obj, ObjectMember) and obj.class_ is cls:
+                         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+         ret = []
+ 
+         # search for members in source code too
+@@ -1012,6 +1200,22 @@ class ModuleDocumenter(Documenter):
+         # don't document submodules automatically
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def resolve_name(self, modname: str, parents: Any, path: str, base: Any
+                      ) -> Tuple[str, List[str]]:
+         if modname is not None:
+@@ -1094,6 +1298,22 @@ class ModuleDocumenter(Documenter):
+                         member.skipped = True
+ 
+                 return False, list(members.values())
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         else:
+             memberlist = self.options.members or []
+             ret = []
+@@ -1107,6 +1327,22 @@ class ModuleDocumenter(Documenter):
+                                    type='autodoc')
+             return False, ret
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def sort_members(self, documenters: List[Tuple["Documenter", bool]],
+                      order: str) -> List[Tuple["Documenter", bool]]:
+         if order == 'bysource' and self.__all__:
+@@ -1673,6 +1909,22 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+         if not want_all:
+             if not self.options.members:
+                 return False, []  # type: ignore
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+             # specific members given
+             selected = []
+             for name in self.options.members:  # type: str
+@@ -1682,11 +1934,59 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+                     logger.warning(__('missing attribute %s in object %s') %
+                                    (name, self.fullname), type='autodoc')
+             return False, selected
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         elif self.options.inherited_members:
+             return False, list(members.values())
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         else:
+             return False, [m for m in members.values() if m.class_ == self.object]
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def get_doc(self, ignore: int = None) -> Optional[List[List[str]]]:
+         if self.doc_as_attr:
+             # Don't show the docstring of the class when it is an alias.
+@@ -1804,10 +2104,42 @@ class DataDocumenterMixinBase:
+         """Check directive header should be suppressed."""
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def should_suppress_value_header(self) -> bool:
+         """Check :value: header should be suppressed."""
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def update_content(self, more_content: StringList) -> None:
+         """Update docstring for the NewType object."""
+         pass
+@@ -1922,6 +2254,22 @@ class UninitializedGlobalVariableMixin(DataDocumenterMixinBase):
+                 self.env.note_reread()
+                 return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def should_suppress_value_header(self) -> bool:
+         return (self.object is UNINITIALIZED_ATTR or
+                 super().should_suppress_value_header())
+@@ -1982,6 +2330,22 @@ class DataDocumenter(GenericAliasMixin, NewTypeMixin, TypeVarMixin,
+ 
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def add_directive_header(self, sig: str) -> None:
+         super().add_directive_header(sig)
+         sourcename = self.get_sourcename()
+@@ -2318,9 +2682,41 @@ class SlotsMixin(DataDocumenterMixinBase):
+                 return True
+             else:
+                 return False
++
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
+         except (ValueError, TypeError):
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def import_object(self, raiseerror: bool = False) -> bool:
+         ret = super().import_object(raiseerror)  # type: ignore
+         if self.isslotsattribute():
+@@ -2376,6 +2772,22 @@ class RuntimeInstanceAttributeMixin(DataDocumenterMixinBase):
+         else:
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def is_runtime_instance_attribute_not_commented(self, parent: Any) -> bool:
+         """Check the subject is an attribute defined in __init__() without comment."""
+         for cls in inspect.getmro(parent):
+@@ -2420,6 +2832,22 @@ class RuntimeInstanceAttributeMixin(DataDocumenterMixinBase):
+                 self.env.note_reread()
+                 return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def should_suppress_value_header(self) -> bool:
+         return (self.object is self.RUNTIME_INSTANCE_ATTRIBUTE or
+                 super().should_suppress_value_header())
+@@ -2451,6 +2879,22 @@ class UninitializedInstanceAttributeMixin(DataDocumenterMixinBase):
+         else:
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def import_object(self, raiseerror: bool = False) -> bool:
+         """Check the exisitence of uninitialized instance attribute when failed to import
+         the attribute."""
+@@ -2476,6 +2920,22 @@ class UninitializedInstanceAttributeMixin(DataDocumenterMixinBase):
+                 self.env.note_reread()
+                 return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def should_suppress_value_header(self) -> bool:
+         return (self.object is UNINITIALIZED_ATTR or
+                 super().should_suppress_value_header())
+@@ -2520,6 +2980,22 @@ class AttributeDocumenter(GenericAliasMixin, NewTypeMixin, SlotsMixin,  # type:
+         else:
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def document_members(self, all_members: bool = False) -> None:
+         pass
+ 
+@@ -2544,6 +3020,22 @@ class AttributeDocumenter(GenericAliasMixin, NewTypeMixin, SlotsMixin,  # type:
+ 
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def update_annotations(self, parent: Any) -> None:
+         """Update __annotations__ to support type_comment and so on."""
+         try:
+@@ -2591,6 +3083,22 @@ class AttributeDocumenter(GenericAliasMixin, NewTypeMixin, SlotsMixin,  # type:
+ 
+         return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def add_directive_header(self, sig: str) -> None:
+         super().add_directive_header(sig)
+         sourcename = self.get_sourcename()
+@@ -2684,6 +3192,22 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+         else:
+             return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+     def import_object(self, raiseerror: bool = False) -> bool:
+         """Check the exisitence of uninitialized instance attribute when failed to import
+         the attribute."""
+@@ -2698,6 +3222,22 @@ class PropertyDocumenter(DocstringStripSignatureMixin, ClassLevelDocumenter):  #
+             else:
+                 return False
+ 
++    def format_signature(self, *args, **kwargs) -> str:
++        """Return a signature string that includes the return type annotation.
++
++        This method attempts to retrieve the return annotation from the
++        property's getter function using ``inspect.signature``. If an annotation
++        is present, it is rendered as ``-> <type>`` which allows Sphinx to
++        create a crossâreference to the type.
++        """
++        try:
++            sig = inspect.signature(self.object)
++            return_annotation = sig.return_annotation
++            if return_annotation is not inspect._empty:
++                from .typehints import stringify_annotation
++                ann = stringify_annotation(return_annotation, self.env.config.autodoc_typehints)
++                return f-
++
+         self.isclassmethod = False
+         return ret
+ 
+diff --git a/tox.ini b/tox.ini
+index a363e187f..3b8bc12d0 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -27,7 +27,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils,ignore::DeprecationWarning:pip._vendor.packaging.version
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e '.[test]'
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: sphinxcontrib-applehelp<=1.0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.0.4)
+Requirement already satisfied: sphinxcontrib-devhelp<=1.0.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.0.2)
+Requirement already satisfied: sphinxcontrib-jsmath in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.0.1)
+Requirement already satisfied: sphinxcontrib-htmlhelp<=2.0.4,>=2.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.0.1)
+Requirement already satisfied: sphinxcontrib-serializinghtml<=1.1.9,>=1.1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.1.5)
+Requirement already satisfied: sphinxcontrib-qthelp<=1.0.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.0.3)
+Requirement already satisfied: Jinja2<3.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.11.3)
+Requirement already satisfied: Pygments>=2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.18.0)
+Requirement already satisfied: docutils<0.18,>=0.14 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (0.17.1)
+Requirement already satisfied: snowballstemmer>=1.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.2.0)
+Requirement already satisfied: babel>=1.3 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.16.0)
+Requirement already satisfied: alabaster<0.7.12,>=0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (0.7.11)
+Requirement already satisfied: imagesize in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.4.1)
+Requirement already satisfied: requests>=2.5.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.32.3)
+Requirement already satisfied: setuptools in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (75.1.0)
+Requirement already satisfied: packaging in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (24.1)
+Requirement already satisfied: markupsafe<=2.0.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (2.0.1)
+Requirement already satisfied: pytest in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (8.3.3)
+Requirement already satisfied: pytest-cov in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (5.0.0)
+Requirement already satisfied: html5lib in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (1.1)
+Requirement already satisfied: cython in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==4.2.0.dev20250808) (3.0.11)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250808) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250808) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250808) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==4.2.0.dev20250808) (2024.8.30)
+Requirement already satisfied: six>=1.9 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==4.2.0.dev20250808) (1.16.0)
+Requirement already satisfied: webencodings in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==4.2.0.dev20250808) (0.5.1)
+Requirement already satisfied: iniconfig in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250808) (2.0.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250808) (1.5.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250808) (1.2.2)
+Requirement already satisfied: tomli>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==4.2.0.dev20250808) (2.0.2)
+Requirement already satisfied: coverage>=5.2.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from coverage[toml]>=5.2.1->pytest-cov->Sphinx==4.2.0.dev20250808) (7.6.4)
+Installing collected packages: Sphinx
+  Attempting uninstall: Sphinx
+    Found existing installation: Sphinx 4.2.0.dev20241024
+    Uninstalling Sphinx-4.2.0.dev20241024:
+      Successfully uninstalled Sphinx-4.2.0.dev20241024
+  DEPRECATION: Legacy editable install of Sphinx[test]==4.2.0.dev20250808 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for Sphinx
+Successfully installed Sphinx
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 9ed054279aeffd5b1d0642e2d24a8800389de29f tests/test_domain_py.py
+Updated 0 paths from 688aab6d4
++ git apply -v -
+Checking patch tests/test_domain_py.py...
+Applied patch tests/test_domain_py.py cleanly.
++ : '>>>>> Start Test Output'
++ tox --current-env -epy39 -v -- tests/test_domain_py.py
+py39: commands[0]> python -X dev -m pytest -rA --durations 25 tests/test_domain_py.py
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0
+cachedir: .tox/py39/.pytest_cache
+libraries: Sphinx-4.2.0+/9ed054279, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: setup.cfg
+plugins: cov-5.0.0
+collected 45 items
+
+tests/test_domain_py.py ........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...    [100%]
+
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_parse_annotation ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666930b4b0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66692b62d0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_________________ ERROR at setup of test_pyfunction_signature __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669317c30>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666b980140>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_______________ ERROR at setup of test_pyfunction_signature_full _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666ba65690>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66699a0d70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________ ERROR at setup of test_pyfunction_signature_full_py38 _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666984d910>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666993ef00>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________ ERROR at setup of test_pyfunction_with_number_literals ____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666b9e3050>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669b15140>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+__________ ERROR at setup of test_pyfunction_with_union_type_operator __________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b3a2d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669266fa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_____________ ERROR at setup of test_optional_pyfunction_signature _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b24690>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66693ca410>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_________________ ERROR at setup of test_pyexception_signature _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66699ebeb0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669b1a230>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+___________________ ERROR at setup of test_pydata_signature ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669317d70>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66696f6870>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_________________ ERROR at setup of test_pydata_signature_old __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666ba65730>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666a3b4e60>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________ ERROR at setup of test_pydata_with_union_type_operator ____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66691f3550>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669a7e370>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________________ ERROR at setup of test_pyobject_prefix ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66692bf2d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66697e7280>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+________________________ ERROR at setup of test_pydata _________________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66691f3cd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669d55410>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________________ ERROR at setup of test_pyfunction _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669317730>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669bc9eb0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________________ ERROR at setup of test_pyclass_options ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666b9cd0f0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669d1dc80>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+___________________ ERROR at setup of test_pymethod_options ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b24870>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666ba718c0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_____________________ ERROR at setup of test_pyclassmethod _____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666937e730>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666ba09640>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________________ ERROR at setup of test_pystaticmethod _____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66699eb690>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666992fd70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________________ ERROR at setup of test_pyattribute ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666b9e3e10>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66697e7d20>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________________ ERROR at setup of test_pyproperty _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666930bcd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669c346e0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_________________ ERROR at setup of test_pydecorator_signature _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669317370>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666ba71b40>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________ ERROR at setup of test_pydecoratormethod_signature ______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b24af0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669b40050>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_______________________ ERROR at setup of test_canonical _______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666ba8f190>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669a82e60>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________ ERROR at setup of test_canonical_definition_overrides _____________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666ba65f50>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669d27960>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_______________ ERROR at setup of test_canonical_definition_skip _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666b9cd230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666b979280>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_________________ ERROR at setup of test_canonical_duplicated __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b3aeb0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669a7aeb0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+____________________ ERROR at setup of test_info_field_list ____________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666984d230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669dc6e60>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________ ERROR at setup of test_info_field_list_piped_type _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666baa77d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669bb79b0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+__________________ ERROR at setup of test_info_field_list_var __________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b0a550>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669d57aa0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_____________________ ERROR at setup of test_module_index ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66692bfe10>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669b46690>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+________________ ERROR at setup of test_module_index_submodule _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666b9e3af0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f6669d35190>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+______________ ERROR at setup of test_module_index_not_collapsed _______________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f66691f3a50>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666ba21dc0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+________________ ERROR at setup of test_modindex_common_prefix _________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'freshenv': True, 'confoverrides': {'modindex_common_prefix': ['sphinx.']}, 'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f666984dcd0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f666992d870>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+_____________________ ERROR at setup of test_noindexentry ______________________
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7f6669b1d230>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7f66692caf50>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        Provides the 'sphinx.application.Sphinx' object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:147: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:193: in make
+    app_: Any = SphinxTestApp(*args, **kwargs)
+sphinx/testing/util.py:133: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:237: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:393: in setup_extension
+    self.registry.load_extension(self, extname)
+sphinx/registry.py:429: in load_extension
+    mod = import_module(extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'sphinx.ext.autodoc', package = None
+
+    def import_module(name, package=None):
+        """Import a module.
+    
+        The 'package' argument is required when performing a relative import. It
+        specifies the package to use as the anchor point from which to resolve the
+        relative import to an absolute import.
+    
+        """
+        level = 0
+        if name.startswith('.'):
+            if not package:
+                msg = ("the 'package' argument is required to perform a relative "
+                       "import for {!r}")
+                raise TypeError(msg.format(name))
+            for character in name:
+                if character != '.':
+                    break
+                level += 1
+>       return _bootstrap._gcd_import(name[level:], package, level)
+E         File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+E           return f-
+E                    ^
+E       SyntaxError: invalid syntax
+
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: SyntaxError
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /testbed/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/highlighting.py:67
+  /testbed/sphinx/highlighting.py:67: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if tuple(LooseVersion(pygmentsversion).version) <= (2, 7, 4):
+
+sphinx/registry.py:24
+  /testbed/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+tests/test_domain_py.py: 33 warnings
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:114: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+    _gaq.push(['_setAllowLinker', true]);
+
+tests/test_domain_py.py: 33 warnings
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:70: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py: 33 warnings
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:99: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py: 33 warnings
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:215: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py: 33 warnings
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:238: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+tests/test_domain_py.py::test_resolve_xref_for_properties
+tests/test_domain_py.py::test_domain_py_canonical
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+  <template>:33: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+tests/test_domain_py.py::test_resolve_xref_for_properties
+tests/test_domain_py.py::test_domain_py_canonical
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+  <template>:224: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+tests/test_domain_py.py::test_resolve_xref_for_properties
+tests/test_domain_py.py::test_domain_py_canonical
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+  <template>:386: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+tests/test_domain_py.py::test_resolve_xref_for_properties
+tests/test_domain_py.py::test_domain_py_canonical
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+  <template>:401: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____________________________ test_domain_py_xrefs _____________________________
+----------------------------- Captured stdout call -----------------------------
+[<pending_xref: <literal...>>, <pending_xref: <literal...>>]
+<pending_xref py:class="B" py:module="test.extra" refdoc="module_option" refdomain="py" refexplicit="False" reftarget="foo" reftype="meth" refwarn="False"><literal classes="xref py py-meth">foo()</literal></pending_xref>
+<pending_xref py:class="B" py:module="test.extra" refdoc="module_option" refdomain="py" refexplicit="False" reftarget="foo" reftype="meth" refwarn="False"><literal classes="xref py py-meth">foo()</literal></pending_xref>
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: dummy
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/dummy
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+building [dummy]: all source files
+updating environment: [new config] 6 added, 0 changed, 0 removed
+reading sources... [ 16%] abbr                                                 
+reading sources... [ 33%] canonical                                            
+reading sources... [ 50%] index                                                
+reading sources... [ 66%] module                                               
+reading sources... [ 83%] module_option                                        
+reading sources... [100%] roles                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/html
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+loading pickled environment... done
+building [html]: all source files
+updating environment: 0 added, 0 changed, 0 removed
+looking for now-outdated files... none found
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+generating indices... genindex py-modindex done
+writing additional pages... search done
+copying static files... done
+copying extra files... done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: dummy
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/dummy
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+loading pickled environment... done
+building [dummy]: all source files
+updating environment: 0 added, 0 changed, 0 removed
+looking for now-outdated files... none found
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/html
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+loading pickled environment... done
+building [html]: all source files
+updating environment: 0 added, 0 changed, 0 removed
+looking for now-outdated files... none found
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+generating indices... genindex py-modindex done
+writing additional pages... search done
+copying static files... done
+copying extra files... done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: dummy
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/dummy
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+loading pickled environment... done
+building [dummy]: all source files
+updating environment: 0 added, 0 changed, 0 removed
+looking for now-outdated files... none found
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py/_build/html
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+building [html]: all source files
+updating environment: [new config] 6 added, 0 changed, 0 removed
+reading sources... [ 16%] abbr                                                 
+reading sources... [ 33%] canonical                                            
+reading sources... [ 50%] index                                                
+reading sources... [ 66%] module                                               
+reading sources... [ 83%] module_option                                        
+reading sources... [100%] roles                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [ 16%] abbr                                                  
+writing output... [ 33%] canonical                                             
+writing output... [ 50%] index                                                 
+writing output... [ 66%] module                                                
+writing output... [ 83%] module_option                                         
+writing output... [100%] roles                                                 
+generating indices... genindex py-modindex done
+writing additional pages... search done
+copying static files... done
+copying extra files... done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names/_build/html
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+building [mo]: targets for 0 po files that are out of date
+building [html]: targets for 1 source files that are out of date
+updating environment: [new config] 1 added, 0 changed, 0 removed
+reading sources... [100%] index                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [100%] index                                                 
+generating indices... genindex done
+writing additional pages... search done
+copying static files... done
+copying extra files... done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in ../tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names/_build/html.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names/_build/html
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+loading pickled environment... done
+building [mo]: targets for 0 po files that are out of date
+building [html]: targets for 0 source files that are out of date
+updating environment: [config changed ('python_use_unqualified_type_names')] 1 added, 0 changed, 0 removed
+reading sources... [100%] index                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [100%] index                                                 
+generating indices... genindex done
+writing additional pages... search done
+copying static files... done
+copying extra files... done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in ../tmp/pytest-of-root/pytest-0/domain-py-python_use_unqualified_type_names/_build/html.
+
+# warning: 
+
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: dummy
+# srcdir: /tmp/pytest-of-root/pytest-0/domain-py-xref-warning
+# outdir: /tmp/pytest-of-root/pytest-0/domain-py-xref-warning/_build/dummy
+# status: 
+Running Sphinx v4.2.0+/9ed054279
+building [mo]: targets for 0 po files that are out of date
+building [dummy]: targets for 1 source files that are out of date
+updating environment: [new config] 1 added, 0 changed, 0 removed
+reading sources... [100%] index                                                
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+writing output... [100%] index                                                 
+build succeeded, 2 warnings.
+
+The dummy builder generates no files.
+
+# warning: 
+/tmp/pytest-of-root/pytest-0/domain-py-xref-warning/index.rst:6: WARNING: undefined label: no-label
+/tmp/pytest-of-root/pytest-0/domain-py-xref-warning/index.rst:6: WARNING: Failed to create a cross reference. A title or caption not found: existing-label
+
+============================= slowest 25 durations =============================
+0.47s setup    tests/test_domain_py.py::test_domain_py_xrefs
+0.33s call     tests/test_domain_py.py::test_domain_py_canonical
+0.26s call     tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+0.25s call     tests/test_domain_py.py::test_resolve_xref_for_properties
+0.15s call     tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+0.15s call     tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+0.11s call     tests/test_domain_py.py::test_domain_py_xrefs
+0.04s call     tests/test_domain_py.py::test_domain_py_objects
+0.02s setup    tests/test_domain_py.py::test_parse_annotation
+0.02s setup    tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+0.02s setup    tests/test_domain_py.py::test_resolve_xref_for_properties
+0.02s setup    tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+0.02s setup    tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+0.01s setup    tests/test_domain_py.py::test_domain_py_canonical
+0.01s setup    tests/test_domain_py.py::test_domain_py_objects
+0.01s setup    tests/test_domain_py.py::test_domain_py_find_obj
+0.01s setup    tests/test_domain_py.py::test_warn_missing_reference
+0.01s setup    tests/test_domain_py.py::test_info_field_list_var
+0.01s setup    tests/test_domain_py.py::test_module_index
+0.01s setup    tests/test_domain_py.py::test_pyfunction_signature
+0.01s setup    tests/test_domain_py.py::test_pyfunction_with_union_type_operator
+0.01s setup    tests/test_domain_py.py::test_optional_pyfunction_signature
+0.01s setup    tests/test_domain_py.py::test_canonical_definition_overrides
+0.01s setup    tests/test_domain_py.py::test_pyclass_options
+0.01s setup    tests/test_domain_py.py::test_pydata
+=========================== short test summary info ============================
+PASSED tests/test_domain_py.py::test_function_signatures
+PASSED tests/test_domain_py.py::test_domain_py_xrefs
+PASSED tests/test_domain_py.py::test_domain_py_xrefs_abbreviations
+PASSED tests/test_domain_py.py::test_domain_py_objects
+PASSED tests/test_domain_py.py::test_resolve_xref_for_properties
+PASSED tests/test_domain_py.py::test_domain_py_find_obj
+PASSED tests/test_domain_py.py::test_domain_py_canonical
+PASSED tests/test_domain_py.py::test_get_full_qualified_name
+PASSED tests/test_domain_py.py::test_python_python_use_unqualified_type_names
+PASSED tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled
+PASSED tests/test_domain_py.py::test_warn_missing_reference
+ERROR tests/test_domain_py.py::test_parse_annotation -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction_signature_full -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction_signature_full_py38 -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction_with_number_literals -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction_with_union_type_operator -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_optional_pyfunction_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyexception_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydata_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydata_signature_old -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydata_with_union_type_operator -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyobject_prefix -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydata -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyfunction -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyclass_options -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pymethod_options -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyclassmethod -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pystaticmethod -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyattribute -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pyproperty -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydecorator_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_pydecoratormethod_signature -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_canonical -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_canonical_definition_overrides -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_canonical_definition_skip -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_canonical_duplicated -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_info_field_list -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_info_field_list_piped_type -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_info_field_list_var -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_module_index -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_module_index_submodule -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_module_index_not_collapsed -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_modindex_common_prefix -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+ERROR tests/test_domain_py.py::test_noindexentry -   File "/testbed/sphinx/ext/autodoc/__init__.py", line 97
+================= 11 passed, 192 warnings, 34 errors in 4.51s ==================
+py39: exit 1 (5.21 seconds) /testbed> python -X dev -m pytest -rA --durations 25 tests/test_domain_py.py pid=92
+  py39: FAIL code 1 (5.22=setup[0.01]+cmd[5.21] seconds)
+  evaluation failed :( (5.33 seconds)
++ : '>>>>> End Test Output'
++ git checkout 9ed054279aeffd5b1d0642e2d24a8800389de29f tests/test_domain_py.py
+Updated 1 path from 688aab6d4

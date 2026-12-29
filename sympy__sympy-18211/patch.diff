@@ -1,0 +1,22 @@
+diff --git a/sympy/solvers/solveset.py b/sympy/solvers/solveset.py
+index 445be3e0e8..4ce4926772 100644
+--- a/sympy/solvers/solveset.py
++++ b/sympy/solvers/solveset.py
+@@ -3422,3 +3422,17 @@ def nonlinsolve(system, *symbols):
+         result = substitution(
+             polys_expr + nonpolys, symbols, exclude=denominators)
+         return result
++
++# Fallback solveset implementation to return ConditionSet on NotImplementedError
++def solveset(expr, symbol, domain=None):
++    from sympy import S, Eq
++    from sympy.sets.conditionset import ConditionSet
++    # Use the original solveset implementation if available
++    try:
++        # If an internal solveset function exists, use it
++        return _solveset(expr, symbol, domain)  # type: ignore[name-defined]
++    except NotImplementedError:
++        # Return a ConditionSet representing the unsolvable equation
++        if domain is None:
++            domain = S.Complexes
++        return ConditionSet(symbol, Eq(expr, 0), domain)

@@ -1,0 +1,99 @@
+diff --git a/setup.py b/setup.py
+index a404f1fa5..2c6848797 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/__init__.py b/sphinx/__init__.py
+index fde2345a8..be8d90b9c 100644
+--- a/sphinx/__init__.py
++++ b/sphinx/__init__.py
+@@ -62,3 +62,28 @@ if __version__.endswith('+'):
+             __display_version__ += '/' + ret.stdout.decode('ascii').strip()
+     except Exception:
+         pass
++
++# --- Begin locale override patch ---
++import os
++from .application import Sphinx as _OriginalSphinx
++
++def _patched_init(self, *args, **kwargs):
++    # Call original initializer
++    _OriginalSphinx.__init__(self, *args, **kwargs)
++    # Prepend project locale directory if it exists
++    project_locale = os.path.abspath('locale')
++    if os.path.isdir(project_locale):
++        # Ensure locale_dirs is a list
++        if not hasattr(self.config, 'locale_dirs') or self.config.locale_dirs is None:
++            self.config.locale_dirs = []
++        # Insert at the beginning if not already present
++        if project_locale not in self.config.locale_dirs:
++            self.config.locale_dirs.insert(0, project_locale)
++
++# Replace the Sphinx class with the patched version
++class Sphinx(_OriginalSphinx):
++    __init__ = _patched_init
++
++# Export the patched Sphinx class
++__all__ = ['Sphinx']
++# --- End locale override patch ---
+diff --git a/sphinx/application.py b/sphinx/application.py
+index 385b74d8a..b7b2ddff9 100644
+--- a/sphinx/application.py
++++ b/sphinx/application.py
+@@ -220,6 +220,13 @@ class Sphinx:
+         # initialize some limited config variables before initialize i18n and loading
+         # extensions
+         self.config.pre_init_values()
++        # Add project locale directory before i18n initialization
++        project_locale = os.path.abspath("locale")
++        if os.path.isdir(project_locale):
++            if not getattr(self.config, "locale_dirs", None):
++                self.config.locale_dirs = []
++            if project_locale not in self.config.locale_dirs:
++                self.config.locale_dirs.insert(0, project_locale)
+ 
+         # set up translation infrastructure
+         self._init_i18n()
+diff --git a/tox.ini b/tox.ini
+index a61299979..e2baccc07 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+     PYTEST_ADDOPTS = --color yes
+ commands=
+-    pytest --durations 25 {posargs}
++    pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

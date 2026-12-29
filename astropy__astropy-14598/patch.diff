@@ -1,0 +1,61 @@
+diff --git a/astropy/io/fits/card.py b/astropy/io/fits/card.py
+index 1b3285ddce..989f834a10 100644
+--- a/astropy/io/fits/card.py
++++ b/astropy/io/fits/card.py
+@@ -768,7 +768,21 @@ class Card(_Verify):
+         if m.group("bool") is not None:
+             value = m.group("bool") == "T"
+         elif m.group("strg") is not None:
+-            value = re.sub("''", "'", m.group("strg"))
++            raw = m.group("strg")
++            # Preserve trailing null string (two single quotes) if present
++            if raw.endswith("''''"):
++                # Four quotes at end: remove them, collapse internal pairs, then add two quotes
++                core = raw[:-4]
++                core = re.sub("''", "'", core)
++                value = core + "''"
++            elif raw.endswith("''"):
++                # Two quotes at end: remove them, collapse internal pairs, then add two quotes
++                core = raw[:-2]
++                core = re.sub("''", "'", core)
++                value = core + "''"
++            else:
++                # Collapse all double quotes
++                value = re.sub("''", "'", raw)
+         elif m.group("numr") is not None:
+             #  Check for numbers with leading 0s.
+             numr = self._number_NFSC_RE.match(m.group("numr"))
+diff --git a/fix_card.patch b/fix_card.patch
+new file mode 100644
+index 0000000000..b8036c3419
+--- /dev/null
++++ b/fix_card.patch
+@@ -0,0 +1,17 @@
++*** Begin Patch
++*** Update File: astropy/io/fits/card.py
++@@
++-        elif m.group("strg") is not None:
++-            value = re.sub("''", "'", m.group("strg"))
+++        elif m.group("strg") is not None:
+++            # Preserve internal escaped quotes while keeping a trailing null
+++            # string (two single quotes) intact. First collapse all double
+++            # quotes, then if the original captured string ends with four
+++            # quotes (indicating a value that ends with ''), ensure the final
+++            # value ends with exactly two quotes.
+++            raw = m.group("strg")
+++            value = re.sub("''", "'", raw)
+++            if raw.endswith("''''"):
+++                # Strip any trailing single quotes and append exactly two.
+++                value = value.rstrip("'") + "''"
++*** End Patch
+diff --git a/pyproject.toml b/pyproject.toml
+index 243782fdfc..b2688da2a5 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

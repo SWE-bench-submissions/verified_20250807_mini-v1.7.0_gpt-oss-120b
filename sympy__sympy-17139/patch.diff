@@ -1,0 +1,48 @@
+diff --git a/fix_fu.patch b/fix_fu.patch
+new file mode 100644
+index 0000000000..b19c6f0df0
+--- /dev/null
++++ b/fix_fu.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: sympy/simplify/fu.py
++@@
++-        if (rv.exp < 0) == True:
++-            return rv
++-        if (rv.exp > max) == True:
++-            return rv
+++        # Ensure the exponent is a real number before comparing.
+++        # If the exponent is not a number or not real (e.g., complex I),
+++        # we skip this transformation to avoid invalid comparisons.
+++        if not rv.exp.is_number:
+++            return rv
+++        if not rv.exp.is_real:
+++            return rv
+++        if rv.exp < 0:
+++            return rv
+++        if rv.exp > max:
+++            return rv
++*** End Patch
+diff --git a/sympy/simplify/fu.py b/sympy/simplify/fu.py
+index ad1130ef96..92892792e5 100644
+--- a/sympy/simplify/fu.py
++++ b/sympy/simplify/fu.py
+@@ -501,9 +501,16 @@ def _f(rv):
+         if not (rv.is_Pow and rv.base.func == f):
+             return rv
+ 
+-        if (rv.exp < 0) == True:
++        # Ensure the exponent is a real number before comparing.
++        # If the exponent is not a number or not real (e.g., complex I),
++        # we skip this transformation to avoid invalid comparisons.
++        if not rv.exp.is_number:
+             return rv
+-        if (rv.exp > max) == True:
++        if not rv.exp.is_real:
++            return rv
++        if rv.exp < 0:
++            return rv
++        if rv.exp > max:
+             return rv
+         if rv.exp == 2:
+             return h(g(rv.base.args[0])**2)

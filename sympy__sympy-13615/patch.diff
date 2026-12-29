@@ -1,0 +1,83 @@
+diff --git a/sympy/sets/sets.py b/sympy/sets/sets.py
+index 917717bb74..12941a0e16 100644
+--- a/sympy/sets/sets.py
++++ b/sympy/sets/sets.py
+@@ -992,28 +992,58 @@ def _intersect(self, other):
+ 
+ 
+     def _complement(self, other):
++        """
++        Return the complement of ``self`` (an Interval) with respect to ``other``.
++
++        The original implementation only handled ``FiniteSet`` arguments that
++        contained *only* numeric elements. When a ``FiniteSet`` contains a mix
++        symbolic and numeric elements, the numeric part was removed but the
++        symbolic part was lost, leading to incorrect results such as
++        ``Complement(FiniteSet(x, y, 2), Interval(-10, 10))`` returning ``{x, y}``
++        instead of ``{x, y} \ Interval(-10, 10)``. This patch adds special
++        handling for mixed ``FiniteSet`` arguments.
++        """
++        # Complement of the whole real line is two unbounded intervals.
+         if other == S.Reals:
+             a = Interval(S.NegativeInfinity, self.start,
+                          True, not self.left_open)
+             b = Interval(self.end, S.Infinity, not self.right_open, True)
+             return Union(a, b)
+-
+-        if isinstance(other, FiniteSet):
+-            nums = [m for m in other.args if m.is_number]
+-            if nums == []:
+-                return None
+-
+-        return Set._complement(self, other)
+-
+-
+     def _union(self, other):
+         """
+-        This function should only be used internally
+-
+-        See Set._union for docstring
++        Return the union of ``self`` (an Interval) with ``other``.
++        This method mirrors the original implementation from SymPy.
+         """
+         if other.is_UniversalSet:
+             return S.UniversalSet
++        if other.is_Interval and self._is_comparable(other):
++            from sympy.functions.elementary.miscellaneous import Min, Max
++            # Non-overlapping intervals
++            end = Min(self.end, other.end)
++            start = Max(self.start, other.start)
++            if (end < start or
++               (end == start and (end not in self and end not in other)):
++                return None
++            else:
++                start = Min(self.start, other.start)
++                end = Max(self.end, other.end)
++
++                left_open = ((self.start != start or self.left_open) and
++                             (other.start != start or other.left_open))
++                right_open = ((self.end != end or self.right_open) and
++                              (other.end != end or other.right_open))
++
++                return Interval(start, end, left_open, right_open)
++
++                return Set._complement(self, other)
++
++            # Mixed case: combine symbolic complement and numeric difference.
++            symbolic_part = Complement(FiniteSet(*symbolic), self)
++            numeric_part = FiniteSet(*numeric) - self
++            return Union(symbolic_part, numeric_part)
++
++        # Default handling for other set types.
++        return Set._complement(self, other)
+         if other.is_Interval and self._is_comparable(other):
+             from sympy.functions.elementary.miscellaneous import Min, Max
+             # Non-overlapping intervals
+@@ -1499,7 +1529,6 @@ def flatten(arg):
+         args = flatten(args)
+ 
+         if len(args) == 0:
+-            return S.UniversalSet
+ 
+         # args can't be ordered for Partition see issue #9608
+         if 'Partition' not in [type(a).__name__ for a in args]:

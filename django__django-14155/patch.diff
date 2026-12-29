@@ -1,0 +1,64 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9b00e24509..7504cfddea 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -45,12 +45,23 @@ class ResolverMatch:
+         self.namespaces = [x for x in namespaces if x] if namespaces else []
+         self.namespace = ':'.join(self.namespaces)
+ 
+-        if not hasattr(func, '__name__'):
+-            # A class-based view
+-            self._func_path = func.__class__.__module__ + '.' + func.__class__.__name__
++        # Determine the underlying callable for representation.
++        # If the view is a functools.partial, unwrap it to get the original
++        # function or class-based view. This ensures that __repr__ shows
++        # the underlying view rather than ``functools.partial``.
++        func_for_path = func
++        # Unwrap nested partials if any.
++        while isinstance(func_for_path, functools.partial):
++            func_for_path = func_for_path.func
++
++        if not hasattr(func_for_path, '__name__'):
++            # A class-based view (or callable object without __name__)
++            self._func_path = (
++                func_for_path.__class__.__module__ + '.' + func_for_path.__class__.__name__
++            )
+         else:
+             # A function-based view
+-            self._func_path = func.__module__ + '.' + func.__name__
++            self._func_path = func_for_path.__module__ + '.' + func_for_path.__name__
+ 
+         view_path = url_name or self._func_path
+         self.view_name = ':'.join(self.namespaces + [view_path])
+diff --git a/resolver_match_partial.patch b/resolver_match_partial.patch
+new file mode 100644
+index 0000000000..ddf04aa97a
+--- /dev/null
++++ b/resolver_match_partial.patch
+@@ -0,0 +1,26 @@
++--- a/django/urls/resolvers.py
+++++ b/django/urls/resolvers.py
++@@
++-        if not hasattr(func, '__name__'):
++-            # A class-based view
++-            self._func_path = func.__class__.__module__ + '.' + func.__class__.__name__
++-        else:
++-            # A function-based view
++-            self._func_path = func.__module__ + '.' + func.__name__
+++        # Determine the underlying callable for representation.
+++        # If the view is.partial, unwrap it to get the original
+++        # function or class-based view. This ensures that __repr__ shows
+++        # the underlying view rather than ``functools.partial``.
+++        func_for_path = func
+++        # Unwrap nested partials if any.
+++        while isinstance(func_for_path, functools.partial):
+++            func_for_path = func_for_path.func
+++
+++        if not hasattr(func_for_path, '__name__'):
+++            # A class-based view (or callable object without __name__)
+++            self._func_path = (
+++                func_for_path.__class__.__module__ + '.' + func_for_path.__class__.__name__
+++            )
+++        else:
+++            # A function-based view
+++            self._func_path = func_for_path.__module__ + '.' + func_for_path.__name__

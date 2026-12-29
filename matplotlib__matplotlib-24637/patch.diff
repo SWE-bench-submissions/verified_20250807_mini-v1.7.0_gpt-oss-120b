@@ -1,0 +1,214 @@
+diff --git a/lib/matplotlib/offsetbox.py b/lib/matplotlib/offsetbox.py
+index efa34dd078..307d66d406 100644
+--- a/lib/matplotlib/offsetbox.py
++++ b/lib/matplotlib/offsetbox.py
+@@ -187,23 +187,46 @@ def _get_aligned_offsets(hd_list, height, align="baseline"):
+ 
+ class OffsetBox(martist.Artist):
+     """
+-    The OffsetBox is a simple container artist.
+-
+-    The child artists are meant to be drawn at a relative position to its
+-    parent.
++            children = []
++        for child in children:
++            if hasattr(child, "set_gid"):
++                child.set_gid(gid)
++        # Propagate to nested BboxImage and its underlying image
++        try:
++            bbox_img = getattr(self.offsetbox, "image", None)
++            if bbox_img is not None:
++                if hasattr(bbox_img, "set_gid"):
++                    bbox_img.set_gid(gid)
++                nested_img = getattr(bbox_img, "image", None)
++                if nested_img is not None and hasattr(nested_img, "set_gid"):
++                    nested_img.set_gid(gid)
++        except Exception:
++            pass
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
+ 
+-    Being an artist itself, all parameters are passed on to `.Artist`.
+-    """
+-    def __init__(self, *args, **kwargs):
+-        super().__init__(*args)
+-        self._internal_update(kwargs)
+-        # Clipping has not been implemented in the OffsetBox family, so
+-        # disable the clip flag for consistency. It can always be turned back
+-        # on to zero effect.
+-        self.set_clip_on(False)
+-        self._children = []
+-        self._offset = (0, 0)
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
+ 
++        # Propagate to patch and arrow_patch
+     def set_figure(self, fig):
+         """
+         Set the `.Figure` for the `.OffsetBox` and all its children.
+@@ -215,17 +238,6 @@ class OffsetBox(martist.Artist):
+         super().set_figure(fig)
+         for c in self.get_children():
+             c.set_figure(fig)
+-
+-    @martist.Artist.axes.setter
+-    def axes(self, ax):
+-        # TODO deal with this better
+-        martist.Artist.axes.fset(self, ax)
+-        for c in self.get_children():
+-            if c is not None:
+-                c.axes = ax
+-
+-    def contains(self, mouseevent):
+-        """
+         Delegate the mouse event contains-check to the children.
+ 
+         As a container, the `.OffsetBox` does not respond itself to
+@@ -1334,6 +1346,90 @@ or callable, default: value of *xycoords*
+ 
+         self._internal_update(kwargs)
+ 
++    def set_gid(self, gid):
++        """
++        Set the gid for this AnnotationBbox and propagate it to contained
++        artists so that it appears in the SVG output.
++        """
++        super().set_gid(gid)
++        # Propagate to offsetbox children
++        try:
++            children = self.offsetbox.get_children()
++        except Exception:
++            children = []
++        for child in children:
++            if hasattr(child, "set_gid"):
++                child.set_gid(gid)
++        # Propagate to nested BboxImage and its underlying image
++        try:
++            bbox_img = getattr(self.offsetbox, "image", None)
++            if bbox_img is not None:
++                if hasattr(bbox_img, "set_gid"):
++                    bbox_img.set_gid(gid)
++                nested_img = getattr(bbox_img, "image", None)
++                if nested_img is not None and hasattr(nested_img, "set_gid"):
++                    nested_img.set_gid(gid)
++        except Exception:
++            pass
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
++
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
++
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
++
++            if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++                try:
++                    self.arrow_patch.set_gid(gid)
++                except Exception:
++                    pass
++        # Propagate to patch and arrow_patch
++        if hasattr(self, "patch") and self.patch is not None:
++            try:
++                self.patch.set_gid(gid)
++            except Exception:
++                pass
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
++
++        if hasattr(self, "arrow_patch") and self.arrow_patch is not None:
++            try:
++                self.arrow_patch.set_gid(gid)
++            except Exception:
++                pass
++
+     @property
+     def xyann(self):
+         return self.xybox
+@@ -1611,3 +1707,38 @@ class DraggableAnnotation(DraggableBase):
+         ann = self.annotation
+         ann.xyann = ann.get_transform().inverted().transform(
+             (self.ox + dx, self.oy + dy))
++# Monkey-patch AnnotationBbox to propagate gid to internal artists
++def _annotationbbox_set_gid(self, gid):
++    # Call the original Artist set_gid
++    from matplotlib.artist import Artist
++    Artist.set_gid(self, gid)
++    # Propagate to offsetbox children
++    try:
++        children = self.offsetbox.get_children()
++    except Exception:
++        children = []
++    for child in children:
++        if hasattr(child, "set_gid"):
++            child.set_gid(gid)
++    # Propagate to nested image if present
++    try:
++        nested = getattr(self.offsetbox, "image", None)
++        if nested is not None and hasattr(nested, "image"):
++            nested.image.set_gid(gid)
++    except Exception:
++        pass
++    # Propagate to patch and arrow_patch if they exist
++    if getattr(self, "patch", None) is not None:
++        try:
++            self.patch.set_gid(gid)
++        except Exception:
++            pass
++    if getattr(self, "arrow_patch", None) is not None:
++        try:
++            self.arrow_patch.set_gid(gid)
++        except Exception:
++            pass
++
++# Apply the monkey patch
++import matplotlib.offsetbox as _offsetbox_mod
++_offsetbox_mod.AnnotationBbox.set_gid = _annotationbbox_set_gid

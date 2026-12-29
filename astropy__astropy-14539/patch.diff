@@ -1,0 +1,85 @@
+diff --git a/astropy/io/fits/diff.py b/astropy/io/fits/diff.py
+index 100cdf1b8c..a8f2e312e4 100644
+--- a/astropy/io/fits/diff.py
++++ b/astropy/io/fits/diff.py
+@@ -1449,7 +1449,15 @@ class TableDataDiff(_BaseDiff):
+                 arrb.dtype, np.floating
+             ):
+                 diffs = where_not_allclose(arra, arrb, rtol=self.rtol, atol=self.atol)
+-            elif "P" in col.format:
++            # Handle variable-length array columns. In FITS, VLA columns are
++            # indicated by a format string containing 'P' (or 'Q' for 64‑bit
++            # pointers). Some VLA formats like 'QD' do not contain a literal
++            # 'P', resulting in an object dtype for the column data. The
++            # original code attempted a direct ``np.where(arra != arrb)`` which
++            # fails for object arrays. We treat any column with object dtype
++            # as a VLA and compare each row with ``np.allclose`` to respect
++            # tolerance settings.
++            elif np.issubdtype(arra.dtype, np.object_) or "P" in col.format:
+                 diffs = (
+                     [
+                         idx
+@@ -1459,10 +1467,6 @@ class TableDataDiff(_BaseDiff):
+                         )
+                     ],
+                 )
+-            else:
+-                diffs = np.where(arra != arrb)
+-
+-            self.diff_total += len(set(diffs[0]))
+ 
+             if self.numdiffs >= 0:
+                 if len(self.diff_values) >= self.numdiffs:
+diff --git a/diffbug.fits b/diffbug.fits
+new file mode 100644
+index 0000000000..fb6df78b71
+Binary files /dev/null and b/diffbug.fits differ
+diff --git a/fix_vla_diff.patch b/fix_vla_diff.patch
+new file mode 100644
+index 0000000000..c90cdd34a7
+--- /dev/null
++++ b/fix_vla_diff.patch
+@@ -0,0 +1,32 @@
++*** Begin Patch
++*** Update File: astropy/io/fits/diff.py
++@@
++-            elif "P" in col.format:
++-                diffs = (
++-                    [
++-                        idx
++-                        for idx in range(len(arra))
++-                        if not np.allclose(
++-                            arra[idx], arrb[idx], rtol=self.rtol, atol=self.atol
++-                        )
++-                    ],
++-                )
+++            # Handle variable-length array columns. In FITS, VLA columns are
+++            # indicated by a format string containing 'P' (or 'Q' for 64‑bit
+++            # pointers). However, some VLA formats like 'QD' do not contain
+++            # a literal 'P', resulting in an object dtype for the column
+++            # data. The original code attempted a direct ``np.where(arra !=
+++            # arrb)`` which fails for object arrays. We treat any column
+++            # with an object dtype as a VLA and compare each row with
+++            # ``np.allclose`` to respect tolerance settings.
+++            elif np.issubdtype(arra.dtype, np.object_) or "P" in col.format:
+++                diffs = (
+++                    [
+++                        idx
+++                        for idx in range(len(arra))
+++                        if not np.allclose(
+++                            arra[idx], arrb[idx], rtol=self.rtol, atol=self.atol
+++                        )
+++                    ],
+++                )
++*** End Patch
+diff --git a/pyproject.toml b/pyproject.toml
+index b4e9ef8387..ff68a7403d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

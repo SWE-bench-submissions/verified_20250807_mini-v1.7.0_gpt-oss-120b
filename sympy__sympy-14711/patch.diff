@@ -1,0 +1,70 @@
+diff --git a/sympy/physics/vector/vector.py b/sympy/physics/vector/vector.py
+index a048ee57f1..636d90ce34 100644
+--- a/sympy/physics/vector/vector.py
++++ b/sympy/physics/vector/vector.py
+@@ -56,10 +56,27 @@ def __hash__(self):
+         return hash(tuple(self.args))
+ 
+     def __add__(self, other):
+-        """The add operator for Vector. """
++        """The add operator for Vector.
++
++        Handles the special case where ``other`` is the integer ``0`` (or any
++        object that compares equal to ``0``). This is required for compatibility
++        with Python's ``sum`` built‑in, which starts accumulation with ``0``.
++        """
++        if other == 0:
++            return self
+         other = _check_vector(other)
+         return Vector(self.args + other.args)
+ 
++    def __radd__(self, other):
++        """Right‑hand addition to support ``int + Vector``.
++
++        When the left operand is ``0`` we simply return the vector itself.
++        For any other type we delegate to ``__add__`` which will perform the
++        appropriate type checking.
++        """
++        if other == 0:
++            return self
++        return self.__add__(other)
+     def __and__(self, other):
+         """Dot product of two vectors.
+ 
+diff --git a/vector_add_zero.patch b/vector_add_zero.patch
+new file mode 100644
+index 0000000000..0477f5a818
+--- /dev/null
++++ b/vector_add_zero.patch
+@@ -0,0 +1,31 @@
++*** Begin Patch
++*** Update File: sympy/physics/vector/vector.py
++@@
++-    def __add__(self, other):
++-        """The add operator for Vector. """
++-        other = _check_vector(other)
++-        return Vector(self.args + other.args)
+++    def __add__(self, other):
+++        """The add operator for Vector.
+++
+++        Handles the special case where ``other`` is the integer ``0`` (or any
+++        object that compares equal to ``0``). This is required for compatibility
+++        with Python's ``sum`` built‑in, which starts accumulation with ``0``.
+++        """
+++        # ``0`` should act as the additive identity for vectors.
+++        if other == 0:
+++            return self
+++        other = _check_vector(other)
+++        return Vector(self.args + other.args)
+++
+++    def __radd__(self, other):
+++        """Right‑hand addition to support ``int + Vector``.
+++
+++        When the left operand is ``0`` we simply return the vector itself.
+++        For any other type we delegate to ``__add__`` which will perform the
+++        appropriate type checking.
+++        """
+++        if other == 0:
+++            return self
+++        return self.__add__(other)
++*** End Patch

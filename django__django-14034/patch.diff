@@ -1,0 +1,42 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 65d6a9ec82..546f8cdb15 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -1021,14 +1021,19 @@ class MultiValueField(Field):
+         errors = []
+         if self.disabled and not isinstance(value, list):
+             value = self.widget.decompress(value)
+-        if not value or isinstance(value, (list, tuple)):
+-            if not value or not [v for v in value if v not in self.empty_values]:
+-                if self.required:
+-                    raise ValidationError(self.error_messages['required'], code='required')
+-                else:
+-                    return self.compress([])
+-        else:
++        # If the value is None or an empty list, treat it as missing input.
++        # Only raise a required error if the MultiValueField itself is required.
++        if not value:
++            if self.required:
++                raise ValidationError(self.error_messages['required'], code='required')
++            else:
++                return self.compress([])
++        # At this point we expect an iterable (list/tuple) of values.
++        # At this point we expect an iterable (list/tuple) of values.
++        if not isinstance(value, (list, tuple)):
+             raise ValidationError(self.error_messages['invalid'], code='invalid')
++
++        # Iterate over each sub‑field, validating its corresponding value.
+         for i, field in enumerate(self.fields):
+             try:
+                 field_value = value[i]
+@@ -1041,9 +1046,7 @@ class MultiValueField(Field):
+                     if self.required:
+                         raise ValidationError(self.error_messages['required'], code='required')
+                 elif field.required:
+-                    # Otherwise, add an 'incomplete' error to the list of
+-                    # collected errors and skip field cleaning, if a required
+-                    # field is empty.
++                    # Add an 'incomplete' error for a required sub‑field.
+                     if field.error_messages['incomplete'] not in errors:
+                         errors.append(field.error_messages['incomplete'])
+                     continue

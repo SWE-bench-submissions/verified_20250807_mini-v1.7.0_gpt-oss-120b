@@ -1,0 +1,56 @@
+diff --git a/sympy/printing/lambdarepr.py b/sympy/printing/lambdarepr.py
+index 02f89a6746..a93cf0fa81 100644
+--- a/sympy/printing/lambdarepr.py
++++ b/sympy/printing/lambdarepr.py
+@@ -53,15 +53,13 @@ def _print_BooleanFalse(self, expr):
+         return "False"
+ 
+     def _print_ITE(self, expr):
+-        result = [
+-            '((', self._print(expr.args[1]),
+-            ') if (', self._print(expr.args[0]),
+-            ') else (', self._print(expr.args[2]), '))'
+-        ]
+-        return ''.join(result)
+-
+-    def _print_NumberSymbol(self, expr):
+-        return str(expr)
++        result = ["("]
++        for arg in sorted(expr.args, key=default_sort_key):
++            result.extend(["(", self._print(arg), ")"])
++            result.append(" and ")
++        result = result[:-1]
++        result.append(")")
++        return "".join(result)
+ 
+     def _print_Pow(self, expr, **kwargs):
+         # XXX Temporary workaround. Should python math printer be
+@@ -69,7 +67,27 @@ def _print_Pow(self, expr, **kwargs):
+         return super(PythonCodePrinter, self)._print_Pow(expr, **kwargs)
+ 
+ 
+-# numexpr works by altering the string passed to numexpr.evaluate
++    def _print_Mul(self, expr):
++        """
++        Print a Mul expression for lambdify.
++
++        The default implementation in ``PythonCodePrinter`` may incorrectly
++        merge a multiplier into the first argument of a ``Mod`` object,
++        e.g. ``a*Mod(b, c)`` becomes ``Mod(a*b, c)``. This is undesirable for
++        the ``modules=[]`` case where ``Mod`` is represented using the Python
++        ``%`` operator.
++
++        To avoid this, if any argument of the Mul is a ``Mod`` instance we
++        construct a simple multiplication string without flattening the
++        arguments into the Mod. Otherwise we defer to the superclass
++        implementation.
++        """
++        from sympy import Mod
++        if any(isinstance(arg, Mod) for arg in expr.args):
++            args_str = [self.parenthesize(arg, precedence=expr.precedence())
++                        for arg in expr.args]
++            return "*".join(args_str)
++        return super()._print_Mul(expr)
+ # rather than by populating a namespace.  Thus a special printer...
+ class NumExprPrinter(LambdaPrinter):
+     # key, value pairs correspond to sympy name and numexpr name

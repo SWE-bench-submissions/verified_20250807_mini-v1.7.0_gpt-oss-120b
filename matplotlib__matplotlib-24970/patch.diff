@@ -1,0 +1,160 @@
+diff --git a/lib/matplotlib/colors.py b/lib/matplotlib/colors.py
+index 2d3072da04..d2b747ab7b 100644
+--- a/lib/matplotlib/colors.py
++++ b/lib/matplotlib/colors.py
+@@ -671,7 +671,7 @@ class Colormap:
+         self._rgba_under = None
+         self._rgba_over = None
+         self._i_under = self.N
+-        self._i_over = self.N + 1
++        self._i_over = self.N + 1 + 1
+         self._i_bad = self.N + 2
+         self._isinit = False
+         #: When this colormap exists on a scalar mappable and colorbar_extend
+@@ -709,7 +709,7 @@ class Colormap:
+         # Take the bad mask from a masked array, or in all other cases defer
+         # np.isnan() to after we have converted to an array.
+         mask_bad = X.mask if np.ma.is_masked(X) else None
+-        xa = np.array(X, copy=True)
++        xa = np.array(X, copy=True, dtype=int)
+         if mask_bad is None:
+             mask_bad = np.isnan(xa)
+         if not xa.dtype.isnative:
+@@ -731,11 +731,11 @@ class Colormap:
+         xa[xa < 0] = self._i_under
+         xa[mask_bad] = self._i_bad
+ 
+-        lut = self._lut
+         if bytes:
+-            lut = (lut * 255).astype(np.uint8)
+-
+-        rgba = lut.take(xa, axis=0, mode='clip')
++            lut = self._lut
++            lut = lut * 255
++            np.clip(lut, 0, 255, out=lut)
++            lut = lut.astype(np.uint8)
+ 
+         if alpha is not None:
+             alpha = np.clip(alpha, 0, 1)
+@@ -754,18 +754,6 @@ class Colormap:
+                 else:
+                     rgba[..., :] = (0, 0, 0, 0)
+ 
+-        if not np.iterable(X):
+-            rgba = tuple(rgba)
+-        return rgba
+-
+-    def __copy__(self):
+-        cls = self.__class__
+-        cmapobject = cls.__new__(cls)
+-        cmapobject.__dict__.update(self.__dict__)
+-        if self._isinit:
+-            cmapobject._lut = np.copy(self._lut)
+-        return cmapobject
+-
+     def __eq__(self, other):
+         if (not isinstance(other, Colormap) or self.name != other.name or
+                 self.colorbar_extend != other.colorbar_extend):
+@@ -892,7 +880,7 @@ class Colormap:
+     def _repr_png_(self):
+         """Generate a PNG representation of the Colormap."""
+         X = np.tile(np.linspace(0, 1, _REPR_PNG_SIZE[0]),
+-                    (_REPR_PNG_SIZE[1], 1))
++                (_REPR_PNG_SIZE[1], 1))
+         pixels = self(X, bytes=True)
+         png_bytes = io.BytesIO()
+         title = self.name + ' colormap'
+@@ -908,37 +896,64 @@ class Colormap:
+     def _repr_html_(self):
+         """Generate an HTML representation of the Colormap."""
+         png_bytes = self._repr_png_()
+-        png_base64 = base64.b64encode(png_bytes).decode('ascii')
++        png_base64 = base64.b64encode(png_bytes).decode("ascii")
+         def color_block(color):
+             hex_color = to_hex(color, keep_alpha=True)
+-            return (f'<div title="{hex_color}" '
+-                    'style="display: inline-block; '
+-                    'width: 1em; height: 1em; '
+-                    'margin: 0; '
+-                    'vertical-align: middle; '
+-                    'border: 1px solid #555; '
+-                    f'background-color: {hex_color};"></div>')
+-
+-        return ('<div style="vertical-align: middle;">'
+-                f'<strong>{self.name}</strong> '
+-                '</div>'
+-                '<div class="cmap"><img '
+-                f'alt="{self.name} colormap" '
+-                f'title="{self.name}" '
+-                'style="border: 1px solid #555;" '
+-                f'src="data:image/png;base64,{png_base64}"></div>'
+-                '<div style="vertical-align: middle; '
+-                f'max-width: {_REPR_PNG_SIZE[0]+2}px; '
+-                'display: flex; justify-content: space-between;">'
+-                '<div style="float: left;">'
+-                f'{color_block(self.get_under())} under'
+-                '</div>'
+-                '<div style="margin: 0 auto; display: inline-block;">'
+-                f'bad {color_block(self.get_bad())}'
+-                '</div>'
+-                '<div style="float: right;">'
+-                f'over {color_block(self.get_over())}'
+-                '</div>')
++            return (f"<div title="{hex_color}" "
++                    "style="display: inline-block; "
++                    "width: 1em; height: 1em; "
++                    "margin: 0; "
++                    "vertical-align: middle; "
++                    "border: 1px solid #555; "
++                    f"background-color: {hex_color};"></div>")
++        return (
++            "<div style="vertical-align: middle;">"
++            f"<strong>{self.name}</strong> "
++            "</div>"
++            "<div class="cmap"><img "
++            f"alt="{self.name} colormap" "
++            f"title="{self.name}" "
++            "style="border: 1px solid #555;" "
++            f"src="data:image/png;base64,{png_base64}"></div>"
++            "<div style="vertical-align: middle; "
++            f"max-width: {_REPR_PNG_SIZE[0]+2}px; "
++            "display: flex; justify-content: space-between;">"
++            "<div style="float: left;">"
++            f"{color_block(self.get_under())} under"
++            "</div>"
++            "<div style="margin: 0 auto; display: inline-block;">"
++            f"bad {color_block(self.get_bad())}"
++            "</div>"
++            "<div style="float: right;">"
++            f"over {color_block(self.get_over())}"
++            "</div>")
++
++    def copy(self):
++        """Return a copy of the colormap."""
++        return self.__class__(self._lut.copy(), name=self.name, N=self.N)
++        """Return a copy of the colormap."""
++        # Create a new ListedColormap with the same lookup table, name, and number of colors.
++        # The lookup table (`self._lut`) is a NumPy array; we copy it to avoid shared state.
++        return self.__class__(self._lut.copy(), name=self.name, N=self.N)
++            f'<strong>{self.name}</strong> '
++            '</div>'
++            '<div class="cmap"><img '
++            f'alt="{self.name} colormap" '
++            f'title="{self.name}" '
++            'style="border: 1px solid #555;" '
++            f'src="data:image/png;base64,{png_base64}"></div>'
++            '<div style="vertical-align: middle; '
++            f'max-width: {_REPR_PNG_SIZE[0]+2}px; '
++            'display: flex; justify-content: space-between;">'
++            '<div style="float: left;">'
++            f'{color_block(self.get_under())} under'
++            '</div>'
++            '<div style="margin: 0 auto; display: inline-block;">'
++            f'bad {color_block(self.get_bad())}'
++            '</div>'
++            '<div style="float: right;">'
++            f'over {color_block(self.get_over())}'
++            '</div>')
+ 
+     def copy(self):
+         """Return a copy of the colormap."""

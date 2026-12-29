@@ -1,0 +1,63 @@
+diff --git a/fix_partitions.patch b/fix_partitions.patch
+new file mode 100644
+index 0000000000..1f9c818b01
+--- /dev/null
++++ b/fix_partitions.patch
+@@ -0,0 +1,25 @@
++*** Begin Patch
++*** Update File: sympy/utilities/iterables.py
++@@
++-    if size:
++-        yield sum(ms.values()), ms
++-    else:
++-        yield ms
+++    if size:
+++        # Yield a copy of the dictionary to avoid reusing the same object.
+++        yield sum(ms.values()), ms.copy()
+++    else:
+++        # Yield a copy of the dictionary to avoid reusing the same object.
+++        yield ms.copy()
++@@
++-        if size:
++-            yield sum(ms.values()), ms
++-        else:
++-            yield ms
+++        if size:
+++            # Yield a copy of the dictionary to avoid reusing the same object.
+++            yield sum(ms.values()), ms.copy()
+++        else:
+++            # Yield a copy of the dictionary to avoid reusing the same object.
+++            yield ms.copy()
++*** End Patch
+diff --git a/sympy/utilities/iterables.py b/sympy/utilities/iterables.py
+index dd36dea304..07b2833d1a 100644
+--- a/sympy/utilities/iterables.py
++++ b/sympy/utilities/iterables.py
+@@ -1802,9 +1802,11 @@ def partitions(n, m=None, k=None, size=False):
+         keys.append(r)
+     room = m - q - bool(r)
+     if size:
+-        yield sum(ms.values()), ms
++        # Yield a copy of the dictionary to avoid reusing the same object.
++        yield sum(ms.values()), ms.copy()
+     else:
+-        yield ms
++        # Yield a copy of the dictionary to avoid reusing the same object.
++        yield ms.copy()
+ 
+     while keys != [1]:
+         # Reuse any 1's.
+@@ -1842,9 +1844,11 @@ def partitions(n, m=None, k=None, size=False):
+             break
+         room -= need
+         if size:
+-            yield sum(ms.values()), ms
++            # Yield a copy of the dictionary to avoid reusing the same object.
++            yield sum(ms.values()), ms.copy()
+         else:
+-            yield ms
++            # Yield a copy of the dictionary to avoid reusing the same object.
++            yield ms.copy()
+ 
+ 
+ def ordered_partitions(n, m=None, sort=True):

@@ -1,0 +1,35 @@
+diff --git a/sympy/core/function.py b/sympy/core/function.py
+index 1b8005e1d2..6ed3bcf2fa 100644
+--- a/sympy/core/function.py
++++ b/sympy/core/function.py
+@@ -2648,3 +2648,30 @@ def nfloat(expr, n=15, exponent=False):
+ 
+ 
+ from sympy.core.symbol import Dummy, Symbol
++
++# -------------------------------------------------------------------------
++# Monkey‑patch Function._eval_evalf to correctly evaluate implemented functions.
++def _function_evalf(self, prec):
++    """
++    Evaluate the function numerically to the given precision.
++
++    If the function has an implementation stored in ``self._imp_`` (as set
++    by ``implemented_function``), evaluate that implementation on the
++    evaluated arguments and then call ``evalf`` on the result. This ensures
++    that compositions of implemented functions are correctly reduced,
++    e.g. ``f(g(2)).evalf()``.
++    """
++    imp = getattr(self, "_imp_", None)
++    if imp is None:
++        return self
++    # Evaluate each argument to the requested precision first.
++    evaled_args = [arg._eval_evalf(prec) for arg in self.args]
++    try:
++        val = imp(*evaled_args)
++    except Exception:
++        return self
++    from sympy import sympify
++    return sympify(val).evalf(prec)
++
++# Assign the monkey‑patched method.
++Function._eval_evalf = _function_evalf

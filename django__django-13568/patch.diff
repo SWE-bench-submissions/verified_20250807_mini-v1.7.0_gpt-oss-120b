@@ -1,0 +1,179 @@
+diff --git a/auth_checks.diff b/auth_checks.diff
+new file mode 100644
+index 0000000000..5be54ce6e9
+--- /dev/null
++++ b/auth_checks.diff
+@@ -0,0 +1,67 @@
++--- a/django/contrib/auth/checks.py
+++++ b/django/contrib/auth/checks.py
++@@
++-from .management import _get_builtin_permissions
+++from .management import _get_builtin_permissions
+++from django.db.models import UniqueConstraint
++@@
++-    # Check that the username field is unique
++-    if not cls._meta.get_field(cls.USERNAME_FIELD).unique:
++-        if (settings.AUTHENTICATION_BACKENDS ==
++-                ['django.contrib.auth.backends.ModelBackend']):
++-            errors.append(
++-                checks.Error(
++-                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (
++-                        cls._meta.object_name, cls.USERNAME_FIELD
++-                    ),
++-                    obj=cls,
++-                    id='auth.E003',
++-                )
++-            )
++-        else:
++-            errors.append(
++-                checks.Warning(
++-                    "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (
++-                        cls._meta.object_name, cls.USERNAME_FIELD
++-                    ),
++-                    hint='Ensure that your authentication backend(s) can handle non-unique usernames.',
++-                    obj=cls,
++-                    id='auth.W004',
++-                )
++-            )
+++    # Check that the username field is unique, considering UniqueConstraints
+++    username_field = cls._meta.get_field(cls.USERNAME_FIELD)
+++    has_unique_constraint = any(
+++        isinstance(constraint, UniqueConstraint) and
+++        (constraint.fields == [cls.USERNAME_FIELD] or
+++         (hasattr(constraint, 'fields') and isinstance(constraint.fields, (list, tuple)) and cls.USERNAME_FIELD in constraint.fields))
+++        for constraint in cls._meta.constraints
+++    )
+++    if not username_field.unique and not has_unique_constraint:
+++        if (settings.AUTHENTICATION_BACKENDS ==
+++                ['django.contrib.auth.backends.ModelBackend']):
+++            errors.append(
+++                checks.Error(
+++                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (
+++                        cls._meta.object_name, cls.USERNAME_FIELD
+++                    ),
+++                    obj=cls,
+++                    id='auth.E003',
+++                )
+++            )
+++        else:
+++            errors.append(
+++                checks.Warning(
+++                    "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (
+++                        cls._meta.object_name, cls.USERNAME_FIELD
+++                    ),
+++                    hint='Ensure that your authentication backend(s) can handle non-unique usernames.',
+++                    obj=cls,
+++                    id='auth.W004',
+++                )
+++            )
++--- 
+++++ 
++@@
++-    if not cls._meta.get_field(cls.USERNAME_FIELD).unique:
+++    if not username_field.unique and not has_unique_constraint:
+diff --git a/django/contrib/auth/checks.py b/django/contrib/auth/checks.py
+index 65fc266f7e..d06d8b988f 100644
+--- a/django/contrib/auth/checks.py
++++ b/django/contrib/auth/checks.py
+@@ -6,6 +6,7 @@ from django.conf import settings
+ from django.core import checks
+ 
+ from .management import _get_builtin_permissions
++from django.db.models import UniqueConstraint
+ 
+ 
+ def check_user_model(app_configs=None, **kwargs):
+@@ -52,20 +53,10 @@ def check_user_model(app_configs=None, **kwargs):
+         )
+ 
+     # Check that the username field is unique
+-    if not cls._meta.get_field(cls.USERNAME_FIELD).unique:
+-        if (settings.AUTHENTICATION_BACKENDS ==
+-                ['django.contrib.auth.backends.ModelBackend']):
+-            errors.append(
+-                checks.Error(
+-                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (
+-                        cls._meta.object_name, cls.USERNAME_FIELD
+-                    ),
+-                    obj=cls,
+-                    id='auth.E003',
+-                )
+-            )
+-        else:
+-            errors.append(
++    # Check that the username field is unique, considering UniqueConstraints
++    username_field = cls._meta.get_field(cls.USERNAME_FIELD)
++    has_unique_constraint = any(
++        isinstance(constraint, UniqueConstraint) and \n        (constraint.fields == [cls.USERNAME_FIELD] or \n         (hasattr(constraint, 'fields') and isinstance(constraint.fields, (list, tuple)) and cls.USERNAME_FIELD in constraint.fields))\n        for constraint in cls._meta.constraints\n    )\n    if not username_field.unique and not has_unique_constraint:\n        if (settings.AUTHENTICATION_BACKENDS ==\n                ['django.contrib.auth.backends.ModelBackend']):\n            errors.append(\n                checks.Error(\n                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (\n                        cls._meta.object_name, cls.USERNAME_FIELD\n                    ),\n                    obj=cls,\n                    id='auth.E003',\n                )\n            )\n        else:\n            errors.append(\n                checks.Warning(\n                    "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (\n                        cls._meta.object_name, cls.USERNAME_FIELD\n                    ),\n                    hint='Ensure that your authentication backend(s) can handle non-unique usernames.',\n                    obj=cls,\n                    id='auth.W004',\n                )\n            )
+                 checks.Warning(
+                     "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (
+                         cls._meta.object_name, cls.USERNAME_FIELD
+diff --git a/fix_auth_checks.patch b/fix_auth_checks.patch
+new file mode 100644
+index 0000000000..feda38bfdc
+--- /dev/null
++++ b/fix_auth_checks.patch
+@@ -0,0 +1,63 @@
++*** Begin Patch
++*** Update File: django/contrib/auth/checks.py
++@@
++-from .management import _get_builtin_permissions
+++from .management import _get_builtin_permissions
+++from django.db.models import UniqueConstraint
++@@
++-    # Check that the username field is unique
++-    if not cls._meta.get_field(cls.USERNAME_FIELD).unique:
++-        if (settings.AUTHENTICATION_BACKENDS ==
++-                ['django.contrib.auth.backends.ModelBackend']):
++-            errors.append(
++-                checks.Error(
++-                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (
++-                        cls._meta.object_name, cls.USERNAME_FIELD
++-                        ),
++-                    obj=cls,
++-                        id='auth.E003',
++-                    )
++-                )
++-        else:
++-            errors.append(
++-                checks.Warning(
++-                    "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (
++-                        cls._meta.object_name, cls.USERNAME_FIELD
++-                    ),
++-                    hint='Ensure that your authentication backend(s) can handle non-unique usernames.',
++-                    obj=cls,
++-                    id='auth.W004',
++-                )
++-            )
+++    # Check that the username field is unique, considering UniqueConstraints
+++    username_field = cls._meta.get_field(cls.USERNAME_FIELD)
+++    has_unique_constraint = any(
+++        isinstance(constraint, UniqueConstraint) and
+++        (constraint.fields == [cls.USERNAME_FIELD] or
+++         (hasattr(constraint, 'fields') and isinstance(constraint.fields, (list, tuple)) and cls.USERNAME_FIELD in constraint.fields))
+++        for constraint in cls._meta.constraints
+++    )
+++    if not username_field.unique and not has_unique_constraint:
+++        if (settings.AUTHENTICATION_BACKENDS ==
+++                ['django.contrib.auth.backends.ModelBackend']):
+++            errors.append(
+++                checks.Error(
+++                    "'%s.%s' must be unique because it is named as the 'USERNAME_FIELD'." % (
+++                        cls._meta.object_name, cls.USERNAME_FIELD
+++                    ),
+++                    obj=cls,
+++                    id='auth.E003',
+++                )
+++            )
+++        else:
+++            errors.append(
+++                checks.Warning(
+++                    "'%s.%s' is named as the 'USERNAME_FIELD', but it is not unique." % (
+++                        cls._meta.object_name, cls.USERNAME_FIELD
+++                    ),
+++                    hint='Ensure that your authentication backend(s) can handle non-unique usernames.',
+++                    obj=cls,
+++                    id='auth.W004',
+++                )
+++            )
++*** End Patch

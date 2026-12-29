@@ -1,0 +1,37 @@
+diff --git a/astropy/io/ascii/rst.py b/astropy/io/ascii/rst.py
+index abdeba8efb..f23f7232b5 100644
+--- a/astropy/io/ascii/rst.py
++++ b/astropy/io/ascii/rst.py
+@@ -57,8 +57,19 @@ class RST(FixedWidth):
+     data_class = SimpleRSTData
+     header_class = SimpleRSTHeader
+ 
+-    def __init__(self):
+-        super().__init__(delimiter_pad=None, bookend=False)
++    def __init__(self, **kwargs):
++        """
++        Initialize the RST writer.
++
++        The base FixedWidth writer supports a ``header_rows`` keyword that
++        controls which rows of the header are used for column names, units,
++        etc. The original RST implementation did not accept any arguments,
++        causing a TypeError when ``header_rows`` was passed. This method now
++        accepts arbitrary ``**kwargs`` and forwards them to the parent class,
++        while still enforcing the delimiter_pad and bookend settings required
++        for reStructuredText simple tables.
++        """
++        super().__init__(delimiter_pad=None, bookend=False, **kwargs)
+ 
+     def write(self, lines):
+         lines = super().write(lines)
+diff --git a/pyproject.toml b/pyproject.toml
+index 0d1ee66ab9..ec234472e2 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

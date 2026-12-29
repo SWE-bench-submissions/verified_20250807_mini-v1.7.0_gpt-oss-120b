@@ -1,0 +1,2590 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/matrices/expressions/matexpr.py
+	modified:   sympy/printing/latex.py
+	modified:   sympy/printing/str.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	sympy/printing/latex.py.tmp
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 9986b38181cdd556a3f3411e553864f11912244e
+Merge: d792416242 021f7e44f1
+Author: Leonid Kovalev <leonidvkovalev@gmail.com>
+Date:   Tue Feb 20 07:08:46 2018 -0500
+
+    Merge pull request #14254 from akash9712/prob_cond
+    
+    Probability of continuous random variables lying in a finite set is now zero
+
++ git -c core.fileMode=false diff 9986b38181cdd556a3f3411e553864f11912244e
+diff --git a/sympy/matrices/expressions/matexpr.py b/sympy/matrices/expressions/matexpr.py
+index 07dd23549b..562d6791fa 100644
+--- a/sympy/matrices/expressions/matexpr.py
++++ b/sympy/matrices/expressions/matexpr.py
+@@ -631,7 +631,16 @@ def _eval_derivative(self, v):
+         return S.Zero
+ 
+ 
+-class MatrixSymbol(MatrixExpr):
++class MatrixSymbol(MatrixExpr, Symbol):
++    is_Atom = True
++    is_Atom = True
++    is_Symbol = True
++    @property
++    def is_Symbol(self):
++        return True
++    is_Symbol = True
++    is_Atom = True
++    is_Symbol = True
+     """Symbolic representation of a Matrix object
+ 
+     Creates a SymPy Symbol to represent a Matrix. This matrix has a shape and
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 8253b2f682..fd5672af69 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -387,105 +387,46 @@ def _print_Gradient(self, expr):
+         return r"
+abla\cdot %s" % self.parenthesize(func, PRECEDENCE['Mul'])
+ 
+     def _print_Mul(self, expr):
+-        from sympy.core.power import Pow
+-        from sympy.physics.units import Quantity
+-        include_parens = False
+-        if _coeff_isneg(expr):
+-            expr = -expr
+-            tex = "- "
+-            if expr.is_Add:
+-                tex += "("
+-                include_parens = True
+-        else:
+-            tex = ""
+-
+-        from sympy.simplify import fraction
+-        numer, denom = fraction(expr, exact=True)
+-        separator = self._settings['mul_symbol_latex']
+-        numbersep = self._settings['mul_symbol_latex_numbers']
+-
+-        def convert(expr):
+-            if not expr.is_Mul:
+-                return str(self._print(expr))
+-            else:
+-                _tex = last_term_tex = ""
+-
+-                if self.order not in ('old', 'none'):
+-                    args = expr.as_ordered_factors()
+-                else:
+-                    args = list(expr.args)
+-
+-                # If quantities are present append them at the back
+-                args = sorted(args, key=lambda x: isinstance(x, Quantity) or
+-                             (isinstance(x, Pow) and isinstance(x.base, Quantity)))
+-
+-                for i, term in enumerate(args):
+-                    term_tex = self._print(term)
+-
+-                    if self._needs_mul_brackets(term, first=(i == 0),
+-                                                last=(i == len(args) - 1)):
+-                        term_tex = r"\left(%sight)" % term_tex
+-
+-                    if _between_two_numbers_p[0].search(last_term_tex) and -                            _between_two_numbers_p[1].match(term_tex):
+-                        # between two numbers
+-                        _tex += numbersep
+-                    elif _tex:
+-                        _tex += separator
+-
+-                    _tex += term_tex
+-                    last_term_tex = term_tex
+-                return _tex
+-
+-        if denom is S.One and Pow(1, -1, evaluate=False) not in expr.args:
+-            # use the original expression here, since fraction() may have
+-            # altered it when producing numer and denom
+-            tex += convert(expr)
+-
+-        else:
+-            snumer = convert(numer)
+-            sdenom = convert(denom)
+-            ldenom = len(sdenom.split())
+-            ratio = self._settings['long_frac_ratio']
+-            if self._settings['fold_short_frac'] -                    and ldenom <= 2 and not "^" in sdenom:
+-                # handle short fractions
+-                if self._needs_mul_brackets(numer, last=False):
+-                    tex += r"\left(%sight) / %s" % (snumer, sdenom)
+-                else:
+-                    tex += r"%s / %s" % (snumer, sdenom)
+-            elif len(snumer.split()) > ratio*ldenom:
+-                # handle long fractions
+-                if self._needs_mul_brackets(numer, last=True):
+-                    tex += r"rac{1}{%s}%s\left(%sight)" -                        % (sdenom, separator, snumer)
+-                elif numer.is_Mul:
+-                    # split a long numerator
+-                    a = S.One
+-                    b = S.One
+-                    for x in numer.args:
+-                        if self._needs_mul_brackets(x, last=False) or -                                len(convert(a*x).split()) > ratio*ldenom or -                                (b.is_commutative is x.is_commutative is False):
+-                            b *= x
+-                        else:
+-                            a *= x
+-                    if self._needs_mul_brackets(b, last=True):
+-                        tex += r"rac{%s}{%s}%s\left(%sight)" -                            % (convert(a), sdenom, separator, convert(b))
+-                    else:
+-                        tex += r"rac{%s}{%s}%s%s" -                            % (convert(a), sdenom, separator, convert(b))
++        """Print multiplication with proper sign handling for atomic factors."""
++        prec = precedence(expr)
++        c, e = expr.as_coeff_Mul()
++        if c == -1 and getattr(e, "is_Atom", False):
++            sign = "-"
++            expr = e
++        elif c < 0:
++            expr = _keep_coeff(-c, e)
++            sign = "-"
++        else:
++            sign = ""
++        a = []
++        b = []
++        if self.order not in ("old", "none"):
++            args = expr.as_ordered_factors()
++        else:
++            args = Mul.make_args(expr)
++        for item in args:
++            if item.is_commutative and item.is_Pow and item.exp.is_Rational and item.exp.is_negative:
++                if item.exp != -1:
++                    b.append(Pow(item.base, -item.exp, evaluate=False))
+                 else:
+-                    tex += r"rac{1}{%s}%s%s" % (sdenom, separator, snumer)
++                    b.append(Pow(item.base, -item.exp))
++            elif item.is_Rational and item is not S.Infinity:
++                if item.p != 1:
++                    a.append(Rational(item.p))
++                if item.q != 1:
++                    b.append(Rational(item.q))
+             else:
+-                tex += r"rac{%s}{%s}" % (snumer, sdenom)
+-
+-        if include_parens:
+-            tex += ")"
+-        return tex
++                a.append(item)
++        a = a or [S.One]
++        a_str = [self.parenthesize(x, prec, strict=False) for x in a]
++        b_str = [self.parenthesize(x, prec, strict=False) for x in b]
++        if len(b) == 0:
++            return sign + r" ".join(a_str)
++        elif len(b) == 1:
++            return sign + r" ".join(a_str) + r"/" + b_str[0]
++        else:
++            return sign + r" ".join(a_str) + r"/(%s)" % "*".join(b_str)
+ 
+-    def _print_Pow(self, expr):
+         # Treat x**Rational(1,n) as special case
+         if expr.exp.is_Rational and abs(expr.exp.p) == 1 and expr.exp.q != 1:
+             base = self._print(expr.base)
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..f7d0bf4f14 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -261,13 +261,16 @@ def _print_Mul(self, expr):
+         prec = precedence(expr)
+ 
+         c, e = expr.as_coeff_Mul()
+-        if c < 0:
++        # If the coefficient is -1 and the remaining factor is atomic,
++        # print as a unary minus without showing the coefficient.
++        if c == -1 and getattr(e, "is_Atom", False):
++            sign = "-"
++            expr = e
++        elif c < 0:
+             expr = _keep_coeff(-c, e)
+             sign = "-"
+         else:
+             sign = ""
+-
+-        a = []  # items in the numerator
+         b = []  # items that are in the denominator (if any)
+ 
+         if self.order not in ('old', 'none'):
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.1.2.dev0) (1.3.0)
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.1.2.dev0
+    Uninstalling sympy-1.1.2.dev0:
+      Successfully uninstalled sympy-1.1.2.dev0
+  DEPRECATION: Legacy editable install of sympy==1.1.2.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for sympy
+Successfully installed sympy
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 9986b38181cdd556a3f3411e553864f11912244e sympy/printing/pretty/tests/test_pretty.py sympy/printing/tests/test_ccode.py sympy/printing/tests/test_fcode.py sympy/printing/tests/test_jscode.py sympy/printing/tests/test_julia.py sympy/printing/tests/test_latex.py sympy/printing/tests/test_octave.py sympy/printing/tests/test_rcode.py sympy/printing/tests/test_str.py
+Updated 0 paths from 32dc0bcd64
++ git apply -v -
+Checking patch sympy/printing/pretty/tests/test_pretty.py...
+Checking patch sympy/printing/tests/test_ccode.py...
+Checking patch sympy/printing/tests/test_fcode.py...
+Checking patch sympy/printing/tests/test_jscode.py...
+Checking patch sympy/printing/tests/test_julia.py...
+Checking patch sympy/printing/tests/test_latex.py...
+Checking patch sympy/printing/tests/test_octave.py...
+Checking patch sympy/printing/tests/test_rcode.py...
+Checking patch sympy/printing/tests/test_str.py...
+Applied patch sympy/printing/pretty/tests/test_pretty.py cleanly.
+Applied patch sympy/printing/tests/test_ccode.py cleanly.
+Applied patch sympy/printing/tests/test_fcode.py cleanly.
+Applied patch sympy/printing/tests/test_jscode.py cleanly.
+Applied patch sympy/printing/tests/test_julia.py cleanly.
+Applied patch sympy/printing/tests/test_latex.py cleanly.
+Applied patch sympy/printing/tests/test_octave.py cleanly.
+Applied patch sympy/printing/tests/test_rcode.py cleanly.
+Applied patch sympy/printing/tests/test_str.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/printing/pretty/tests/test_pretty.py sympy/printing/tests/test_ccode.py sympy/printing/tests/test_fcode.py sympy/printing/tests/test_jscode.py sympy/printing/tests/test_julia.py sympy/printing/tests/test_latex.py sympy/printing/tests/test_octave.py sympy/printing/tests/test_rcode.py sympy/printing/tests/test_str.py
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import defaultdict, Iterable
+/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class OrderedSet(collections.MutableSet):
+/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+/testbed/sympy/core/expr.py:12: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import defaultdict, Iterable
+/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class OrderedSet(collections.MutableSet):
+/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+============================= test process starts ==============================
+executable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        23343301
+hash randomization: on (PYTHONHASHSEED=2589646835)
+
+sympy/printing/pretty/tests/test_pretty.py[116] 
+test_pretty_ascii_str ok
+test_pretty_unicode_str ok
+test_upretty_greek ok
+test_upretty_multiindex ok
+test_upretty_sub_super ok
+test_upretty_subs_missing_in_24 ok
+test_missing_in_2X_issue_9047 X
+test_upretty_modifiers ok
+test_pretty_Cycle ok
+test_pretty_basic ok
+test_negative_fractions ok
+test_issue_5524 ok
+test_pretty_ordering ok
+test_EulerGamma ok
+test_GoldenRatio ok
+test_pretty_relational ok
+test_Assignment ok
+test_AugmentedAssignment ok
+test_issue_7117 ok
+test_pretty_rational ok
+test_pretty_functions ok
+test_pretty_sqrt ok
+test_pretty_sqrt_char_knob ok
+test_pretty_sqrt_longsymbol_no_sqrt_char ok
+test_pretty_KroneckerDelta ok
+test_pretty_product ok
+test_pretty_lambda ok
+test_pretty_order ok
+test_pretty_derivatives ok
+test_pretty_integrals ok
+test_pretty_matrix ok
+test_pretty_ndim_arrays ok
+test_tensor_TensorProduct ok
+test_diffgeom_print_WedgeProduct ok
+test_Adjoint ok
+test_pretty_Trace_issue_9044 ok
+test_MatrixExpressions ok
+test_pretty_dotproduct ok
+test_pretty_piecewise ok
+test_pretty_ITE ok
+test_pretty_seq ok
+test_any_object_in_sequence ok
+test_print_builtin_set ok
+test_pretty_sets ok
+test_pretty_SetExpr ok
+test_pretty_ImageSet ok
+test_pretty_ConditionSet ok
+test_pretty_ComplexRegion ok
+test_pretty_Union_issue_10414 ok
+test_pretty_Intersection_issue_10414 ok
+test_ProductSet_paranthesis ok
+test_ProductSet_prod_char_issue_10413 ok
+test_pretty_sequences ok
+test_pretty_FourierSeries E
+test_pretty_FormalPowerSeries ok
+test_pretty_limits ok
+test_pretty_ComplexRootOf ok
+test_pretty_RootSum ok
+test_GroebnerBasis ok
+test_pretty_Boolean ok
+test_pretty_Domain ok
+test_pretty_prec ok
+test_pprint ok
+test_pretty_class ok
+test_pretty_no_wrap_line ok
+test_settings ok
+test_pretty_sum ok
+test_units ok
+test_pretty_Subs ok
+test_gammas ok
+test_beta ok
+test_function_subclass_different_name ok
+test_SingularityFunction ok
+test_deltas ok
+test_hyper ok
+test_meijerg ok
+test_noncommutative ok
+test_pretty_special_functions ok
+test_pretty_geometry E
+test_expint ok
+test_elliptic_functions ok
+test_RandomDomain ok
+test_PrettyPoly ok
+test_issue_6285 ok
+test_issue_6359 ok
+test_issue_6739 ok
+test_complicated_symbol_unchanged ok
+test_categories ok
+test_PrettyModules ok
+test_QuotientRing ok
+test_Homomorphism ok
+test_Tr ok
+test_pretty_Add ok
+test_issue_7179 ok
+test_issue_7180 ok
+test_pretty_Complement ok
+test_pretty_SymmetricDifference ok
+test_pretty_Contains ok
+test_issue_8292 E
+test_issue_4335 ok
+test_issue_8344 E
+test_issue_6324 ok
+test_issue_7927 ok
+test_issue_6134 ok
+test_issue_9877 ok
+test_issue_13651 ok
+test_pretty_primenu ok
+test_pretty_primeomega ok
+test_pretty_Mod ok
+test_issue_11801 ok
+test_pretty_UnevaluatedExpr ok
+test_issue_10472 ok
+test_MatrixElement_printing F
+test_MatrixSymbol_printing F
+test_degree_printing ok
+test_vector_expr_pretty_printing ok                                       [FAIL]
+
+sympy/printing/tests/test_ccode.py[46] 
+test_printmethod ok
+test_ccode_sqrt ok
+test_ccode_Pow ok
+test_ccode_Max ok
+test_ccode_constants_mathh ok
+test_ccode_constants_other ok
+test_ccode_Rational ok
+test_ccode_Integer ok
+test_ccode_functions ok
+test_ccode_inline_function ok
+test_ccode_exceptions ok
+test_ccode_user_functions ok
+test_ccode_boolean ok
+test_ccode_Relational ok
+test_ccode_Piecewise ok
+test_ccode_sinc ok
+test_ccode_Piecewise_deep ok
+test_ccode_ITE ok
+test_ccode_settings ok
+test_ccode_Indexed E
+test_ccode_Indexed_without_looking_for_contraction ok
+test_ccode_loops_matrix_vector E
+test_dummy_loops ok
+test_ccode_loops_add E
+test_ccode_loops_multiple_contractions E
+test_ccode_loops_addfactor E
+test_ccode_loops_multiple_terms E
+test_dereference_printing ok
+test_Matrix_printing ok
+test_ccode_reserved_words ok
+test_ccode_sign ok
+test_ccode_Assignment ok
+test_ccode_For ok
+test_ccode_Max_Min ok
+test_ccode_standard ok
+test_CCodePrinter ok
+test_C89CodePrinter ok
+test_C99CodePrinter ok
+test_C99CodePrinter__precision_f80 f
+test_C99CodePrinter__precision ok
+test_get_math_macros ok
+test_ccode_Declaration ok
+test_C99CodePrinter_custom_type ok
+test_MatrixElement_printing F
+test_subclass_CCodePrinter ok
+test_ccode_math_macros ok                                                 [FAIL]
+
+sympy/printing/tests/test_fcode.py[37] 
+test_printmethod ok
+test_fcode_sign ok
+test_fcode_Pow ok
+test_fcode_Rational ok
+test_fcode_Integer ok
+test_fcode_Float ok
+test_fcode_functions ok
+test_case ok
+test_fcode_functions_with_integers ok
+test_fcode_NumberSymbol ok
+test_fcode_complex ok
+test_implicit ok
+test_not_fortran ok
+test_user_functions ok
+test_inline_function ok
+test_assign_to ok
+test_line_wrapping ok
+test_fcode_precedence ok
+test_fcode_Logical ok
+test_fcode_Xlogical ok
+test_fcode_Relational ok
+test_fcode_Piecewise ok
+test_wrap_fortran ok
+test_wrap_fortran_keep_d0 ok
+test_settings ok
+test_free_form_code_line ok
+test_free_form_continuation_line ok
+test_free_form_comment_line ok
+test_loops ok
+test_dummy_loops ok
+test_fcode_Indexed_without_looking_for_contraction ok
+test_derived_classes ok
+test_indent ok
+test_Matrix_printing ok
+test_fcode_For ok
+test_fcode_Declaration ok
+test_MatrixElement_printing F                                             [FAIL]
+
+sympy/printing/tests/test_jscode.py[23] 
+test_printmethod ok
+test_jscode_sqrt ok
+test_jscode_Pow ok
+test_jscode_constants_mathh ok
+test_jscode_constants_other ok
+test_jscode_Rational ok
+test_jscode_Integer ok
+test_jscode_functions ok
+test_jscode_inline_function ok
+test_jscode_exceptions ok
+test_jscode_boolean ok
+test_jscode_Piecewise ok
+test_jscode_Piecewise_deep ok
+test_jscode_settings ok
+test_jscode_Indexed E
+test_jscode_loops_matrix_vector ok
+test_dummy_loops ok
+test_jscode_loops_add ok
+test_jscode_loops_multiple_contractions E
+test_jscode_loops_addfactor E
+test_jscode_loops_multiple_terms E
+test_Matrix_printing ok
+test_MatrixElement_printing F                                             [FAIL]
+
+sympy/printing/tests/test_julia.py[32] 
+test_Integer ok
+test_Rational ok
+test_Function ok
+test_Pow ok
+test_basic_ops ok
+test_1_over_x_and_sqrt ok
+test_mix_number_mult_symbols ok
+test_mix_number_pow_symbols ok
+test_imag ok
+test_constants ok
+test_constants_other ok
+test_boolean ok
+test_Matrices ok
+test_vector_entries_hadamard ok
+test_Matrices_entries_not_hadamard f
+test_MatrixSymbol F
+test_special_matrices ok
+test_containers ok
+test_julia_noninline ok
+test_julia_piecewise ok
+test_julia_piecewise_times_const ok
+test_julia_matrix_assign_to ok
+test_julia_matrix_assign_to_more ok
+test_julia_matrix_1x1 ok
+test_julia_matrix_elements ok
+test_julia_boolean ok
+test_julia_not_supported ok
+test_trick_indent_with_end_else_words ok
+test_haramard ok
+test_sparse ok
+test_specfun ok
+test_MatrixElement_printing F                                             [FAIL]
+
+sympy/printing/tests/test_latex.py[122] 
+test_printmethod ok
+test_latex_basic F
+test_latex_builtins ok
+test_latex_SingularityFunction F
+test_latex_cycle ok
+test_latex_permutation ok
+test_latex_Float ok
+test_latex_vector_expressions E
+test_latex_symbols F
+test_latex_symbols_failing f
+test_latex_functions E
+test_function_subclass_different_name ok
+test_hyper_printing E
+test_latex_bessel F
+test_latex_fresnel F
+test_latex_brackets F
+test_latex_indexed ok
+test_latex_derivatives F
+test_latex_subs ok
+test_latex_integrals F
+test_latex_sets F
+test_latex_SetExpr ok
+test_latex_Range ok
+test_latex_sequences ok
+test_latex_FourierSeries E
+test_latex_FormalPowerSeries E
+test_latex_intervals ok
+test_latex_AccumuBounds ok
+test_latex_emptyset ok
+test_latex_commutator E
+test_latex_union ok
+test_latex_symmetric_difference ok
+test_latex_Complement ok
+test_latex_Complexes ok
+test_latex_productset ok
+test_latex_Naturals ok
+test_latex_Naturals0 ok
+test_latex_Integers ok
+test_latex_ImageSet F
+test_latex_ConditionSet F
+test_latex_ComplexRegion E
+test_latex_Contains ok
+test_latex_sum F
+test_latex_product F
+test_latex_limits F
+test_latex_log F
+test_issue_3568 ok
+test_latex E
+test_latex_dict F
+test_latex_list ok
+test_latex_rational E
+test_latex_inverse F
+test_latex_DiracDelta F
+test_latex_Heaviside F
+test_latex_KroneckerDelta ok
+test_latex_LeviCivita F
+test_mode ok
+test_latex_Piecewise F
+test_latex_Matrix ok
+test_latex_matrix_with_functions ok
+test_latex_NDimArray F
+test_latex_mul_symbol E
+test_latex_issue_4381 E
+test_latex_issue_4576 ok
+test_latex_pow_fraction E
+test_noncommutative F
+test_latex_order E
+test_latex_Lambda ok
+test_latex_PolyElement ok
+test_latex_FracElement ok
+test_latex_Poly E
+test_latex_ComplexRootOf F
+test_latex_RootSum F
+test_settings ok
+test_latex_numbers F
+test_latex_euler F
+test_lamda ok
+test_custom_symbol_names F
+test_matAdd F
+test_matMul E
+test_latex_MatrixSlice ok
+test_latex_RandomDomain ok
+test_PrettyPoly E
+test_integral_transforms ok
+test_PolynomialRingBase ok
+test_categories ok
+test_Modules F
+test_QuotientRing F
+test_Tr ok
+test_Adjoint ok
+test_Hadamard ok
+test_ZeroMatrix ok
+test_boolean_args_order ok
+test_imaginary ok
+test_builtins_without_args ok
+test_latex_greek_functions ok
+test_translate ok
+test_other_symbols ok
+test_modifiers ok
+test_greek_symbols ok
+test_builtin_without_args_mismatched_names f
+test_builtin_no_args ok
+test_issue_6853 ok
+test_Mul E
+test_Pow F
+test_issue_7180 ok
+test_issue_8409 F
+test_issue_8470 E
+test_issue_7117 E
+test_issue_2934 ok
+test_issue_10489 ok
+test_issue_12886 F
+test_issue_13559 E
+test_issue_13651 ok
+test_latex_UnevaluatedExpr F
+test_MatrixElement_printing E
+test_MatrixSymbol_printing F
+test_Quaternion_latex_printing ok
+test_TensorProduct_printing ok
+test_WedgeProduct_printing ok
+test_units E
+test_latex_degree E                                                       [FAIL]
+
+sympy/printing/tests/test_octave.py[33] 
+test_Integer ok
+test_Rational ok
+test_Function ok
+test_Pow ok
+test_basic_ops ok
+test_1_over_x_and_sqrt ok
+test_mix_number_mult_symbols ok
+test_mix_number_pow_symbols ok
+test_imag ok
+test_constants ok
+test_constants_other ok
+test_boolean ok
+test_Matrices ok
+test_vector_entries_hadamard ok
+test_Matrices_entries_not_hadamard f
+test_MatrixSymbol F
+test_special_matrices ok
+test_containers ok
+test_octave_noninline ok
+test_octave_piecewise ok
+test_octave_piecewise_times_const ok
+test_octave_matrix_assign_to ok
+test_octave_matrix_assign_to_more ok
+test_octave_matrix_1x1 ok
+test_octave_matrix_elements ok
+test_octave_boolean ok
+test_octave_not_supported ok
+test_trick_indent_with_end_else_words ok
+test_haramard ok
+test_sparse ok
+test_sinc ok
+test_specfun ok
+test_MatrixElement_printing F                                             [FAIL]
+
+sympy/printing/tests/test_rcode.py[33] 
+test_printmethod ok
+test_rcode_sqrt ok
+test_rcode_Pow ok
+test_rcode_Max ok
+test_rcode_constants_mathh ok
+test_rcode_constants_other ok
+test_rcode_Rational ok
+test_rcode_Integer ok
+test_rcode_functions ok
+test_rcode_inline_function ok
+test_rcode_exceptions ok
+test_rcode_user_functions ok
+test_rcode_boolean ok
+test_rcode_Relational ok
+test_rcode_Piecewise ok
+test_rcode_sinc ok
+test_rcode_Piecewise_deep ok
+test_rcode_ITE ok
+test_rcode_settings ok
+test_rcode_Indexed ok
+test_rcode_Indexed_without_looking_for_contraction ok
+test_rcode_loops_matrix_vector ok
+test_dummy_loops ok
+test_rcode_loops_add ok
+test_rcode_loops_multiple_contractions ok
+test_rcode_loops_addfactor ok
+test_rcode_loops_multiple_terms ok
+test_dereference_printing ok
+test_Matrix_printing ok
+test_rcode_sgn ok
+test_rcode_Assignment ok
+test_rcode_For ok
+test_MatrixElement_printing F                                             [FAIL]
+
+sympy/printing/tests/test_str.py[78] 
+test_printmethod ok
+test_Abs ok
+test_Add E
+test_Catalan ok
+test_ComplexInfinity ok
+test_Derivative E
+test_dict E
+test_Dict E
+test_Dummy ok
+test_EulerGamma ok
+test_Exp ok
+test_factorial E
+test_Function ok
+test_Geometry ok
+test_GoldenRatio ok
+test_ImaginaryUnit ok
+test_Infinity E
+test_Integer ok
+test_Integral ok
+test_Interval ok
+test_AccumBounds ok
+test_Lambda ok
+test_Limit E
+test_list E
+test_Matrix_str ok
+test_Mul E
+test_NaN ok
+test_NegativeInfinity ok
+test_Order E
+test_Permutation_Cycle ok
+test_Pi ok
+test_Poly E
+test_PolyRing ok
+test_FracField ok
+test_PolyElement ok
+test_FracElement ok
+test_Pow ok
+test_sqrt E
+test_Rational E
+test_Float ok
+test_Relational ok
+test_CRootOf E
+test_RootSum E
+test_GroebnerBasis E
+test_set ok
+test_SparseMatrix ok
+test_Sum E
+test_Symbol ok
+test_tuple ok
+test_Quaternion_str_printer E
+test_Quantity_str ok
+test_wild_str E
+test_zeta ok
+test_issue_3101 E
+test_issue_3103 E
+test_issue_4021 ok
+test_sstrrepr ok
+test_infinity E
+test_full_prec E
+test_noncommutative E
+test_empty_printer E
+test_settings ok
+test_RandomDomain ok
+test_FiniteSet ok
+test_PrettyPoly E
+test_categories ok
+test_Tr E
+test_issue_6387 E
+test_MatMul_MatAdd ok
+test_MatrixSlice ok
+test_true_false ok
+test_Equivalent ok
+test_Xor ok
+test_Complement ok
+test_SymmetricDifference ok
+test_UnevaluatedExpr E
+test_MatrixElement_printing E
+test_MatrixSymbol_printing F                                              [FAIL]
+
+
+________________________________ xpassed tests _________________________________
+sympy/printing/pretty/tests/test_pretty.py: test_missing_in_2X_issue_9047
+
+________________________________________________________________________________
+_____ sympy/printing/pretty/tests/test_pretty.py:test_pretty_FourierSeries _____
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 3758, in test_pretty_FourierSeries
+    f = fourier_series(x, (x, -pi, pi))
+  File "/testbed/sympy/series/fourier.py", line 481, in fourier_series
+    bn = fourier_sin_seq(f, limits, n)
+  File "/testbed/sympy/series/fourier.py", line 35, in fourier_sin_seq
+    return SeqFormula(2 * sin_term * integrate(func * sin_term, limits)
+  File "/testbed/sympy/integrals/integrals.py", line 1389, in integrate
+    return integral.doit(deep=False, meijerg=meijerg, conds=conds,
+  File "/testbed/sympy/integrals/integrals.py", line 529, in doit
+    antideriv = self._eval_integral(
+  File "/testbed/sympy/integrals/integrals.py", line 846, in _eval_integral
+    poly = f.as_poly(x)
+  File "/testbed/sympy/core/basic.py", line 706, in as_poly
+    poly = Poly(self, *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 128, in __new__
+    return cls._from_expr(rep, opt)
+  File "/testbed/sympy/polys/polytools.py", line 238, in _from_expr
+    rep, opt = _dict_from_expr(rep, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 366, in _dict_from_expr
+    rep, gens = _dict_from_expr_if_gens(expr, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 305, in _dict_from_expr_if_gens
+    (poly,), gens = _parallel_dict_from_expr_if_gens((expr,), opt)
+  File "/testbed/sympy/polys/polyutils.py", line 214, in _parallel_dict_from_expr_if_gens
+    raise PolynomialError("%s contains an element of "
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 155, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______ sympy/printing/pretty/tests/test_pretty.py:test_pretty_geometry ________
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 5285, in test_pretty_geometry
+    e = Ray((1, 1), angle=4.02*pi)
+  File "/testbed/sympy/geometry/line.py", line 1275, in __new__
+    return Ray2D(p1, p2, **kwargs)
+  File "/testbed/sympy/geometry/line.py", line 2108, in __new__
+    p2 = p1 + Point(x, y)
+  File "/testbed/sympy/geometry/point.py", line 224, in __add__
+    coords = [simplify(a + b) for a, b in zip(s, o)]
+  File "/testbed/sympy/geometry/point.py", line 224, in <listcomp>
+    coords = [simplify(a + b) for a, b in zip(s, o)]
+  File "/testbed/sympy/simplify/simplify.py", line 558, in simplify
+    _e = cancel(expr)
+  File "/testbed/sympy/polys/polytools.py", line 6554, in cancel
+    (F, G), opt = parallel_poly_from_expr((p, q), *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 4311, in parallel_poly_from_expr
+    return _parallel_poly_from_expr(exprs, opt)
+  File "/testbed/sympy/polys/polytools.py", line 4364, in _parallel_poly_from_expr
+    reps, opt = _parallel_dict_from_expr(exprs, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 332, in _parallel_dict_from_expr
+    reps, gens = _parallel_dict_from_expr_no_gens(exprs, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 274, in _parallel_dict_from_expr_no_gens
+    gens = _sort_gens(gens, opt=opt)
+  File "/testbed/sympy/polys/polyutils.py", line 106, in _sort_gens
+    gens = sorted(gens, key=order_key)
+  File "/testbed/sympy/polys/polyutils.py", line 78, in order_key
+    gen = str(gen)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 155, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________ sympy/printing/pretty/tests/test_pretty.py:test_issue_8292 __________
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 5835, in test_issue_8292
+    e = sympify('((x+x**4)/(x-1))-(2*(x-1)**4/(x-1)**4)', evaluate=False)
+  File "/testbed/sympy/core/sympify.py", line 368, in sympify
+    expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 948, in parse_expr
+    code = compile(evaluateFalse(code), '<string>', 'eval')
+ValueError: Name node can't be used with 'False' constant
+________________________________________________________________________________
+__________ sympy/printing/pretty/tests/test_pretty.py:test_issue_8344 __________
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 5876, in test_issue_8344
+    e = sympify('2*x*y**2/1**2 + 1', evaluate=False)
+  File "/testbed/sympy/core/sympify.py", line 368, in sympify
+    expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 948, in parse_expr
+    code = compile(evaluateFalse(code), '<string>', 'eval')
+ValueError: Name node can't be used with 'False' constant
+________________________________________________________________________________
+____________ sympy/printing/tests/test_ccode.py:test_ccode_Indexed _____________
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 287, in test_ccode_Indexed
+    assert p._print_Indexed(A) == 'A[%s]' % (m*i+j)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+______ sympy/printing/tests/test_ccode.py:test_ccode_loops_matrix_vector _______
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 325, in test_ccode_loops_matrix_vector
+    'for (int i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+___________ sympy/printing/tests/test_ccode.py:test_ccode_loops_add ____________
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 364, in test_ccode_loops_add
+    'for (int i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__ sympy/printing/tests/test_ccode.py:test_ccode_loops_multiple_contractions ___
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 389, in test_ccode_loops_multiple_contractions
+    'for (int i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________ sympy/printing/tests/test_ccode.py:test_ccode_loops_addfactor _________
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 419, in test_ccode_loops_addfactor
+    'for (int i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+______ sympy/printing/tests/test_ccode.py:test_ccode_loops_multiple_terms ______
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 453, in test_ccode_loops_multiple_terms
+    'for (int i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+___________ sympy/printing/tests/test_jscode.py:test_jscode_Indexed ____________
+  File "/testbed/sympy/printing/tests/test_jscode.py", line 155, in test_jscode_Indexed
+    assert p._print_Indexed(A) == 'A[%s]' % (m*i+j)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_ sympy/printing/tests/test_jscode.py:test_jscode_loops_multiple_contractions __
+  File "/testbed/sympy/printing/tests/test_jscode.py", line 237, in test_jscode_loops_multiple_contractions
+    'for (var i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______ sympy/printing/tests/test_jscode.py:test_jscode_loops_addfactor ________
+  File "/testbed/sympy/printing/tests/test_jscode.py", line 268, in test_jscode_loops_addfactor
+    'for (var i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_____ sympy/printing/tests/test_jscode.py:test_jscode_loops_multiple_terms _____
+  File "/testbed/sympy/printing/tests/test_jscode.py", line 303, in test_jscode_loops_multiple_terms
+    'for (var i=0; i<m; i++){
+'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______ sympy/printing/tests/test_latex.py:test_latex_vector_expressions _______
+  File "/testbed/sympy/printing/tests/test_latex.py", line 187, in test_latex_vector_expressions
+    assert latex(Cross(A.i, A.j*A.x*3+A.k)) == r"\mathbf{\hat{i}_{A}} 	imes \left((3 \mathbf{{x}_{A}})\mathbf{\hat{j}_{A}} + \mathbf{\hat{k}_{A}}ight)"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 369, in _print_Cross
+    self.parenthesize(vec2, PRECEDENCE['Mul']))
+  File "/testbed/sympy/printing/latex.py", line 183, in parenthesize
+    return r"\left(%sight)" % self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 543, in _print_BasisDependent
+    arg_str = '(' + LatexPrinter().doprint(v) + ')'
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_functions ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 292, in test_latex_functions
+    assert latex(sin(2*x**2), fold_func_brackets=True) ==   File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 672, in _print_Function
+    args = [ str(self._print(arg)) for arg in expr.args ]
+  File "/testbed/sympy/printing/latex.py", line 672, in <listcomp>
+    args = [ str(self._print(arg)) for arg in expr.args ]
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_hyper_printing ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 472, in test_hyper_printing
+    assert latex(meijerg(Tuple(pi, pi, x), Tuple(1),
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1151, in _print_meijerg
+    self._hprint_vec(expr.bm), self._hprint_vec(expr.bother),
+  File "/testbed/sympy/printing/latex.py", line 1073, in _hprint_vec
+    s += self._print(vec[-1])
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+_________ sympy/printing/tests/test_latex.py:test_latex_FourierSeries __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 693, in test_latex_FourierSeries
+    assert latex(fourier_series(x, (x, -pi, pi))) == latex_str
+  File "/testbed/sympy/series/fourier.py", line 481, in fourier_series
+    bn = fourier_sin_seq(f, limits, n)
+  File "/testbed/sympy/series/fourier.py", line 35, in fourier_sin_seq
+    return SeqFormula(2 * sin_term * integrate(func * sin_term, limits)
+  File "/testbed/sympy/integrals/integrals.py", line 1389, in integrate
+    return integral.doit(deep=False, meijerg=meijerg, conds=conds,
+  File "/testbed/sympy/integrals/integrals.py", line 529, in doit
+    antideriv = self._eval_integral(
+  File "/testbed/sympy/integrals/integrals.py", line 846, in _eval_integral
+    poly = f.as_poly(x)
+  File "/testbed/sympy/core/basic.py", line 706, in as_poly
+    poly = Poly(self, *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 128, in __new__
+    return cls._from_expr(rep, opt)
+  File "/testbed/sympy/polys/polytools.py", line 238, in _from_expr
+    rep, opt = _dict_from_expr(rep, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 366, in _dict_from_expr
+    rep, gens = _dict_from_expr_if_gens(expr, opt)
+  File "/testbed/sympy/polys/polyutils.py", line 305, in _dict_from_expr_if_gens
+    (poly,), gens = _parallel_dict_from_expr_if_gens((expr,), opt)
+  File "/testbed/sympy/polys/polyutils.py", line 214, in _parallel_dict_from_expr_if_gens
+    raise PolynomialError("%s contains an element of "
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 155, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______ sympy/printing/tests/test_latex.py:test_latex_FormalPowerSeries ________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 698, in test_latex_FormalPowerSeries
+    assert latex(fps(log(1 + x))) == latex_str
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1737, in _print_FormalPowerSeries
+    return self._print_Add(s.infinite)
+  File "/testbed/sympy/printing/latex.py", line 317, in _print_Add
+    term_tex = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 500, in _print_Sum
+    tex += self._print(expr.function)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 397, in _print_Mul
+    expr = _keep_coeff(-c, e)
+NameError: name '_keep_coeff' is not defined
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_commutator ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 725, in test_latex_commutator
+    assert latex(comm.doit()) == r"- (A B - B A)"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 397, in _print_Mul
+    expr = _keep_coeff(-c, e)
+NameError: name '_keep_coeff' is not defined
+________________________________________________________________________________
+_________ sympy/printing/tests/test_latex.py:test_latex_ComplexRegion __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 787, in test_latex_ComplexRegion
+    assert latex(ComplexRegion(Interval(0, 1)*Interval(0, 2*pi), polar=True)) ==   File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1728, in _print_ComplexRegion
+    self._print(s.sets))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1597, in _print_ProductSet
+    return r" 	imes ".join(self._print(set) for set in p.sets)
+  File "/testbed/sympy/printing/latex.py", line 1597, in <genexpr>
+    return r" 	imes ".join(self._print(set) for set in p.sets)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1671, in _print_Interval
+    (left, self._print(i.start), self._print(i.end), right)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+________________ sympy/printing/tests/test_latex.py:test_latex _________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 855, in test_latex
+    assert latex((2*tau)**Rational(7, 2)) == "8 \sqrt{2} \tau^{\frac{7}{2}}"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_rational ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 881, in test_latex_rational
+    assert latex(-Rational(1, 2)*x) == "- \frac{x}{2}"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 397, in _print_Mul
+    expr = _keep_coeff(-c, e)
+NameError: name '_keep_coeff' is not defined
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_mul_symbol ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1026, in test_latex_mul_symbol
+    assert latex(4*4**x, mul_symbol='times') == "4 \times 4^{x}"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_issue_4381 ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1037, in test_latex_issue_4381
+    assert latex(y) == r'4 \cdot 4^{\log{\left (2 ight )}}'
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+__________ sympy/printing/tests/test_latex.py:test_latex_pow_fraction __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1067, in test_latex_pow_fraction
+    assert 'e^{-x}' in latex(exp(-x)/2).replace(' ', '')  # Remove Whitespace
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 417, in _print_Mul
+    b.append(Rational(item.q))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_order ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1088, in test_latex_order
+    assert latex(expr, order='lex') == "x^{3} + x^{2} y + 3 x y^{3} + y^{4}"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 317, in _print_Add
+    term_tex = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_latex_Poly ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1143, in test_latex_Poly
+    assert latex(Poly(x**2 + 2 * x, x)) ==   File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 1774, in _print_Poly
+    expr = self._print(poly.as_expr())
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 317, in _print_Add
+    term_tex = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+________________ sympy/printing/tests/test_latex.py:test_matMul ________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1211, in test_matMul
+    assert l._print_MatMul(2*x*A) == '2 x A'
+  File "/testbed/sympy/printing/latex.py", line 1432, in _print_MatMul
+    return ' '.join(map(parens, expr.args))
+  File "/testbed/sympy/printing/latex.py", line 1431, in parens
+    return self._print(x)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_PrettyPoly ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1249, in test_PrettyPoly
+    assert latex(F.convert(x/(x + y))) == latex(x/(x + y))
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 412, in _print_Mul
+    b.append(Pow(item.base, -item.exp))
+NameError: name 'Pow' is not defined
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_latex.py:test_Mul __________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1621, in test_Mul
+    assert latex(e)  == r'- 2 \left(x + 1ight)'
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 397, in _print_Mul
+    expr = _keep_coeff(-c, e)
+NameError: name '_keep_coeff' is not defined
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_issue_8470 ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1652, in test_issue_8470
+    e = parse_expr("-B*A", evaluate=False)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 948, in parse_expr
+    code = compile(evaluateFalse(code), '<string>', 'eval')
+ValueError: Name node can't be used with 'False' constant
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_issue_7117 ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1660, in test_issue_7117
+    assert latex(q) == r"2 \left(x + 1 = 2 xight)"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_issue_13559 ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1685, in test_issue_13559
+    expr = parse_expr('5/1', evaluate=False)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 948, in parse_expr
+    code = compile(evaluateFalse(code), '<string>', 'eval')
+ValueError: Name node can't be used with 'False' constant
+________________________________________________________________________________
+________ sympy/printing/tests/test_latex.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1710, in test_MatrixElement_printing
+    assert latex(3 * A[0, 0]) == r"3 A_{0, 0}"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+________________ sympy/printing/tests/test_latex.py:test_units _________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1752, in test_units
+    assert latex(expr, mul_symbol='dot') == r'2 \cdot x \cdot kilogram \cdot meter^{2}'
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_degree _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1757, in test_latex_degree
+    assert latex(expr1) == r"90 ^\circ"
+  File "/testbed/sympy/printing/latex.py", line 2217, in latex
+    return LatexPrinter(settings).doprint(expr)
+  File "/testbed/sympy/printing/latex.py", line 188, in doprint
+    tex = Printer.doprint(self, expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/latex.py", line 415, in _print_Mul
+    a.append(Rational(item.p))
+NameError: name 'Rational' is not defined
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Add ___________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 48, in test_Add
+    assert str(5 + x + y + x*y + x**2 + y**2) == "x**2 + x*y + x + y**2 + y + 5"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_Derivative _______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 71, in test_Derivative
+    assert str(Derivative(
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 109, in _print_Derivative
+    return 'Derivative(%s)' % ", ".join(map(self._print, [dexpr] + dvars))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_dict __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 77, in test_dict
+    assert str({1: x**2, 2: y*x}) in ("{1: x**2, 2: x*y}", "{2: x*y, 1: x**2}")
+  File "/testbed/sympy/core/basic.py", line 397, in __repr__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Dict __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 83, in test_Dict
+    assert str(Dict({1: x**2, 2: y*x})) in (
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 122, in _print_Dict
+    return self._print_dict(expr)
+  File "/testbed/sympy/printing/str.py", line 116, in _print_dict
+    item = "%s: %s" % (self._print(key), self._print(d[key]))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_factorial ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 107, in test_factorial
+    assert str(factorial(2*n)) == "factorial(2*n)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 155, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_Infinity ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 142, in test_Infinity
+    assert str(oo*I) == "oo*I"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_str.py:test_Limit __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 182, in test_Limit
+    assert str(Limit(sin(x)/x, x, y)) == "Limit(sin(x)/x, x, y)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 219, in _print_Limit
+    return "Limit(%s, %s, %s)" % (e, z, z0)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_list __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 190, in test_list
+    assert str([x**2, x*y + 1]) == sstr([x**2, x*y + 1]) == "[x**2, x*y + 1]"
+  File "/testbed/sympy/core/basic.py", line 397, in __repr__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Mul ___________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 209, in test_Mul
+    assert str(x/y) == "x/y"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_str.py:test_Order __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 243, in test_Order
+    assert str(O(x*y)) == "O(x*y, x, y)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 335, in _print_Order
+    return 'O(%s)' % self.stringify((expr.expr,) + expr.variables, ', ', 0)
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Poly __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 348, in test_Poly
+    assert str(Poly(x**2 - I*x, x)) == "Poly(x**2 - I*x, x, domain='EX')"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 450, in _print_Poly
+    s_coeff = self._print(coeff)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_sqrt __________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 438, in test_sqrt
+    assert str(y/sqrt(x)) == "y/sqrt(x)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_Rational ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 489, in test_Rational
+    assert str(sqrt(-4)) == str(2*I)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_CRootOf _________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 522, in test_CRootOf
+    assert str(rootof(x**5 + 2*x - 1, 0)) == "CRootOf(x**5 + 2*x - 1, 0)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 624, in _print_ComplexRootOf
+    return "CRootOf(%s, %d)" % (self._print_Add(expr.expr, order='lex'),
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_RootSum _________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 528, in test_RootSum
+    assert str(
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 628, in _print_RootSum
+    args = [self._print_Add(expr.expr, order='lex')]
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_GroebnerBasis ______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 540, in test_GroebnerBasis
+    assert str(groebner(F, order='grlex')) ==   File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 638, in _print_GroebnerBasis
+    exprs = [ self._print_Add(arg, order=basis.order)
+  File "/testbed/sympy/printing/str.py", line 638, in <listcomp>
+    exprs = [ self._print_Add(arg, order=basis.order)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+__________________ sympy/printing/tests/test_str.py:test_Sum ___________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 567, in test_Sum
+    assert str(summation(cos(3*z), (z, x, y))) == "Sum(cos(3*z), (z, x, y))"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 677, in _print_Sum
+    return 'Sum(%s, %s)' % (self._print(expr.function), L)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 155, in _print_Function
+    return expr.func.__name__ + "(%s)" % self.stringify(expr.args, ", ")
+  File "/testbed/sympy/printing/str.py", line 36, in stringify
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 36, in <listcomp>
+    return sep.join([self.parenthesize(item, level) for item in args])
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_________ sympy/printing/tests/test_str.py:test_Quaternion_str_printer _________
+  File "/testbed/sympy/printing/tests/test_str.py", line 590, in test_Quaternion_str_printer
+    assert str(q) == "x + y*i + z*j + t*x*k"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 723, in _print_Quaternion
+    s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True) for i in expr.args]
+  File "/testbed/sympy/printing/str.py", line 723, in <listcomp>
+    s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True) for i in expr.args]
+  File "/testbed/sympy/printing/str.py", line 33, in parenthesize
+    return self._print(item)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_wild_str ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 607, in test_wild_str
+    assert str(3*w + 1) == '3*x_ + 1'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_3101 _______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 619, in test_issue_3101
+    a = str(e)
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_3103 _______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 626, in test_issue_3103
+    assert str(e) not in ["(-2)*x**1/2(-1/2)*x**(-1/2)*y",
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 58, in _print_Add
+    t = self._print(term)
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+________________ sympy/printing/tests/test_str.py:test_infinity ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 646, in test_infinity
+    assert sstr(oo*I) == "oo*I"
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_full_prec ________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 653, in test_full_prec
+    assert sstr(S("0.3")*x, full_prec=True) in [
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_noncommutative _____________
+  File "/testbed/sympy/printing/tests/test_str.py", line 670, in test_noncommutative
+    assert sstr(A*B*C**-1) == "A*B*C**(-1)"
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_str.py:test_empty_printer ______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 680, in test_empty_printer
+    assert str_printer.emptyPrinter(x*y) == "x*y"
+  File "/testbed/sympy/printing/str.py", line 43, in emptyPrinter
+    return repr(expr)
+  File "/testbed/sympy/core/basic.py", line 397, in __repr__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_PrettyPoly _______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 710, in test_PrettyPoly
+    assert sstr(F.convert(x/(x + y))) == sstr(x/(x + y))
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+___________________ sympy/printing/tests/test_str.py:test_Tr ___________________
+  File "/testbed/sympy/printing/tests/test_str.py", line 736, in test_Tr
+    assert str(t) == 'Tr(A*B)'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 788, in _print_Tr
+    return "%s(%s)" % ("Tr", self._print(expr.args[0]))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_str.py:test_issue_6387 _______________
+  File "/testbed/sympy/printing/tests/test_str.py", line 740, in test_issue_6387
+    assert str(factor(-3.0*z + 3)) == '-3.0*(1.0*z - 1.0)'
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 295, in _print_Mul
+    a.append(item)
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+____________ sympy/printing/tests/test_str.py:test_UnevaluatedExpr _____________
+  File "/testbed/sympy/printing/tests/test_str.py", line 774, in test_UnevaluatedExpr
+    assert str(expr1) == "2*(a + b)"
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+________________________________________________________________________________
+_________ sympy/printing/tests/test_str.py:test_MatrixElement_printing _________
+  File "/testbed/sympy/printing/tests/test_str.py", line 784, in test_MatrixElement_printing
+    assert(str(3 * A[0, 0]) == "3*A[0, 0]")
+  File "/testbed/sympy/core/basic.py", line 401, in __str__
+    return sstr(self, order=None)
+  File "/testbed/sympy/printing/str.py", line 808, in sstr
+    s = p.doprint(expr)
+  File "/testbed/sympy/printing/printer.py", line 236, in doprint
+    return self._str(self._print(expr))
+  File "/testbed/sympy/printing/printer.py", line 274, in _print
+    return getattr(self, printmethod)(expr, *args, **kwargs)
+  File "/testbed/sympy/printing/str.py", line 291, in _print_Mul
+    a.append(Rational(item.p))
+UnboundLocalError: local variable 'a' referenced before assignment
+
+________________________________________________________________________________
+____ sympy/printing/pretty/tests/test_pretty.py:test_MatrixElement_printing ____
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 6088, in test_MatrixElement_printing
+    assert pretty(F)  == ascii_str1
+AssertionError
+________________________________________________________________________________
+____ sympy/printing/pretty/tests/test_pretty.py:test_MatrixSymbol_printing _____
+  File "/testbed/sympy/printing/pretty/tests/test_pretty.py", line 6099, in test_MatrixSymbol_printing
+    assert pretty(A - B) == "-B + A"
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_ccode.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_ccode.py", line 758, in test_MatrixElement_printing
+    assert(ccode(F) == "(-B + A)[0]")
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_fcode.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_fcode.py", line 759, in test_MatrixElement_printing
+    assert(fcode(F) == "      (-B + A)(1, 1)")
+AssertionError
+________________________________________________________________________________
+_______ sympy/printing/tests/test_jscode.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_jscode.py", line 385, in test_MatrixElement_printing
+    assert(jscode(F) == "(-B + A)[0]")
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_julia.py:test_MatrixSymbol _____________
+  File "/testbed/sympy/printing/tests/test_julia.py", line 185, in test_MatrixSymbol
+    assert julia_code(A*(B + 3*Identity(n))) == "A*(3*eye(n) + B)"
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_julia.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_julia.py", line 377, in test_MatrixElement_printing
+    assert(julia_code(F) == "(-B + A)[1,1]")
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_basic ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 65, in test_latex_basic
+    assert latex(x**2) == "x^{2}"
+AssertionError
+________________________________________________________________________________
+______ sympy/printing/tests/test_latex.py:test_latex_SingularityFunction _______
+  File "/testbed/sympy/printing/tests/test_latex.py", line 158, in test_latex_SingularityFunction
+    assert latex(SingularityFunction(x, a, n)) == r"{\langle - a + x angle}^{n}"
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_symbols _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 235, in test_latex_symbols
+    assert latex(Symbol('omega') ** Symbol('beta')) == r"\omega^{eta}"
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_bessel _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 489, in test_latex_bessel
+    assert latex(besselj(n, z**2)**k) == r'J^{k}_{n}\left(z^{2}ight)'
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_fresnel _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 507, in test_latex_fresnel
+    assert latex(fresnels(z)**2) == r'S^{2}\left(zight)'
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_brackets ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 512, in test_latex_brackets
+    assert latex((-1)**x) == r"\left(-1ight)^{x}"
+AssertionError
+________________________________________________________________________________
+__________ sympy/printing/tests/test_latex.py:test_latex_derivatives ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 532, in test_latex_derivatives
+    assert latex(diff(x**3, x, evaluate=False)) == AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_integrals ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 581, in test_latex_integrals
+    assert latex(Integral(x**2, (x, 0, 1))) == r"\int_{0}^{1} x^{2}\, dx"
+AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_latex_sets ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 608, in test_latex_sets
+    assert latex(s([x*y, x**2])) == r"\left\{x^{2}, x yight\}"
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_ImageSet ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 771, in test_latex_ImageSet
+    assert latex(ImageSet(Lambda(x, x**2), S.Naturals)) == AssertionError
+________________________________________________________________________________
+__________ sympy/printing/tests/test_latex.py:test_latex_ConditionSet __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 780, in test_latex_ConditionSet
+    assert latex(ConditionSet(x, Eq(x**2, 1), S.Reals)) == AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_latex_sum _______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 797, in test_latex_sum
+    assert latex(Sum(x*y**2, (x, -2, 2), (y, -5, 5))) == AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_product _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 809, in test_latex_product
+    assert latex(Product(x*y**2, (x, -2, 2), (y, -5, 5))) == AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_limits _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 829, in test_latex_limits
+    assert latex(Limit(f(x), x, 0)**2) == r"\left(\lim_{x 	o 0^+} f{\left (x ight )}ight)^{2}"
+AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_latex_log _______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 840, in test_latex_log
+    assert latex(pow(log(x),x)) == r"\log{\left (x ight )}^{x}"
+AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_latex_dict ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 865, in test_latex_dict
+    assert latex(d) == r'\left \{ 1 : 1, \quad x : 3, \quad x^{2} : 2, \quad x^{3} : 4ight \}'
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_inverse _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 888, in test_latex_inverse
+    assert latex(1/x) == "\frac{1}{x}"
+AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_DiracDelta ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 894, in test_latex_DiracDelta
+    assert latex(DiracDelta(x)**2) == r"\left(\delta\left(xight)ight)^{2}"
+AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_Heaviside ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 904, in test_latex_Heaviside
+    assert latex(Heaviside(x)**2) == r"\left(	heta\left(xight)ight)^{2}"
+AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_LeviCivita ___________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 916, in test_latex_LeviCivita
+    assert latex(LeviCivita(x, y, z)**2) == r"\left(arepsilon_{x y z}ight)^{2}"
+AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_Piecewise ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 935, in test_latex_Piecewise
+    assert latex(p) == "\begin{cases} x & \text{for}\: x < 1 \\x^{2} &" AssertionError
+________________________________________________________________________________
+___________ sympy/printing/tests/test_latex.py:test_latex_NDimArray ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1002, in test_latex_NDimArray
+    assert latex(M) == '\left[\begin{matrix}\frac{1}{x} & y\\z & w\end{matrix}\right]'
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_noncommutative ____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1080, in test_noncommutative
+    assert latex(A*B*C**-1) == "A B C^{-1}"
+AssertionError
+________________________________________________________________________________
+_________ sympy/printing/tests/test_latex.py:test_latex_ComplexRootOf __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1152, in test_latex_ComplexRootOf
+    assert latex(rootof(x**5 + x + 3, 0)) == AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_RootSum _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1157, in test_latex_RootSum
+    assert latex(RootSum(x**5 + x + 3, sin)) == AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_latex.py:test_latex_numbers _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1167, in test_latex_numbers
+    assert latex(catalan(n)**2) == r"C_{n}^{2}"
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_latex_euler ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1173, in test_latex_euler
+    assert latex(euler(n, x)**2) == r"E_{n}^{2}\left(xight)"
+AssertionError
+________________________________________________________________________________
+_________ sympy/printing/tests/test_latex.py:test_custom_symbol_names __________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1187, in test_custom_symbol_names
+    assert latex(x**2, symbol_names={x: "x_i"}) == "x_i^{2}"
+AssertionError
+________________________________________________________________________________
+________________ sympy/printing/tests/test_latex.py:test_matAdd ________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1197, in test_matAdd
+    assert l._print_MatAdd(C - 2*B) in ['-2 B + C', 'C -2 B']
+AssertionError
+________________________________________________________________________________
+_______________ sympy/printing/tests/test_latex.py:test_Modules ________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1349, in test_Modules
+    assert latex(M) == AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_QuotientRing _____________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1369, in test_QuotientRing
+    assert latex(
+AssertionError
+________________________________________________________________________________
+_________________ sympy/printing/tests/test_latex.py:test_Pow __________________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1638, in test_Pow
+    assert latex(e)  == r'2^{2}'
+AssertionError
+________________________________________________________________________________
+______________ sympy/printing/tests/test_latex.py:test_issue_8409 ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1647, in test_issue_8409
+    assert latex(S.Half**n) == r"\left(rac{1}{2}ight)^{n}"
+AssertionError
+________________________________________________________________________________
+_____________ sympy/printing/tests/test_latex.py:test_issue_12886 ______________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1680, in test_issue_12886
+    assert latex(m__1**2 + l__1**2) == r'\left(l^{1}ight)^{2} + \left(m^{1}ight)^{2}'
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_latex.py:test_latex_UnevaluatedExpr _________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1697, in test_latex_UnevaluatedExpr
+    assert latex(he) == latex(1/x) == r"rac{1}{x}"
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_latex.py:test_MatrixSymbol_printing _________
+  File "/testbed/sympy/printing/tests/test_latex.py", line 1722, in test_MatrixSymbol_printing
+    assert latex(-A) == r"-A"
+AssertionError
+________________________________________________________________________________
+____________ sympy/printing/tests/test_octave.py:test_MatrixSymbol _____________
+  File "/testbed/sympy/printing/tests/test_octave.py", line 193, in test_MatrixSymbol
+    assert mcode(A*(B + 3*Identity(n))) == "A*(3*eye(n) + B)"
+AssertionError
+________________________________________________________________________________
+_______ sympy/printing/tests/test_octave.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_octave.py", line 397, in test_MatrixElement_printing
+    assert mcode(F) == "(-B + A)(1, 1)"
+AssertionError
+________________________________________________________________________________
+________ sympy/printing/tests/test_rcode.py:test_MatrixElement_printing ________
+  File "/testbed/sympy/printing/tests/test_rcode.py", line 491, in test_MatrixElement_printing
+    assert(rcode(F) == "(-B + A)[0]")
+AssertionError
+________________________________________________________________________________
+_________ sympy/printing/tests/test_str.py:test_MatrixSymbol_printing __________
+  File "/testbed/sympy/printing/tests/test_str.py", line 794, in test_MatrixSymbol_printing
+    assert str(A - A*B - B) == "-B - A*B + A"
+AssertionError
+
+ tests finished: 400 passed, 47 failed, 5 expected to fail, 
+1 expected to fail but passed, 67 exceptions, in 11.24 seconds 
+DO *NOT* COMMIT!
++ : '>>>>> End Test Output'
++ git checkout 9986b38181cdd556a3f3411e553864f11912244e sympy/printing/pretty/tests/test_pretty.py sympy/printing/tests/test_ccode.py sympy/printing/tests/test_fcode.py sympy/printing/tests/test_jscode.py sympy/printing/tests/test_julia.py sympy/printing/tests/test_latex.py sympy/printing/tests/test_octave.py sympy/printing/tests/test_rcode.py sympy/printing/tests/test_str.py
+Updated 9 paths from 32dc0bcd64

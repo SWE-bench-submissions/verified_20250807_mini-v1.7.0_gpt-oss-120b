@@ -1,0 +1,215 @@
+diff --git a/dedup_marks.patch b/dedup_marks.patch
+new file mode 100644
+index 000000000..3dedd08ad
+--- /dev/null
++++ b/dedup_marks.patch
+@@ -0,0 +1,60 @@
++diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py
++index 0000000..1111111
++--- a/src/_pytest/mark/structures.py
+++++ b/src/_pytest/mark/structures.py
++@@
++-def get_unpacked_marks(obj: object) -> Iterable[Mark]:
++-    """Obtain the unpacked marks that are stored on an object.
++-
++-    For normal (non‑class) objects this behaves like before, returning the
++-    marks stored in the ``pytestmark`` attribute (normalising a single mark
++-    to a list). For class objects we now walk the full MRO and merge marks
++-    from all base classes. This mirrors the behaviour demonstrated in the
++-    PR description's ``BaseMeta`` example, ensuring that markers from
++-    multiple inheritance are not lost.
++-    """
++-    # Non‑class objects: keep existing behaviour.
++-    if not inspect.isclass(obj):
++-        mark_list = getattr(obj, "pytestmark", [])
++-        if not isinstance(mark_list, list):
++-            mark_list = [mark_list]
++-        return normalize_mark_list(mark_list)
++-
++-    # Class objects: collect marks from the entire MRO.
++-    merged: list []
++-    for cls in obj.__mro__:
++-        mark_list = getattr(cls, "pytestmark", [])
++-        if not isinstance(mark_list, list):
++-            mark_list = [mark_list]
++-        merged.extend(normalize_mark_list(mark_list))
++-    return merged
+++def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+++    """Obtain the unpacked marks that are stored on an object.
+++
+++    For normal (non‑class) objects this behaves like before, returning the
+++    marks stored in the ``pytestmark`` attribute (normalising a single mark
+++    to a list). For class objects we now walk the full MRO and merge marks
+++    from all base classes, deduplicating by marker name while preserving the
+++    order defined by the MRO. This mirrors the behaviour demonstrated in the
+++    PR description's ``BaseMeta`` example, ensuring that markers from
+++    multiple inheritance are not lost.
+++    """
+++    # Non‑class objects: keep existing behaviour.
+++    if not inspect.isclass(obj):
+++        mark_list = getattr(obj, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        return normalize_mark_list(mark_list)
+++
+++    # Class objects: collect marks from the entire MRO, deduplicating.
+++    seen: set[str] = set()
+++    result: list[Mark] = []
+++    for cls in obj.__mro__:
+++        mark_list = getattr(cls, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        for mark in normalize_mark_list(mark_list):
+++            if mark.name not in seen:
+++                seen.add(mark.name)
+++                result.append(mark)
+++    return result
+diff --git a/fix_mro_marks.diff b/fix_mro_marks.diff
+new file mode 100644
+index 000000000..fcc0a0ba9
+--- /dev/null
++++ b/fix_mro_marks.diff
+@@ -0,0 +1,35 @@
++*** Begin Patch
++*** Update File: src/_pytest/mark/structures.py
++@@
++-def get_unpacked_marks(obj: object) -> Iterable[Mark]:
++-    """Obtain the unpacked marks that are stored on an object."""
++-    mark_list = getattr(obj, "pytestmark", [])
++-    if not isinstance(mark_list, list):
++-        mark_list = [mark_list]
++-    return normalize_mark_list(mark_list)
+++def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+++    """Obtain the unpacked marks that are stored on an object.
+++
+++    For normal objects this behaves like before, returning the marks stored
+++    in the ``pytestmark`` attribute (normalising a single mark to a list).
+++    For class objects we now walk the full MRO and merge marks from all base
+++    classes. This mirrors the behaviour of the ``BaseMeta`` example in the
+++    PR description, ensuring that markers from multiple inheritance are not
+++    lost.
+++    """
+++    # Non‑class objects: keep existing behaviour.
+++    if not inspect.isclass(obj):
+++        mark_list = getattr(obj, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        return normalize_mark_list(mark_list)
+++
+++    # Class objects: collect marks from the entire MRO.
+++    merged: list[Mark] = []
+++    for cls in obj.__mro__:
+++        mark_list = getattr(cls, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        merged.extend(normalize_mark_list(mark_list))
+++    return merged
++*** End Patch
+diff --git a/mro_fix.patch b/mro_fix.patch
+new file mode 100644
+index 000000000..829e17813
+--- /dev/null
++++ b/mro_fix.patch
+@@ -0,0 +1,34 @@
++--- a/src/_pytest/mark/structures.py
+++++ b/src/_pytest/mark/structures.py
++@@
++-def get_unpacked_marks(obj: object) -> Iterable[Mark]:
++-    """Obtain the unpacked marks that are stored on an object."""
++-    mark_list = getattr(obj, "pytestmark", [])
++-    if not isinstance(mark_list, list):
++-        mark_list = [mark_list]
++-    return normalize_mark_list(mark_list)
+++def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+++    """Obtain the unpacked marks that are stored on an object.
+++
+++    For normal (non‑class) objects this behaves like before, returning the
+++    marks stored in the ``pytestmark`` attribute (normalising a single mark
+++    to a list). For class objects we now walk the full MRO and merge marks
+++    from all base classes. This mirrors the behaviour demonstrated in the
+++    PR description's ``BaseMeta`` example, ensuring that markers from
+++    multiple inheritance are not lost.
+++    """
+++    # Non‑class objects: keep existing behaviour.
+++    if not inspect.isclass(obj):
+++        mark_list = getattr(obj, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        return normalize_mark_list(mark_list)
+++
+++    # Class objects: collect marks from the entire MRO.
+++    merged: list[Mark] = []
+++    for cls in obj.__mro__:
+++        mark_list = getattr(cls, "pytestmark", [])
+++        if not isinstance(mark_list, list):
+++            mark_list = [mark_list]
+++        merged.extend(normalize_mark_list(mark_list))
+++    return merged
+diff --git a/src/_pytest/mark/structures.py b/src/_pytest/mark/structures.py
+index 800a25c92..10ff98ae0 100644
+--- a/src/_pytest/mark/structures.py
++++ b/src/_pytest/mark/structures.py
+@@ -356,11 +356,33 @@ class MarkDecorator:
+ 
+ 
+ def get_unpacked_marks(obj: object) -> Iterable[Mark]:
+-    """Obtain the unpacked marks that are stored on an object."""
+-    mark_list = getattr(obj, "pytestmark", [])
+-    if not isinstance(mark_list, list):
+-        mark_list = [mark_list]
+-    return normalize_mark_list(mark_list)
++    """Obtain the unpacked marks that are stored on an object.
++
++    For normal (non‑class) objects this behaves like before, returning the
++    marks stored in the ``pytestmark`` attribute (normalising a single
++    mark to a list). For class objects we walk the full MRO and merge
++    marks from all base classes, deduplicating by marker name while
++    preserving MRO order.
++    """
++    # Non‑class objects: keep existing behaviour.
++    if not inspect.isclass(obj):
++        mark_list = getattr(obj, "pytestmark", [])
++        if not isinstance(mark_list, list):
++            mark_list = [mark_list]
++        return normalize_mark_list(mark_list)
++
++    # Class objects: collect marks from the entire MRO, deduplicating.
++    seen: set[str] = set()
++    result: list[Mark] = []
++    for cls in obj.__mro__:
++        mark_list = getattr(cls, "pytestmark", [])
++        if not isinstance(mark_list, list):
++            mark_list = [mark_list]
++        for mark in normalize_mark_list(mark_list):
++            if mark.name not in seen:
++                seen.add(mark.name)
++                result.append(mark)
++    return result
+ 
+ 
+ def normalize_mark_list(
+diff --git a/test_mro_marks.py b/test_mro_marks.py
+new file mode 100644
+index 000000000..d50b5f0d2
+--- /dev/null
++++ b/test_mro_marks.py
+@@ -0,0 +1,19 @@
++import pytest
++
++@pytest.mark.foo
++class Foo:
++    pass
++
++@pytest.mark.bar
++class Bar:
++    pass
++
++class TestDings(Foo, Bar):
++    def test_dings(self):
++        # Retrieve marks for this test function
++        marks = getattr(self, "pytestmark", [])
++        # Also retrieve marks via pytest's internal helper
++        from _pytest.mark.structures import get_unpacked_marks
++        all_marks = list(get_unpacked_marks(TestDings))
++        print("direct pytestmark:", marks)
++        print("unpacked marks:", [m.name for m in all_marks])

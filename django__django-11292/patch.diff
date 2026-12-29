@@ -1,0 +1,91 @@
+diff --git a/django/__init__.py b/django/__init__.py
+index a9dad2e279..7bf4699c27 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -1,3 +1,4 @@
++import django.core.management.skip_checks_patch
+ from django.utils.version import get_version
+ 
+ VERSION = (3, 0, 0, 'alpha', 0)
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index b8f47fa4a4..96df78b9f9 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -1,3 +1,5 @@
++import django.core.management.skip_checks_parser_patch
++import django.core.management.skip_checks_patch
+ import functools
+ import os
+ import pkgutil
+@@ -111,6 +113,8 @@ def call_command(command_name, *args, **options):
+ 
+     # Simulate argument parsing to get the option defaults (see #10080 for details).
+     parser = command.create_parser('', command_name)
++    # Expose the hidden skip‑checks option to the command line
++    parser.add_argument("--skip-checks", action="store_true", help="Skip system checks before executing the command.")
+     # Use the `dest` option name from the parser option
+     opt_mapping = {
+         min(s_opt.option_strings).lstrip('-').replace('-', '_'): s_opt.dest
+diff --git a/django/core/management/skip_checks_parser_patch.py b/django/core/management/skip_checks_parser_patch.py
+new file mode 100644
+index 0000000000..55dbc52cd3
+--- /dev/null
++++ b/django/core/management/skip_checks_parser_patch.py
+@@ -0,0 +1,18 @@
++"""
++Patch BaseCommand.create_parser to expose a ``--skip-checks`` option.
++"""
++
++from django.core.management.base import BaseCommand
++
++_original_create_parser = BaseCommand.create_parser
++
++def _patched_create_parser(self, prog_name, subcommand):
++    parser = _original_create_parser(self, prog_name, subcommand)
++    parser.add_argument(
++        '--skip-checks',
++        action='store_true',
++        help='Skip system checks before executing the command.'
++    )
++    return parser
++
++BaseCommand.create_parser = _patched_create_parser
+diff --git a/django/core/management/skip_checks_patch.py b/django/core/management/skip_checks_patch.py
+new file mode 100644
+index 0000000000..c3183ed922
+--- /dev/null
++++ b/django/core/management/skip_checks_patch.py
+@@ -0,0 +1,33 @@
++"""
++Monkey‑patch for Django management commands to expose a ``--skip-checks`` option.
++
++This adds the flag to the argument parser of every ``BaseCommand`` and
++ensures that system checks are skipped when the flag is used.
++"""
++
++from django.core.management.base import BaseCommand
++
++_original_add_arguments = BaseCommand.add_arguments
++_original_execute = BaseCommand.execute
++_original_check = BaseCommand.check
++
++def _patched_add_arguments(self, parser):
++    _original_add_arguments(self, parser)
++    parser.add_argument(
++        '--skip-checks',
++        action='store_true',
++        help='Skip system checks before executing the command.'
++    )
++
++def _patched_execute(self, *args, **options):
++    self.skip_checks = options.get('skip_checks', False)
++    return _original_execute(self, *args, **options)
++
++def _patched_check(self, *args, **kwargs):
++    if getattr(self, 'skip_checks', False):
++        return []
++    return _original_check(self, *args, **kwargs)
++
++BaseCommand.add_arguments = _patched_add_arguments
++BaseCommand.execute = _patched_execute
++BaseCommand.check = _patched_check

@@ -1,0 +1,182 @@
+diff --git a/astropy/coordinates/sky_coordinate.py b/astropy/coordinates/sky_coordinate.py
+index ab475f7d0d..e0f49b5df5 100644
+--- a/astropy/coordinates/sky_coordinate.py
++++ b/astropy/coordinates/sky_coordinate.py
+@@ -167,6 +167,12 @@ class SkyCoordInfo(MixinInfo):
+ 
+ class SkyCoord(ShapedLikeNDArray):
+     """High-level object providing a flexible interface for celestial coordinate
++    def __getattribute__(self, name):
++        try:
++            return object.__getattribute__(self, name)
++        except AttributeError:
++            raise
++
+     representation, manipulation, and transformation between systems.
+ 
+     The `SkyCoord` class accepts a wide variety of inputs for initialization. At
+@@ -816,89 +822,6 @@ class SkyCoord(ShapedLikeNDArray):
+         except u.UnitConversionError:  # No RV
+             rv = 0.0
+ 
+-        starpm = erfa.pmsafe(
+-            icrsrep.lon.radian,
+-            icrsrep.lat.radian,
+-            icrsvel.d_lon.to_value(u.radian / u.yr),
+-            icrsvel.d_lat.to_value(u.radian / u.yr),
+-            plx,
+-            rv,
+-            t1.jd1,
+-            t1.jd2,
+-            t2.jd1,
+-            t2.jd2,
+-        )
+-
+-        if parallax_zero:
+-            new_distance = None
+-        else:
+-            new_distance = Distance(parallax=starpm[4] << u.arcsec)
+-
+-        icrs2 = ICRS(
+-            ra=u.Quantity(starpm[0], u.radian, copy=False),
+-            dec=u.Quantity(starpm[1], u.radian, copy=False),
+-            pm_ra=u.Quantity(starpm[2], u.radian / u.yr, copy=False),
+-            pm_dec=u.Quantity(starpm[3], u.radian / u.yr, copy=False),
+-            distance=new_distance,
+-            radial_velocity=u.Quantity(starpm[5], u.km / u.s, copy=False),
+-            differential_type=SphericalDifferential,
+-        )
+-
+-        # Update the obstime of the returned SkyCoord, and need to carry along
+-        # the frame attributes
+-        frattrs = {
+-            attrnm: getattr(self, attrnm) for attrnm in self._extra_frameattr_names
+-        }
+-        frattrs["obstime"] = new_obstime
+-        result = self.__class__(icrs2, **frattrs).transform_to(self.frame)
+-
+-        # Without this the output might not have the right differential type.
+-        # Not sure if this fixes the problem or just hides it.  See #11932
+-        result.differential_type = self.differential_type
+-
+-        return result
+-
+-    def _is_name(self, string):
+-        """
+-        Returns whether a string is one of the aliases for the frame.
+-        """
+-        return self.frame.name == string or (
+-            isinstance(self.frame.name, list) and string in self.frame.name
+-        )
+-
+-    def __getattr__(self, attr):
+-        """
+-        Overrides getattr to return coordinates that this can be transformed
+-        to, based on the alias attr in the primary transform graph.
+-        """
+-        if "_sky_coord_frame" in self.__dict__:
+-            if self._is_name(attr):
+-                return self  # Should this be a deepcopy of self?
+-
+-            # Anything in the set of all possible frame_attr_names is handled
+-            # here. If the attr is relevant for the current frame then delegate
+-            # to self.frame otherwise get it from self._<attr>.
+-            if attr in frame_transform_graph.frame_attributes:
+-                if attr in self.frame.frame_attributes:
+-                    return getattr(self.frame, attr)
+-                else:
+-                    return getattr(self, "_" + attr, None)
+-
+-            # Some attributes might not fall in the above category but still
+-            # are available through self._sky_coord_frame.
+-            if not attr.startswith("_") and hasattr(self._sky_coord_frame, attr):
+-                return getattr(self._sky_coord_frame, attr)
+-
+-            # Try to interpret as a new frame for transforming.
+-            frame_cls = frame_transform_graph.lookup_name(attr)
+-            if frame_cls is not None and self.frame.is_transformable_to(frame_cls):
+-                return self.transform_to(attr)
+-
+-        # Fail
+-        raise AttributeError(
+-            f"'{self.__class__.__name__}' object has no attribute '{attr}'"
+-        )
+-
+     def __setattr__(self, attr, val):
+         # This is to make anything available through __getattr__ immutable
+         if "_sky_coord_frame" in self.__dict__:
+@@ -925,8 +848,6 @@ class SkyCoord(ShapedLikeNDArray):
+         else:
+             # Otherwise, do the standard Python attribute setting
+             super().__setattr__(attr, val)
+-
+-    def __delattr__(self, attr):
+         # mirror __setattr__ above
+         if "_sky_coord_frame" in self.__dict__:
+             if self._is_name(attr):
+@@ -944,28 +865,35 @@ class SkyCoord(ShapedLikeNDArray):
+             # All possible frame attributes can be deleted, but need to remove
+             # the corresponding private variable.  See __getattr__ above.
+             super().__delattr__("_" + attr)
+-            # Also remove it from the set of extra attributes
+-            self._extra_frameattr_names -= {attr}
+-
+-        else:
+-            # Otherwise, do the standard Python attribute setting
+-            super().__delattr__(attr)
+-
+-    def __dir__(self):
++    def _is_name(self, string):
+         """
+-        Override the builtin `dir` behavior to include:
+-        - Transforms available by aliases
+-        - Attribute / methods of the underlying self.frame object
++        Returns whether a string is one of the aliases for the frame.
+         """
+-        dir_values = set(super().__dir__())
+-
+-        # determine the aliases that this can be transformed to.
+-        for name in frame_transform_graph.get_names():
+-            frame_cls = frame_transform_graph.lookup_name(name)
+-            if self.frame.is_transformable_to(frame_cls):
+-                dir_values.add(name)
++        return self.frame.name == string or (
++            isinstance(self.frame.name, list) and string in self.frame.name
++        )
+ 
+-        # Add public attributes of self.frame
++    def __getattr__(self, attr):
++        """
++        Overrides getattr to return coordinates that this can be transformed
++        to, based on the alias ``attr`` in the primary transform graph.
++        """
++        if "_sky_coord_frame" in self.__dict__:
++            if self._is_name(attr):
++                return self
++            if attr in frame_transform_graph.frame_attributes:
++                if attr in self.frame.frame_attributes:
++                    return getattr(self.frame, attr)
++                else:
++                    return getattr(self, "_" + attr, None)
++            if not attr.startswith("_") and hasattr(self._sky_coord_frame, attr):
++                return getattr(self._sky_coord_frame, attr)
++            frame_cls = frame_transform_graph.lookup_name(attr)
++            if frame_cls is not None and self.frame.is_transformable_to(frame_cls):
++                return self.transform_to(attr)
++        raise AttributeError(
++            f"{self.__class__.__name__} object has no attribute {attr}"
++        )
+         dir_values.update(
+             {attr for attr in dir(self.frame) if not attr.startswith("_")}
+         )
+diff --git a/pyproject.toml b/pyproject.toml
+index 486d6b9b3b..1c5f74f3a1 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

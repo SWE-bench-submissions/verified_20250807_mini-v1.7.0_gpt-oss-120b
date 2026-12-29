@@ -1,0 +1,89 @@
+diff --git a/check_message.py b/check_message.py
+new file mode 100644
+index 0000000000..9dd6ac8aea
+--- /dev/null
++++ b/check_message.py
+@@ -0,0 +1,48 @@
++import sys
++from io import StringIO
++from django.conf import settings
++
++# Minimal Django settings
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        SECRET_KEY='test',
++        ROOT_URLCONF=__name__,
++        ALLOWED_HOSTS=['*'],
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        MIDDLEWARE=[],
++    )
++    import django
++    django.setup()
++
++# Patch the run function to avoid starting a real server
++import django.core.management.commands.runserver as rs_mod
++def dummy_run(*args, **kwargs):
++    raise SystemExit
++rs_mod.run = dummy_run
++
++from django.core.management.commands.runserver import Command as RunserverCommand
++
++# Capture stdout
++out = StringIO()
++sys.stdout = out
++
++cmd = RunserverCommand()
++try:
++    # Provide address and minimal options
++    cmd.handle('0:8000',
++               use_threading=False,
++               use_ipv6=False,
++               use_reloader=False,
++               skip_checks=True,
++               shutdown_message='',
++               )
++except SystemExit:
++    pass
++finally:
++    sys.stdout = sys.__stdout__
++
++print(out.getvalue())
+diff --git a/check_runserver.py b/check_runserver.py
+new file mode 100644
+index 0000000000..dec8833c60
+--- /dev/null
++++ b/check_runserver.py
+@@ -0,0 +1,29 @@
++import sys
++from io import StringIO
++from django.core.management import call_command
++from django.conf import settings
++
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        SECRET_KEY='test',
++        ROOT_URLCONF=__name__,
++        ALLOWED_HOSTS=['*'],
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        MIDDLEWARE=[],
++    )
++    import django
++    django.setup()
++
++out = StringIO()
++sys.stdout = out
++try:
++    call_command('runserver', '0:8000', '--noreload', '--skip-checks')
++except SystemExit:
++    pass
++finally:
++    sys.stdout = sys.__stdout__
++print(out.getvalue())

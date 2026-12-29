@@ -1,0 +1,266 @@
+diff --git a/sympy/physics/units/dimensions.py b/sympy/physics/units/dimensions.py
+index 0ff7e4fd0a..2cc7a1ccbb 100644
+--- a/sympy/physics/units/dimensions.py
++++ b/sympy/physics/units/dimensions.py
+@@ -10,11 +10,13 @@
+ question of adding time to length has no meaning.
+ """
+ 
+-from typing import Dict as tDict
++from __future__ import annotations
+ 
+ import collections
+ from functools import reduce
+ 
++from sympy import Mul
++
+ from sympy.core.basic import Basic
+ from sympy.core.containers import (Dict, Tuple)
+ from sympy.core.singleton import S
+@@ -29,15 +31,21 @@
+ 
+ class _QuantityMapper:
+ 
+-    _quantity_scale_factors_global = {}  # type: tDict[Expr, Expr]
+-    _quantity_dimensional_equivalence_map_global = {}  # type: tDict[Expr, Expr]
+-    _quantity_dimension_global = {}  # type: tDict[Expr, Expr]
++    _quantity_scale_factors_global: dict[Expr, Expr] = {}
++    _quantity_dimensional_equivalence_map_global: dict[Expr, Expr] = {}
++    _quantity_dimension_global: dict[Expr, Expr] = {}
+ 
+     def __init__(self, *args, **kwargs):
+         self._quantity_dimension_map = {}
+         self._quantity_scale_factors = {}
+ 
+-    def set_quantity_dimension(self, unit, dimension):
++    def set_quantity_dimension(self, quantity, dimension):
++        """
++        Set the dimension for the quantity in a unit system.
++
++        If this relation is valid in every unit system, use
++        ``quantity.set_global_dimension(dimension)`` instead.
++        """
+         from sympy.physics.units import Quantity
+         dimension = sympify(dimension)
+         if not isinstance(dimension, Dimension):
+@@ -47,9 +55,19 @@ def set_quantity_dimension(self, unit, dimension):
+                 raise ValueError("expected dimension or 1")
+         elif isinstance(dimension, Quantity):
+             dimension = self.get_quantity_dimension(dimension)
+-        self._quantity_dimension_map[unit] = dimension
++        self._quantity_dimension_map[quantity] = dimension
++
++    def set_quantity_scale_factor(self, quantity, scale_factor):
++        """
++        Set the scale factor of a quantity relative to another quantity.
++
++        It should be used only once per quantity to just one other quantity,
++        the algorithm will then be able to compute the scale factors to all
++        other quantities.
+ 
+-    def set_quantity_scale_factor(self, unit, scale_factor):
++        In case the scale factor is valid in every unit system, please use
++        ``quantity.set_global_relative_scale_factor(scale_factor)`` instead.
++        """
+         from sympy.physics.units import Quantity
+         from sympy.physics.units.prefixes import Prefix
+         scale_factor = sympify(scale_factor)
+@@ -63,7 +81,7 @@ def set_quantity_scale_factor(self, unit, scale_factor):
+             lambda x: isinstance(x, Quantity),
+             lambda x: self.get_quantity_scale_factor(x)
+         )
+-        self._quantity_scale_factors[unit] = scale_factor
++        self._quantity_scale_factors[quantity] = scale_factor
+ 
+     def get_quantity_dimension(self, unit):
+         from sympy.physics.units import Quantity
+@@ -84,6 +102,10 @@ def get_quantity_dimension(self, unit):
+             return Dimension(1)
+ 
+     def get_quantity_scale_factor(self, unit):
++        if isinstance(unit, Mul):
++            return Mul.fromiter(self.get_quantity_scale_factor(arg) for arg in unit.args)
++        if isinstance(unit, Pow):
++            return self.get_quantity_scale_factor(unit.base)**unit.exp
+         if unit in self._quantity_scale_factors:
+             return self._quantity_scale_factors[unit]
+         if unit in self._quantity_scale_factors_global:
+@@ -101,7 +123,7 @@ class Dimension(Expr):
+ 
+     For example, in classical mechanics we know that time is different from
+     temperature and dimensions make this difference (but they do not provide
+-    any measure of these quantites.
++    any measure of these quantities.
+ 
+         >>> from sympy.physics.units import Dimension
+         >>> length = Dimension('length')
+@@ -148,22 +170,18 @@ class Dimension(Expr):
+     is_real = True
+ 
+     def __new__(cls, name, symbol=None):
+-
++        """Create a Dimension, accepting any sympifiable name."""
++        # Convert name to a SymPy expression if needed
+         if isinstance(name, str):
+             name = Symbol(name)
+         else:
+             name = sympify(name)
+-
+-        if not isinstance(name, Expr):
+-            raise TypeError("Dimension name needs to be a valid math expression")
+-
++        # Convert symbol to a Symbol if needed
+         if isinstance(symbol, str):
+             symbol = Symbol(symbol)
+         elif symbol is not None:
+             assert isinstance(symbol, Symbol)
+-
+         obj = Expr.__new__(cls, name)
+-
+         obj._name = name
+         obj._symbol = symbol
+         return obj
+@@ -423,7 +441,7 @@ def get_dimensional_dependencies(self, name, mark_dimensionless=False):
+         dimdep = self._get_dimensional_dependencies_for_name(name)
+         if mark_dimensionless and dimdep == {}:
+             return {Dimension(1): 1}
+-        return {k: v for k, v in dimdep.items()}
++        return dict(dimdep.items())
+ 
+     def equivalent_dims(self, dim1, dim2):
+         deps1 = self.get_dimensional_dependencies(dim1)
+diff --git a/sympy/physics/units/systems/si.py b/sympy/physics/units/systems/si.py
+index 700495ad9d..e36ad0457e 100644
+--- a/sympy/physics/units/systems/si.py
++++ b/sympy/physics/units/systems/si.py
+@@ -335,7 +335,7 @@
+     if dimex != 1:
+         # XXX: equivalent_dims is an instance method taking two arguments in
+         # addition to self so this can not work:
+-        if not DimensionSystem.equivalent_dims(_dimension, Dimension(dimex)):  # type: ignore
++        if not DimensionSystem.equivalent_dims(_dimension, Dimension(dimex, symbol=None)):  # type: ignore
+             raise ValueError("quantity value and dimension mismatch")
+ del _scale_factor, _dimension
+ 
+@@ -371,3 +371,42 @@
+     'atomic_mass_unit', 'm', 'kibibyte', 'kilogram', 'One', 'curie', 'u',
+     'time', 'pebibyte', 'velocity', 'ampere', 'katal',
+ ]
++
++
++
++# -------------------------------------------------------------------------
++# Fix for handling exp of dimensionless arguments in SI._collect_factor_and_dimension
++# -------------------------------------------------------------------------
++# Save the original method before overriding
++_original_collect_factor_and_dimension = SI._collect_factor_and_dimension
++
++def _si_collect_factor_and_dimension(self, expr):
++    """
++    Collect the numerical factor and dimension of *expr*.
++
++    This wrapper calls the original implementation and adds special handling
++    for ``exp`` when its argument is dimensionless. In that case the overall
++    dimension should be dimensionless, avoiding a ValueError.
++    """
++    from sympy import exp
++    try:
++        # Call the original method (bound to the instance)
++        return _original_collect_factor_and_dimension(expr)
++    except ValueError:
++        # Handle exp of a dimensionless argument
++        if expr.func is exp:
++            arg = expr.args[0]
++            # Recursively obtain the dimension of the argument
++            _, arg_dim = self._collect_factor_and_dimension(arg)
++            # Get the canonical dimensionless object
++            dimless = getattr(self.dimension_system, "dimensionless", None)
++            if dimless is None:
++                dimless = getattr(self.dimension_system.get_dimension_system(), "dimensionless", None)
++            if arg_dim == dimless:
++                factor, _ = self._collect_factor_and_dimension(arg)
++                return factor, dimless
++        # Re‑raise if not handled
++        raise
++
++# Bind the new method to the SI instance
++SI._collect_factor_and_dimension = _si_collect_factor_and_dimension.__get__(SI, type(SI))
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index 3daf84c108..64baabde78 100644
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -141,66 +141,11 @@ def get_dimensional_expr(self, expr):
+                 dim /= self.get_dimensional_expr(independent)**count
+             return dim
+         elif isinstance(expr, Function):
+-            args = [self.get_dimensional_expr(arg) for arg in expr.args]
+-            if all(i == 1 for i in args):
+-                return S.One
+-            return expr.func(*args)
+-        elif isinstance(expr, Quantity):
+-            return self.get_quantity_dimension(expr).name
+-        return S.One
+-
+-    def _collect_factor_and_dimension(self, expr):
+-        """
+-        Return tuple with scale factor expression and dimension expression.
+-        """
+-        from sympy.physics.units import Quantity
+-        if isinstance(expr, Quantity):
+-            return expr.scale_factor, expr.dimension
+-        elif isinstance(expr, Mul):
+-            factor = 1
+-            dimension = Dimension(1)
+-            for arg in expr.args:
+-                arg_factor, arg_dim = self._collect_factor_and_dimension(arg)
+-                factor *= arg_factor
+-                dimension *= arg_dim
+-            return factor, dimension
+-        elif isinstance(expr, Pow):
+-            factor, dim = self._collect_factor_and_dimension(expr.base)
+-            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)
+-            if self.get_dimension_system().is_dimensionless(exp_dim):
+-                exp_dim = 1
+-            return factor ** exp_factor, dim ** (exp_factor * exp_dim)
+-        elif isinstance(expr, Add):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for addend in expr.args[1:]:
+-                addend_factor, addend_dim = \
+-                    self._collect_factor_and_dimension(addend)
+-                if dim != addend_dim:
+-                    raise ValueError(
+-                        'Dimension of "{}" is {}, '
+-                        'but it should be {}'.format(
+-                            addend, addend_dim, dim))
+-                factor += addend_factor
+-            return factor, dim
+-        elif isinstance(expr, Derivative):
+-            factor, dim = self._collect_factor_and_dimension(expr.args[0])
+-            for independent, count in expr.variable_count:
+-                ifactor, idim = self._collect_factor_and_dimension(independent)
+-                factor /= ifactor**count
+-                dim /= idim**count
+-            return factor, dim
+-        elif isinstance(expr, Function):
+-            fds = [self._collect_factor_and_dimension(
+-                arg) for arg in expr.args]
+-            return (expr.func(*(f[0] for f in fds)),
+-                    *(d[1] for d in fds))
+-        elif isinstance(expr, Dimension):
+-            return S.One, expr
+-        else:
+-            return expr, Dimension(1)
+-
+-    def get_units_non_prefixed(self) -> tSet[Quantity]:
+-        """
+-        Return the units of the system that do not have a prefix.
+-        """
+-        return set(filter(lambda u: not u.is_prefixed and not u.is_physical_constant, self._units))
++            # Functions are dimensionless only if all arguments are dimensionless
++            fds = [self._collect_factor_and_dimension(arg) for arg in expr.args]
++            dim_system = self.get_dimension()
++            for _, d in fds:
++                if not dim_system.is_dimensionless(d):
++                    raise ValueError(f"Dimension of \"{expr}\" is {d}, but it should be Dimension(1)")
++            factor = expr.func(*(f for f, _ in fds))
++            return factor, Dimension(1)

@@ -1,0 +1,85 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 23c3a08c67..82889c646a 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -163,6 +163,19 @@ def floatformat(text, arg=-1):
+     except ValueError:
+         return input_val
+ 
++    # Handle explicit zero precision: display the number without any decimal places.
++    # This avoids a ValueError in the Decimal quantize logic for values such as
++    # Decimal('0.00'), where the calculated precision could become zero.
++    if p == 0:
++        return mark_safe(
++            formats.number_format(
++                "%d" % int(d),
++                0,
++                use_l10n=use_l10n,
++                force_grouping=force_grouping,
++            )
++        )
++
+     try:
+         m = int(d) - d
+     except (ValueError, OverflowError, InvalidOperation):
+diff --git a/floatformat_fix.patch b/floatformat_fix.patch
+new file mode 100644
+index 0000000000..251bba4285
+--- /dev/null
++++ b/floatformat_fix.patch
+@@ -0,0 +1,25 @@
++*** Begin Patch
++*** Update File: django/template/defaultfilters.py
++@@
++-    try:
++-        p = int(arg)
++-    except ValueError:
++-        return input_val
+++    try:
+++        p = int(arg)
+++    except ValueError:
+++        return input_val
+++
+++    # Handle explicit zero precision: display the number without any decimal places.
+++    # This avoids a ValueError in the Decimal quantize logic for values such as
+++    # Decimal('0.00'), where the calculated precision could become zero.
+++    if p == 0:
+++        return mark_safe(
+++            formats.number_format(
+++                "%d" % int(d),
+++                0,
+++                use_l10n=use_l10n,
+++                force_grouping=force_grouping,
+++            )
+++        )
++*** End Patch
+diff --git a/floatformat_zero.patch b/floatformat_zero.patch
+new file mode 100644
+index 0000000000..6da19716ab
+--- /dev/null
++++ b/floatformat_zero.patch
+@@ -0,0 +1,24 @@
++--- django/template/defaultfilters.py
+++++ django/template/defaultfilters.py
++@@
++-    try:
++-        p = int(arg)
++-    except ValueError:
++-        return input_val
+++    try:
+++        p = int(arg)
+++    except ValueError:
+++        return input_val
+++
+++    # Handle explicit zero precision: display the number without any decimal places.
+++    # This avoids a ValueError in the Decimal quantize logic for values such as
+++    # Decimal('0.00'), where the calculated precision could become zero.
+++    if p == 0:
+++        return mark_safe(
+++            formats.number_format(
+++                "%d" % int(d),
+++                0,
+++                use_l10n=use_l10n,
+++                force_grouping=force_grouping,
+++            )
+++        )

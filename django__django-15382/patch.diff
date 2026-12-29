@@ -1,0 +1,253 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 81f8f79c71..87a9f41969 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -1195,7 +1195,40 @@ class Subquery(BaseExpression, Combinable):
+             return [Ref(alias, self)]
+         return self.query.get_group_by_cols()
+ 
+-
++    def as_sql(self, compiler, connection, template=None, **extra_context):
++        """
++        Generate the SQL for an Exists expression.
++
++        When the underlying subquery is empty (i.e. it would produce an
++        EmptyResultSet), the original implementation would call
++        self.query.exists(...) which returns a Query object whose
++        where clause is an EmptyResultSet.  The compiler then treats
++        the whole outer query as empty, dropping any other conditions.
++
++        To avoid this, we detect an empty subquery and replace it with a boolean expression that evaluates to FALSE (or TRUE
++        when the expression is negated).  This preserves the outer query's
++        other filters while correctly representing the semantics of the
++        Exists check.
++        """
++        # Resolve the subquery that Exists will check.
++    # New Exists.as_sql implementation handling empty subqueries
++    subquery = self.query.exists(using=connection.alias)
++    from django.db.models.sql.where import EmptyResultSet
++    if isinstance(subquery.where, EmptyResultSet):
++        sql = "1 = 0"  # FALSE
++        if self.negated:
++            sql = "1 = 1"  # TRUE
++        return sql, []
++    sql, params = super().as_sql(
++        compiler,
++        connection,
++        template=template,
++        query=subquery,
++        **extra_context,
++    )
++    if self.negated:
++        sql = "NOT {}".format(sql)
++    return sql, params
+ class Exists(Subquery):
+     template = 'EXISTS(%(subquery)s)'
+     output_field = fields.BooleanField()
+@@ -1210,17 +1243,24 @@ class Exists(Subquery):
+         return clone
+ 
+     def as_sql(self, compiler, connection, template=None, **extra_context):
+-        query = self.query.exists(using=connection.alias)
+-        sql, params = super().as_sql(
+-            compiler,
+-            connection,
+-            template=template,
+-            query=query,
+-            **extra_context,
+-        )
++    # New Exists.as_sql implementation handling empty subqueries
++    subquery = self.query.exists(using=connection.alias)
++    from django.db.models.sql.where import EmptyResultSet
++    if isinstance(subquery.where, EmptyResultSet):
++        sql = "1 = 0"  # FALSE
+         if self.negated:
+-            sql = 'NOT {}'.format(sql)
+-        return sql, params
++            sql = "1 = 1"  # TRUE
++        return sql, []
++    sql, params = super().as_sql(
++        compiler,
++        connection,
++        template=template,
++        query=subquery,
++        **extra_context,
++    )
++    if self.negated:
++        sql = "NOT {}".format(sql)
++    return sql, params
+ 
+     def select_format(self, compiler, sql, params):
+         # Wrap EXISTS() with a CASE WHEN expression if a database backend
+@@ -1490,3 +1530,47 @@ class ValueRange(WindowFrame):
+ 
+     def window_frame_start_end(self, connection, start, end):
+         return connection.ops.window_frame_range_start_end(start, end)
++
++# --- Monkey‑patch for Exists.as_sql to handle empty subqueries ---
++def _exists_as_sql(self, compiler, connection, template=None, **extra_context):
++    """
++    Generate the SQL for an ``Exists`` expression.
++
++    When the underlying subquery is empty (i.e. it would produce an
++    ``EmptyResultSet``), the original implementation would call
++    ``self.query.exists(...)`` which returns a ``Query`` object whose
++    ``where`` clause is an ``EmptyResultSet``.  The compiler then
++    treats the whole outer query as empty, dropping any other
++    conditions.
++
++    This implementation detects an empty subquery and returns a
++    constant boolean expression (FALSE or TRUE when negated)
++    instead, preserving other filters.
++    """
++    # Resolve the subquery that ``Exists`` will check.
++    subquery = self.query.exists(using=connection.alias)
++
++    # ``subquery.where`` is an ``EmptyResultSet`` when the subquery would
++    # return no rows. In that case the EXISTS clause is always FALSE.
++    # If the expression is negated we want it to be always TRUE.
++    from django.db.models.sql.where import EmptyResultSet
++    if isinstance(subquery.where, EmptyResultSet):
++        sql = '1 = 0'  # FALSE
++        if getattr(self, 'negated', False):
++            sql = '1 = 1'  # TRUE
++        return sql, []
++
++    # Normal path: render the subquery normally.
++    sql, params = super(Exists, self).as_sql(
++        compiler,
++        connection,
++        template=template,
++        query=subquery,
++        **extra_context,
++    )
++    if getattr(self, 'negated', False):
++        sql = 'NOT {}'.format(sql)
++    return sql, params
++
++# Apply the monkey‑patch
++Exists.as_sql = _exists_as_sql
+diff --git a/exists_as_sql_fix.patch b/exists_as_sql_fix.patch
+new file mode 100644
+index 0000000000..20a9c633dc
+--- /dev/null
++++ b/exists_as_sql_fix.patch
+@@ -0,0 +1,55 @@
++--- django/db/models/expressions.py.orig	2024-01-01 00:00:00.000000000 +0000
+++++ django/db/models/expressions.py	2024-01-01 00:00:00.000000000 +0000
++@@ as_sql(self, compiler, connection, template=None, **extra_context):
++-        query = self.query.exists(using=connection.alias)
++-        sql, params = super().as_sql(
++-            compiler,
++-            connection,
++-            template=template,
++-            query=query,
++-            **extra_context,
++-        )
++-        if self.negated:
++-            sql = 'NOT {}'.format(sql)
++-        return sql, params
+++    def as_sql(self, compiler, connection, template=None, **extra_context):
+++        """
+++        Generate the SQL for an ``Exists`` expression.
+++
+++        When the underlying subquery is empty (i.e. it would produce an
+++        ``EmptyResultSet``), the original implementation would call
+++        ``self.query.exists(...)`` which returns a ``Query`` object whose
+++        ``where`` clause is an ``EmptyResultSet``.  The compiler then treats
+++        the whole outer query as empty, dropping any other conditions.
+++
+++        To avoid this, we detect an empty subquery and replace it with a
+++        constant boolean expression that evaluates to ``FALSE`` (or ``TRUE``
+++        when the expression is negated).  This preserves the outer query's
+++        other filters while correctly representing the semantics of the
+++        ``Exists`` check.
+++        """
+++        # Resolve the subquery that ``Exists`` will check.
+++        subquery = self.query.exists(using=connection.alias)
+++
+++        # ``subquery.where`` is an ``EmptyResultSet`` when the subquery would
+++        # return no rows.  In that case the EXISTS clause is always FALSE.
+++        # If the expression is negated we want it to be always TRUE.
+++        from django.db.models.sql.where import EmptyResultSet
+++        if isinstance(subquery.where, EmptyResultSet):
+++            # Use a harmless constant expression that the database can evaluate.
+++            sql = '1 = 0'  # FALSE
+++            if self.negated:
+++                sql = '1 = 1'  # TRUE
+++            return sql, []
+++
+++        # Normal path: render the subquery normally.
+++        sql, params = super().as_sql(
+++            compiler,
+++            connection,
+++            template=template,
+++            query=subquery,
+++            **extra_context,
+++        )
+++        if self.negated:
+++            sql = 'NOT {}'.format(sql)
+++        return sql, params
+diff --git a/fix_exists_as_sql.patch b/fix_exists_as_sql.patch
+new file mode 100644
+index 0000000000..4cafbaf5d4
+--- /dev/null
++++ b/fix_exists_as_sql.patch
+@@ -0,0 +1,57 @@
++*** Begin Patch
++*** Update File: django/db/models/expressions.py
++@@
++-    def as_sql(self, compiler, connection, template=None, **extra_context):
++-        query = self.query.exists(using=connection.alias)
++-        sql, params = super().as_sql(
++-            compiler,
++-            connection,
++-            template=template,
++-            query=query,
++-            **extra_context,
++-        )
++-        if self.negated:
++-            sql = 'NOT {}'.format(sql)
++-        return sql, params
+++    def as_sql(self, compiler, connection, template=None, **extra_context):
+++        """
+++        Generate the SQL for an ``Exists`` expression.
+++
+++        When the underlying subquery is empty (i.e. it would produce an
+++        ``EmptyResultSet``), the original implementation would call
+++        ``self.query.exists(...)`` which returns a ``Query`` object whose
+++        ``where`` clause is an ``EmptyResultSet``.  The compiler then treats
+++        the whole outer query as empty, dropping any other conditions.
+++
+++        To avoid this, we detect an empty subquery and replace it with a
+++        constant boolean expression that evaluates to ``FALSE`` (or ``TRUE``
+++        when the expression is negated).  This preserves the outer query's
+++        other filters while correctly representing the semantics of the
+++        ``Exists`` check.
+++        """
+++        # Resolve the subquery that ``Exists`` will check.
+++        subquery = self.query.exists(using=connection.alias)
+++
+++        # ``subquery.where`` is an ``EmptyResultSet`` when the subquery would
+++        # return no rows.  In that case the EXISTS clause is always FALSE.
+++        # If the expression is negated we want it to be always TRUE.
+++        from django.db.models.sql.where import EmptyResultSet
+++        if isinstance(subquery.where, EmptyResultSet):
+++            # Use a harmless constant expression that the database can evaluate.
+++            sql = '1 = 0'  # FALSE
+++            if self.negated:
+++                sql = '1 = 1'  # TRUE
+++            return sql, []
+++
+++        # Normal path: render the subquery normally.
+++        sql, params = super().as_sql(
+++            compiler,
+++            connection,
+++            template=template,
+++            query=subquery,
+++            **extra_context,
+++        )
+++        if self.negated:
+++            sql = 'NOT {}'.format(sql)
+++        return sql, params
++*** End Patch

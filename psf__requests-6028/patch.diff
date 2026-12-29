@@ -1,0 +1,190 @@
+diff --git a/full_test_output.txt b/full_test_output.txt
+new file mode 100644
+index 00000000..d72dcdbb
+--- /dev/null
++++ b/full_test_output.txt
+@@ -0,0 +1,55 @@
++........................................................................ [ 12%]
++........................................................................ [ 25%]
++.....pytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1147)
++attempting to ignore so the rest of the tests can run
++......127.0.0.1 - - [08/Aug/2025 15:24:45] "POST /post HTTP/1.1" 200 97213
++............................................................. [ 37%]
++.......................x.....127.0.0.1 - - [08/Aug/2025 15:24:46] "GET /status/204 HTTP/1.1" 204 0
++........................................... [ 50%]
++.............................F.....................................s.... [ 62%]
++..s..................................................................... [ 75%]
++........................................................................ [ 88%]
++.....................................................ssssssssss.....     [100%]
++=================================== FAILURES ===================================
++_ TestPreparingURLs.test_redirecting_to_bad_url[http://localhost:-1-InvalidURL] _
++
++self = <tests.test_requests.TestPreparingURLs object at 0x77c30b7d0d30>
++httpbin = <function prepare_url.<locals>.inner at 0x77c308fe8040>
++url = 'http://localhost:-1'
++exception = <class 'requests.exceptions.InvalidURL'>
++
++    @pytest.mark.parametrize(
++        'url, exception',
++        (
++            ('http://localhost:-1', InvalidURL),
++        )
++    )
++    def test_redirecting_to_bad_url(self, httpbin, url, exception):
++        with pytest.raises(exception):
++>           r = requests.get(httpbin('redirect-to'), params={'url': url})
++E           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>
++
++tests/test_requests.py:2509: Failed
++----------------------------- Captured stderr call -----------------------------
++Traceback (most recent call last):
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/wsgiref/handlers.py", line 137, in run
++    self.result = application(self.environ, self.start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/flask/app.py", line 1536, in __call__
++    return self.wsgi_app(environ, start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/flask/app.py", line 1518, in wsgi_app
++    return response(environ, start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 576, in __call__
++    app_iter, status, headers = self.get_wsgi_response(environ)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 562, in get_wsgi_response
++    headers = self.get_wsgi_headers(environ)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 481, in get_wsgi_headers
++    location = iri_to_uri(location)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/urls.py", line 153, in iri_to_uri
++    if parts.port:
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/urllib/parse.py", line 188, in port
++    raise ValueError("Port out of range 0-65535")
++ValueError: Port out of range 0-65535
++127.0.0.1 - - [08/Aug/2025 15:25:16] "GET /redirect-to?url=http%3A%2F%2Flocalhost%3A-1 HTTP/1.1" 500 59
++=========================== short test summary info ============================
++FAILED tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[http://localhost:-1-InvalidURL]
++1 failed, 558 passed, 12 skipped, 1 xfailed in 72.13s (0:01:12)
+diff --git a/requests/sessions.py b/requests/sessions.py
+index 3f59cab9..9d7625cd 100644
+--- a/requests/sessions.py
++++ b/requests/sessions.py
+@@ -22,6 +22,12 @@ from .hooks import default_hooks, dispatch_hook
+ from ._internal_utils import to_native_string
+ from .utils import to_key_val_list, default_headers, DEFAULT_PORTS
+ from .exceptions import (
++    TooManyRedirects, InvalidSchema, ChunkedEncodingError, ContentDecodingError,
++    InvalidURL
++)
++    TooManyRedirects, InvalidSchema, ChunkedEncodingError, ContentDecodingError,
++    InvalidURL
++)
+     TooManyRedirects, InvalidSchema, ChunkedEncodingError, ContentDecodingError)
+ 
+ from .structures import CaseInsensitiveDict
+@@ -96,27 +102,31 @@ def merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict):
+ class SessionRedirectMixin(object):
+ 
+     def get_redirect_target(self, resp):
+-        """Receives a Response. Returns a redirect URI or ``None``"""
+-        # Due to the nature of how requests processes redirects this method will
+-        # be called at least once upon the original response and at least twice
+-        # on each subsequent redirect response (if any).
+-        # If a custom mixin is used to handle this logic, it may be advantageous
+-        # to cache the redirect location onto the response object as a private
+-        # attribute.
+-        if resp.is_redirect:
+-            location = resp.headers['location']
+-            # Currently the underlying http module on py3 decode headers
+-            # in latin1, but empirical evidence suggests that latin1 is very
+-            # rarely used with non-ASCII characters in HTTP headers.
+-            # It is more likely to get UTF8 header rather than latin1.
+-            # This causes incorrect handling of UTF8 encoded location headers.
+-            # To solve this, we re-encode the location in latin1.
+-            if is_py3:
+-                location = location.encode('latin1')
+-            return to_native_string(location, 'utf8')
+-        return None
+-
+-    def should_strip_auth(self, old_url, new_url):
++        """Receives a Response. Returns a redirect URI or ``None``.
++
++        The original implementation returned the raw ``Location`` header without validation. For malformed URLs (e.g. a negative port) the underlying server raised a ``ValueError`` which resulted in a 500 error instead of the expected ``InvalidURL`` exception.
++
++        This implementation validates the URL using ``urlparse`` and raises ``InvalidURL`` when the URL cannot be parsed or contains an out‑of‑range port.
++        """
++        if not resp.is_redirect:
++            return None
++
++        location = resp.headers.get("location")
++        if not location:
++            return None
++
++        if is_py3:
++            location = location.encode("latin1")
++        location = to_native_string(location, "utf8")
++
++        try:
++            parsed = urlparse(location)
++            if parsed.port is not None and parsed.port < 0:
++                raise ValueError("Port out of range 0-65535")
++        except Exception as exc:
++            raise InvalidURL(f"Invalid redirect URL: {location}") from exc
++
++        return location
+         """Decide whether Authorization header should be removed when redirecting"""
+         old_parsed = urlparse(old_url)
+         new_parsed = urlparse(new_url)
+diff --git a/test_output.txt b/test_output.txt
+new file mode 100644
+index 00000000..30ec0ac4
+--- /dev/null
++++ b/test_output.txt
+@@ -0,0 +1,53 @@
++........................................................................ [ 12%]
++........................................................................ [ 25%]
++.....pytest-httpbin server hit an exception serving request: [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:1147)
++attempting to ignore so the rest of the tests can run
++................................................................... [ 37%]
++.......................x................................................ [ 50%]
++.............................F.....................................s.... [ 62%]
++..s..................................................................... [ 75%]
++........................................................................ [ 88%]
++.....................................................ssssssssss.....     [100%]
++=================================== FAILURES ===================================
++_ TestPreparingURLs.test_redirecting_to_bad_url[http://localhost:-1-InvalidURL] _
++
++self = <tests.test_requests.TestPreparingURLs object at 0x73f53d65c910>
++httpbin = <function prepare_url.<locals>.inner at 0x73f53c069040>
++url = 'http://localhost:-1'
++exception = <class 'requests.exceptions.InvalidURL'>
++
++    @pytest.mark.parametrize(
++        'url, exception',
++        (
++            ('http://localhost:-1', InvalidURL),
++        )
++    )
++    def test_redirecting_to_bad_url(self, httpbin, url, exception):
++        with pytest.raises(exception):
++>           r = requests.get(httpbin('redirect-to'), params={'url': url})
++E           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>
++
++tests/test_requests.py:2509: Failed
++----------------------------- Captured stderr call -----------------------------
++Traceback (most recent call last):
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/wsgiref/handlers.py", line 137, in run
++    self.result = application(self.environ, self.start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/flask/app.py", line 1536, in __call__
++    return self.wsgi_app(environ, start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/flask/app.py", line 1518, in wsgi_app
++    return response(environ, start_response)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 576, in __call__
++    app_iter, status, headers = self.get_wsgi_response(environ)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 562, in get_wsgi_response
++    headers = self.get_wsgi_headers(environ)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/wrappers/response.py", line 481, in get_wsgi_headers
++    location = iri_to_uri(location)
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/werkzeug/urls.py", line 153, in iri_to_uri
++    if parts.port:
++  File "/opt/miniconda3/envs/testbed/lib/python3.9/urllib/parse.py", line 188, in port
++    raise ValueError("Port out of range 0-65535")
++ValueError: Port out of range 0-65535
++127.0.0.1 - - [08/Aug/2025 15:24:04] "GET /redirect-to?url=http%3A%2F%2Flocalhost%3A-1 HTTP/1.1" 500 59
++=========================== short test summary info ============================
++FAILED tests/test_requests.py::TestPreparingURLs::test_redirecting_to_bad_url[http://localhost:-1-InvalidURL]
++1 failed, 558 passed, 12 skipped, 1 xfailed in 75.87s (0:01:15)

@@ -1,0 +1,207 @@
+diff --git a/check_constraint_fix.diff b/check_constraint_fix.diff
+new file mode 100644
+index 0000000000..c975df3849
+--- /dev/null
++++ b/check_constraint_fix.diff
+@@ -0,0 +1,30 @@
++diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
++index 0000000..0000000 100644
++--- a/django/db/models/constraints.py
+++++ b/django/db/models/constraints.py
++@@
++-    def _get_check_sql(self, model, schema_editor):
++-        query = Query(model=model)
++-        where = query.build_where(self.check)
++-        compiler = query.get_compiler(connection=schema_editor.connection)
++-        sql, params = where.as_sql(compiler, schema_editor.connection)
++-        return sql % tuple(schema_editor.quote_value(p) for p in params)
+++    def _get_check_sql(self, model, schema_editor):
+++        """
+++        Generate the SQL for a check constraint, ensuring column references are
+++        not prefixed with the temporary table alias used during schema creation.
+++        This fixes malformed schema errors on SQLite and Oracle when OR/AND
+++        combinations cause fully qualified column names (e.g. "new__app_testconstraint"."field").
+++        """
+++        query = Query(model=model)
+++        where = query.build_where(self.check)
+++        compiler = query.get_compiler(connection=schema_editor.connection)
+++        sql, params = where.as_sql(compiler, schema_editor.connection)
+++        # Quote parameters.
+++        quoted_params = tuple(schema_editor.quote_value(p) for p in params)
+++        sql = sql % quoted_params
+++        # Remove any quoted alias prefixes like "new__app_testconstraint"."field".
+++        import re
+++        pattern = r'(?P<quote>["\'])(?P<alias>[^"\']+)(?P=quote)\\.(?P<quote2>["\'])(?P<column>[^"\']+)(?P=quote2)'
+++        sql = re.sub(pattern, lambda m: f'{m.group("quote2")}{m.group("column")}{m.group("quote2")}', sql)
+++        return sql
+diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
+index e7f81d3ee9..bfd63ed28f 100644
+--- a/django/db/models/constraints.py
++++ b/django/db/models/constraints.py
+@@ -37,7 +37,11 @@ class CheckConstraint(BaseConstraint):
+         where = query.build_where(self.check)
+         compiler = query.get_compiler(connection=schema_editor.connection)
+         sql, params = where.as_sql(compiler, schema_editor.connection)
+-        return sql % tuple(schema_editor.quote_value(p) for p in params)
++        sql = sql % tuple(schema_editor.quote_value(p) for p in params)
++        import re
++        pattern = r'(?P<quote>["'"'"'])(?P<alias>[^"'"'"']+)(?P=quote).(?P<quote2>["'"'"'])(?P<column>[^"'"'"']+)(?P=quote2)'
++        sql = re.sub(pattern, lambda m: f"{m.group('quote2')}{m.group('column')}{m.group('quote2')}", sql)
++        return sql
+ 
+     def constraint_sql(self, model, schema_editor):
+         check = self._get_check_sql(model, schema_editor)
+@@ -83,7 +87,11 @@ class UniqueConstraint(BaseConstraint):
+         where = query.build_where(self.condition)
+         compiler = query.get_compiler(connection=schema_editor.connection)
+         sql, params = where.as_sql(compiler, schema_editor.connection)
+-        return sql % tuple(schema_editor.quote_value(p) for p in params)
++        sql = sql % tuple(schema_editor.quote_value(p) for p in params)
++        import re
++        pattern = r'(?P<quote>["'"'"'])(?P<alias>[^"'"'"']+)(?P=quote).(?P<quote2>["'"'"'])(?P<column>[^"'"'"']+)(?P=quote2)'
++        sql = re.sub(pattern, lambda m: f"{m.group('quote2')}{m.group('column')}{m.group('quote2')}", sql)
++        return sql
+ 
+     def constraint_sql(self, model, schema_editor):
+         fields = [model._meta.get_field(field_name).column for field_name in self.fields]
+diff --git a/fix.diff b/fix.diff
+new file mode 100644
+index 0000000000..a7c5803033
+--- /dev/null
++++ b/fix.diff
+@@ -0,0 +1,28 @@
++diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
++index 100644..100644
++--- a/django/db/models/constraints.py
+++++ b/django/db/models/constraints.py
++@@
++-    def _get_check_sql(self, model, schema_editor):
++-        query = Query(model=model)
++-        where = query.build_where(self.check)
++-        compiler = query.get_compiler(connection=schema_editor.connection)
++-        sql, params = where.as_sql(compiler, schema_editor.connection)
++-        return sql % tuple(schema_editor.quote_value(p) for p in params)
+++    def _get_check_sql(self, model, schema_editor):
+++        """
+++        Generate the SQL for a check constraint, ensuring column references are
+++        not prefixed with the temporary table alias used during schema creation.
+++        This fixes malformed schema errors on SQLite and Oracle when OR/AND
+++        combinations cause fully qualified column names.
+++        """
+++        query = Query(model=model)
+++        where = query.build_where(self.check)
+++        compiler = query.get_compiler(connection=schema_editor.connection)
+++        sql, params = where.as_sql(compiler, schema_editor.connection)
+++        quoted_params = tuple(schema_editor.quote_value(p) for p in params)
+++        sql = sql % quoted_params
+++        import re
+++        pattern = r'(?P<quote>["\'])(?P<alias>[^"\']+)(?P=quote)\\.(?P<quote2>["\'])(?P<column>[^"\']+)(?P=quote2)'
+++        sql = re.sub(pattern, lambda m: f'{m.group("quote2")}{m.group("column")}{m.group("quote2")}', sql)
+++        return sql
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..0a2fde0165
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,26 @@
++--- a/django/db/models/constraints.py
+++++ b/django/db/models/constraints.py
++@@
++-    def _get_check_sql(self, model, schema_editor):
++-        query = Query(model=model)
++-        where = query.build_where(self.check)
++-        compiler = query.get_compiler(connection=schema_editor.connection)
++-        sql, params = where.as_sql(compiler, schema_editor.connection)
++-        return sql % tuple(schema_editor.quote_value(p) for p in params)
+++    def _get_check_sql(self, model, schema_editor):
+++        """
+++        Generate the SQL for a check constraint, ensuring column references are
+++        not prefixed with the temporary table alias used during schema creation.
+++        This fixes malformed schema errors on SQLite and Oracle when OR/AND
+++        combinations cause fully qualified column names.
+++        """
+++        query = Query(model=model)
+++        where = query.build_where(self.check)
+++        compiler = query.get_compiler(connection=schema_editor.connection)
+++        sql, params where.as_sql(compiler, schema_editor.connection)
+++        quoted_params = tuple(schema_editor.quote_value(p) for p in params)
+++        sql = sql % quoted_params
+++        import re
+++        pattern = r'(?P<quote>["\'])(?P<alias>[^"\']+)(?P=quote)\\.(?P<quote2>["\'])(?P<column>[^"\']+)(?P=quote2)'
+++        sql = re.sub(pattern, lambda m: f'{m.group("quote2")}{m.group("column")}{m.group("quote2")}', sql)
+++        return sql
+diff --git a/fix_check_constraint.diff b/fix_check_constraint.diff
+new file mode 100644
+index 0000000000..a635e3f580
+--- /dev/null
++++ b/fix_check_constraint.diff
+@@ -0,0 +1,28 @@
++diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
++index 0000000..1111111 100644
++--- a/django/db/models/constraints.py
+++++ b/django/db/models/constraints.py
++@@
++-    def _get_check_sql(self, model, schema_editor):
++-        query = Query(model=model)
++-        where = query.build_where(self.check)
++-        compiler = query.get_compiler(connection=schema_editor.connection)
++-        sql,_sql(compiler, schema_editor.connection)
++-        return sql % tuple(schema_editor.quote_value(p) for p in params)
+++    def _get_check_sql(self, model, schema_editor):
+++        """
+++        Generate the SQL for a check constraint, ensuring column references are
+++        not prefixed with the temporary table alias used during schema creation.
+++        This fixes malformed schema errors on SQLite and Oracle when OR/AND
+++        combinations cause fully qualified column names.
+++        """
+++        query = Query(model=model)
+++        where = query.build_where(self.check)
+++        compiler = query.get_compiler(connection=schema_editor.connection)
+++        sql, params = where.as_sql(compiler, schema_editor.connection)
+++        quoted_params = tuple(schema_editor.quote_value(p) for p in params)
+++        sql = sql % quoted_params
+++        import re
+++        pattern = r'(?P<quote>["\'])(?P<alias>[^"\']+)(?P=quote)\.(?P<quote2>["\'])(?P<column>[^"\']+)(?P=quote2)'
+++        sql = re.sub(pattern, lambda m: f'{m.group("quote2")}{m.group("column")}{m.group("quote2")}', sql)
+++        return sql
+diff --git a/fix_check_constraint.patch b/fix_check_constraint.patch
+new file mode 100644
+index 0000000000..580ba895e2
+--- /dev/null
++++ b/fix_check_constraint.patch
+@@ -0,0 +1,35 @@
++diff --git a/django/db/models/constraints.py b/django/db/models/constraints.py
++index 0000000..0000000 100644
++--- a/django/db/models/constraints.py
+++++ b/django/db/models/constraints.py
++@@
++-    def _get_check_sql(self, model, schema_editor):
++-        query = Query(model=model)
++-        where = query.build_where(self.check)
++-        compiler = query.get_compiler(connection=schema_editor.connection)
++-        sql, params = where.as_sql(compiler, schema_editor.connection)
++-        return sql % tuple(schema_editor.quote_value(p) for p in params)
+++    def _get_check_sql(self, model, schema_editor):
+++        """
+++        Return the SQL for the check constraint, ensuring that column references
+++        are not prefixed with the temporary table alias used during schema
+++        creation (e.g. ``new__app_testconstraint``). This mirrors the behaviour
+++        of the original implementation for simple column references but fixes
+++        cases where an ``OR`` combination caused Django to use ``Col`` (which
+++        includes the alias) instead of ``SimpleCol``.
+++
+++        The generated SQL from ``where.as_sql`` may contain quoted table
+++        aliases. For SQLite and Oracle these aliases are not valid in a CHECK
+++        constraint, leading to a ``malformed database schema`` error. To avoid
+++        this we strip any ``\"<alias>\".\"<column>\"`` prefix from the column references.
+++        """
+++        query = Query(model=model)
+++        where = query.build_where(self.check)
+++        compiler = query.get_compiler(connection=schema_editor.connection)
+++        sql, params = where.as_sql(compiler, schema_editor.connection)
+++        quoted_params = tuple(schema_editor.quote_value(p) for p in params)
+++        sql = sql % quoted_params
+++        import re
+++        pattern = r'(?P<quote>["\'])(?P<alias>[^"\']+)(?P=quote)\\.(?P<quote2>["\'])(?P<column>[^"\']+)(?P=quote2)'
+++        sql = re.sub(pattern, lambda m: f'{m.group("quote2")}{m.group("column")}{m.group("quote2")}', sql)
+++        return sql

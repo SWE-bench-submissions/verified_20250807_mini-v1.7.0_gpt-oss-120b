@@ -1,0 +1,25 @@
+diff --git a/astropy/utils/misc.py b/astropy/utils/misc.py
+index de3fb01d18..471400badf 100644
+--- a/astropy/utils/misc.py
++++ b/astropy/utils/misc.py
+@@ -528,12 +528,18 @@ class InheritDocstrings(type):
+                 not key.startswith('_'))
+ 
+         for key, val in dct.items():
+-            if (inspect.isfunction(val) and
++            # ``inspect.isfunction`` returns ``False`` for ``property`` objects,
++            # which means their docstrings are not inherited. We therefore treat
++            # properties the same way as functions: if they are public, have no
++            # docstring, and a base class provides one, we copy it over.
++            if ((inspect.isfunction(val) or isinstance(val, property)) and
+                 is_public_member(key) and
+-                val.__doc__ is None):
++                getattr(val, "__doc__", None) is None):
+                 for base in cls.__mro__[1:]:
+                     super_method = getattr(base, key, None)
+                     if super_method is not None:
++                        # ``property`` objects allow their ``__doc__`` attribute
++                        # to after creation.
+                         val.__doc__ = super_method.__doc__
+                         break
+ 

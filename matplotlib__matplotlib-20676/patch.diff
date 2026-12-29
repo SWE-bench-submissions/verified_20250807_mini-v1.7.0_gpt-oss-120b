@@ -1,0 +1,65 @@
+diff --git a/fix_spanselector.patch b/fix_spanselector.patch
+new file mode 100644
+index 0000000000..5a03d69061
+--- /dev/null
++++ b/fix_spanselector.patch
+@@ -0,0 +1,35 @@
++*** Begin Patch
++*** Update File: lib/matplotlib/widgets.py
++@@
++         if self.direction == 'horizontal':
++             trans = ax.get_xaxis_transform()
++-            w, h = 0, 1
+++            # Use a zero-width rectangle; its position will be set later
+++            # based on the current axis limits to avoid expanding the view.
+++            w, h = 0, 1
++         else:
++             trans = ax.get_yaxis_transform()
++-            w, h = 1, 0
+++            # Use a zero-height rectangle; its position will be set later
+++            # based on the current axis limits to avoid expanding the view.
+++            w, h = 1, 0
++         self._rect = Rectangle((0, 0), w, h,
++                                transform=trans,
++                                visible=False,
++                                **self._rectprops)
++@@
++         self.ax.add_patch(self._rect)
++         if len(self.artists) > 0:
++             self.artists[0] = self._rect
++         else:
++             self.artists.append(self._rect)
+++        # Align the initial rectangle position with the current axis limits.
+++        if self.direction == 'horizontal':
+++            # Place the rectangle at the left edge of the current x‑limits.
+++            x0 = ax.get_xlim()[0]
+++            self._rect.set_x(x0)
+++        else:
+++            # Place the rectangle at the bottom edge of the current y‑limits.
+++            y0 = ax.get_ylim()[0]
+++            self._rect.set_y(y0)
++*** End Patch
+diff --git a/lib/matplotlib/widgets.py b/lib/matplotlib/widgets.py
+index a199e45d40..6e9e3d1061 100644
+--- a/lib/matplotlib/widgets.py
++++ b/lib/matplotlib/widgets.py
+@@ -2140,6 +2140,7 @@ class SpanSelector(_SelectorWidget):
+ 
+         if self.direction == 'horizontal':
+             trans = ax.get_xaxis_transform()
++            # Use a zero-width rectangle; position set later based on axis limits
+             w, h = 0, 1
+         else:
+             trans = ax.get_yaxis_transform()
+@@ -2154,6 +2155,11 @@ class SpanSelector(_SelectorWidget):
+             self.artists[0] = self._rect
+         else:
+             self.artists.append(self._rect)
++        # Align the initial rectangle position with the current axis limits.
++        if self.direction == 'horizontal' :
++            x0 = ax.get_xlim()[0]; self._rect.set_x(x0)
++        else:
++            y0 = ax.get_ylim()[0]; self._rect.set_y(y0)
+ 
+     def _setup_edge_handle(self, props):
+         self._edge_handles = ToolLineHandles(self.ax, self.extents,

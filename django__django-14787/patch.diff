@@ -1,0 +1,85 @@
+diff --git a/django/utils/decorators.py b/django/utils/decorators.py
+index 5c9a5d01c7..89f9a3c74a 100644
+--- a/django/utils/decorators.py
++++ b/django/utils/decorators.py
+@@ -33,11 +33,27 @@ def _multi_decorate(decorators, method):
+         decorators = [decorators]
+ 
+     def _wrapper(self, *args, **kwargs):
+-        # bound_method has the signature that 'decorator' expects i.e. no
+-        # 'self' argument, but it's a closure over self so it can call
+-        # 'func'. Also, wrap method.__get__() in a function because new
+-        # attributes can't be set on bound method objects, only on functions.
+-        bound_method = partial(method.__get__(self, type(self)))
++        """Call the original method with any decorators applied.
++
++        The original implementation used ``functools.partial`` to bind the
++        method to ``self`` and then applied decorators directly to that
++        ``partial`` object. ``partial`` objects lack typical function
++        attributes such as ``__name__`` or ``__module__``. When a decorator
++        that relies on ``functools.wraps`` (e.g., the ``logger`` decorator
++        in the PR description) is applied, ``wraps`` attempts to copy those
++        attributes from the wrapped object and raises ``AttributeError``.
++
++        To preserve expected behaviour we first obtain the bound method
++        (a regular function) and then wrap it in a thin function that copies
++        its metadata via ``functools.wraps``. This wrapper can safely receive
++        decorators that use ``wraps`` because it now has the required
++        attributes. After decorating the wrapper we invoke it with the
++        original ``*args`` and ``**kwargs``.
++        """
++        original = method.__get__(self, type(self))
++        @wraps(original)
++        def bound_method(*a, **kw):
++            return original(*a, **kw)
+         for dec in decorators:
+             bound_method = dec(bound_method)
+         return bound_method(*args, **kwargs)
+diff --git a/fix_method_decorator.patch b/fix_method_decorator.patch
+new file mode 100644
+index 0000000000..086d344243
+--- /dev/null
++++ b/fix_method_decorator.patch
+@@ -0,0 +1,42 @@
++--- a/django/utils/decorators.py
+++++ b/django/utils/decorators.py
++@@
++-    def _wrapper(self, *args, **kwargs):
++-        # bound_method has the signature that 'decorator' expects i.e. no
++-        # 'self' argument, but it's a closure over self so it can call
++-        # 'func'. Also, wrap method.__get__() in a function because new
++-        # attributes can't be set on bound method objects, only on functions.
++-        bound_method = partial(method.__get__(self, type(self)))
++-        for dec in decorators:
++-            bound_method = dec(bound_method)
++-        return bound_method(*args, **kwargs)
+++    def _wrapper(self, *args, **kwargs):
+++        """Call the original method with any decorators applied.
+++
+++        The original implementation used ``functools.partial`` to bind the
+++        method to ``self`` and then applied decorators directly to that
+++        ``partial`` object. ``partial`` objects lack typical function
+++        attributes such as ``__name__`` or ``__module__``. When a decorator
+++        that relies on ``functools.wraps`` (e.g., the ``logger`` decorator
+++        in the PR description) is applied, ``wraps`` attempts to copy those
+++        attributes from the wrapped object and raises ``AttributeError``.
+++
+++        To preserve expected behaviour we first obtain the bound method
+++        (a regular function) and then wrap it in a thin function that copies
+++        its metadata via ``functools.wraps``. This wrapper can safely receive
+++        decorators that use ``wraps`` because it now has the required
+++        attributes. After decorating the wrapper we invoke it with the
+++        original ``*args`` and ``**kwargs``.
+++        """
+++        original = method.__get__(self, type(self))
+++
+++        @functools.wraps(original)
+++        def bound_method(*a, **kw):
+++            return original(*a, **kw)
+++
+++        for dec in decorators:
+++            bound_method = dec(bound_method)
+++
+++        return bound_method(*args, **kwargs)
++ PATCH
++git apply fix_method_decorator.patch

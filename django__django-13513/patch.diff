@@ -1,0 +1,56 @@
+diff --git a/django/views/debug.py b/django/views/debug.py
+index 7a89f7bd15..053390360f 100644
+--- a/django/views/debug.py
++++ b/django/views/debug.py
+@@ -395,11 +395,19 @@ class ExceptionReporter:
+         return lower_bound, pre_context, context_line, post_context
+ 
+     def get_traceback_frames(self):
++        # Determine the next exception in the chain, respecting ``__suppress_context__``.
++        # ``__cause__`` is the explicit chained exception (set by ``raise ... from``).
++        # ``__context__`` is the implicit exception that was active when the new
++        # exception was raised.  When ``__suppress_context__`` is true (as set by
++        # ``raise ... from None``), the implicit context must be ignored.
++        # The original implementation used ``getattr`` with defaults, but the
++        # logic is clearer – and matches the behaviour described in PEP 415 –
++        # when expressed directly via attribute access.
+         def explicit_or_implicit_cause(exc_value):
+-            explicit = getattr(exc_value, '__cause__', None)
+-            suppress_context = getattr(exc_value, '__suppress_context__', None)
+-            implicit = getattr(exc_value, '__context__', None)
+-            return explicit or (None if suppress_context else implicit)
++            return (
++                exc_value.__cause__
++                or (None if getattr(exc_value, __suppress_context__, False) else exc_value.__context__)
++            )
+ 
+         # Get the exception and all its causes
+         exceptions = []
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..4a930a1efb
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,22 @@
++diff --git a/django/views/debug.py b/django/views/debug.py
++--- a/django/views/debug.py
+++++ b/django/views/debug.py
++@@
++-        def explicit_or_implicit_cause(exc_value):
++-            explicit = getattr(exc_value, '__cause__', None)
++-            suppress_context = getattr(exc_value, '__suppress_context__', None)
++-            implicit = getattr(exc_value, '__context__', None)
++-            return explicit or (None if suppress_context else implicit)
+++        # Determine the next exception in the chain, respecting ``__suppress_context__``.
+++        # ``__cause__`` is the explicit chained exception (set by ``raise ... from``).
+++        # ``__context__`` is the implicit exception that was active when the new
+++        # exception was raised.  When ``__suppress_context__`` is true (as set by
+++        # ``raise ... from None``), the implicit context must be ignored.
+++        # The original implementation used ``getattr`` with defaults, but the
+++        # logic is clearer – and matches the behaviour described in PEP 415 –
+++        # when expressed directly via attribute access.
+++        def explicit_or_implicit_cause(exc_value):
+++            return (
+++                exc_value.__cause__
+++                or (None if getattr(exc_value, '__suppress_context__', False) else exc_value.__context__)
+++            )

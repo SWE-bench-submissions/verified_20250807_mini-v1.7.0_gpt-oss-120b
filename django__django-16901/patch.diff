@@ -1,0 +1,146 @@
+diff --git a/django/db/models/sql/where.py b/django/db/models/sql/where.py
+index aaab1730b7..77252d5947 100644
+--- a/django/db/models/sql/where.py
++++ b/django/db/models/sql/where.py
+@@ -128,14 +128,26 @@ class WhereNode(tree.Node):
+         if self.connector == XOR and not connection.features.supports_logical_xor:
+             # Convert if the database doesn't support XOR:
+             #   a XOR b XOR c XOR ...
+-            # to:
+-            #   (a OR b OR c OR ...) AND (a + b + c + ...) == 1
++            # The correct logical interpretation is that the expression is true
++            # when an **odd** number of arguments are true. The previous
++            # implementation incorrectly required exactly one argument to be true
++            # by checking ``sum == 1``. To fix this we check that the sum of the
++            # boolean arguments is odd, i.e. ``sum % 2 == 1``.
++            # We construct two parts:
++            #   1. ``lhs`` – an OR of all children, ensuring at least one true.
++            #   2. ``rhs`` – an Exact comparison that the sum modulo 2 equals 1.
++            # ``rhs_sum`` is the sum of each child coerced to 1/0 via ``Case``.
++            # ``Mod`` (from ``django.db.models.functions.math``) computes the
++            # remainder of the division by 2.
++            from django.db.models.functions.math import Mod
++
+             lhs = self.__class__(self.children, OR)
+             rhs_sum = reduce(
+                 operator.add,
+                 (Case(When(c, then=1), default=0) for c in self.children),
+             )
+-            rhs = Exact(1, rhs_sum)
++            # ``rhs`` now checks that the sum modulo 2 equals 1 (odd count).
++            rhs = Exact(1, Mod(rhs_sum, 2))
+             return self.__class__([lhs, rhs], AND, self.negated).as_sql(
+                 compiler, connection
+             )
+diff --git a/fix_model.patch b/fix_model.patch
+new file mode 100644
+index 0000000000..eb0b28e8bd
+--- /dev/null
++++ b/fix_model.patch
+@@ -0,0 +1,13 @@
++*** Begin Patch
++*** Update File: tests/xor_lookups/models.py
++@@
++-    def __str__(self):
++-    class Meta:
++-        app_label = 'xor_lookups'
++-        return str(self.num)
+++    def __str__(self):
+++        return str(self.num)
+++
+++    class Meta:
+++        app_label = 'xor_lookers'
++*** End Patch
+diff --git a/fix_xor.patch b/fix_xor.patch
+new file mode 100644
+index 0000000000..f59dd0ee70
+--- /dev/null
++++ b/fix_xor.patch
+@@ -0,0 +1,44 @@
++*** Begin Patch
++*** Update File: django/db/models/sql/where.py
++@@
++-        if self.connector == XOR and not connection.features.supports_logical_xor:
++-            # Convert if the database doesn't support XOR:
++-            #   a XOR b XOR c XOR ...
++-            # to:
++-            #   (a OR b OR c OR ...) AND (a + b + c + ...) == 1
++-            lhs = self.__class__(self.children, OR)
++-            rhs_sum = reduce(
++-                operator.add,
++-                (Case(When(c, then=1), default=0) for c in self.children),
++-            )
++-            rhs = Exact(1, rhs_sum)
++-            return self.__class__([lhs, rhs], AND, self.negated).as_sql(
++-                compiler, connection
++-            )
+++        if self.connector == XOR and not connection.features.supports_logical_xor:
+++            # Convert if the database doesn't support XOR:
+++            #   a XOR b XOR c XOR ...
+++            # The correct logical interpretation is that the expression is true
+++            # when an **odd** number of arguments are true. The previous
+++            # implementation incorrectly required exactly one argument to be true
+++            # by checking ``sum == 1``. To fix this we check that the sum of the
+++            # boolean arguments is odd, i.e. ``sum % 2 == 1``.
+++            # We construct two parts:
+++            #   1. ``lhs`` – an OR of all children, ensuring at least one true.
+++            #   2. ``rhs`` – an Exact comparison that the sum modulo 2 equals 1.
+++            # ``rhs_sum`` is the sum of each child coerced to 1/0 via ``Case``.
+++            # ``Mod`` (from ``django.db.models.functions.math``) computes the
+++            # remainder of the division by 2.
+++            from django.db.models.functions.math import Mod
+++
+++            lhs = self.__class__(self.children, OR)
+++            rhs_sum = reduce(
+++                operator.add,
+++                (Case(When(c, then=1), default=0) for c in self.children),
+++            )
+++            # ``rhs`` now checks that the sum modulo 2 equals 1 (odd count).
+++            rhs = Exact(1, Mod(rhs_sum, 2))
+++            return self.__class__([lhs, rhs], AND, self.negated).as_sql(
+++                compiler, connection
+++            )
++*** End Patch
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..219d0d860e
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,15 @@
++from django.conf import settings
++
++settings.configure(
++    INSTALLED_APPS=[
++        'django.contrib.contenttypes',
++        'django.contrib.auth',
++        'xor_lookups.apps.XorLookupsConfig',
++    ],
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': ':memory:',
++        },
++    },
++)
+diff --git a/tests/xor_lookups/apps.py b/tests/xor_lookups/apps.py
+new file mode 100644
+index 0000000000..76cc55e035
+--- /dev/null
++++ b/tests/xor_lookups/apps.py
+@@ -0,0 +1,5 @@
++from django.apps import AppConfig
++
++class XorLookupsConfig(AppConfig):
++    name = 'xor_lookups'
++    default_auto_field = 'django.db.models.AutoField'
+diff --git a/tests/xor_lookups/models.py b/tests/xor_lookups/models.py
+index 22e79aa94f..1a8841da40 100644
+--- a/tests/xor_lookups/models.py
++++ b/tests/xor_lookups/models.py
+@@ -6,3 +6,6 @@ class Number(models.Model):
+ 
+     def __str__(self):
+         return str(self.num)
++
++    class Meta:
++        app_label = 'xor_lookups'

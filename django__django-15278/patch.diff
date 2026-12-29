@@ -1,0 +1,29 @@
+diff --git a/django/db/backends/sqlite3/schema.py b/django/db/backends/sqlite3/schema.py
+index 6752a8e3c0..3615fb465a 100644
+--- a/django/db/backends/sqlite3/schema.py
++++ b/django/db/backends/sqlite3/schema.py
+@@ -67,6 +67,21 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
+ 
+     def prepare_default(self, value):
+         return self.quote_value(value)
++    # NOTE: SQLite cannot add a nullable column with a UNIQUE constraint
++    # in a single ALTER TABLE statement. This caused migrations that
++    # add a nullable OneToOneField (which is unique) to fail.
++    # The unique constraint will be added later by Django's deferred unique creation logic.
++    def column_sql(self, model, field):
++        """
++        Return the column definition for the given field,
++        stripping the UNIQUE constraint when the field is a nullable OneToOneField.
++        """
++        definition, params = super().column_sql(model, field)
++        if definition and getattr(field, "unique", False) and field.null:
++            definition = definition.replace(" UNIQUE", "")
++            definition = definition.replace("UNIQUE ", "")
++            definition = definition.replace("UNIQUE", "")
++        return definition, params
+ 
+     def _is_referenced_by_fk_constraint(self, table_name, column_name=None, ignore_self=False):
+         """
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2

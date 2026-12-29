@@ -1,0 +1,42 @@
+diff --git a/django/forms/boundfield.py b/django/forms/boundfield.py
+index 2ff8b0ee26..a5c11783f5 100644
+--- a/django/forms/boundfield.py
++++ b/django/forms/boundfield.py
+@@ -217,13 +217,15 @@ class BoundField:
+     @property
+     def id_for_label(self):
+         """
+-        Wrapper around the field widget's `id_for_label` method.
+-        Useful, for example, for focusing on this field regardless of whether
+-        it has a single widget or a MultiWidget.
++        Return the HTML id attribute for the label associated with this widget.
++        If an explicit ``id`` is provided in the widget's ``attrs`` (e.g. by
++        ``ChoiceWidget.options``), use it; otherwise, fall back to the default
++        generated id based on the widget's name and index.
+         """
+-        widget = self.field.widget
+-        id_ = widget.attrs.get('id') or self.auto_id
+-        return widget.id_for_label(id_)
++        attrs = self.data.get('attrs', {})
++        if attrs.get('id'):
++            return attrs['id']
++        return 'id_%s_%s' % (self.data['name'], self.data['index'])
+ 
+     @cached_property
+     def initial(self):
+@@ -277,6 +279,15 @@ class BoundWidget:
+ 
+     @property
+     def id_for_label(self):
++        """
++        Return the HTML id attribute for the label associated with this widget.
++        If an explicit ``id`` is provided in the widget's ``attrs`` (e.g. by
++        ``ChoiceWidget.options``), use it; otherwise, fall back to the default
++        generated id based on the widget's name and index.
++        """
++        attrs = self.data.get('attrs', {})
++        if attrs.get('id'):
++            return attrs['id']
+         return 'id_%s_%s' % (self.data['name'], self.data['index'])
+ 
+     @property

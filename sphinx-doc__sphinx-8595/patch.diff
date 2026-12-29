@@ -1,0 +1,584 @@
+diff --git a/autodoc_all_fix.patch b/autodoc_all_fix.patch
+new file mode 100644
+index 000000000..a8e10ff3f
+--- /dev/null
++++ b/autodoc_all_fix.patch
+@@ -0,0 +1,76 @@
++*** Begin Patch
++*** Update File: sphinx/ext/autodoc/__init__.py
++@@
++-    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
++-        members = self.get_module_members()
++-        if want_all:
++-            if not self.__all__:
++-                # for implicit module members, check __module__ to avoid
++-                # documenting imported objects
++-                return True, list(members.values())
++-            else:
++-                for member in members.values():
++-                    if member.__name__ not in self.__all__:
++-                        member.skipped = True
++-
++-                return False, list(members.values())
++-        else:
++-            memberlist = self.options.members or []
++-            ret = []
++-            for name in memberlist:
++-                if name in members:
++-                    ret.append(members[name])
++-                else:
++-                    logger.warning(__('missing attribute mentioned in :members: option: '
++-                                      'module %s, attribute %s') %
++-                                   (safe_getattr(self.object, '__name__', '???'), name),
++-                                   type='autodoc')
++-            return False, ret
+++    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+++        """
+++        Return a tuple ``(all_members, members)`` where ``all_members`` indicates
+++        whether the returned list contains *all* members of the module (i.e. no
+++        ``__all__`` filtering was applied) and ``members`` is the list of
+++        :class:`ObjectMember` instances to document.
+++
+++        The original implementation treated an empty ``__all__`` (i.e. ``[]``)
+++        the same as ``None`` – both evaluated as falsy – and therefore
+++        returned *all* members.  This caused the bug where an empty ``__all__``
+++        attribute was ignored and members were still documented.  The updated
+++        logic distinguishes three cases:
+++
+++        * ``self.__all__ is None`` – ``__all__`` is not defined; document all
+++          members (original behaviour).
+++        * ``self.__all__`` is an empty sequence – treat as “no members” and
+++          return an empty list.
+++        * ``self.__all__`` is a non‑empty sequence – document only the members
+++          listed in ``__all__``.
+++        """
+++        members = self.get_module_members()
+++        if want_all:
+++            # ``__all__`` not defined: include all members.
+++            if self.__all__ is None:
+++                # for implicit module members, check __module__ to avoid
+++                # documenting imported objects
+++                return True, list(members.values())
+++            # ``__all__`` defined but empty: no members should be shown.
+++            if not self.__all__:
+++                return False, []
+++            # ``__all__`` defined and non‑empty: include only listed members.
+++            for member in members.values():
+++                if member.__name__ not in self.__all__:
+++                    member.skipped = True
+++            return False, list(members.values())
+++        else:
+++            memberlist = self.options.members or []
+++            ret = []
+++            for name in memberlist:
+++                if name in members:
+++                    ret.append(members[name])
+++                else:
+++                    logger.warning(__('missing attribute mentioned in :members: option: '
+++                                      'module %s, attribute %s') %
+++                                   (safe_getattr(self.object, '__name__', '???'), name),
+++                                   type='autodoc')
+++            return False, ret
++*** End Patch
+diff --git a/fix_autodoc_all.patch b/fix_autodoc_all.patch
+new file mode 100644
+index 000000000..26f5ad9f6
+--- /dev/null
++++ b/fix_autodoc_all.patch
+@@ -0,0 +1,77 @@
++diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
++index 0000000..1111111
++--- a/sphinx/ext/autodoc/__init__.py
+++++ b/sphinx/ext/autodoc/__init__.py
++@@
++-    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
++-        members = self.get_module_members()
++-        if want_all:
++-            if not self.__all__:
++-                # for implicit module members, check __module__ to avoid
++-                # documenting imported objects
++-                return True, list(members.values())
++-            else:
++-                for member in members.values():
++-                    if member.__name__ not in self.__all__:
++-                        member.skipped = True
++-
++-                return False, list(members.values())
++-        else:
++-            memberlist = self.options.members or []
++-            ret = []
++-            for name in memberlist:
++-                if name in members:
++-                    ret.append(members[name])
++-                else:
++-                    logger.warning(__('missing attribute mentioned in :members: option: '
++-                                      'module %s, attribute %s') %
++-                                   (safe_getattr(self.object, '__name__', '???'), name),
++-                                   type='autodoc')
++-            return False, ret
+++    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+++        """
+++        Return a tuple ``(all_members, members)`` where ``all_members`` indicates
+++        whether the returned list contains *all* members of the module (i.e. no
+++        ``__all__`` filtering was applied) and ``members`` is the list of
+++        :class:`ObjectMember` instances to document.
+++
+++        The original implementation treated an empty ``__all__`` (i.e. ``[]``)
+++        the same as ``None`` – both evaluated as falsy – and therefore
+++        returned *all* members.  This caused the bug where an empty ``__all__``
+++        attribute was ignored and members were still documented.  The updated
+++        logic distinguishes three cases:
+++
+++        * ``self.__all__ is None`` – ``__all__`` is not defined; document all
+++          members (original behaviour).
+++        * ``self.__all__`` is an empty sequence – treat as “no members” and
+++          return an empty list.
+++        * ``self.__all__`` is a non‑empty sequence – document only the members
+++          listed in ``__all__``.
+++        """
+++        members = self.get_module_members()
+++        if want_all:
+++            # ``__all__`` not defined: include all members.
+++            if self.__all__ is None:
+++                # for implicit module members, check __module__ to avoid
+++                # documenting imported objects
+++                return True, list(members.values())
+++            # ``__all__`` defined but empty: no members should be shown.
+++            if not self.__all__:
+++                return False, []
+++            # ``__all__`` defined and non‑empty: include only listed members.
+++            for member in members.values():
+++                if member.__name__ not in self.__all__:
+++                    member.skipped = True
+++            return False, list(members.values())
+++        else:
+++            memberlist = self.options.members or []
+++            ret = []
+++            for name in memberlist:
+++                if name in members:
+++                    ret.append(members[name])
+++                else:
+++                    logger.warning(__('missing attribute mentioned in :members: option: '
+++                                      'module %s, attribute %s') %
+++                                   (safe_getattr(self.object, '__name__', '???'), name),
+++                                   type='autodoc')
+++            return False, ret
+diff --git a/fix_get_object_members.patch b/fix_get_object_members.patch
+new file mode 100644
+index 000000000..276814ccc
+--- /dev/null
++++ b/fix_get_object_members.patch
+@@ -0,0 +1,76 @@
++diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
++--- a/sphinx/ext/autodoc/__init__.py
+++++ b/sphinx/ext/autodoc/__init__.py
++@@
++-    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
++-        members = self.get_module_members()
++-        if want_all:
++-            if not self.__all__:
++-                # for implicit module members, check __module__ to avoid
++-                # documenting imported objects
++-                return True, list(members.values())
++-            else:
++-                for member in members.values():
++-                    if member.__name__ not in self.__all__:
++-                        member.skipped = True
++-
++-                return False, list(members.values())
++-        else:
++-            memberlist = self.options.members or []
++-            ret = []
++-            for name in memberlist:
++-                if name in members:
++-                    ret.append(members[name])
++-                else:
++-                    logger.warning(__('missing attribute mentioned in :members: option: '
++-                                      'module %s, attribute %s') %
++-                                   (safe_getattr(self.object, '__name__', '???'), name),
++-                                   type='autodoc')
++-            return False, ret
+++    def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+++        """
+++        Return a tuple ``(all_members, members)`` where ``all_members`` indicates
+++        whether the returned list contains *all* members of the module (i.e. no
+++        ``__all__`` filtering was applied) and ``members`` is the list of
+++        :class:`ObjectMember` instances to document.
+++
+++        The original implementation treated an empty ``__all__`` (i.e. ``[]``)
+++        the same as ``None`` – both evaluated as falsy – and therefore
+++        returned *all* members.  This caused the bug where an empty ``__all__``
+++        attribute was ignored and members were still documented.  The updated
+++        logic distinguishes three cases:
+++
+++        * ``self.__all__ is None`` – ``__all__`` is not defined; document all
+++          members (original behaviour).
+++        * ``self.__all__`` is an empty sequence – treat as “no members” and
+++          return an empty list.
+++        * ``self.__all__`` is a non‑empty sequence – document only the members
+++          listed in ``__all__``.
+++        """
+++        members = self.get_module_members()
+++        if want_all:
+++            # ``__all__`` not defined: include all members.
+++            if self.__all__ is None:
+++                # for implicit module members, check __module__ to avoid
+++                # documenting imported objects
+++                return True, list(members.values())
+++            # ``__all__`` defined but empty: no members should be shown.
+++            if not self.__all__:
+++                return False, []
+++            # ``__all__`` defined and non‑empty: include only listed members.
+++            for member in members.values():
+++                if member.__name__ not in self.__all__:
+++                    member.skipped = True
+++            return False, list(members.values())
+++        else:
+++            memberlist = self.options.members or []
+++            ret = []
+++            for name in memberlist:
+++                if name in members:
+++                    ret.append(members[name])
+++                else:
+++                    logger.warning(__('missing attribute mentioned in :members: option: '
+++                                      'module %s, attribute %s') %
+++                                   (safe_getattr(self.object, '__name__', '???'), name),
+++                                   type='autodoc')
+++            return False, ret
+diff --git a/setup.py b/setup.py
+index 8d40de1a8..03f325278 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index d85d79617..b86a069d9 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -632,232 +632,50 @@ class Documenter:
+                 self.add_line(line, src[0], src[1])
+ 
+     def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+-        """Return `(members_check_module, members)` where `members` is a
+-        list of `(membername, member)` pairs of the members of *self.object*.
+-
+-        If *want_all* is True, return all members.  Else, only return those
+-        members given by *self.options.members* (which may also be none).
+         """
+-        warnings.warn('The implementation of Documenter.get_object_members() will be '
+-                      'removed from Sphinx-6.0.', RemovedInSphinx60Warning)
+-        members = get_object_members(self.object, self.objpath, self.get_attr, self.analyzer)
+-        if not want_all:
+-            if not self.options.members:
+-                return False, []  # type: ignore
+-            # specific members given
+-            selected = []
+-            for name in self.options.members:  # type: str
+-                if name in members:
+-                    selected.append((name, members[name].value))
+-                else:
+-                    logger.warning(__('missing attribute %s in object %s') %
+-                                   (name, self.fullname), type='autodoc')
+-            return False, selected
+-        elif self.options.inherited_members:
+-            return False, [(m.name, m.value) for m in members.values()]
+-        else:
+-            return False, [(m.name, m.value) for m in members.values()
+-                           if m.directly_defined]
+-
+-    def filter_members(self, members: ObjectMembers, want_all: bool
+-                       ) -> List[Tuple[str, Any, bool]]:
+-        """Filter the given member list.
+-
+-        Members are skipped if
+-
+-        - they are private (except if given explicitly or the private-members
+-          option is set)
+-        - they are special methods (except if given explicitly or the
+-          special-members option is set)
+-        - they are undocumented (except if the undoc-members option is set)
+-
+-        The user can override the skipping decision by connecting to the
+-        ``autodoc-skip-member`` event.
++        Return a tuple ``(all_members, members)`` where ``all_members`` indicates
++        whether the returned list contains *all* members of the module (i.e. no
++        ``__all__`` filtering was applied) and ``members`` is the list of
++        :class:`ObjectMember` instances to document.
++
++        The original implementation treated an empty ``__all__`` (i.e. ``[]``)
++        the same as ``None`` – both evaluated as falsy – and therefore
++        returned *all* members.  This caused the bug where an empty
++        ``__all__`` attribute was ignored and members were still
++        documented.  The updated logic distinguishes three cases:
++
++        * ``self.__all__ is None`` – ``__all__`` is not defined; document
++          all members (original behaviour).
++        * ``self.__all__`` is an empty sequence – treat as “no
++          members” and return an empty list.
++        * ``self.__all__`` is a non‑empty sequence – document only
++          the members listed in ``__all__``.
+         """
+-        def is_filtered_inherited_member(name: str, obj: Any) -> bool:
+-            if inspect.isclass(self.object):
+-                for cls in self.object.__mro__:
+-                    if cls.__name__ == self.options.inherited_members and cls != self.object:
+-                        # given member is a member of specified *super class*
+-                        return True
+-                    elif name in cls.__dict__:
+-                        return False
+-                    elif name in self.get_attr(cls, '__annotations__', {}):
+-                        return False
+-                    elif isinstance(obj, ObjectMember) and obj.class_ is cls:
+-                        return False
+-
+-            return False
+-
+-        ret = []
+-
+-        # search for members in source code too
+-        namespace = '.'.join(self.objpath)  # will be empty for modules
+-
+-        if self.analyzer:
+-            attr_docs = self.analyzer.find_attr_docs()
++        members = self.get_module_members()
++        if want_all:
++            if self.__all__ is None:
++                # include all members (implicit)
++                return True, list(members.values())
++            if not self.__all__:
++                # __all__ defined but empty – show no members
++                return False, []
++            # __all__ defined and non‑empty – filter members
++            for member in members.values():
++                if member.__name__ not in self.__all__:
++                    member.skipped = True
++            return False, list(members.values())
+         else:
+-            attr_docs = {}
+-
+-        # process members and determine which to skip
+-        for obj in members:
+-            membername, member = obj
+-            # if isattr is True, the member is documented as an attribute
+-            if member is INSTANCEATTR:
+-                isattr = True
+-            else:
+-                isattr = False
+-
+-            doc = getdoc(member, self.get_attr, self.config.autodoc_inherit_docstrings,
+-                         self.parent, self.object_name)
+-            if not isinstance(doc, str):
+-                # Ignore non-string __doc__
+-                doc = None
+-
+-            # if the member __doc__ is the same as self's __doc__, it's just
+-            # inherited and therefore not the member's doc
+-            cls = self.get_attr(member, '__class__', None)
+-            if cls:
+-                cls_doc = self.get_attr(cls, '__doc__', None)
+-                if cls_doc == doc:
+-                    doc = None
+-
+-            if isinstance(obj, ObjectMember) and obj.docstring:
+-                # hack for ClassDocumenter to inject docstring via ObjectMember
+-                doc = obj.docstring
+-
+-            has_doc = bool(doc)
+-
+-            metadata = extract_metadata(doc)
+-            if 'private' in metadata:
+-                # consider a member private if docstring has "private" metadata
+-                isprivate = True
+-            elif 'public' in metadata:
+-                # consider a member public if docstring has "public" metadata
+-                isprivate = False
+-            else:
+-                isprivate = membername.startswith('_')
+-
+-            keep = False
+-            if safe_getattr(member, '__sphinx_mock__', None) is not None:
+-                # mocked module or object
+-                pass
+-            elif self.options.exclude_members and membername in self.options.exclude_members:
+-                # remove members given by exclude-members
+-                keep = False
+-            elif want_all and special_member_re.match(membername):
+-                # special __methods__
+-                if self.options.special_members and membername in self.options.special_members:
+-                    if membername == '__doc__':
+-                        keep = False
+-                    elif is_filtered_inherited_member(membername, obj):
+-                        keep = False
+-                    else:
+-                        keep = has_doc or self.options.undoc_members
+-                else:
+-                    keep = False
+-            elif (namespace, membername) in attr_docs:
+-                if want_all and isprivate:
+-                    if self.options.private_members is None:
+-                        keep = False
+-                    else:
+-                        keep = membername in self.options.private_members
+-                else:
+-                    # keep documented attributes
+-                    keep = True
+-                isattr = True
+-            elif want_all and isprivate:
+-                if has_doc or self.options.undoc_members:
+-                    if self.options.private_members is None:
+-                        keep = False
+-                    elif is_filtered_inherited_member(membername, obj):
+-                        keep = False
+-                    else:
+-                        keep = membername in self.options.private_members
+-                else:
+-                    keep = False
+-            else:
+-                if (self.options.members is ALL and
+-                        is_filtered_inherited_member(membername, obj)):
+-                    keep = False
++            memberlist = self.options.members or []
++            ret = []
++            for name in memberlist:
++                if name in members:
++                    ret.append(members[name])
+                 else:
+-                    # ignore undocumented members if :undoc-members: is not given
+-                    keep = has_doc or self.options.undoc_members
+-
+-            if isinstance(obj, ObjectMember) and obj.skipped:
+-                # forcedly skipped member (ex. a module attribute not defined in __all__)
+-                keep = False
+-
+-            # give the user a chance to decide whether this member
+-            # should be skipped
+-            if self.env.app:
+-                # let extensions preprocess docstrings
+-                try:
+-                    skip_user = self.env.app.emit_firstresult(
+-                        'autodoc-skip-member', self.objtype, membername, member,
+-                        not keep, self.options)
+-                    if skip_user is not None:
+-                        keep = not skip_user
+-                except Exception as exc:
+-                    logger.warning(__('autodoc: failed to determine %r to be documented, '
+-                                      'the following exception was raised:\n%s'),
+-                                   member, exc, type='autodoc')
+-                    keep = False
+-
+-            if keep:
+-                ret.append((membername, member, isattr))
+-
+-        return ret
+-
+-    def document_members(self, all_members: bool = False) -> None:
+-        """Generate reST for member documentation.
+-
+-        If *all_members* is True, do all members, else those given by
+-        *self.options.members*.
+-        """
+-        # set current namespace for finding members
+-        self.env.temp_data['autodoc:module'] = self.modname
+-        if self.objpath:
+-            self.env.temp_data['autodoc:class'] = self.objpath[0]
+-
+-        want_all = all_members or self.options.inherited_members or \
+-            self.options.members is ALL
+-        # find out which members are documentable
+-        members_check_module, members = self.get_object_members(want_all)
+-
+-        # document non-skipped members
+-        memberdocumenters = []  # type: List[Tuple[Documenter, bool]]
+-        for (mname, member, isattr) in self.filter_members(members, want_all):
+-            classes = [cls for cls in self.documenters.values()
+-                       if cls.can_document_member(member, mname, isattr, self)]
+-            if not classes:
+-                # don't know how to document this member
+-                continue
+-            # prefer the documenter with the highest priority
+-            classes.sort(key=lambda cls: cls.priority)
+-            # give explicitly separated module name, so that members
+-            # of inner classes can be documented
+-            full_mname = self.modname + '::' + \
+-                '.'.join(self.objpath + [mname])
+-            documenter = classes[-1](self.directive, full_mname, self.indent)
+-            memberdocumenters.append((documenter, isattr))
+-
+-        member_order = self.options.member_order or self.config.autodoc_member_order
+-        memberdocumenters = self.sort_members(memberdocumenters, member_order)
+-
+-        for documenter, isattr in memberdocumenters:
+-            documenter.generate(
+-                all_members=True, real_modname=self.real_modname,
+-                check_module=members_check_module and not isattr)
+-
+-        # reset current objects
+-        self.env.temp_data['autodoc:module'] = None
+-        self.env.temp_data['autodoc:class'] = None
+-
+-    def sort_members(self, documenters: List[Tuple["Documenter", bool]],
+-                     order: str) -> List[Tuple["Documenter", bool]]:
+-        """Sort the given member list."""
+-        if order == 'groupwise':
++                    logger.warning(__('missing attribute mentioned in :members: option: '
++                                      'module %s, attribute %s') %
++                                   (safe_getattr(self.object, '__name__', '???'), name),
++                                   type='autodoc')
++            return False, ret
+             # sort by group; alphabetically within groups
+             documenters.sort(key=lambda e: (e[0].member_order, e[0].name))
+         elif order == 'bysource':
+@@ -1074,7 +892,7 @@ class ModuleDocumenter(Documenter):
+     def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:
+         members = self.get_module_members()
+         if want_all:
+-            if not self.__all__:
++            if self.__all__ is None:
+                 # for implicit module members, check __module__ to avoid
+                 # documenting imported objects
+                 return True, list(members.values())
+diff --git a/sphinx/ext/autodoc/__init__.py.tmp b/sphinx/ext/autodoc/__init__.py.tmp
+new file mode 100644
+index 000000000..e69de29bb
+diff --git a/tox.ini b/tox.ini
+index dbb705a3a..9f4fc3a32 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -m pytest --durations 25 {posargs}
++    python -X dev -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

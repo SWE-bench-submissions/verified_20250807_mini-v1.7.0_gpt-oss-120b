@@ -1,0 +1,137 @@
+diff --git a/check_mime.py b/check_mime.py
+new file mode 100644
+index 0000000000..88ee680641
+--- /dev/null
++++ b/check_mime.py
+@@ -0,0 +1,27 @@
++import os
++from django.conf import settings
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        SECRET_KEY='test',
++        ROOT_URLCONF='django.conf.urls',
++        ALLOWED_HOSTS=['*'],
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        MIDDLEWARE=[],
++    )
++import django
++django.setup()
++from django.http import FileResponse
++
++for ext, expected in [('br', 'application/x-brotli'), ('Z', 'application/x-compress')]:
++    filename = f'temp_test.{ext}'
++    with open(filename, 'wb') as f:
++        f.write(b'test')
++    with open(filename, 'rb') as f:
++        response = FileResponse(f)
++        ct = response.headers.get('Content-Type')
++        print(f'{filename}: {ct} (expected contains "{expected}")')
++    os.remove(filename)
+diff --git a/django/http/response.py b/django/http/response.py
+index f62dec8ce9..90b4dc8ec3 100644
+--- a/django/http/response.py
++++ b/django/http/response.py
+@@ -608,10 +608,16 @@ class FileResponse(StreamingHttpResponse):
+                 content_type, encoding = mimetypes.guess_type(filename)
+                 # Encoding isn't set to prevent browsers from automatically
+                 # uncompressing files.
++                # Map known compression encodings to appropriate binary content types.
++                # This prevents the original (uncompressed) MIME type from being used,
++                # which would cause browsers to misinterpret compressed files.
+                 content_type = {
+                     "bzip2": "application/x-bzip",
+                     "gzip": "application/gzip",
+                     "xz": "application/x-xz",
++                    "br": "application/x-brotli",
++                    "Z": "application/x-compress",
++                    "compress": "application/x-compress",
+                 }.get(encoding, content_type)
+                 self.headers["Content-Type"] = (
+                     content_type or "application/octet-stream"
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..8fb733745c
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,21 @@
++*** Begin Patch
++*** Update File: django/http/response.py
++@@
++-                content_type = {
++-                    "bzip2": "application/x-bzip",
++-                    "gzip": "application/ggzip",
++-                    "xz": "application/x-xz",
++-                }.get(encoding, content_type)
+++                # Map known compression encodings to appropriate binary content types.
+++                # This prevents the original (uncompressed) MIME type from being used,
+++                # which would cause browsers to misinterpret compressed files.
+++                content_type = {
+++                    "bzip2": "application/x-bzip",
+++                    "gzip": "application/gzip",
+++                    "xz": "application/x-xz",
+++                    # Brotli compressed files (e.g., *.br) should be served as binary.
+++                    "br": "application/x-brotli",
+++                    # Unix compress files (e.g., *.Z) should also be served as binary.
+++                    "Z": "application/x-compress",
+++                }.get(encoding, content_type)
++*** End Patch
+diff --git a/run_fileresponse_test.py b/run_fileresponse_test.py
+new file mode 100644
+index 0000000000..87c8025c9f
+--- /dev/null
++++ b/run_fileresponse_test.py
+@@ -0,0 +1,22 @@
++import sys
++from django.conf import settings
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        SECRET_KEY='test',
++        ROOT_URLCONF='django.conf.urls',
++        ALLOWED_HOSTS=['*'],
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        MIDDLEWARE=[],
++    )
++import django
++django.setup()
++from django.test.utils import get_runner
++TestRunner = get_runner(settings)
++test_runner = TestRunner()
++failures = test_runner.run_tests(['tests/responses/test_fileresponse.py'])
++sys.exit(bool(failures))
++PY && python run_fileresponse_test.py
+diff --git a/run_tests.py b/run_tests.py
+new file mode 100644
+index 0000000000..8f439ea8e1
+--- /dev/null
++++ b/run_tests.py
+@@ -0,0 +1,22 @@
++import sys
++from django.conf import settings
++if not settings.configured:
++    settings.configure(
++        DEBUG=True,
++        SECRET_KEY='test',
++        ROOT_URLCONF='django.conf.urls',
++        ALLOWED_HOSTS=['*'],
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        MIDDLEWARE=[],
++    )
++import django
++django.setup()
++from django.test.utils import get_runner
++TestRunner = get_runner(settings)
++test_runner = TestRunner()
++failures = test_runner.run_tests(['tests'])
++sys.exit(bool(failures))
++PY && python run_tests.py

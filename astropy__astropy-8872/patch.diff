@@ -1,0 +1,86 @@
+diff --git a/astropy/units/quantity.py b/astropy/units/quantity.py
+index ded609cbe9..304ccbd868 100644
+--- a/astropy/units/quantity.py
++++ b/astropy/units/quantity.py
+@@ -307,6 +307,9 @@ class Quantity(np.ndarray, metaclass=InheritDocstrings):
+         # To ensure array remains fast, we short-circuit it.
+         value_unit = None
+         if not isinstance(value, np.ndarray):
++            # Preserve dtype for NumPy scalar inputs
++            if dtype is None and hasattr(value, "dtype"):
++                dtype = value.dtype
+             if isinstance(value, str):
+                 # The first part of the regex string matches any integer/float;
+                 # the second parts adds possible trailing .+-, which will break
+@@ -365,8 +368,9 @@ class Quantity(np.ndarray, metaclass=InheritDocstrings):
+                 elif unit is not value_unit:
+                     copy = False  # copy will be made in conversion at end
+ 
+-        value = np.array(value, dtype=dtype, copy=copy, order=order,
+-                         subok=False, ndmin=ndmin)
++        # Convert the value to a numpy array with appropriate dtype.
++        inferred_dtype = dtype if dtype is not None else np.result_type(value)
++        value = np.array(value, dtype=inferred_dtype, copy=copy, order=order, subok=False, ndmin=ndmin)
+ 
+         # check that array contains numbers or long int objects
+         if (value.dtype.kind in 'OSU' and
+@@ -377,9 +381,8 @@ class Quantity(np.ndarray, metaclass=InheritDocstrings):
+                             "Numpy numeric type.")
+ 
+         # by default, cast any integer, boolean, etc., to float
+-        if dtype is None and (not (np.can_cast(np.float32, value.dtype)
+-                                   or value.dtype.fields)
+-                              or value.dtype.kind == 'O'):
++        # by default, cast any integer, boolean, etc., to float
++        if dtype is None and value.dtype != np.float16 and (not (np.can_cast(np.float32, value.dtype) or value.dtype.fields) or value.dtype.kind == 'O'):
+             value = value.astype(float)
+ 
+         value = value.view(cls)
+diff --git a/dtype_fix.patch b/dtype_fix.patch
+new file mode 100644
+index 0000000000..dae0248536
+--- /dev/null
++++ b/dtype_fix.patch
+@@ -0,0 +1,18 @@
++*** Begin Patch
++*** Update File: astropy/units/quantity.py
++@@
++-        if not isinstance(value, np.ndarray):
++-            # Convert the value to a numpy array with the appropriate
++-            # dtype and unit.
++-            value = np.array(value, dtype=dtype, copy=copy, subok=subok,
++-                             ndmin=ndmin, order=order, like=like)
+++        if not isinstance(value, np.ndarray):
+++            # Convert the value to a numpy array with the appropriate dtype.
+++            # If dtype is not explicitly provided, infer it from the input
+++            # value using ``np.result_type``. This preserves the dtype of
+++            # scalar inputs such as ``np.float16`` which would otherwise be
+++            # upcast to ``float64`` by NumPy's default behavior.
+++            inferred_dtype = dtype if dtype is not None else np.result_type(value)
+++            value = np.array(value, dtype=inferred_dtype, copy=copy, subok=subok,
+++                             ndmin=ndmin, order=order, like=like)
++*** End Patch
+diff --git a/fix_quantity_dtype.patch b/fix_quantity_dtype.patch
+new file mode 100644
+index 0000000000..dae0248536
+--- /dev/null
++++ b/fix_quantity_dtype.patch
+@@ -0,0 +1,18 @@
++*** Begin Patch
++*** Update File: astropy/units/quantity.py
++@@
++-        if not isinstance(value, np.ndarray):
++-            # Convert the value to a numpy array with the appropriate
++-            # dtype and unit.
++-            value = np.array(value, dtype=dtype, copy=copy, subok=subok,
++-                             ndmin=ndmin, order=order, like=like)
+++        if not isinstance(value, np.ndarray):
+++            # Convert the value to a numpy array with the appropriate dtype.
+++            # If dtype is not explicitly provided, infer it from the input
+++            # value using ``np.result_type``. This preserves the dtype of
+++            # scalar inputs such as ``np.float16`` which would otherwise be
+++            # upcast to ``float64`` by NumPy's default behavior.
+++            inferred_dtype = dtype if dtype is not None else np.result_type(value)
+++            value = np.array(value, dtype=inferred_dtype, copy=copy, subok=subok,
+++                             ndmin=ndmin, order=order, like=like)
++*** End Patch

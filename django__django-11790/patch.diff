@@ -1,0 +1,67 @@
+diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py
+index a0cfed0995..1d301ab78d 100644
+--- a/django/contrib/auth/forms.py
++++ b/django/contrib/auth/forms.py
+@@ -62,11 +62,16 @@ class UsernameField(forms.CharField):
+         return unicodedata.normalize('NFKC', super().to_python(value))
+ 
+     def widget_attrs(self, widget):
+-        return {
+-            **super().widget_attrs(widget),
++        """Return HTML attributes for the widget, ensuring maxlength is included."""
++        attrs = {
+             'autocapitalize': 'none',
+             'autocomplete': 'username',
+         }
++        parent_attrs = super().widget_attrs(widget)
++        attrs = {**parent_attrs, **attrs}
++        if self.max_length:
++            attrs.setdefault('maxlength', str(self.max_length))
++        return attrs
+ 
+ 
+ class UserCreationForm(forms.ModelForm):
+@@ -191,7 +196,10 @@ class AuthenticationForm(forms.Form):
+ 
+         # Set the max length and label for the "username" field.
+         self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)
+-        self.fields['username'].max_length = self.username_field.max_length or 254
++        max_len = self.username_field.max_length or 254
++        self.fields['username'].max_length = max_len
++        # Ensure the widget reflects the maxlength attribute for HTML rendering.
++        self.fields['username'].widget.attrs.setdefault('maxlength', str(max_len))
+         if self.fields['username'].label is None:
+             self.fields['username'].label = capfirst(self.username_field.verbose_name)
+ 
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..af1135c92a
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,26 @@
++diff --git a/django/contrib/auth/forms.py b/django/contrib/auth/forms.py
++index 0000000..0000000 100644
++--- a/django/contrib/auth/forms.py
+++++ b/django/contrib/auth/forms.py
++@@
++ class UsernameField(forms.CharField):
++@@
++-    def widget_attrs(self, widget):
++-        return {
++-            **super().widget_attrs(widget),
++-            'autocapitalize': 'none',
++-            'autocomplete': 'username',
++-        }
+++    def widget_attrs(self, widget):
+++        """Return HTML attributes for the widget, ensuring maxlength is included."""
+++        attrs = {
+++            'autocapitalize': 'none',
+++            'autocomplete': 'username',
+++        }
+++        # Include any attributes from the parent implementation (e.g., 'required')
+++        parent_attrs = super().widget_attrs(widget)
+++        attrs = {**parent_attrs, **attrs}
+++        if self.max_length:
+++            # Ensure maxlength is present in the rendered HTML
+++            attrs.setdefault('maxlength', str(self.max_length))
+++        return attrs

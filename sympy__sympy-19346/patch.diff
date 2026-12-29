@@ -1,0 +1,44 @@
+diff --git a/sympy/printing/repr.py b/sympy/printing/repr.py
+index c936a692c0..d99c06d0d9 100644
+--- a/sympy/printing/repr.py
++++ b/sympy/printing/repr.py
+@@ -142,6 +142,39 @@ def _print_EmptySequence(self, expr):
+         return 'EmptySequence'
+ 
+     def _print_list(self, expr):
++
++    # -------------------------------------------------------------------------
++    # Python built‑in container types
++    # -------------------------------------------------------------------------
++    # The default Printer does not have special handling for Python ``set``
++    # and ``dict`` objects. As a result ``srepr`` prints them using the Python
++    # ``repr`` of the elements, which for SymPy objects yields their ``str``
++    # representation (e.g. ``x``) instead of a valid ``srepr`` (e.g.
++    # ``Symbol(x)``). This leads to incorrect round‑tripping. The fix is to
++    # explicitly format these containers by recursively calling ``self.doprint``
++    # on each element, which ensures that the appropriate ``_sympyrepr`` method
++    # is used.
++
++    def _print_set(self, expr):
++        """Return a string representation of a Python ``set`` that can be to the original SymPy set."""
++        elements = ", ".join(self.doprint(item) for item in expr)
++        return "set([%s])" % elements if elements else "set()"
++
++    def _print_frozenset(self, expr):
++        """Return a string representation of a Python ``frozenset`` that can be
++        evaluated back to the original SymPy frozenset."""
++        elements = ", ".join(self.doprint(item) for item in expr)
++        return "frozenset([%s])" % elements if elements else "frozenset()"
++
++    def _print_dict(self, expr):
++        """Return a string representation of a Python ```` that can be
++        evaluated back to the original SymPy dictionary."""
++        from sympy.utilities import default_sort_key
++        items = []
++        for key in sorted(expr.keys(), key=default_sort_key):
++            items.append("%s: %s" % (self.doprint(key), self.doprint(expr[key])))
++        return "{%s}" % ", ".join(items)
++
+         return "[%s]" % self.reprify(expr, ", ")
+ 
+     def _print_MatrixBase(self, expr):

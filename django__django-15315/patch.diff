@@ -1,0 +1,65 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index 88c9ca9f28..e2e7e47127 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -175,6 +175,10 @@ class Field(RegisterLookupMixin):
+         messages.update(error_messages or {})
+         self._error_messages = error_messages  # Store for deconstruction later
+         self.error_messages = messages
++        # Store an immutable hash value for the field instance. The hash must remain constant for the lifetime of the object, even after the field is attached to a model class.
++        self._hash = hash((self.__class__, self.creation_counter))
++        # Store an immutable hash value for the field instance. The hash must remain constant for the lifetime of the object, even after the field is attached to a model class.
++        self._hash = hash((self.__class__, self.creation_counter))
+ 
+     def __str__(self):
+         """
+@@ -193,6 +197,12 @@ class Field(RegisterLookupMixin):
+         if name is not None:
+             return '<%s: %s>' % (path, name)
+         return '<%s>' % path
++ 
++    # NOTE: ``Field`` instances are often used as dictionary keys before they are attached to a model class.
++    # Historically ``Field.__hash__`` could change after assignment, breaking the hash contract.
++    # This method returns the pre‑computed immutable hash stored during __init__.
++    def __hash__(self):
++        return self._hash
+ 
+     def check(self, **kwargs):
+         return [
+diff --git a/field_hash.patch b/field_hash.patch
+new file mode 100644
+index 0000000000..04b70e84a0
+--- /dev/null
++++ b/field_hash.patch
+@@ -0,0 +1,31 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/__init__.py
++@@
++         self._error_messages = error_messages  # Store for deconstruction later
++         self.error_messages = messages
+++
+++        # Store an immutable hash value for the field instance. The hash must
+++ for the lifetime of the object, even after the field
+++        # is attached to a model class (which mutates several attributes such
+++        # as ``model`` and ``name``). Using ``id(self)`` would work but makes the
+++        # hash dependent on the object's memory address, which can be confusing
+++        # when fields are recreated (e.g., during migrations). Instead we base
+++        # the hash on the field's class and its creation order, both of which
+++        # are immutable once the instance is created.
+++        self._hash = hash((self.__class__, self.creation_counter))
++*** End Patch
++*** Begin Patch
++*** Update File: django/db/models/fields/__init__.py
++@@
++         return '<%s>' % path
+++
+++    # NOTE: ``Field`` instances are often used as dictionary keys before they
+++    # are attached to a model class. Historically ``Field.__hash__`` returned a
+++    # value based on the object's ``id`` which changed when the field was
+++    # assigned to a model (the assignment mutates the instance). This broke the
+++    # contract that hash values must remain constant for the lifetime of the
+++    # object. The implementation below returns the pre‑computed immutable hash
+++    # stored during ``__init__``.
+++    def __hash__(self):  # pragma: no cover – exercised via tests
+++        return self._hash
++*** End Patch

@@ -1,0 +1,346 @@
+diff --git a/monomials.patch b/monomials.patch
+new file mode 100644
+index 0000000000..aeee129010
+--- /dev/null
++++ b/monomials.patch
+@@ -0,0 +1,57 @@
++*** Begin Patch
++*** Update File: sympy/polys/monomials.py
++@@
++-    if total_degree:
++-        if min_degree > max_degree:
++-            return
++-        if not variables or max_degree == 0:
++-            yield S.One
++-            return
++-        # Force to list in case of passed tuple or other incompatible collection
++-        variables = list(variables) + [S.One]
++-        if all(variable.is_commutative for variable in variables):
++-            monomials_list_comm = []
++-            for item in combinations_with_replacement(variables, max_degree):
++-                powers = dict()
++-                for variable in variables:
++-                    powers[variable] = 0
++-                for variable in item:
++-                    if variable != 1:
++-                        powers[variable] += 1
++-                if max(powers.values()) >= min_degree:
++-                    monomials_list_comm.append(Mul(*item))
++-            yield from set(monomials_list_comm)
++-        else:
++-            monomials_list_non_comm = []
++-            for item in product(variables, repeat=max_degree):
++-                powers = dict()
++-                for variable in variables:
++-                    powers[variable] = 0
++-                for variable in item:
++-                    if variable != 1:
++-                        powers[variable] += 1
++-                if max(powers.values()) >= min_degree:
++-                    monomials_list_non_comm.append(Mul(*item))
++-            yield from set(monomials_list_non_comm)
+++    if total_degree:
+++        # Validate degree bounds.
+++        if min_degree > max_degree:
+++            return
+++        # If there are no variables or max_degree is zero, only the constant term exists.
+++        if not variables or max_degree == 0:
+++            yield S.One
+++            return
+++        # Ensure we have a mutable list of variables; add a dummy placeholder for the constant term.
+++        variables = list(variables) + [S.One]
+++        all_comm = all(v.is_commutative for v in variables)
+++        # Generate monomials for each total degree in the inclusive range.
+++        for deg in range(min_degree, max_degree + 1):
+++            if all_comm:
+++                # For commutative variables use combinations_with_replacement.
+++                for item in combinations_with_replacement(variables, deg):
+++                    yield Mul(*item)
+++            else:
+++                # For non‑commutative variables use product to respect ordering.
+++                for item in product(variables, repeat=deg):
+++                    yield Mul(*item)
++*** End Patch
+diff --git a/sympy/polys/monomials.py b/sympy/polys/monomials.py
+index 0e84403307..b27629fc88 100644
+--- a/sympy/polys/monomials.py
++++ b/sympy/polys/monomials.py
+@@ -111,55 +111,51 @@ def itermonomials(variables, max_degrees, min_degrees=None):
+             min_degree = min_degrees
+         total_degree = True
+     if total_degree:
++        # Validate degree bounds.
+         if min_degree > max_degree:
+             return
+-        if not variables or max_degree == 0:
+-            yield S.One
++        # If there are no variables, only the constant term may be generated.
++        if not variables:
++            if min_degree <= 0 <= max_degree:
++                yield S.One
+             return
+-        # Force to list in case of passed tuple or other incompatible collection
+-        variables = list(variables) + [S.One]
+-        if all(variable.is_commutative for variable in variables):
+-            monomials_list_comm = []
+-            for item in combinations_with_replacement(variables, max_degree):
+-                powers = dict()
+-                for variable in variables:
+-                    powers[variable] = 0
+-                for variable in item:
+-                    if variable != 1:
+-                        powers[variable] += 1
+-                if max(powers.values()) >= min_degree:
+-                    monomials_list_comm.append(Mul(*item))
+-            yield from set(monomials_list_comm)
+-        else:
+-            monomials_list_non_comm = []
+-            for item in product(variables, repeat=max_degree):
+-                powers = dict()
+-                for variable in variables:
+-                    powers[variable] = 0
+-                for variable in item:
+-                    if variable != 1:
+-                        powers[variable] += 1
+-                if max(powers.values()) >= min_degree:
+-                    monomials_list_non_comm.append(Mul(*item))
+-            yield from set(monomials_list_non_comm)
+-    else:
+-        if any(min_degrees[i] > max_degrees[i] for i in range(n)):
+-            raise ValueError('min_degrees[i] must be <= max_degrees[i] for all i')
+-        power_lists = []
+-        for var, min_d, max_d in zip(variables, min_degrees, max_degrees):
+-            power_lists.append([var**i for i in range(min_d, max_d + 1)])
+-        for powers in product(*power_lists):
+-            yield Mul(*powers)
+-
++        # Prepare a list of the actual variables (exclude any placeholder).
++        vars_list = list(variables)
++        all_comm = all(v.is_commutative for v in vars_list)
++        # Generate monomials for each total degree in the inclusive range.
++        for deg in range(min_degree, max_degree + 1):
++            if deg == 0:
++                yield S.One
++                continue
++    if total_degree:
++        # Validate degree bounds.
++        if min_degree > max_degree:
++            return
++        # If there are no variables, only the constant term may be generated.
++        if not variables:
++            if min_degree <= 0 <= max_degree:
++                yield S.One
++            return
++        # Prepare a list of the actual variables (exclude any placeholder).
++        vars_list = list(variables)
++        all_comm = all(v.is_commutative for v in vars_list)
++        # Generate monomials for each total degree in the inclusive range.
++        for deg in range(min_degree, max_degree + 1):
++            if deg == 0:
++                yield S.One
++                continue
++            if all_comm:
++                for item in combinations_with_replacement(vars_list, deg):
++                    yield Mul(*item)
+ def monomial_count(V, N):
+     r"""
+     Computes the number of monomials.
+ 
+     The number of monomials is given by the following formula:
+ 
+-    .. math::
++        .. math::
+ 
+-        \frac{(\#V + N)!}{\#V! N!}
++            \frac{(\#V + N)!}{\#V! N!}
+ 
+     where `N` is a total degree and `V` is a set of variables.
+ 
+@@ -175,15 +171,12 @@ def monomial_count(V, N):
+ 
+     >>> M = list(itermonomials([x, y], 2))
+ 
+-    >>> sorted(M, key=monomial_key('grlex', [y, x]))
++    >>> sorted(M, key=monomial_key(grlex, [y, x]))
+     [1, x, y, x**2, x*y, y**2]
+     >>> len(M)
+     6
+-
+     """
+     from sympy import factorial
+-    return factorial(V + N) / factorial(V) / factorial(N)
+-
+ def monomial_mul(A, B):
+     """
+     Multiplication of tuples representing monomials.
+@@ -199,62 +192,32 @@ def monomial_mul(A, B):
+         (4, 6, 1)
+ 
+     which gives `x**4*y**5*z`.
+-
+     """
+-    return tuple([ a + b for a, b in zip(A, B) ])
++    return tuple([a + b for a, b in zip(A, B)])
+ 
+ def monomial_div(A, B):
+     """
+     Division of tuples representing monomials.
+ 
++    Returns a tuple C such that A = B * C if B divides A, otherwise None.
++
+     Examples
+     ========
+ 
+-    Lets divide `x**3*y**4*z` by `x*y**2`::
+-
+-        >>> from sympy.polys.monomials import monomial_div
+-
+-        >>> monomial_div((3, 4, 1), (1, 2, 0))
+-        (2, 2, 1)
+-
+-    which gives `x**2*y**2*z`. However::
++    >>> from sympy.polys.monomials import monomial_div
+ 
+-        >>> monomial_div((3, 4, 1), (1, 2, 2)) is None
+-        True
++    >>> monomial_div((3, 4, 1), (1, 2, 0))
++    (2, 2, 1)
+ 
+-    `x*y**2*z**2` does not divide `x**3*y**4*z`.
++    >>> monomial_div((3, 4, 1), (1, 2, 2)) is None
++    True
+ 
+     """
+-    C = monomial_ldiv(A, B)
+-
+-    if all(c >= 0 for c in C):
+-        return tuple(C)
+-    else:
++    if any(b > a for a, b in zip(A, B)):
+         return None
++    return tuple(a - b for a, b in zip(A, B))
+ 
+-def monomial_ldiv(A, B):
+-    """
+-    Division of tuples representing monomials.
+-
+-    Examples
+-    ========
+-
+-    Lets divide `x**3*y**4*z` by `x*y**2`::
+-
+-        >>> from sympy.polys.monomials import monomial_ldiv
+-
+-        >>> monomial_ldiv((3, 4, 1), (1, 2, 0))
+-        (2, 2, 1)
+-
+-    which gives `x**2*y**2*z`.
+ 
+-        >>> monomial_ldiv((3, 4, 1), (1, 2, 2))
+-        (2, 2, -1)
+-
+-    which gives `x**2*y**2*z**-1`.
+-
+-    """
+-    return tuple([ a - b for a, b in zip(A, B) ])
+ 
+ def monomial_pow(A, n):
+     """Return the n-th pow of the monomial. """
+@@ -267,17 +230,12 @@ def monomial_gcd(A, B):
+     Examples
+     ========
+ 
+-    Lets compute GCD of `x*y**4*z` and `x**3*y**2`::
+-
+-        >>> from sympy.polys.monomials import monomial_gcd
+-
+-        >>> monomial_gcd((1, 4, 1), (3, 2, 0))
+-        (1, 2, 0)
+-
+-    which gives `x*y**2`.
++    >>> from sympy.polys.monomials import monomial_gcd
+ 
++    >>> monomial_gcd((1, 4, 1), (3, 2, 0))
++    (1, 2, 0)
+     """
+-    return tuple([ min(a, b) for a, b in zip(A, B) ])
++    return tuple(min(a, b) for a, b in zip(A, B))
+ 
+ def monomial_lcm(A, B):
+     """
+@@ -286,57 +244,48 @@ def monomial_lcm(A, B):
+     Examples
+     ========
+ 
+-    Lets compute LCM of `x*y**4*z` and `x**3*y**2`::
+-
+-        >>> from sympy.polys.monomials import monomial_lcm
+-
+-        >>> monomial_lcm((1, 4, 1), (3, 2, 0))
+-        (3, 4, 1)
+-
+-    which gives `x**3*y**4*z`.
++    >>> from sympy.polys.monomials import monomial_lcm
+ 
++    >>> monomial_lcm((1, 4, 1), (3, 2, 0))
++    (3, 4, 1)
+     """
+-    return tuple([ max(a, b) for a, b in zip(A, B) ])
++    return tuple(max(a, b) for a, b in zip(A, B))
+ 
+ def monomial_divides(A, B):
+     """
+-    Does there exist a monomial X such that XA == B?
++    Does there exist a monomial X such that X*A == B?
+ 
+     Examples
+     ========
+ 
+     >>> from sympy.polys.monomials import monomial_divides
++
+     >>> monomial_divides((1, 2), (3, 4))
+     True
+-    >>> monomial_divides((1, 2), (0, 2))
+-    False
+     """
+     return all(a <= b for a, b in zip(A, B))
+ 
+-def monomial_max(*monoms):
++def monomial_ldiv(A, B):
+     """
+-    Returns maximal degree for each variable in a set of monomials.
++    Left division of tuples representing monomials.
++
++    Returns a tuple C such that B * C == A if possible, otherwise None.
+ 
+     Examples
+     ========
+ 
+-    Consider monomials `x**3*y**4*z**5`, `y**5*z` and `x**6*y**3*z**9`.
+-    We wish to find out what is the maximal degree for each of `x`, `y`
+-    and `z` variables::
+-
+-        >>> from sympy.polys.monomials import monomial_max
++    >>> from sympy.polys.monomials import monomial_ldiv
+ 
+-        >>> monomial_max((3,4,5), (0,5,1), (6,3,9))
+-        (6, 5, 9)
++    >>> monomial_ldiv((3, 4, 1), (1, 2, 0))
++    (2, 2, 1)
+ 
++    >>> monomial_ldiv((3, 4, 1), (1, 2, 2)) is None
++    True
+     """
+-    M = list(monoms[0])
+-
+-    for N in monoms[1:]:
+-        for i, n in enumerate(N):
+-            M[i] = max(M[i], n)
++    if any(a < b for a, b in zip(A, B)):
++        return None
++    return tuple(a - b for a, b in zip(A, B))
+ 
+-    return tuple(M)
+ 
+ def monomial_min(*monoms):
+     """

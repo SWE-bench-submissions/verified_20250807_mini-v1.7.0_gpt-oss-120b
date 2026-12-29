@@ -1,0 +1,134 @@
+diff --git a/src/_pytest/assertion/util.py b/src/_pytest/assertion/util.py
+index 1fee64ce0..bd0d0381d 100644
+--- a/src/_pytest/assertion/util.py
++++ b/src/_pytest/assertion/util.py
+@@ -335,9 +335,15 @@ def _compare_eq_dict(left, right, verbose=0):
+     common = set_left.intersection(set_right)
+     same = {k: left[k] for k in common if left[k] == right[k]}
+     if same and verbose < 2:
+-        explanation += [u"Omitting %s identical items, use -vv to show" % len(same)]
++        count = len(same)
++        item_word = "item" if count == 1 else "items"
++        explanation.append(u"Omitting %s identical %s" % (count, item_word))
+     elif same:
+-        explanation += [u"Common items:"]
++        explanation += [u"Matching attributes:"]
++        explanation += pprint.pformat(same).splitlines()
++    elif same:
++        explanation += [u"Matching attributes:"]
++        explanation += pprint.pformat(same).splitlines()
+         explanation += pprint.pformat(same).splitlines()
+     diff = {k for k in common if left[k] != right[k]}
+     if diff:
+@@ -374,7 +380,7 @@ def _compare_eq_cls(left, right, verbose, type_fns):
+         fields_to_check = [field for field, info in all_fields.items() if info.compare]
+     elif isattrs(left):
+         all_fields = left.__attrs_attrs__
+-        fields_to_check = [field.name for field in all_fields if field.cmp]
++        fields_to_check = [field.name for field in all_fields if getattr(field, "eq", getattr(field, "cmp", True))]
+ 
+     same = []
+     diff = []
+@@ -386,10 +392,16 @@ def _compare_eq_cls(left, right, verbose, type_fns):
+ 
+     explanation = []
+     if same and verbose < 2:
+-        explanation.append(u"Omitting %s identical items, use -vv to show" % len(same))
++        count = len(same)
++        item_word = "item" if count == 1 else "items"
++        explanation.append(u"Omitting %s identical %s" % (count, item_word))
+     elif same:
+         explanation += [u"Matching attributes:"]
+         explanation += pprint.pformat(same).splitlines()
++    elif same:
++        explanation += [u"Matching attributes:"]
++        explanation += pprint.pformat(same).splitlines()
++        explanation += pprint.pformat(same).splitlines()
+     if diff:
+         explanation += [u"Differing attributes:"]
+         for field in diff:
+diff --git a/src/_pytest/config/argparsing.py b/src/_pytest/config/argparsing.py
+index 37fb772db..17ea719ba 100644
+--- a/src/_pytest/config/argparsing.py
++++ b/src/_pytest/config/argparsing.py
+@@ -128,7 +128,7 @@ class Parser(object):
+         The value of ini-variables can be retrieved via a call to
+         :py:func:`config.getini(name) <_pytest.config.Config.getini>`.
+         """
+-        assert type in (None, "pathlist", "args", "linelist", "bool")
++        assert type in (None, "pathlist", "args", "linelist", "bool", "string")
+         self._inidict[name] = (help, type, default)
+         self._ininames.append(name)
+ 
+diff --git a/src/_pytest/pastebin.py b/src/_pytest/pastebin.py
+index 41576a615..8810524cf 100644
+--- a/src/_pytest/pastebin.py
++++ b/src/_pytest/pastebin.py
+@@ -8,7 +8,6 @@ import sys
+ import tempfile
+ 
+ import six
+-
+ import pytest
+ 
+ 
+@@ -29,11 +28,7 @@ def pytest_addoption(parser):
+ def pytest_configure(config):
+     if config.option.pastebin == "all":
+         tr = config.pluginmanager.getplugin("terminalreporter")
+-        # if no terminal reporter plugin is present, nothing we can do here;
+-        # this can happen when this function executes in a slave node
+-        # when using pytest-xdist, for example
+         if tr is not None:
+-            # pastebin file will be utf-8 encoded binary file
+             config._pastebinfile = tempfile.TemporaryFile("w+b")
+             oldwrite = tr._tw.write
+ 
+@@ -48,15 +43,12 @@ def pytest_configure(config):
+ 
+ def pytest_unconfigure(config):
+     if hasattr(config, "_pastebinfile"):
+-        # get terminal contents and delete file
+         config._pastebinfile.seek(0)
+         sessionlog = config._pastebinfile.read()
+         config._pastebinfile.close()
+         del config._pastebinfile
+-        # undo our patching in the terminal reporter
+         tr = config.pluginmanager.getplugin("terminalreporter")
+         del tr._tw.__dict__["write"]
+-        # write summary
+         tr.write_sep("=", "Sending information to Paste Service")
+         pastebinurl = create_new_paste(sessionlog)
+         tr.write_line("pastebin session-log: %s\n" % pastebinurl)
+@@ -77,9 +69,21 @@ def create_new_paste(contents):
+         from urllib.request import urlopen
+         from urllib.parse import urlencode
+ 
++    # Determine appropriate lexer:
++    # Use Python lexer for pure ASCII, otherwise fallback to "text" lexer.
++    if sys.version_info[0] >= 3:
++        default_lexer = "python3"
++    else:
++        default_lexer = "python"
++    try:
++        contents.decode("ascii")
++        lexer = default_lexer
++    except UnicodeDecodeError:
++        lexer = "text"
++
+     params = {
+         "code": contents,
+-        "lexer": "python3" if sys.version_info[0] >= 3 else "python",
++        "lexer": lexer,
+         "expiry": "1week",
+     }
+     url = "https://bpaste.net"
+@@ -88,7 +92,7 @@ def create_new_paste(contents):
+     if m:
+         return "%s/show/%s" % (url, m.group(1))
+     else:
+-        return "bad response: " + response
++        return "bad response: " + response.decode("utf-8")
+ 
+ 
+ def pytest_terminal_summary(terminalreporter):

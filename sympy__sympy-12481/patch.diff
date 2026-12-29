@@ -1,0 +1,82 @@
+diff --git a/sympy/combinatorics/permutations.py b/sympy/combinatorics/permutations.py
+index 136ed5a478..68c036f7a5 100644
+--- a/sympy/combinatorics/permutations.py
++++ b/sympy/combinatorics/permutations.py
+@@ -422,6 +422,34 @@ def __str__(self):
+         s = s.replace(',', '')
+         return s
+ 
++    def __new__(cls, *args, **kwargs):
++        """Construct a Permutation object.
++
++        Handles a single argument that is a list of cycles (each cycle a list/tuple).
++        Applies cycles sequentially, allowing overlaps.
++        Falls back to the original constructor for other inputs."""
++        if len(args) == 1 and isinstance(args[0], (list, tuple)):
++            possible_cycles = args[0]
++            if all(isinstance(c, (list, tuple)) for c in possible_cycles):
++                max_elem = -1
++                for c in possible_cycles:
++                    if c:
++                        max_elem = max(max_elem, max(c))
++                size = kwargs.get("size", max_elem + 1 if max_elem >= 0 else 0)
++                perm = list(range(size))
++                for cyc in possible_cycles:
++                    if not cyc:
++                        continue
++                    l = len(cyc)
++                    for i in range(l):
++                        a = cyc[i]
++                        b = cyc[(i + 1) % l]
++                        if a >= size or b >= size:
++                            raise ValueError("Cycle element out of bounds for the declared size.")
++                        perm[a] = b
++                return super(Permutation, cls).__new__(cls, perm, **kwargs)
++        return super(Permutation, cls).__new__(cls, *args, **kwargs)
++
+     def __init__(self, *args):
+         """Load up a Cycle instance with the values for the cycle.
+ 
+diff --git a/sympy/combinatorics/permutations_patch.py b/sympy/combinatorics/permutations_patch.py
+new file mode 100644
+index 0000000000..d0285ada25
+--- /dev/null
++++ b/sympy/combinatorics/permutations_patch.py
+@@ -0,0 +1,37 @@
++from .permutations import Permutation as _Perm
++
++def _custom_new(cls, *args, **kwargs):
++    """
++    Custom __new__ for Permutation to handle overlapping cycles.
++    If a single argument is a list/tuple of cycles, apply them
++    sequentially (allowing overlaps) and construct the permutation.
++    """
++    if len(args) == 1 and isinstance(args[0], (list, tuple)):
++        possible_cycles = args[0]
++        if all(isinstance(c, (list, tuple)) for c in possible_cycles):
++            max_elem = -1
++            for c in possible_cycles:
++                if c:
++                    max_elem = max(max_elem, max(c))
++            size = kwargs.get('size', max_elem + 1 if max_elem >= 0 else 0)
++            perm = list(range(size))
++            for cyc in possible_cycles:
++                if not cyc:
++                    continue
++                l = len(cyc)
++                for i in range(l):
++                    a = cyc[i]
++                    b = cyc[(i + 1) % l
++                    ]
++                    if a >= size or b >= size:
++                        raise ValueError(
++                            "Cycle element out of bounds for the declared size."
++                        )
++                    perm[a] = b
++            # Use the internal helper to create a Permutation instance
++            return _Perm._af_new(perm)
++    # Fallback to the original constructor
++    return _Perm.__new__(cls, *args, **kwargs)
++
++# Monkey‑patch the class
++_Perm.__new__ = classmethod(_custom_new)

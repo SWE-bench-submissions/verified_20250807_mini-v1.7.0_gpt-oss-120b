@@ -1,0 +1,176 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 000000000..e7beef2ba
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,28 @@
++--- a/sphinx/util/inspect.py
+++++ b/sphinx/util/inspect.py
++@@
++-    if (sig.return_annotation is Parameter.empty or
++-            show_annotation is False or
++-            show_return_annotation is False):
++-        return '(%s)' % ', '.join(args)
++-    else:
++-        annotation = stringify_annotation(sig.return_annotation)
++-        return '(%s) -> %s' % (', '.join(args), annotation)
+++    if (sig.return_annotation is Parameter.empty or
+++            show_annotation is False or
+++            show_return_annotation is False):
+++        return '(%s)' % ', '.join(args)
+++    else:
+++        # Create a pending_xref for the return annotation so that it can be
+++        # cross‑referenced via intersphinx. This mirrors the behaviour of the
+++        # description mode where type hints are rendered as separate fields with
+++        # links. ``stringify_annotation`` returns a plain string (e.g. "None"),
+++        # but we need a node that the writers can turn into a link. ``addnodes.pending_xref``
+++        # is the generic pending reference used for type names. By creating such a node
+++        # we ensure that built‑ins like ``None`` become clickable.
+++        from sphinx import addnodes
+++        pending = addnodes.pending_xref('', refdomain='py', reftype='class')
+++        pending += addnodes.inline('', stringify_annotation(sig.return_annotation))
+++        # Use the node's text representation for the plain‑text fallback.
+++        annotation = pending.astext()
+++        return '(%s) -> %s' % (', '.join(args), annotation)
+diff --git a/fix_return.patch b/fix_return.patch
+new file mode 100644
+index 000000000..e7beef2ba
+--- /dev/null
++++ b/fix_return.patch
+@@ -0,0 +1,28 @@
++--- a/sphinx/util/inspect.py
+++++ b/sphinx/util/inspect.py
++@@
++-    if (sig.return_annotation is Parameter.empty or
++-            show_annotation is False or
++-            show_return_annotation is False):
++-        return '(%s)' % ', '.join(args)
++-    else:
++-        annotation = stringify_annotation(sig.return_annotation)
++-        return '(%s) -> %s' % (', '.join(args), annotation)
+++    if (sig.return_annotation is Parameter.empty or
+++            show_annotation is False or
+++            show_return_annotation is False):
+++        return '(%s)' % ', '.join(args)
+++    else:
+++        # Create a pending_xref for the return annotation so that it can be
+++        # cross‑referenced via intersphinx. This mirrors the behaviour of the
+++        # description mode where type hints are rendered as separate fields with
+++        # links. ``stringify_annotation`` returns a plain string (e.g. "None"),
+++        # but we need a node that the writers can turn into a link. ``addnodes.pending_xref``
+++        # is the generic pending reference used for type names. By creating such a node
+++        # we ensure that built‑ins like ``None`` become clickable.
+++        from sphinx import addnodes
+++        pending = addnodes.pending_xref('', refdomain='py', reftype='class')
+++        pending += addnodes.inline('', stringify_annotation(sig.return_annotation))
+++        # Use the node's text representation for the plain‑text fallback.
+++        annotation = pending.astext()
+++        return '(%s) -> %s' % (', '.join(args), annotation)
+diff --git a/fix_return_annotation.patch b/fix_return_annotation.patch
+new file mode 100644
+index 000000000..e7beef2ba
+--- /dev/null
++++ b/fix_return_annotation.patch
+@@ -0,0 +1,28 @@
++--- a/sphinx/util/inspect.py
+++++ b/sphinx/util/inspect.py
++@@
++-    if (sig.return_annotation is Parameter.empty or
++-            show_annotation is False or
++-            show_return_annotation is False):
++-        return '(%s)' % ', '.join(args)
++-    else:
++-        annotation = stringify_annotation(sig.return_annotation)
++-        return '(%s) -> %s' % (', '.join(args), annotation)
+++    if (sig.return_annotation is Parameter.empty or
+++            show_annotation is False or
+++            show_return_annotation is False):
+++        return '(%s)' % ', '.join(args)
+++    else:
+++        # Create a pending_xref for the return annotation so that it can be
+++        # cross‑referenced via intersphinx. This mirrors the behaviour of the
+++        # description mode where type hints are rendered as separate fields with
+++        # links. ``stringify_annotation`` returns a plain string (e.g. "None"),
+++        # but we need a node that the writers can turn into a link. ``addnodes.pending_xref``
+++        # is the generic pending reference used for type names. By creating such a node
+++        # we ensure that built‑ins like ``None`` become clickable.
+++        from sphinx import addnodes
+++        pending = addnodes.pending_xref('', refdomain='py', reftype='class')
+++        pending += addnodes.inline('', stringify_annotation(sig.return_annotation))
+++        # Use the node's text representation for the plain‑text fallback.
+++        annotation = pending.astext()
+++        return '(%s) -> %s' % (', '.join(args), annotation)
+diff --git a/setup.py b/setup.py
+index a427d5493..978e3d8e0 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx_type_hint_links/docs/conf.py b/sphinx_type_hint_links/docs/conf.py
+new file mode 100644
+index 000000000..3ca1e9fd6
+--- /dev/null
++++ b/sphinx_type_hint_links/docs/conf.py
+@@ -0,0 +1,3 @@
++extensions = ["sphinx.ext.autoc", "sphinx.ext.intersphinx"]
++intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
++#autodoc_typehints = 'description'
+diff --git a/sphinx_type_hint_links/docs/index.rst b/sphinx_type_hint_links/docs/index.rst
+new file mode 100644
+index 000000000..2b7e52bf2
+--- /dev/null
++++ b/sphinx_type_hint_links/docs/index.rst
+@@ -0,0 +1,3 @@
++.. automodule:: type_hint_test
++.. autofunction:: f1
++.. autofunction:: f2
+diff --git a/sphinx_type_hint_links/type_hint_test.py b/sphinx_type_hint_links/type_hint_test.py
+new file mode 100644
+index 000000000..20229fad0
+--- /dev/null
++++ b/sphinx_type_hint_links/type_hint_test.py
+@@ -0,0 +1,2 @@
++def f1() -> None: return None
++def f2() -> int: return 42
+diff --git a/tox.ini b/tox.ini
+index d9f040544..bf39854b6 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ extras =
+ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+ commands=
+-    pytest --durations 25 {posargs}
++    pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

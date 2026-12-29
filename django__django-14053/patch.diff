@@ -1,0 +1,99 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index 494890cc23..9e922031ed 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -56,6 +56,7 @@ class HashedFilesMixin:
+         super().__init__(*args, **kwargs)
+         self._patterns = {}
+         self.hashed_files = {}
++        _already_yielded = set()
+         for extension, patterns in self.patterns:
+             for pattern in patterns:
+                 if isinstance(pattern, (tuple, list)):
+@@ -200,6 +201,7 @@ class HashedFilesMixin:
+ 
+         return converter
+ 
++        # Sort the files by directory level
+     def post_process(self, paths, dry_run=False, **options):
+         """
+         Post process the given dictionary of files (called from collectstatic).
+@@ -220,6 +222,7 @@ class HashedFilesMixin:
+ 
+         # where to store the new paths
+         hashed_files = {}
++        _already_yielded = set()
+ 
+         # build a list of adjustable files
+         adjustable_paths = [
+@@ -229,14 +232,18 @@ class HashedFilesMixin:
+         # Do a single pass first. Post-process all files once, then repeat for
+         # adjustable files.
+         for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+-            yield name, hashed_name, processed
++            if name not in _already_yielded:
++                yield name, hashed_name, processed
++                _already_yielded.add(name)
+ 
+         paths = {path: paths[path] for path in adjustable_paths}
+ 
+         for i in range(self.max_post_process_passes):
+             substitutions = False
+             for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
+-                yield name, hashed_name, processed
++                if name not in _already_yielded:
++                    yield name, hashed_name, processed
++                    _already_yielded.add(name)
+                 substitutions = substitutions or subst
+ 
+             if not substitutions:
+@@ -247,9 +254,6 @@ class HashedFilesMixin:
+ 
+         # Store the processed paths
+         self.hashed_files.update(hashed_files)
+-
+-    def _post_process(self, paths, adjustable_paths, hashed_files):
+-        # Sort the files by directory level
+         def path_level(name):
+             return len(name.split(os.sep))
+ 
+@@ -396,6 +400,7 @@ class ManifestFilesMixin(HashedFilesMixin):
+ 
+     def post_process(self, *args, **kwargs):
+         self.hashed_files = {}
++        _already_yielded = set()
+         yield from super().post_process(*args, **kwargs)
+         if not kwargs.get('dry_run'):
+             self.save_manifest()
+diff --git a/fix_duplicate_yield.patch b/fix_duplicate_yield.patch
+new file mode 100644
+index 0000000000..fad1495227
+--- /dev/null
++++ b/fix_duplicate_yield.patch
+@@ -0,0 +1,26 @@
++*** Begin Patch
++*** Update File: django/contrib/staticfiles/storage.py
++@@
++-        # where to store the new paths
++-        hashed_files = {}
+++        # where to store the new paths
+++        hashed_files = {}
+++        # Track which original files have already been yielded to avoid duplicates
+++        _already_yielded = set()
++@@
++-        for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
++-            yield name, hashed_name, processed
+++        for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+++            if name not in _already_yielded:
+++                yield name, hashed_name, processed
+++                _already_yielded.add(name)
++@@
++-            for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
++-                yield name, hashed_name, processed
++-                substitutions = substitutions or subst
+++            for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
+++                if name not in _already_yielded:
+++                    yield name, hashed_name, processed
+++                    _already_yielded.add(name)
+++                substitutions = substitutions or subst
++*** End Patch

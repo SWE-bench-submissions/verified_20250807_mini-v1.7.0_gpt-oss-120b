@@ -1,0 +1,44 @@
+diff --git a/col_insert_fix.patch b/col_insert_fix.patch
+new file mode 100644
+index 0000000000..bb0111172f
+--- /dev/null
++++ b/col_insert_fix.patch
+@@ -0,0 +1,38 @@
++--- a/sympy/matrices/common.py
+++++ b/sympy/matrices/common.py
++@@
++-    def _eval_col_insert(self, pos, other):
++-        cols = self.cols
++-
++-        def entry(i, j):
++-            if j < pos:
++-                return self[i, j]
++-            elif pos <= j < pos + other.cols:
++-                return other[i, j - pos]
++-            return self[i, j - pos - other.cols]
++-
++-        return self._new(self.rows, self.cols + other.cols,
++-                         lambda i, j: entry(i, j))
+++    def _eval_col_insert(self, pos, other):
+++        """Insert columns from ``other`` into ``self`` at position ``pos``.
+++
+++        The original implementation used ``j - pos - other.cols`` for columns
+++        to the right of the insertion point, which incorrectly shifted rows
+++        in column‑major storage. The correct mapping is ``j - other.cols``,
+++        because the inserted columns shift the original columns to the right
+++        by ``other.cols`` positions, independent of ``pos``.
+++        """
+++
+++        def entry(i, j):
+++            # Columns before the insertion point come directly from ``self``.
+++            if j < pos:
+++                return self[i, j]
+++            # Columns that belong to the inserted matrix ``other``.
+++            if pos <= j < pos + other.cols:
+++                return other[i, j - pos]
+++            # Columns to the right of the insertion point are shifted right
+++            # by ``other.cols`` columns.
+++            return self[i, j - other.cols]
+++
+++        return self._new(self.rows, self.cols + other.cols,
+++                         lambda i, j: entry(i, j))

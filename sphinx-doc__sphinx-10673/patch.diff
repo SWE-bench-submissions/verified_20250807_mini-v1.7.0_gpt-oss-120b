@@ -1,0 +1,28 @@
+diff --git a/sphinx/environment/adapters/toctree.py b/sphinx/environment/adapters/toctree.py
+index 9678e3c7c..6f93cefd0 100644
+--- a/sphinx/environment/adapters/toctree.py
++++ b/sphinx/environment/adapters/toctree.py
+@@ -170,7 +170,9 @@ class TocTree:
+                     elif not included(self.env.doc2path(ref, False)):
+                         message = __('toctree contains reference to non-included document %r')
+                     else:
+-                        message = __('toctree contains reference to nonexisting document %r')
++        if docname not in ("genindex", "modindex", "search"):
++            message = __('toctree contains reference to nonexisting document %r')
++            self.env.warn_node(message % docname, node)
+ 
+                     logger.warning(message, ref, location=toctreenode)
+                 else:
+diff --git a/tox.ini b/tox.ini
+index 7ca990b56..a0708b02c 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -30,7 +30,7 @@ setenv =
+     PYTHONWARNINGS = all
+     PYTEST_ADDOPTS = {env:PYTEST_ADDOPTS:} --color yes
+ commands=
+-    python -X dev -X warn_default_encoding -m pytest --durations 25 {posargs}
++    python -X dev -X warn_default_encoding -m pytest -rA --durations 25 {posargs}
+ 
+ [testenv:du-latest]
+ commands =

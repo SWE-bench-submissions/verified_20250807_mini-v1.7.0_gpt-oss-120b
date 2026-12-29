@@ -1,0 +1,186 @@
+diff --git a/count_fix.diff b/count_fix.diff
+new file mode 100644
+index 0000000000..6cf129a171
+--- /dev/null
++++ b/count_fix.diff
+@@ -0,0 +1,36 @@
++diff --git a/django/db/models/query.py b/django/db/models/query.py
++index 0000000..1111111 100644
++--- a/django/db/models/query.py
+++++ b/d/db/models/query.py
++@@
++-    def count(self):
++-        """
++-        Perform a SELECT COUNT() and return the number of records as an
++-        integer.
++-
++-        If the QuerySet is already fully cached, return the length of the
++-        cached results set to avoid multiple SELECT COUNT(*) calls.
++-        """
++-        if self._result_cache is not None:
++-            return len(self._result_cache)
++-
++-        return self.query.get_count(using=self.db)
+++    def count(self):
+++        """
+++        Perform a SELECT COUNT() and return the number of records as an
+++        integer.
+++
+++        If the QuerySet is already fully cached, return the length of the
+++        cached results set to avoid multiple SELECT COUNT(*) calls.
+++
+++        To avoid unnecessary joins or aggregates from unused annotations,
+++        clear any existing annotations before delegating to the underlying
+++        ``Query.get_count`` implementation.
+++        """
+++        if self._result_cache is not None:
+++            return len(self._result_cache)
+++
+++        # Remove annotations that are not needed for a simple count query.
+++        if self.query.annotations:
+++            self.query.annotations = {}
+++        return self.query.get_count(using=self.db)
+diff --git a/count_patch.diff b/count_patch.diff
+new file mode 100644
+index 0000000000..715dfc5c7b
+--- /dev/null
++++ b/count_patch.diff
+@@ -0,0 +1,35 @@
++diff --git a/django/db/models/query.py b/django/db/models/query.py
++--- a/django/db/models/query.py
+++++ b/django/db/models/query.py
++@@
++-    def count(self):
++-        """
++-        Perform a SELECT COUNT() and return the number of records as an
++-        integer.
++-
++-        If the QuerySet is already fully cached, return the length of the
++-        cached results set to avoid multiple SELECT COUNT(*) calls.
++-        """
++-        if self._result_cache is not None:
++-            return len(self._result_cache)
++-
++-        return self.query.get_count(using=self.db)
+++    def count(self):
+++        """
+++        Perform a SELECT COUNT() and return the number of records as an
+++        integer.
+++
+++        If the QuerySet is already fully cached, return the length of the
+++        cached results set to avoid multiple SELECT COUNT(*) calls.
+++
+++        To avoid unnecessary joins or aggregates from unused annotations,
+++        clear any existing annotations before delegating to the underlying
+++        ``Query.get_count`` implementation.
+++        """
+++        if self._result_cache is not None:
+++            return len(self._result_cache)
+++
+++        # Remove annotations that are not needed for a simple count query.
+++        if self.query.annotations:
+++            self.query.annotations = {}
+++        return self.query.get_count(using=self.db)
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index de49e1c58c..e2a1de8f16 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -618,10 +618,16 @@ class QuerySet(AltersData):
+ 
+         If the QuerySet is already fully cached, return the length of the
+         cached results set to avoid multiple SELECT COUNT(*) calls.
++
++        To avoid unnecessary joins or aggregates from unused annotations,
++        clear any existing annotations before delegating to the underlying
++        ``Query.get_count`` implementation.
+         """
+         if self._result_cache is not None:
+             return len(self._result_cache)
+ 
++        if self.query.annotations:
++            self.query.annotations = {}
+         return self.query.get_count(using=self.db)
+ 
+     async def acount(self):
+diff --git a/fix_count.diff b/fix_count.diff
+new file mode 100644
+index 0000000000..715dfc5c7b
+--- /dev/null
++++ b/fix_count.diff
+@@ -0,0 +1,35 @@
++diff --git a/django/db/models/query.py b/django/db/models/query.py
++--- a/django/db/models/query.py
+++++ b/django/db/models/query.py
++@@
++-    def count(self):
++-        """
++-        Perform a SELECT COUNT() and return the number of records as an
++-        integer.
++-
++-        If the QuerySet is already fully cached, return the length of the
++-        cached results set to avoid multiple SELECT COUNT(*) calls.
++-        """
++-        if self._result_cache is not None:
++-            return len(self._result_cache)
++-
++-        return self.query.get_count(using=self.db)
+++    def count(self):
+++        """
+++        Perform a SELECT COUNT() and return the number of records as an
+++        integer.
+++
+++        If the QuerySet is already fully cached, return the length of the
+++        cached results set to avoid multiple SELECT COUNT(*) calls.
+++
+++        To avoid unnecessary joins or aggregates from unused annotations,
+++        clear any existing annotations before delegating to the underlying
+++        ``Query.get_count`` implementation.
+++        """
+++        if self._result_cache is not None:
+++            return len(self._result_cache)
+++
+++        # Remove annotations that are not needed for a simple count query.
+++        if self.query.annotations:
+++            self.query.annotations = {}
+++        return self.query.get_count(using=self.db)
+diff --git a/fix_count.patch b/fix_count.patch
+new file mode 100644
+index 0000000000..715dfc5c7b
+--- /dev/null
++++ b/fix_count.patch
+@@ -0,0 +1,35 @@
++diff --git a/django/db/models/query.py b/django/db/models/query.py
++--- a/django/db/models/query.py
+++++ b/django/db/models/query.py
++@@
++-    def count(self):
++-        """
++-        Perform a SELECT COUNT() and return the number of records as an
++-        integer.
++-
++-        If the QuerySet is already fully cached, return the length of the
++-        cached results set to avoid multiple SELECT COUNT(*) calls.
++-        """
++-        if self._result_cache is not None:
++-            return len(self._result_cache)
++-
++-        return self.query.get_count(using=self.db)
+++    def count(self):
+++        """
+++        Perform a SELECT COUNT() and return the number of records as an
+++        integer.
+++
+++        If the QuerySet is already fully cached, return the length of the
+++        cached results set to avoid multiple SELECT COUNT(*) calls.
+++
+++        To avoid unnecessary joins or aggregates from unused annotations,
+++        clear any existing annotations before delegating to the underlying
+++        ``Query.get_count`` implementation.
+++        """
+++        if self._result_cache is not None:
+++            return len(self._result_cache)
+++
+++        # Remove annotations that are not needed for a simple count query.
+++        if self.query.annotations:
+++            self.query.annotations = {}
+++        return self.query.get_count(using=self.db)

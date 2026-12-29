@@ -1,0 +1,28 @@
+diff --git a/django/db/migrations/operations/fields.py b/django/db/migrations/operations/fields.py
+index cd3aab43ad..8666295ac7 100644
+--- a/django/db/migrations/operations/fields.py
++++ b/django/db/migrations/operations/fields.py
+@@ -139,6 +139,11 @@ class AddField(FieldOperation):
+                     ),
+                 ]
+             elif isinstance(operation, RemoveField):
++        # Collapse consecutive AlterField operations on the same field.
++        if isinstance(operation, AlterField) and self.is_same_field_operation(
++            operation
++        ):
++            return [operation]
+                 return []
+             elif isinstance(operation, RenameField):
+                 return [
+@@ -248,6 +253,11 @@ class AlterField(FieldOperation):
+ 
+     def reduce(self, operation, app_label):
+         if isinstance(operation, RemoveField) and self.is_same_field_operation(
++        # Collapse consecutive AlterField operations on the same field.
++        if isinstance(operation, AlterField) and self.is_same_field_operation(
++            operation
++        ):
++            return [operation]
+             operation
+         ):
+             return [operation]

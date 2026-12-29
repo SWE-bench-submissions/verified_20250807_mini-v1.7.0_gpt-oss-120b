@@ -1,0 +1,37 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index e10a5bb6d9..34a30c05dc 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -17,7 +17,10 @@ class FieldFile(File):
+         super().__init__(None, name)
+         self.instance = instance
+         self.field = field
+-        self.storage = field.storage
++        raw_storage = field.storage
++        self.storage = raw_storage() if callable(raw_storage) else raw_storage
++        if not isinstance(self.storage, Storage):
++            raise TypeError("%s.storage must be a subclass/instance of %s.%s" % (self.__class__.__qualname__, Storage.__module__, Storage.__qualname__))
+         self._committed = True
+ 
+     def __eq__(self, other):
+@@ -138,7 +141,8 @@ class FieldFile(File):
+ 
+     def __setstate__(self, state):
+         self.__dict__.update(state)
+-        self.storage = self.field.storage
++        raw_storage = self.field.storage
++        self.storage = raw_storage() if callable(raw_storage) else raw_storage
+ 
+ 
+ class FileDescriptor(DeferredAttribute):
+@@ -228,10 +232,6 @@ class FileField(Field):
+         self._primary_key_set_explicitly = 'primary_key' in kwargs
+ 
+         self.storage = storage or default_storage
+-        if callable(self.storage):
+-            self.storage = self.storage()
+-            if not isinstance(self.storage, Storage):
+-                raise TypeError(
+                     "%s.storage must be a subclass/instance of %s.%s"
+                     % (self.__class__.__qualname__, Storage.__module__, Storage.__qualname__)
+                 )

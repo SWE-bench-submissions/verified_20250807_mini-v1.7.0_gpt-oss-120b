@@ -1,0 +1,354 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..8b935d564d
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,129 @@
++*** Begin Patch
++*** Update File: sympy/combinatorics/homomorphisms.py
++@@
++-def _check_homomorphism(domain, codomain, images):
++-    if hasattr(domain, 'relators'):
++-        rels = domain.relators
++-    else:
++-        gens = domain.presentation().generators
++-        rels = domain.presentation().relators
++-    identity = codomain.identity
++-
++-    def _image(r):
++-        if r.is_identity:
++-            return identity
++-        else:
++-            w = identity
++-            r_arr = r.array_form
++-            i = 0
++-            j = 0
++-            # i is the index for r and j is for
++-            # r_arr. r_arr[j] is the tuple (sym, p)
++-            # where sym is the generator symbol
++-            # and p is the power to which it is
++-            # raised while r[i] is a generator
++-            # (not just its symbol) or the inverse of
++-            # a generator - hence the need for
++-            # both indices
++-            while i < len(r):
++-                power = r_arr[j][1]
++-                if isinstance(domain, PermutationGroup) and r[i] in gens:
++-                    s = domain.generators[gens.index(r[i])]
++-                else:
++-                    s = r[i]
++-                if s in images:
++-                    w = w*images[s]**power
++-                elif s**-1 in images:
++-                    w = w*images[s**-1]**power
++-                i += abs(power)
++-                j += 1
++-            return w
++-
++-    for r in rels:
++-        if isinstance(codomain, FpGroup):
++-            s = codomain.equals(_image(r), identity)
++-            if s is None:
++-                # only try to make the rewriting system
++-                # confluent when it can't determine the
++-                # truth of equality otherwise
++-                success = codomain.make_confluent()
++-                s = codomain.equals(_image(r), identity)
++-                if s is None and not success:
++-                    raise RuntimeError("Can't determine if the images "
++-                        "define a homomorphism. Try increasing "
++-                        "the maximum number of rewriting rules "
++-                        "(group._rewriting_system.set_max(new_value); "
++-                        "the current value is stored in group._rewriting"
++-                        "_system.maxeqns)")
++-        else:
++-            s = _image(r).is_identity
++-        if not s:
++-            return False
++-    return True
+++def _check_homomorphism(domain, codomain, images):
+++    """
+++    Verify that a mapping ``images`` from the generators of ``domain`` to
+++    elements of ``codomain`` defines a group homomorphism.
+++
+++    The original implementation attempted to manually walk the word
+++    representation of each relator and suffered from an incorrect
+++    ``in gens`` test for permutation groups.  This rewritten version
+++    uses the existing ``generator_product`` machinery for permutation
+++    groups and the ``array_form`` for other groups, providing a clear
+++    and reliable computation of the image of each relator.
+++    """
+++    # Obtain the list of relators that must map to the identity.
+++    if hasattr(domain, 'relators'):
+++        rels = domain.relators
+++    else:
+++        rels = domain.presentation().relators
+++
+++    identity = codomain.identity
+++
+++    def _image(elem):
+++        """Compute the image of ``elem`` under the candidate homomorphism."""
+++        if elem.is_identity:
+++            return identity
+++        # Permutation groups have a convenient generator_product method.
+++        if isinstance(domain, PermutationGroup):
+++            # ``original=True`` returns the list of generators (including
+++            # inverses as needed) that multiply to ``elem``.
+++            gens = domain.generator_product(elem, original=True)
+++            img = identity
+++            for g in gens:
+++                if g in images:
+++                    img = images[g] * img
+++                else:
+++                    # g is an inverse of a generator; its image is the
+++                    # inverse of the image of the generator.
+++                    img = images[g**-1]**-1 * img
+++            return img
+++        # For other groups (e.g., FpGroup) use the array_form.
+++        img = identity
+++        i = 0
+++        for _, p in elem.array_form:
+++            # Determine the generator (or its inverse) at position i.
+++            g = elem[i] if p > 0 else elem[i]**-1
+++            img = img * images[g]**p
+++            i += abs(p)
+++        return img
+++
+++    for rel in rels:
+++        if isinstance(codomain, FpGroup):
+++            # Use the group's equality test, falling back to making the
+++            # rewriting system confluent if necessary.
+++            eq = codomain.equals(_image(rel), identity)
+++            if eq is None:
+++                if not codomain.make_confluent():
+++                    raise RuntimeError(
+++                        "Can't determine if the images define a homomorphism. "
+++                        "Try increasing the maximum number of rewriting rules."
+++                    )
+++                eq = codomain.equals(_image(rel), identity)
+++            if not eq:
+++                return False
+++        else:
+++            if not _image(rel).is_identity:
+++                return False
+++    return True
++*** End Patch
+diff --git a/hom.patch b/hom.patch
+new file mode 100644
+index 0000000000..8b935d564d
+--- /dev/null
++++ b/hom.patch
+@@ -0,0 +1,129 @@
++*** Begin Patch
++*** Update File: sympy/combinatorics/homomorphisms.py
++@@
++-def _check_homomorphism(domain, codomain, images):
++-    if hasattr(domain, 'relators'):
++-        rels = domain.relators
++-    else:
++-        gens = domain.presentation().generators
++-        rels = domain.presentation().relators
++-    identity = codomain.identity
++-
++-    def _image(r):
++-        if r.is_identity:
++-            return identity
++-        else:
++-            w = identity
++-            r_arr = r.array_form
++-            i = 0
++-            j = 0
++-            # i is the index for r and j is for
++-            # r_arr. r_arr[j] is the tuple (sym, p)
++-            # where sym is the generator symbol
++-            # and p is the power to which it is
++-            # raised while r[i] is a generator
++-            # (not just its symbol) or the inverse of
++-            # a generator - hence the need for
++-            # both indices
++-            while i < len(r):
++-                power = r_arr[j][1]
++-                if isinstance(domain, PermutationGroup) and r[i] in gens:
++-                    s = domain.generators[gens.index(r[i])]
++-                else:
++-                    s = r[i]
++-                if s in images:
++-                    w = w*images[s]**power
++-                elif s**-1 in images:
++-                    w = w*images[s**-1]**power
++-                i += abs(power)
++-                j += 1
++-            return w
++-
++-    for r in rels:
++-        if isinstance(codomain, FpGroup):
++-            s = codomain.equals(_image(r), identity)
++-            if s is None:
++-                # only try to make the rewriting system
++-                # confluent when it can't determine the
++-                # truth of equality otherwise
++-                success = codomain.make_confluent()
++-                s = codomain.equals(_image(r), identity)
++-                if s is None and not success:
++-                    raise RuntimeError("Can't determine if the images "
++-                        "define a homomorphism. Try increasing "
++-                        "the maximum number of rewriting rules "
++-                        "(group._rewriting_system.set_max(new_value); "
++-                        "the current value is stored in group._rewriting"
++-                        "_system.maxeqns)")
++-        else:
++-            s = _image(r).is_identity
++-        if not s:
++-            return False
++-    return True
+++def _check_homomorphism(domain, codomain, images):
+++    """
+++    Verify that a mapping ``images`` from the generators of ``domain`` to
+++    elements of ``codomain`` defines a group homomorphism.
+++
+++    The original implementation attempted to manually walk the word
+++    representation of each relator and suffered from an incorrect
+++    ``in gens`` test for permutation groups.  This rewritten version
+++    uses the existing ``generator_product`` machinery for permutation
+++    groups and the ``array_form`` for other groups, providing a clear
+++    and reliable computation of the image of each relator.
+++    """
+++    # Obtain the list of relators that must map to the identity.
+++    if hasattr(domain, 'relators'):
+++        rels = domain.relators
+++    else:
+++        rels = domain.presentation().relators
+++
+++    identity = codomain.identity
+++
+++    def _image(elem):
+++        """Compute the image of ``elem`` under the candidate homomorphism."""
+++        if elem.is_identity:
+++            return identity
+++        # Permutation groups have a convenient generator_product method.
+++        if isinstance(domain, PermutationGroup):
+++            # ``original=True`` returns the list of generators (including
+++            # inverses as needed) that multiply to ``elem``.
+++            gens = domain.generator_product(elem, original=True)
+++            img = identity
+++            for g in gens:
+++                if g in images:
+++                    img = images[g] * img
+++                else:
+++                    # g is an inverse of a generator; its image is the
+++                    # inverse of the image of the generator.
+++                    img = images[g**-1]**-1 * img
+++            return img
+++        # For other groups (e.g., FpGroup) use the array_form.
+++        img = identity
+++        i = 0
+++        for _, p in elem.array_form:
+++            # Determine the generator (or its inverse) at position i.
+++            g = elem[i] if p > 0 else elem[i]**-1
+++            img = img * images[g]**p
+++            i += abs(p)
+++        return img
+++
+++    for rel in rels:
+++        if isinstance(codomain, FpGroup):
+++            # Use the group's equality test, falling back to making the
+++            # rewriting system confluent if necessary.
+++            eq = codomain.equals(_image(rel), identity)
+++            if eq is None:
+++                if not codomain.make_confluent():
+++                    raise RuntimeError(
+++                        "Can't determine if the images define a homomorphism. "
+++                        "Try increasing the maximum number of rewriting rules."
+++                    )
+++                eq = codomain.equals(_image(rel), identity)
+++            if not eq:
+++                return False
+++        else:
+++            if not _image(rel).is_identity:
+++                return False
+++    return True
++*** End Patch
+diff --git a/sympy/combinatorics/homomorphisms.py b/sympy/combinatorics/homomorphisms.py
+index bb7bdf32ba..02b3ef1d28 100644
+--- a/sympy/combinatorics/homomorphisms.py
++++ b/sympy/combinatorics/homomorphisms.py
+@@ -299,9 +299,13 @@ def homomorphism(domain, codomain, gens, images=(), check=True):
+     gens = list(gens)
+     images = list(images)
+ 
+-    images.extend([codomain.identity]*(len(generators)-len(images)))
+-    gens.extend([g for g in generators if g not in gens])
+-    images = dict(zip(gens,images))
++    # Ensure that any unspecified generators are mapped to the identity element of the codomain.
++    # For permutation groups codomain.identity has the correct degree.
++    mapping = dict(zip(gens, images))
++    for g in generators:
++        if g not in mapping:
++            mapping[g] = codomain.identity
++    images = mapping
+ 
+     if check and not _check_homomorphism(domain, codomain, images):
+         raise ValueError("The given images do not define a homomorphism")
+@@ -558,3 +562,62 @@ def is_isomorphic(G, H):
+     boolean
+     '''
+     return group_isomorphism(G, H, isomorphism=False)
++
++def _check_homomorphism(domain, codomain, images):
++    """
++    Verify that a mapping ``images`` from the generators of ``domain`` to
++    elements of ``codomain`` defines a group homomorphism.
++
++    The original implementation mishandled permutation groups when an
++    inverted generator was present. This version uses ``generator_product``
++    for permutation groups and ``array_form`` for other groups to compute
++    the image of each relator reliably.
++    """
++    # Get relators that must map to the identity.
++    if hasattr(domain, 'relators'):
++        rels = domain.relators
++    else:
++        rels = domain.presentation().relators
++
++    identity = codomain.identity
++
++    def _image(elem):
++        """Compute the image of ``elem`` under the candidate homomorphism."""
++        if elem.is_identity:
++            return identity
++        # Permutation groups: use generator_product to expand the element.
++        if isinstance(domain, PermutationGroup):
++            gens = domain.generator_product(elem, original=True)
++            img = identity
++            for g in gens:
++                if g in images:
++                    img = images[g] * img
++                else:
++                    # g is an inverse of a generator.
++                    img = images[g**-1]**-1 * img
++            return img
++        # Other groups (e.g., FpGroup): use array_form.
++        img = identity
++        i = 0
++        for _, p in elem.array_form:
++            g = elem[i] if p > 0 else elem[i]**-1
++            img = img * images[g]**p
++            i += abs(p)
++        return img
++
++    for rel in rels:
++        if isinstance(codomain, FpGroup):
++            eq = codomain.equals(_image(rel), identity)
++            if eq is None:
++                if not codomain.make_confluent():
++                    raise RuntimeError(
++                        "Can't determine if the images define a homomorphism. "
++                        "Try increasing the maximum number of rewriting rules."
++                    )
++                eq = codomain.equals(_image(rel), identity)
++            if not eq:
++                return False
++        else:
++            if not _image(rel).is_identity:
++                return False
++    return True

@@ -1,0 +1,35 @@
+diff --git a/_test_settings.py b/_test_settings.py
+new file mode 100644
+index 0000000000..4f4d3ddad0
+--- /dev/null
++++ b/_test_settings.py
+@@ -0,0 +1,3 @@
++SECRET_KEY='test'
++INSTALLED_APPS=['django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions']
++ROOT_URLCONF='django.urls'
+diff --git a/django/contrib/admin/templatetags/admin_modify.py b/django/contrib/admin/templatetags/admin_modify.py
+index 9df4b7aadb..38bb0dcbbd 100644
+--- a/django/contrib/admin/templatetags/admin_modify.py
++++ b/django/contrib/admin/templatetags/admin_modify.py
+@@ -101,6 +101,7 @@ def submit_row(context):
+             ),
+             "show_save_as_new": not is_popup
+             and has_change_permission
++            and has_add_permission
+             and change
+             and save_as,
+             "show_save_and_add_another": can_save_and_add_another,
+diff --git a/tmp_test_settings.py b/tmp_test_settings.py
+new file mode 100644
+index 0000000000..0859fa0bc2
+--- /dev/null
++++ b/tmp_test_settings.py
+@@ -0,0 +1,8 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = [
++    'django.contrib.admin',
++    'django.contrib.auth',
++    'django.contrib.contenttypes',
++    'django.contrib.sessions',
++]
++ROOT_URLCONF = 'django.urls'

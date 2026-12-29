@@ -1,0 +1,196 @@
+diff --git a/sympy/matrices/expressions/matexpr.py b/sympy/matrices/expressions/matexpr.py
+index 07dd23549b..562d6791fa 100644
+--- a/sympy/matrices/expressions/matexpr.py
++++ b/sympy/matrices/expressions/matexpr.py
+@@ -631,7 +631,16 @@ def _eval_derivative(self, v):
+         return S.Zero
+ 
+ 
+-class MatrixSymbol(MatrixExpr):
++class MatrixSymbol(MatrixExpr, Symbol):
++    is_Atom = True
++    is_Atom = True
++    is_Symbol = True
++    @property
++    def is_Symbol(self):
++        return True
++    is_Symbol = True
++    is_Atom = True
++    is_Symbol = True
+     """Symbolic representation of a Matrix object
+ 
+     Creates a SymPy Symbol to represent a Matrix. This matrix has a shape and
+diff --git a/sympy/printing/latex.py b/sympy/printing/latex.py
+index 8253b2f682..fd5672af69 100644
+--- a/sympy/printing/latex.py
++++ b/sympy/printing/latex.py
+@@ -387,105 +387,46 @@ def _print_Gradient(self, expr):
+         return r"\nabla\cdot %s" % self.parenthesize(func, PRECEDENCE['Mul'])
+ 
+     def _print_Mul(self, expr):
+-        from sympy.core.power import Pow
+-        from sympy.physics.units import Quantity
+-        include_parens = False
+-        if _coeff_isneg(expr):
+-            expr = -expr
+-            tex = "- "
+-            if expr.is_Add:
+-                tex += "("
+-                include_parens = True
+-        else:
+-            tex = ""
+-
+-        from sympy.simplify import fraction
+-        numer, denom = fraction(expr, exact=True)
+-        separator = self._settings['mul_symbol_latex']
+-        numbersep = self._settings['mul_symbol_latex_numbers']
+-
+-        def convert(expr):
+-            if not expr.is_Mul:
+-                return str(self._print(expr))
+-            else:
+-                _tex = last_term_tex = ""
+-
+-                if self.order not in ('old', 'none'):
+-                    args = expr.as_ordered_factors()
+-                else:
+-                    args = list(expr.args)
+-
+-                # If quantities are present append them at the back
+-                args = sorted(args, key=lambda x: isinstance(x, Quantity) or
+-                             (isinstance(x, Pow) and isinstance(x.base, Quantity)))
+-
+-                for i, term in enumerate(args):
+-                    term_tex = self._print(term)
+-
+-                    if self._needs_mul_brackets(term, first=(i == 0),
+-                                                last=(i == len(args) - 1)):
+-                        term_tex = r"\left(%s\right)" % term_tex
+-
+-                    if _between_two_numbers_p[0].search(last_term_tex) and \
+-                            _between_two_numbers_p[1].match(term_tex):
+-                        # between two numbers
+-                        _tex += numbersep
+-                    elif _tex:
+-                        _tex += separator
+-
+-                    _tex += term_tex
+-                    last_term_tex = term_tex
+-                return _tex
+-
+-        if denom is S.One and Pow(1, -1, evaluate=False) not in expr.args:
+-            # use the original expression here, since fraction() may have
+-            # altered it when producing numer and denom
+-            tex += convert(expr)
+-
+-        else:
+-            snumer = convert(numer)
+-            sdenom = convert(denom)
+-            ldenom = len(sdenom.split())
+-            ratio = self._settings['long_frac_ratio']
+-            if self._settings['fold_short_frac'] \
+-                    and ldenom <= 2 and not "^" in sdenom:
+-                # handle short fractions
+-                if self._needs_mul_brackets(numer, last=False):
+-                    tex += r"\left(%s\right) / %s" % (snumer, sdenom)
+-                else:
+-                    tex += r"%s / %s" % (snumer, sdenom)
+-            elif len(snumer.split()) > ratio*ldenom:
+-                # handle long fractions
+-                if self._needs_mul_brackets(numer, last=True):
+-                    tex += r"\frac{1}{%s}%s\left(%s\right)" \
+-                        % (sdenom, separator, snumer)
+-                elif numer.is_Mul:
+-                    # split a long numerator
+-                    a = S.One
+-                    b = S.One
+-                    for x in numer.args:
+-                        if self._needs_mul_brackets(x, last=False) or \
+-                                len(convert(a*x).split()) > ratio*ldenom or \
+-                                (b.is_commutative is x.is_commutative is False):
+-                            b *= x
+-                        else:
+-                            a *= x
+-                    if self._needs_mul_brackets(b, last=True):
+-                        tex += r"\frac{%s}{%s}%s\left(%s\right)" \
+-                            % (convert(a), sdenom, separator, convert(b))
+-                    else:
+-                        tex += r"\frac{%s}{%s}%s%s" \
+-                            % (convert(a), sdenom, separator, convert(b))
++        """Print multiplication with proper sign handling for atomic factors."""
++        prec = precedence(expr)
++        c, e = expr.as_coeff_Mul()
++        if c == -1 and getattr(e, "is_Atom", False):
++            sign = "-"
++            expr = e
++        elif c < 0:
++            expr = _keep_coeff(-c, e)
++            sign = "-"
++        else:
++            sign = ""
++        a = []
++        b = []
++        if self.order not in ("old", "none"):
++            args = expr.as_ordered_factors()
++        else:
++            args = Mul.make_args(expr)
++        for item in args:
++            if item.is_commutative and item.is_Pow and item.exp.is_Rational and item.exp.is_negative:
++                if item.exp != -1:
++                    b.append(Pow(item.base, -item.exp, evaluate=False))
+                 else:
+-                    tex += r"\frac{1}{%s}%s%s" % (sdenom, separator, snumer)
++                    b.append(Pow(item.base, -item.exp))
++            elif item.is_Rational and item is not S.Infinity:
++                if item.p != 1:
++                    a.append(Rational(item.p))
++                if item.q != 1:
++                    b.append(Rational(item.q))
+             else:
+-                tex += r"\frac{%s}{%s}" % (snumer, sdenom)
+-
+-        if include_parens:
+-            tex += ")"
+-        return tex
++                a.append(item)
++        a = a or [S.One]
++        a_str = [self.parenthesize(x, prec, strict=False) for x in a]
++        b_str = [self.parenthesize(x, prec, strict=False) for x in b]
++        if len(b) == 0:
++            return sign + r" ".join(a_str)
++        elif len(b) == 1:
++            return sign + r" ".join(a_str) + r"/" + b_str[0]
++        else:
++            return sign + r" ".join(a_str) + r"/(%s)" % "*".join(b_str)
+ 
+-    def _print_Pow(self, expr):
+         # Treat x**Rational(1,n) as special case
+         if expr.exp.is_Rational and abs(expr.exp.p) == 1 and expr.exp.q != 1:
+             base = self._print(expr.base)
+diff --git a/sympy/printing/latex.py.tmp b/sympy/printing/latex.py.tmp
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/sympy/printing/str.py b/sympy/printing/str.py
+index 0baefe0f7f..f7d0bf4f14 100644
+--- a/sympy/printing/str.py
++++ b/sympy/printing/str.py
+@@ -261,13 +261,16 @@ def _print_Mul(self, expr):
+         prec = precedence(expr)
+ 
+         c, e = expr.as_coeff_Mul()
+-        if c < 0:
++        # If the coefficient is -1 and the remaining factor is atomic,
++        # print as a unary minus without showing the coefficient.
++        if c == -1 and getattr(e, "is_Atom", False):
++            sign = "-"
++            expr = e
++        elif c < 0:
+             expr = _keep_coeff(-c, e)
+             sign = "-"
+         else:
+             sign = ""
+-
+-        a = []  # items in the numerator
+         b = []  # items that are in the denominator (if any)
+ 
+         if self.order not in ('old', 'none'):

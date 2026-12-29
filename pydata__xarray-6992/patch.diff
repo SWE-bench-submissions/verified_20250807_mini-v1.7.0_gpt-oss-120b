@@ -1,0 +1,46 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index 620f32f8..858d83b1 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -365,8 +365,19 @@ class DataVariables(Mapping[Any, "DataArray"]):
+         )
+ 
+     def __len__(self) -> int:
+-        return len(self._dataset._variables) - len(self._dataset._coord_names)
++        """Return the number of data variables.
+ 
++        The previous implementation calculated ``len(_variables) - len(_coord_names)``.
++        After the index refactor it is possible for the set of coordinate names to be larger
++        than the set of variables, which would result in a negative length and raise
++        ``ValueError`` because ``__len__`` must return a non‑negative integer.
++
++        The correct definition is the count of variables that are *not* coordinate names.
++        We therefore compute the length by iterating over ``_variables`` and excluding any
++        keys present in ``_coord_names``. This approach always yields a non‑negative integer
++        and matches the semantics of the iterator and ``__contains__`` methods.
++        """
++        return sum(1 for key in self._dataset._variables if key not in self._dataset._coord_names)
+     def __contains__(self, key: Hashable) -> bool:
+         return key in self._dataset._variables and key not in self._dataset._coord_names
+ 
+@@ -1361,8 +1372,19 @@ class Dataset(
+         return key in self._variables
+ 
+     def __len__(self) -> int:
+-        return len(self.data_vars)
++        """Return the number of data variables.
+ 
++        The previous implementation calculated ``len(_variables) - len(_coord_names)``.
++        After the index refactor it is possible for the set of coordinate names to be larger
++        than the set of variables, which would result in a negative length and raise
++        ``ValueError`` because ``__len__`` must return a non‑negative integer.
++
++        The correct definition is the count of variables that are *not* coordinate names.
++        We therefore compute the length by iterating over ``_variables`` and excluding any
++        keys present in ``_coord_names``. This approach always yields a non‑negative integer
++        and matches the semantics of the iterator and ``__contains__`` methods.
++        """
++        return sum(1 for key in self._dataset._variables if key not in self._dataset._coord_names)
+     def __bool__(self) -> bool:
+         return bool(self.data_vars)
+ 

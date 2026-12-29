@@ -1,0 +1,39 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 7a5b28d159..468b263331 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -150,14 +150,27 @@ def floatformat(text, arg=-1):
+         elif last_char == "u":
+             use_l10n = False
+             arg = arg[:-1] or -1
+-    try:
+-        input_val = repr(text)
+-        d = Decimal(input_val)
+-    except InvalidOperation:
++    # Preserve precision for Decimal inputs.
++    # ``repr`` of a Decimal includes the ``Decimal('...')`` wrapper which
++    # cannot be parsed by ``Decimal()`` and would raise ``InvalidOperation``.
++    # The original implementation fell back to ``float(text)`` which loses
++    # precision. We now handle Decimal values explicitly.
++    if isinstance(text, Decimal):
++        d = text
++        input_val = str(text)
++    else:
++        # Use the string representation for conversion; this works for ints,
++        # floats, strings and other numeric types.
++        input_val = str(text)
+         try:
+-            d = Decimal(str(float(text)))
+-        except (ValueError, InvalidOperation, TypeError):
+-            return ""
++            d = Decimal(input_val)
++        except InvalidOperation:
++            # As a last resort, try converting via float (maintaining previous
++            # behaviour for non‑numeric values that cannot be directly parsed).
++            try:
++                d = Decimal(str(float(text)))
++            except (ValueError, InvalidOperation, TypeError):
++                return ""
+     try:
+         p = int(arg)
+     except ValueError:

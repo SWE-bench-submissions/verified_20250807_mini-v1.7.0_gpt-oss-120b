@@ -1,0 +1,48 @@
+diff --git a/fix_caplog_clear.patch b/fix_caplog_clear.patch
+new file mode 100644
+index 000000000..9a46c648f
+--- /dev/null
++++ b/fix_caplog_clear.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: src/_pytest/logging.py
++@@
++-    def clear(self) -> None:
++-        """Reset the list of log records and the captured log text."""
++-        self.handler.reset()
+++    def clear(self) -> None:
+++        """Reset the list of log records and the captured log text.
+++
+++        The original implementation only called ``self.handler.reset()``,
+++        which reset the handler but left ``self.records`` untouched.
+++        ``caplog.get_records()`` returns a reference to the original
+++        ``self.records`` list, so after a clear operation the view becomes
+++        stale.  To keep the reference consistent we clear the list in-place.
+++        """
+++        self.handler.reset()
+++        # Clear the records list in-place to keep external references valid.
+++        self.records.clear()
++*** End Patch
+diff --git a/src/_pytest/logging.py b/src/_pytest/logging.py
+index a4f4214b1..86fe33f4e 100644
+--- a/src/_pytest/logging.py
++++ b/src/_pytest/logging.py
+@@ -439,8 +439,17 @@ class LogCaptureFixture:
+         return [r.getMessage() for r in self.records]
+ 
+     def clear(self) -> None:
+-        """Reset the list of log records and the captured log text."""
++        """Reset the list of log records and the captured log text.
++
++        The original implementation only called ``self.handler.reset()``,
++        which reset the handler but left ``self.records`` untouched.
++        ``caplog.get_records()`` returns a reference to the original
++        ``self.records`` list, so after a clear operation the view becomes
++        stale.  To keep the reference consistent we clear the list in-place.
++        """
+         self.handler.reset()
++        # Clear the records list in-place to keep external references valid.
++        self.records.clear()
+ 
+     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:
+         """Set the level of a logger for the duration of a test.

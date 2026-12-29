@@ -1,0 +1,33 @@
+diff --git a/django/db/migrations/serializer.py b/django/db/migrations/serializer.py
+index 7d226955d5..f36053d06e 100644
+--- a/django/db/migrations/serializer.py
++++ b/django/db/migrations/serializer.py
+@@ -338,3 +338,28 @@ def serializer_factory(value):
+         "migration files.\nFor more, see https://docs.djangoproject.com/en/%s/"
+         "topics/migrations/#migration-serializing" % (value, get_docs_version())
+     )
++
++# Patch to correctly handle inner classes in migration serialization.
++# If the attribute name still contains a dot after splitting, it indicates an inner class.
++# In that case, import only the top-level module and keep the full attribute path.
++def _patched_serialize_path(path):
++    # Split the path into module and attribute name.
++    module, name = path.rsplit(".", 1)
++    # Detect inner class (name still contains a dot).
++    if "." in name:
++        # Import the top-level module (first component before the first dot).
++        top_module = path.split(".", 1)[0]
++        # The attribute path is everything after the top module.
++        attr_path = path.split(".", 1)[1]
++        return attr_path, {"import %s" % top_module}
++    # Original behavior for top-level classes.
++    if module == "django.db.models":
++        imports = {"from django.db import models"}
++        name = "models.%s" % name
++    else:
++        imports = {"import %s" % module}
++        name = path
++    return name, imports
++
++# Apply the patched function.
++DeconstructableSerializer._serialize_path = staticmethod(_patched_serialize_path)

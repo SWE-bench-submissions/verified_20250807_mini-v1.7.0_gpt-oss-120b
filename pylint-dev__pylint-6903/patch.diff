@@ -1,0 +1,50 @@
+diff --git a/pylint/lint/run.py b/pylint/lint/run.py
+index a7e5d5574..43bdb489e 100644
+--- a/pylint/lint/run.py
++++ b/pylint/lint/run.py
+@@ -31,6 +31,8 @@ except ImportError:
+     multiprocessing = None  # type: ignore[assignment]
+ 
+ 
++
++
+ def _query_cpu() -> int | None:
+     """Try to determine number of CPUs allotted in a docker container.
+ 
+@@ -41,7 +43,6 @@ def _query_cpu() -> int | None:
+ 
+     if Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us").is_file():
+         with open("/sys/fs/cgroup/cpu/cpu.cfs_quota_us", encoding="utf-8") as file:
+-            # Not useful for AWS Batch based jobs as result is -1, but works on local linux systems
+             cpu_quota = int(file.read().rstrip())
+ 
+     if (
+@@ -51,16 +52,18 @@ def _query_cpu() -> int | None:
+     ):
+         with open("/sys/fs/cgroup/cpu/cpu.cfs_period_us", encoding="utf-8") as file:
+             cpu_period = int(file.read().rstrip())
+-        # Divide quota by period and you should get num of allotted CPU to the container, rounded down if fractional.
+         avail_cpu = int(cpu_quota / cpu_period)
+     elif Path("/sys/fs/cgroup/cpu/cpu.shares").is_file():
+         with open("/sys/fs/cgroup/cpu/cpu.shares", encoding="utf-8") as file:
+             cpu_shares = int(file.read().rstrip())
+-        # For AWS, gives correct value * 1024.
+         avail_cpu = int(cpu_shares / 1024)
+-    return avail_cpu
++    else:
++        avail_cpu = None
+ 
++    if avail_cpu is not None and avail_cpu < 1:
++        avail_cpu = None
+ 
++    return avail_cpu
+ def _cpu_count() -> int:
+     """Use sched_affinity if available for virtualized or containerized
+     environments.
+diff --git a/sample.py b/sample.py
+new file mode 100644
+index 000000000..e904651a4
+--- /dev/null
++++ b/sample.py
+@@ -0,0 +1 @@
++print('test')

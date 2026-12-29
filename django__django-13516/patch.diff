@@ -1,0 +1,53 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index e6cbf8c64f..8797930364 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -150,6 +150,15 @@ class OutputWrapper(TextIOBase):
+         style_func = style_func or self.style_func
+         self._out.write(style_func(msg))
+ 
++    def flush(self):
++        """
++        Flush the underlying stream, if it supports flushing.
++        """
++        try:
++            self._out.flush()
++        except AttributeError:
++            pass
++
+ 
+ class BaseCommand:
+     """
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..e9cc789584
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,27 @@
++*** Begin Patch
++*** Update File: django/core/management/base.py
++@@
++     def write(self, msg='', style_func=None, ending=None):
++         ending = self.ending if ending is None else ending
++         if ending and not msg.endswith(ending):
++             msg += ending
++         style_func = style_func or self.style_func
++         self._out.write(style_func(msg))
+++
+++    def flush(self):
+++        """
+++        Flush the underlying stream, if it supports flushing.
+++
+++        Management commands often call ``self.stdout.flush()`` or
+++        ``self.stderr.flush()`` to ensure output is written promptly.
+++        The original ``OutputWrapper`` did not implement ``flush``,
+++        resulting in buffered output during long‑running commands
+++        (e.g., migrations). This method delegates to the wrapped stream's
+++        ``flush`` method when available.
+++        """
+++        try:
+++            self._out.flush()
+++        except AttributeError:
+++            # Underlying stream does not support flush; ignore silently.
+++            pass
++*** End Patch

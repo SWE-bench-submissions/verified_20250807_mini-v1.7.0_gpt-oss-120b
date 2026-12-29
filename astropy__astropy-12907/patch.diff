@@ -1,0 +1,139 @@
+diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py
+index a308e27297..fb3da397d3 100644
+--- a/astropy/modeling/separable.py
++++ b/astropy/modeling/separable.py
+@@ -199,6 +199,15 @@ def _coord_matrix(model, pos, noutp):
+         else:
+             mat[-model.n_outputs:, -model.n_inputs:] = m
+         return mat
++    if isinstance(model, CompoundModel):
++        submat = _separable(model)
++        submat = submat.astype(int)
++        mat = np.zeros((noutp, model.n_inputs), dtype=int)
++        if pos == 'left':
++            mat[: model.n_outputs, : model.n_inputs] = submat
++        else:
++            mat[-model.n_outputs:, -model.n_inputs:] = submat
++        return mat
+     if not model.separable:
+         # this does not work for more than 2 coordinates
+         mat = np.zeros((noutp, model.n_inputs))
+diff --git a/fix_separable.patch b/fix_separable.patch
+new file mode 100644
+index 0000000000..6daf23f1a5
+--- /dev/null
++++ b/fix_separable.patch
+@@ -0,0 +1,48 @@
++*** Begin Patch
++*** Update File: astropy/modeling/separable.py
++@@
++-    if not model.separable:
++-        # this does not work for more than 2 coordinates
++-        mat = np.zeros((noutp, model.n_inputs))
++-        if pos == 'left':
++-            mat[:model.n_outputs, : model.n_inputs] = 1
++-        else:
++-            mat[-model.n_outputs:, -model.n_inputs:] = 1
++-    else:
++-        mat = np.zeros((noutp, model.n_inputs))
++-
++-        for i in range(model.n_inputs):
++-            mat[i, i] = 1
++-        if pos == 'right':
++-            mat = np.roll(mat, (noutp - model.n_outputs))
++-    return mat
+++    # If the model is itself a CompoundModel, compute its separability matrix
+++    # recursively and embed it in the appropriate slice of the larger matrix.
+++    if isinstance(model, CompoundModel):
+++        # Obtain the separability matrix for the compound model.
+++        submat = _separable(model)
+++        # Ensure submat is a boolean array; convert to int for assignment.
+++        submat = submat.astype(int)
+++        mat = np.zeros((noutp, model.n_inputs), dtype=int)
+++        if pos == 'left':
+++            mat[: model.n_outputs, : model.n_inputs] = submat
+++        else:
+++            mat[-model.n_outputs:, -model.n_inputs:] = submat
+++        return mat
+++
+++    if not model.separable:
+++        # this does not work for more than 2 coordinates
+++        mat = np.zeros((noutp, model.n_inputs))
+++        if pos == 'left':
+++            mat[:model.n_outputs, : model.n_inputs] = 1
+++        else:
+++            mat[-model.n_outputs:, -model.n_inputs:] = 1
+++    else:
+++        mat = np.zeros((noutp, model.n_inputs))
+++
+++        for i in range(model.n_inputs):
+++            mat[i, i] = 1
+++        if pos == 'right':
+++            mat = np.roll(mat, (noutp - model.n_outputs))
+++    return mat
++*** End Patch
+diff --git a/pyproject.toml b/pyproject.toml
+index 3364d30740..02dddbe713 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.22",
+diff --git a/separable_fix.patch b/separable_fix.patch
+new file mode 100644
+index 0000000000..0f3e598d3c
+--- /dev/null
++++ b/separable_fix.patch
+@@ -0,0 +1,48 @@
++*** Begin Patch
++*** Update File: astropy/modeling/separable.py
++@@
++-    if not model.separable:
++-        # this does not work for more than 2 coordinates
++-        mat = np.zeros((noutp, model.n_inputs))
++-        if pos == 'left':
++-            mat[:model.n_outputs, : model.n_inputs] = 1
++-        else:
++-            mat[-model.n_outputs:, -model.n_inputs:] = 1
++-    else:
++-        mat = np.zeros((noutp, model.n_inputs))
++-
++-        for i in range(model.n_inputs):
++-            mat[i, i] = 1
++-        if pos == 'right':
++-            mat = np.roll(mat, (noutp - model.n_outputs))
++-    return mat
+++    # If the model is itself a CompoundModel, compute its separability matrix
+++    # recursively and embed it in the appropriate slice of the larger matrix.
+++    if isinstance(model, CompoundModel):
+++        # Obtain the separability matrix for the compound model.
+++        submat = _separable(model)
+++        # Ensure submat is an integer array for assignment.
+++        submat = submat.astype(int)
+++        mat = np.zeros((noutp, model.n_inputs), dtype=int)
+++        if pos == 'left':
+++            mat[: model.n_outputs, : model.n_inputs] = submat
+++        else:
+++            mat[-model.n_outputs:, -model.n_inputs:] = submat
+++        return mat
+++
+++    if not model.separable:
+++        # this does not work for more than 2 coordinates
+++        mat = np.zeros((noutp, model.n_inputs))
+++        if pos == 'left':
+++            mat[:model.n_outputs, : model.n_inputs] = 1
+++        else:
+++            mat[-model.n_outputs:, -model.n_inputs:] = 1
+++    else:
+++        mat = np.zeros((noutp, model.n_inputs))
+++
+++        for i in range(model.n_inputs):
+++            mat[i, i] = 1
+++        if pos == 'right':
+++            mat = np.roll(mat, (noutp - model.n_outputs))
+++    return mat
++*** End Patch

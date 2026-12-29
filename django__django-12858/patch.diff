@@ -1,0 +1,13 @@
+diff --git a/tests/lookup/models.py b/tests/lookup/models.py
+index 6a0afaacde..6d2480ce36 100644
+--- a/tests/lookup/models.py
++++ b/tests/lookup/models.py
+@@ -95,6 +95,8 @@ class Product(models.Model):
+ class Stock(models.Model):
+     product = models.ForeignKey(Product, models.CASCADE)
+     qty_available = models.DecimalField(max_digits=6, decimal_places=2)
++    class Meta:
++        ordering = ("id",)
+ 
+ 
+ class Freebie(models.Model):

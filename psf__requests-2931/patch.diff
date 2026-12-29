@@ -1,0 +1,37 @@
+diff --git a/requests/utils.py b/requests/utils.py
+index 132cd2b5..ba8a3766 100644
+--- a/requests/utils.py
++++ b/requests/utils.py
+@@ -688,18 +688,23 @@ def to_native_string(string, encoding='ascii'):
+     Given a string object, regardless of type, returns a representation of that
+     string in the native string type, encoding and decoding where necessary.
+     This assumes ASCII unless told otherwise.
+-    """
+-    out = None
+ 
++    The original implementation attempted to `decode` any non-`str` object
++    on Python 3, which caused binary payloads (bytes) to be decoded using the
++    default ASCII codec. This resulted in `UnicodeDecodeError` for payloads
++    containing non-ASCII bytes. The function now treats `bytes` and
++    `bytearray` objects as already being in the correct native form and
++    returns them unchanged. This preserves the intended behaviour for URLs,
++    headers, etc., while allowing binary data to pass through untouched.
++    """
+     if isinstance(string, builtin_str):
+-        out = string
++        return string
++    if isinstance(string, (bytes, bytearray)):
++        return string
++    if is_py2:
++        return string.encode(encoding)
+     else:
+-        if is_py2:
+-            out = string.encode(encoding)
+-        else:
+-            out = string.decode(encoding)
+-
+-    return out
++        return string.decode(encoding)
+ 
+ 
+ def urldefragauth(url):

@@ -1,0 +1,12 @@
+diff --git a/sympy/printing/pretty/pretty_symbology.py b/sympy/printing/pretty/pretty_symbology.py
+index 3f7c4a2dc7..a80815ccf5 100644
+--- a/sympy/printing/pretty/pretty_symbology.py
++++ b/sympy/printing/pretty/pretty_symbology.py
+@@ -184,6 +184,7 @@ def xstr(*args):
+ 
+ for gl in ['beta', 'gamma', 'rho', 'phi', 'chi']:
+     sub[gl] = GSUB(gl)
++sub["omega"] = GSUB("omega")
+ 
+ for d in [str(i) for i in range(10)]:
+     sub[d] = DSUB(d)

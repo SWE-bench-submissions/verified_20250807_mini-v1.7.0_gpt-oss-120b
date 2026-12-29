@@ -1,0 +1,2398 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   django/forms/models.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	temp.patch
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit f64fd47a7627ed6ffe2df2a32ded6ee528a784eb
+Author: Mariusz Felisiak <felisiak.mariusz@gmail.com>
+Date:   Fri Jul 7 08:06:01 2023 +0200
+
+    Fixed #9602 -- Added AdminSite.get_model_admin().
+    
+    This allows retrieving an admin class for the given model class without
+    using internal attributes.
+
+diff --git a/django/contrib/admin/checks.py b/django/contrib/admin/checks.py
+index 45d895dff0..f5aa9b55d4 100644
+--- a/django/contrib/admin/checks.py
++++ b/django/contrib/admin/checks.py
+@@ -220,6 +220,8 @@ class BaseModelAdminChecks:
+         ManyToManyField and that the item has a related ModelAdmin with
+         search_fields defined.
+         """
++        from django.contrib.admin.sites import NotRegistered
++
+         try:
+             field = obj.model._meta.get_field(field_name)
+         except FieldDoesNotExist:
+@@ -234,8 +236,9 @@ class BaseModelAdminChecks:
+                     obj=obj,
+                     id="admin.E038",
+                 )
+-            related_admin = obj.admin_site._registry.get(field.remote_field.model)
+-            if related_admin is None:
++            try:
++                related_admin = obj.admin_site.get_model_admin(field.remote_field.model)
++            except NotRegistered:
+                 return [
+                     checks.Error(
+                         'An admin for model "%s" has to be registered '
+@@ -248,19 +251,20 @@ class BaseModelAdminChecks:
+                         id="admin.E039",
+                     )
+                 ]
+-            elif not related_admin.search_fields:
+-                return [
+-                    checks.Error(
+-                        '%s must define "search_fields", because it's '
+-                        "referenced by %s.autocomplete_fields."
+-                        % (
+-                            related_admin.__class__.__name__,
+-                            type(obj).__name__,
+-                        ),
+-                        obj=obj.__class__,
+-                        id="admin.E040",
+-                    )
+-                ]
++            else:
++                if not related_admin.search_fields:
++                    return [
++                        checks.Error(
++                            '%s must define "search_fields", because it's '
++                            "referenced by %s.autocomplete_fields."
++                            % (
++                                related_admin.__class__.__name__,
++                                type(obj).__name__,
++                            ),
++                            obj=obj.__class__,
++                            id="admin.E040",
++                        )
++                    ]
+             return []
+ 
+     def _check_raw_id_fields(self, obj):
+diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
+index f6f6d0dd6f..197d39bf21 100644
+--- a/django/contrib/admin/filters.py
++++ b/django/contrib/admin/filters.py
+@@ -257,10 +257,16 @@ class RelatedFieldListFilter(FieldListFilter):
+         """
+         Return the model admin's ordering for related field, if provided.
+         """
+-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+-        if related_admin is not None:
++        from django.contrib.admin.sites import NotRegistered
++
++        try:
++            related_admin = model_admin.admin_site.get_model_admin(
++                field.remote_field.model
++            )
++        except NotRegistered:
++            return ()
++        else:
+             return related_admin.get_ordering(request)
+-        return ()
+ 
+     def field_choices(self, field, request, model_admin):
+         ordering = self.field_admin_ordering(field, request, model_admin)
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index b0635669e9..f9760664dd 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -160,6 +160,8 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+ 
+         If kwargs are given, they're passed to the form Field's constructor.
+         """
++        from django.contrib.admin.sites import NotRegistered
++
+         # If the field specifies choices, we don't need to look for special
+         # admin widgets - we just need to use a select widget of some kind.
+         if db_field.choices:
+@@ -185,23 +187,27 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+             # rendered output. formfield can be None if it came from a
+             # OneToOneField with parent_link=True or a M2M intermediary.
+             if formfield and db_field.name not in self.raw_id_fields:
+-                related_modeladmin = self.admin_site._registry.get(
+-                    db_field.remote_field.model
+-                )
+-                wrapper_kwargs = {}
+-                if related_modeladmin:
+-                    wrapper_kwargs.update(
+-                        can_add_related=related_modeladmin.has_add_permission(request),
+-                        can_change_related=related_modeladmin.has_change_permission(
++                try:
++                    related_modeladmin = self.admin_site.get_model_admin(
++                        db_field.remote_field.model
++                    )
++                except NotRegistered:
++                    wrapper_kwargs = {}
++                else:
++                    wrapper_kwargs = {
++                        "can_add_related": related_modeladmin.has_add_permission(
+                             request
+                         ),
+-                        can_delete_related=related_modeladmin.has_delete_permission(
++                        "can_change_related": related_modeladmin.has_change_permission(
+                             request
+                         ),
+-                        can_view_related=related_modeladmin.has_view_permission(
++                        "can_delete_related": related_modeladmin.has_delete_permission(
+                             request
+                         ),
+-                    )
++                        "can_view_related": related_modeladmin.has_view_permission(
++                            request
++                        ),
++                    }
+                 formfield.widget = widgets.RelatedFieldWidgetWrapper(
+                     formfield.widget,
+                     db_field.remote_field,
+@@ -246,8 +252,13 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
+         ordering.  Otherwise don't specify the queryset, let the field decide
+         (return None in that case).
+         """
+-        related_admin = self.admin_site._registry.get(db_field.remote_field.model)
+-        if related_admin is not None:
++        from django.contrib.admin.sites import NotRegistered
++
++        try:
++            related_admin = self.admin_site.get_model_admin(db_field.remote_field.model)
++        except NotRegistered:
++            return None
++        else:
+             ordering = related_admin.get_ordering(request)
+             if ordering is not None and ordering != ():
+                 return db_field.remote_field.model._default_manager.using(db).order_by(
+diff --git a/django/contrib/admin/sites.py b/django/contrib/admin/sites.py
+index 1e289876f8..41ce85db79 100644
+--- a/django/contrib/admin/sites.py
++++ b/django/contrib/admin/sites.py
+@@ -121,7 +121,7 @@ class AdminSite:
+                 )
+ 
+             if self.is_registered(model):
+-                registered_admin = str(self._registry[model])
++                registered_admin = str(self.get_model_admin(model))
+                 msg = "The model %s is already registered " % model.__name__
+                 if registered_admin.endswith(".ModelAdmin"):
+                     # Most likely registered without a ModelAdmin subclass.
+@@ -166,6 +166,12 @@ class AdminSite:
+         """
+         return model in self._registry
+ 
++    def get_model_admin(self, model):
++        try:
++            return self._registry[model]
++        except KeyError:
++            raise NotRegistered(f"The model {model.__name__} is not registered.")
++
+     def add_action(self, action, name=None):
+         """
+         Register an action to be available globally.
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index bb5f950122..92ef1639b4 100644
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -144,7 +144,9 @@ def get_deleted_objects(objs, request, admin_site):
+         no_edit_link = "%s: %s" % (capfirst(opts.verbose_name), obj)
+ 
+         if admin_site.is_registered(model):
+-            if not admin_site._registry[model].has_delete_permission(request, obj):
++            if not admin_site.get_model_admin(model).has_delete_permission(
++                request, obj
++            ):
+                 perms_needed.add(opts.verbose_name)
+             try:
+                 admin_url = reverse(
+diff --git a/django/contrib/admin/views/autocomplete.py b/django/contrib/admin/views/autocomplete.py
+index 130848b551..051b9a31b9 100644
+--- a/django/contrib/admin/views/autocomplete.py
++++ b/django/contrib/admin/views/autocomplete.py
+@@ -74,6 +74,8 @@ class AutocompleteJsonView(BaseListView):
+         Raise Http404 if the target model admin is not configured properly with
+         search_fields.
+         """
++        from django.contrib.admin.sites import NotRegistered
++
+         term = request.GET.get("term", "")
+         try:
+             app_label = request.GET["app_label"]
+@@ -97,8 +99,8 @@ class AutocompleteJsonView(BaseListView):
+         except AttributeError as e:
+             raise PermissionDenied from e
+         try:
+-            model_admin = self.admin_site._registry[remote_model]
+-        except KeyError as e:
++            model_admin = self.admin_site.get_model_admin(remote_model)
++        except NotRegistered as e:
+             raise PermissionDenied from e
+ 
+         # Validate suitability of objects.
+diff --git a/docs/ref/contrib/admin/index.txt b/docs/ref/contrib/admin/index.txt
+index 2ae7e3958f..c8965f9b74 100644
+--- a/docs/ref/contrib/admin/index.txt
++++ b/docs/ref/contrib/admin/index.txt
+@@ -3024,6 +3024,13 @@ Templates can override or extend base admin templates as described in
+     Raises ``django.contrib.admin.sites.NotRegistered`` if a model isn't
+     already registered.
+ 
++.. method:: AdminSite.get_model_admin(model)
++
++    .. versionadded:: 5.0
++
++    Returns an admin class for the given model class. Raises
++    ``django.contrib.admin.sites.NotRegistered`` if a model isn't registered.
++
+ .. method:: AdminSite.get_log_entries(request)
+ 
+     .. versionadded:: 5.0
+diff --git a/docs/releases/5.0.txt b/docs/releases/5.0.txt
+index f309721d44..d39703888a 100644
+--- a/docs/releases/5.0.txt
++++ b/docs/releases/5.0.txt
+@@ -145,6 +145,9 @@ Minor features
+ 
+ * ``XRegExp`` is upgraded from version 3.2.0 to 5.1.1.
+ 
++* The new :meth:`.AdminSite.get_model_admin` method returns an admin class for
++  the given model class.
++
+ :mod:`django.contrib.admindocs`
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+diff --git a/tests/admin_changelist/tests.py b/tests/admin_changelist/tests.py
+index 176b49c66c..8fdd343b18 100644
+--- a/tests/admin_changelist/tests.py
++++ b/tests/admin_changelist/tests.py
+@@ -878,7 +878,7 @@ class ChangeListTests(TestCase):
+         user_parents = self._create_superuser("parents")
+ 
+         # Test with user 'noparents'
+-        m = custom_site._registry[Child]
++        m = custom_site.get_model_admin(Child)
+         request = self._mocked_authenticated_request("/child/", user_noparents)
+         response = m.changelist_view(request)
+         self.assertNotContains(response, "Parent object")
+@@ -903,7 +903,7 @@ class ChangeListTests(TestCase):
+ 
+         # Test default implementation
+         custom_site.register(Child, ChildAdmin)
+-        m = custom_site._registry[Child]
++        m = custom_site.get_model_admin(Child)
+         request = self._mocked_authenticated_request("/child/", user_noparents)
+         response = m.changelist_view(request)
+         self.assertContains(response, "Parent object")
+diff --git a/tests/admin_checks/tests.py b/tests/admin_checks/tests.py
+index 417c8504ed..d2d1eb219e 100644
+--- a/tests/admin_checks/tests.py
++++ b/tests/admin_checks/tests.py
+@@ -276,8 +276,7 @@ class SystemChecksTestCase(SimpleTestCase):
+         class MyBookAdmin(admin.ModelAdmin):
+             def check(self, **kwargs):
+                 errors = super().check(**kwargs)
+-                author_admin = self.admin_site._registry.get(Author)
+-                if author_admin is None:
++                if not self.admin_site.is_registered(Author):
+                     errors.append("AuthorAdmin missing!")
+                 return errors
+ 
+diff --git a/tests/admin_ordering/tests.py b/tests/admin_ordering/tests.py
+index 486e222d01..57f8fc7c6f 100644
+--- a/tests/admin_ordering/tests.py
++++ b/tests/admin_ordering/tests.py
+@@ -152,10 +152,10 @@ class TestRelatedFieldsAdminOrdering(TestCase):
+             site.unregister(Band)
+ 
+     def check_ordering_of_field_choices(self, correct_ordering):
+-        fk_field = site._registry[Song].formfield_for_foreignkey(
++        fk_field = site.get_model_admin(Song).formfield_for_foreignkey(
+             Song.band.field, request=None
+         )
+-        m2m_field = site._registry[Song].formfield_for_manytomany(
++        m2m_field = site.get_model_admin(Song).formfield_for_manytomany(
+             Song.other_interpreters.field, request=None
+         )
+         self.assertEqual(list(fk_field.queryset), correct_ordering)
+diff --git a/tests/admin_registration/tests.py b/tests/admin_registration/tests.py
+index 25f317d322..c8caf3f202 100644
+--- a/tests/admin_registration/tests.py
++++ b/tests/admin_registration/tests.py
+@@ -22,13 +22,13 @@ class TestRegistration(SimpleTestCase):
+ 
+     def test_bare_registration(self):
+         self.site.register(Person)
+-        self.assertIsInstance(self.site._registry[Person], admin.ModelAdmin)
++        self.assertIsInstance(self.site.get_model_admin(Person), admin.ModelAdmin)
+         self.site.unregister(Person)
+         self.assertEqual(self.site._registry, {})
+ 
+     def test_registration_with_model_admin(self):
+         self.site.register(Person, NameAdmin)
+-        self.assertIsInstance(self.site._registry[Person], NameAdmin)
++        self.assertIsInstance(self.site.get_model_admin(Person), NameAdmin)
+         self.site.unregister(Person)
+         self.assertEqual(self.site._registry, {})
+ 
+@@ -57,22 +57,28 @@ class TestRegistration(SimpleTestCase):
+ 
+     def test_registration_with_star_star_options(self):
+         self.site.register(Person, search_fields=["name"])
+-        self.assertEqual(self.site._registry[Person].search_fields, ["name"])
++        self.assertEqual(self.site.get_model_admin(Person).search_fields, ["name"])
++
++    def test_get_model_admin_unregister_model(self):
++        msg = "The model Person is not registered."
++        with self.assertRaisesMessage(admin.sites.NotRegistered, msg):
++            self.site.get_model_admin(Person)
+ 
+     def test_star_star_overrides(self):
+         self.site.register(
+             Person, NameAdmin, search_fields=["name"], list_display=["__str__"]
+         )
+-        self.assertEqual(self.site._registry[Person].search_fields, ["name"])
+-        self.assertEqual(self.site._registry[Person].list_display, ["__str__"])
+-        self.assertTrue(self.site._registry[Person].save_on_top)
++        person_admin = self.site.get_model_admin(Person)
++        self.assertEqual(person_admin.search_fields, ["name"])
++        self.assertEqual(person_admin.list_display, ["__str__"])
++        self.assertIs(person_admin.save_on_top, True)
+ 
+     def test_iterable_registration(self):
+         self.site.register([Person, Place], search_fields=["name"])
+-        self.assertIsInstance(self.site._registry[Person], admin.ModelAdmin)
+-        self.assertEqual(self.site._registry[Person].search_fields, ["name"])
+-        self.assertIsInstance(self.site._registry[Place], admin.ModelAdmin)
+-        self.assertEqual(self.site._registry[Place].search_fields, ["name"])
++        self.assertIsInstance(self.site.get_model_admin(Person), admin.ModelAdmin)
++        self.assertEqual(self.site.get_model_admin(Person).search_fields, ["name"])
++        self.assertIsInstance(self.site.get_model_admin(Place), admin.ModelAdmin)
++        self.assertEqual(self.site.get_model_admin(Place).search_fields, ["name"])
+         self.site.unregister([Person, Place])
+         self.assertEqual(self.site._registry, {})
+ 
+@@ -116,18 +122,26 @@ class TestRegistrationDecorator(SimpleTestCase):
+ 
+     def test_basic_registration(self):
+         register(Person)(NameAdmin)
+-        self.assertIsInstance(self.default_site._registry[Person], admin.ModelAdmin)
++        self.assertIsInstance(
++            self.default_site.get_model_admin(Person), admin.ModelAdmin
++        )
+         self.default_site.unregister(Person)
+ 
+     def test_custom_site_registration(self):
+         register(Person, site=self.custom_site)(NameAdmin)
+-        self.assertIsInstance(self.custom_site._registry[Person], admin.ModelAdmin)
++        self.assertIsInstance(
++            self.custom_site.get_model_admin(Person), admin.ModelAdmin
++        )
+ 
+     def test_multiple_registration(self):
+         register(Traveler, Place)(NameAdmin)
+-        self.assertIsInstance(self.default_site._registry[Traveler], admin.ModelAdmin)
++        self.assertIsInstance(
++            self.default_site.get_model_admin(Traveler), admin.ModelAdmin
++        )
+         self.default_site.unregister(Traveler)
+-        self.assertIsInstance(self.default_site._registry[Place], admin.ModelAdmin)
++        self.assertIsInstance(
++            self.default_site.get_model_admin(Place), admin.ModelAdmin
++        )
+         self.default_site.unregister(Place)
+ 
+     def test_wrapped_class_not_a_model_admin(self):
+diff --git a/tests/admin_views/test_autocomplete_view.py b/tests/admin_views/test_autocomplete_view.py
+index 90533ea5b0..f8ab32717a 100644
+--- a/tests/admin_views/test_autocomplete_view.py
++++ b/tests/admin_views/test_autocomplete_view.py
+@@ -3,6 +3,7 @@ import json
+ from contextlib import contextmanager
+ 
+ from django.contrib import admin
++from django.contrib.admin.sites import NotRegistered
+ from django.contrib.admin.tests import AdminSeleniumTestCase
+ from django.contrib.admin.views.autocomplete import AutocompleteJsonView
+ from django.contrib.auth.models import Permission, User
+@@ -61,8 +62,11 @@ site.register(Toy, autocomplete_fields=["child"])
+ 
+ @contextmanager
+ def model_admin(model, model_admin, admin_site=site):
+-    org_admin = admin_site._registry.get(model)
+-    if org_admin:
++    try:
++        org_admin = admin_site.get_model_admin(model)
++    except NotRegistered:
++        org_admin = None
++    else:
+         admin_site.unregister(model)
+     admin_site.register(model, model_admin)
+     try:
+diff --git a/tests/gis_tests/geoadmin/tests.py b/tests/gis_tests/geoadmin/tests.py
+index a7e5700b49..869307328e 100644
+--- a/tests/gis_tests/geoadmin/tests.py
++++ b/tests/gis_tests/geoadmin/tests.py
+@@ -9,7 +9,7 @@ class GeoAdminTest(SimpleTestCase):
+     admin_site = site  # ModelAdmin
+ 
+     def test_widget_empty_string(self):
+-        geoadmin = self.admin_site._registry[City]
++        geoadmin = self.admin_site.get_model_admin(City)
+         form = geoadmin.get_changelist_form(None)({"point": ""})
+         with self.assertRaisesMessage(AssertionError, "no logs"):
+             with self.assertLogs("django.contrib.gis", "ERROR"):
+@@ -21,7 +21,7 @@ class GeoAdminTest(SimpleTestCase):
+         )
+ 
+     def test_widget_invalid_string(self):
+-        geoadmin = self.admin_site._registry[City]
++        geoadmin = self.admin_site.get_model_admin(City)
+         form = geoadmin.get_changelist_form(None)({"point": "INVALID()"})
+         with self.assertLogs("django.contrib.gis", "ERROR") as cm:
+             output = str(form["point"])
+@@ -38,7 +38,7 @@ class GeoAdminTest(SimpleTestCase):
+         )
+ 
+     def test_widget_has_changed(self):
+-        geoadmin = self.admin_site._registry[City]
++        geoadmin = self.admin_site.get_model_admin(City)
+         form = geoadmin.get_changelist_form(None)()
+         has_changed = form.fields["point"].has_changed
+ 
+@@ -59,7 +59,7 @@ class GISAdminTests(GeoAdminTest):
+     admin_site = site_gis  # GISModelAdmin
+ 
+     def test_default_gis_widget_kwargs(self):
+-        geoadmin = self.admin_site._registry[City]
++        geoadmin = self.admin_site.get_model_admin(City)
+         form = geoadmin.get_changelist_form(None)()
+         widget = form["point"].field.widget
+         self.assertEqual(widget.attrs["default_lat"], 47)
+@@ -67,7 +67,7 @@ class GISAdminTests(GeoAdminTest):
+         self.assertEqual(widget.attrs["default_zoom"], 12)
+ 
+     def test_custom_gis_widget_kwargs(self):
+-        geoadmin = site_gis_custom._registry[City]
++        geoadmin = site_gis_custom.get_model_admin(City)
+         form = geoadmin.get_changelist_form(None)()
+         widget = form["point"].field.widget
+         self.assertEqual(widget.attrs["default_lat"], 55)
+diff --git a/tests/modeladmin/tests.py b/tests/modeladmin/tests.py
+index 627029c9cf..f2763ecc0f 100644
+--- a/tests/modeladmin/tests.py
++++ b/tests/modeladmin/tests.py
+@@ -871,7 +871,7 @@ class ModelAdminTests(TestCase):
+             username="bob", email="bob@test.com", password="test"
+         )
+         self.site.register(Band, ModelAdmin)
+-        ma = self.site._registry[Band]
++        ma = self.site.get_model_admin(Band)
+         (
+             deletable_objects,
+             model_count,
+@@ -898,7 +898,7 @@ class ModelAdminTests(TestCase):
+                 return False
+ 
+         self.site.register(Band, TestModelAdmin)
+-        ma = self.site._registry[Band]
++        ma = self.site.get_model_admin(Band)
+         (
+             deletable_objects,
+             model_count,
++ git -c core.fileMode=false diff f64fd47a7627ed6ffe2df2a32ded6ee528a784eb
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 3fa04b821f..753eedd05f 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -2,45 +2,31 @@
+ Helper functions for creating Form classes from Django models
+ and database field objects.
+ """
++import warnings
+ from itertools import chain
+ 
+ from django.core.exceptions import (
+-    NON_FIELD_ERRORS,
+-    FieldError,
+-    ImproperlyConfigured,
+-    ValidationError,
++    NON_FIELD_ERRORS, FieldError, ImproperlyConfigured, ValidationError,
+ )
+-from django.db.models.utils import AltersData
+ from django.forms.fields import ChoiceField, Field
+ from django.forms.forms import BaseForm, DeclarativeFieldsMetaclass
+ from django.forms.formsets import BaseFormSet, formset_factory
+ from django.forms.utils import ErrorList
+ from django.forms.widgets import (
+-    HiddenInput,
+-    MultipleHiddenInput,
+-    RadioSelect,
+-    SelectMultiple,
++    HiddenInput, MultipleHiddenInput, RadioSelect, SelectMultiple,
+ )
++from django.utils.deprecation import RemovedInDjango40Warning
+ from django.utils.text import capfirst, get_text_list
+-from django.utils.translation import gettext
+-from django.utils.translation import gettext_lazy as _
++from django.utils.translation import gettext, gettext_lazy as _
+ 
+ __all__ = (
+-    "ModelForm",
+-    "BaseModelForm",
+-    "model_to_dict",
+-    "fields_for_model",
+-    "ModelChoiceField",
+-    "ModelMultipleChoiceField",
+-    "ALL_FIELDS",
+-    "BaseModelFormSet",
+-    "modelformset_factory",
+-    "BaseInlineFormSet",
+-    "inlineformset_factory",
+-    "modelform_factory",
++    'ModelForm', 'BaseModelForm', 'model_to_dict', 'fields_for_model',
++    'ModelChoiceField', 'ModelMultipleChoiceField', 'ALL_FIELDS',
++    'BaseModelFormSet', 'modelformset_factory', 'BaseInlineFormSet',
++    'inlineformset_factory', 'modelform_factory',
+ )
+ 
+-ALL_FIELDS = "__all__"
++ALL_FIELDS = '__all__'
+ 
+ 
+ def construct_instance(form, instance, fields=None, exclude=None):
+@@ -49,17 +35,13 @@ def construct_instance(form, instance, fields=None, exclude=None):
+     ``cleaned_data``, but do not save the returned instance to the database.
+     """
+     from django.db import models
+-
+     opts = instance._meta
+ 
+     cleaned_data = form.cleaned_data
+     file_field_list = []
+     for f in opts.fields:
+-        if (
+-            not f.editable
+-            or isinstance(f, models.AutoField)
+-            or f.name not in cleaned_data
+-        ):
++        if not f.editable or isinstance(f, models.AutoField) +                or f.name not in cleaned_data:
+             continue
+         if fields is not None and f.name not in fields:
+             continue
+@@ -68,11 +50,9 @@ def construct_instance(form, instance, fields=None, exclude=None):
+         # Leave defaults for fields that aren't in POST data, except for
+         # checkbox inputs because they don't appear in POST data if not checked.
+         if (
+-            f.has_default()
+-            and form[f.name].field.widget.value_omitted_from_data(
+-                form.data, form.files, form.add_prefix(f.name)
+-            )
+-            and cleaned_data.get(f.name) in form[f.name].field.empty_values
++            f.has_default() and
++            form[f.name].field.widget.value_omitted_from_data(form.data, form.files, form.add_prefix(f.name)) and
++            cleaned_data.get(f.name) in form[f.name].field.empty_values
+         ):
+             continue
+         # Defer saving file-type fields until after the other fields, so a
+@@ -90,7 +70,6 @@ def construct_instance(form, instance, fields=None, exclude=None):
+ 
+ # ModelForms #################################################################
+ 
+-
+ def model_to_dict(instance, fields=None, exclude=None):
+     """
+     Return a dict containing the data in ``instance`` suitable for passing as
+@@ -106,7 +85,7 @@ def model_to_dict(instance, fields=None, exclude=None):
+     opts = instance._meta
+     data = {}
+     for f in chain(opts.concrete_fields, opts.private_fields, opts.many_to_many):
+-        if not getattr(f, "editable", False):
++        if not getattr(f, 'editable', False):
+             continue
+         if fields is not None and f.name not in fields:
+             continue
+@@ -119,35 +98,23 @@ def model_to_dict(instance, fields=None, exclude=None):
+ def apply_limit_choices_to_to_formfield(formfield):
+     """Apply limit_choices_to to the formfield's queryset if needed."""
+     from django.db.models import Exists, OuterRef, Q
+-
+-    if hasattr(formfield, "queryset") and hasattr(formfield, "get_limit_choices_to"):
++    if hasattr(formfield, 'queryset') and hasattr(formfield, 'get_limit_choices_to'):
+         limit_choices_to = formfield.get_limit_choices_to()
+         if limit_choices_to:
+             complex_filter = limit_choices_to
+             if not isinstance(complex_filter, Q):
+                 complex_filter = Q(**limit_choices_to)
+-            complex_filter &= Q(pk=OuterRef("pk"))
++            complex_filter &= Q(pk=OuterRef('pk'))
+             # Use Exists() to avoid potential duplicates.
+             formfield.queryset = formfield.queryset.filter(
+                 Exists(formfield.queryset.model._base_manager.filter(complex_filter)),
+             )
+ 
+ 
+-def fields_for_model(
+-    model,
+-    fields=None,
+-    exclude=None,
+-    widgets=None,
+-    formfield_callback=None,
+-    localized_fields=None,
+-    labels=None,
+-    help_texts=None,
+-    error_messages=None,
+-    field_classes=None,
+-    *,
+-    apply_limit_choices_to=True,
+-    form_declared_fields=None,
+-):
++def fields_for_model(model, fields=None, exclude=None, widgets=None,
++                     formfield_callback=None, localized_fields=None,
++                     labels=None, help_texts=None, error_messages=None,
++                     field_classes=None, *, apply_limit_choices_to=True):
+     """
+     Return a dictionary containing form fields for the given model.
+ 
+@@ -177,62 +144,45 @@ def fields_for_model(
+ 
+     ``apply_limit_choices_to`` is a boolean indicating if limit_choices_to
+     should be applied to a field's queryset.
+-
+-    ``form_declared_fields`` is a dictionary of form fields created directly on
+-    a form.
+     """
+-    form_declared_fields = form_declared_fields or {}
+     field_dict = {}
+     ignored = []
+     opts = model._meta
+     # Avoid circular import
+     from django.db.models import Field as ModelField
+-
+-    sortable_private_fields = [
+-        f for f in opts.private_fields if isinstance(f, ModelField)
+-    ]
+-    for f in sorted(
+-        chain(opts.concrete_fields, sortable_private_fields, opts.many_to_many)
+-    ):
+-        if not getattr(f, "editable", False):
+-            if (
+-                fields is not None
+-                and f.name in fields
+-                and (exclude is None or f.name not in exclude)
+-            ):
++    sortable_private_fields = [f for f in opts.private_fields if isinstance(f, ModelField)]
++    for f in sorted(chain(opts.concrete_fields, sortable_private_fields, opts.many_to_many)):
++        if not getattr(f, 'editable', False):
++            if (fields is not None and f.name in fields and
++                    (exclude is None or f.name not in exclude)):
+                 raise FieldError(
+-                    "'%s' cannot be specified for %s model form as it is a "
+-                    "non-editable field" % (f.name, model.__name__)
++                    "'%s' cannot be specified for %s model form as it is a non-editable field" % (
++                        f.name, model.__name__)
+                 )
+             continue
+         if fields is not None and f.name not in fields:
+             continue
+         if exclude and f.name in exclude:
+             continue
+-        if f.name in form_declared_fields:
+-            field_dict[f.name] = form_declared_fields[f.name]
+-            continue
+ 
+         kwargs = {}
+         if widgets and f.name in widgets:
+-            kwargs["widget"] = widgets[f.name]
+-        if localized_fields == ALL_FIELDS or (
+-            localized_fields and f.name in localized_fields
+-        ):
+-            kwargs["localize"] = True
++            kwargs['widget'] = widgets[f.name]
++        if localized_fields == ALL_FIELDS or (localized_fields and f.name in localized_fields):
++            kwargs['localize'] = True
+         if labels and f.name in labels:
+-            kwargs["label"] = labels[f.name]
++            kwargs['label'] = labels[f.name]
+         if help_texts and f.name in help_texts:
+-            kwargs["help_text"] = help_texts[f.name]
++            kwargs['help_text'] = help_texts[f.name]
+         if error_messages and f.name in error_messages:
+-            kwargs["error_messages"] = error_messages[f.name]
++            kwargs['error_messages'] = error_messages[f.name]
+         if field_classes and f.name in field_classes:
+-            kwargs["form_class"] = field_classes[f.name]
++            kwargs['form_class'] = field_classes[f.name]
+ 
+         if formfield_callback is None:
+             formfield = f.formfield(**kwargs)
+         elif not callable(formfield_callback):
+-            raise TypeError("formfield_callback must be a function or callable")
++            raise TypeError('formfield_callback must be a function or callable')
+         else:
+             formfield = formfield_callback(f, **kwargs)
+ 
+@@ -244,8 +194,7 @@ def fields_for_model(
+             ignored.append(f.name)
+     if fields:
+         field_dict = {
+-            f: field_dict.get(f)
+-            for f in fields
++            f: field_dict.get(f) for f in fields
+             if (not exclude or f not in exclude) and f not in ignored
+         }
+     return field_dict
+@@ -253,42 +202,46 @@ def fields_for_model(
+ 
+ class ModelFormOptions:
+     def __init__(self, options=None):
+-        self.model = getattr(options, "model", None)
+-        self.fields = getattr(options, "fields", None)
+-        self.exclude = getattr(options, "exclude", None)
+-        self.widgets = getattr(options, "widgets", None)
+-        self.localized_fields = getattr(options, "localized_fields", None)
+-        self.labels = getattr(options, "labels", None)
+-        self.help_texts = getattr(options, "help_texts", None)
+-        self.error_messages = getattr(options, "error_messages", None)
+-        self.field_classes = getattr(options, "field_classes", None)
+-        self.formfield_callback = getattr(options, "formfield_callback", None)
++        self.model = getattr(options, 'model', None)
++        self.fields = getattr(options, 'fields', None)
++        self.exclude = getattr(options, 'exclude', None)
++        self.widgets = getattr(options, 'widgets', None)
++        self.localized_fields = getattr(options, 'localized_fields', None)
++        self.labels = getattr(options, 'labels', None)
++        self.help_texts = getattr(options, 'help_texts', None)
++        self.error_messages = getattr(options, 'error_messages', None)
++        self.field_classes = getattr(options, 'field_classes', None)
+ 
+ 
+ class ModelFormMetaclass(DeclarativeFieldsMetaclass):
+     def __new__(mcs, name, bases, attrs):
++        base_formfield_callback = None
++        for b in bases:
++            if hasattr(b, 'Meta') and hasattr(b.Meta, 'formfield_callback'):
++                base_formfield_callback = b.Meta.formfield_callback
++                break
++
++        formfield_callback = attrs.pop('formfield_callback', base_formfield_callback)
++
+         new_class = super().__new__(mcs, name, bases, attrs)
+ 
+         if bases == (BaseModelForm,):
+             return new_class
+ 
+-        opts = new_class._meta = ModelFormOptions(getattr(new_class, "Meta", None))
++        opts = new_class._meta = ModelFormOptions(getattr(new_class, 'Meta', None))
+ 
+         # We check if a string was passed to `fields` or `exclude`,
+         # which is likely to be a mistake where the user typed ('foo') instead
+         # of ('foo',)
+-        for opt in ["fields", "exclude", "localized_fields"]:
++        for opt in ['fields', 'exclude', 'localized_fields']:
+             value = getattr(opts, opt)
+             if isinstance(value, str) and value != ALL_FIELDS:
+-                msg = (
+-                    "%(model)s.Meta.%(opt)s cannot be a string. "
+-                    "Did you mean to type: ('%(value)s',)?"
+-                    % {
+-                        "model": new_class.__name__,
+-                        "opt": opt,
+-                        "value": value,
+-                    }
+-                )
++                msg = ("%(model)s.Meta.%(opt)s cannot be a string. "
++                       "Did you mean to type: ('%(value)s',)?" % {
++                           'model': new_class.__name__,
++                           'opt': opt,
++                           'value': value,
++                       })
+                 raise TypeError(msg)
+ 
+         if opts.model:
+@@ -306,29 +259,23 @@ class ModelFormMetaclass(DeclarativeFieldsMetaclass):
+                 opts.fields = None
+ 
+             fields = fields_for_model(
+-                opts.model,
+-                opts.fields,
+-                opts.exclude,
+-                opts.widgets,
+-                opts.formfield_callback,
+-                opts.localized_fields,
+-                opts.labels,
+-                opts.help_texts,
+-                opts.error_messages,
+-                opts.field_classes,
++                opts.model, opts.fields, opts.exclude, opts.widgets,
++                formfield_callback, opts.localized_fields, opts.labels,
++                opts.help_texts, opts.error_messages, opts.field_classes,
+                 # limit_choices_to will be applied during ModelForm.__init__().
+                 apply_limit_choices_to=False,
+-                form_declared_fields=new_class.declared_fields,
+             )
+ 
+             # make sure opts.fields doesn't specify an invalid field
+             none_model_fields = {k for k, v in fields.items() if not v}
+             missing_fields = none_model_fields.difference(new_class.declared_fields)
+             if missing_fields:
+-                message = "Unknown field(s) (%s) specified for %s"
+-                message %= (", ".join(missing_fields), opts.model.__name__)
++                message = 'Unknown field(s) (%s) specified for %s'
++                message = message % (', '.join(missing_fields),
++                                     opts.model.__name__)
+                 raise FieldError(message)
+-            # Include all the other declared fields.
++            # Override default model fields with any custom declared ones
++            # (plus, include all the other declared fields).
+             fields.update(new_class.declared_fields)
+         else:
+             fields = new_class.declared_fields
+@@ -338,24 +285,14 @@ class ModelFormMetaclass(DeclarativeFieldsMetaclass):
+         return new_class
+ 
+ 
+-class BaseModelForm(BaseForm, AltersData):
+-    def __init__(
+-        self,
+-        data=None,
+-        files=None,
+-        auto_id="id_%s",
+-        prefix=None,
+-        initial=None,
+-        error_class=ErrorList,
+-        label_suffix=None,
+-        empty_permitted=False,
+-        instance=None,
+-        use_required_attribute=None,
+-        renderer=None,
+-    ):
++class BaseModelForm(BaseForm):
++    def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None,
++                 initial=None, error_class=ErrorList, label_suffix=None,
++                 empty_permitted=False, instance=None, use_required_attribute=None,
++                 renderer=None):
+         opts = self._meta
+         if opts.model is None:
+-            raise ValueError("ModelForm has no model class specified.")
++            raise ValueError('ModelForm has no model class specified.')
+         if instance is None:
+             # if we didn't get an instance, instantiate a new one
+             self.instance = opts.model()
+@@ -371,15 +308,8 @@ class BaseModelForm(BaseForm, AltersData):
+         # super will stop validate_unique from being called.
+         self._validate_unique = False
+         super().__init__(
+-            data,
+-            files,
+-            auto_id,
+-            prefix,
+-            object_data,
+-            error_class,
+-            label_suffix,
+-            empty_permitted,
+-            use_required_attribute=use_required_attribute,
++            data, files, auto_id, prefix, object_data, error_class,
++            label_suffix, empty_permitted, use_required_attribute=use_required_attribute,
+             renderer=renderer,
+         )
+         for formfield in self.fields.values():
+@@ -390,7 +320,7 @@ class BaseModelForm(BaseForm, AltersData):
+         For backwards-compatibility, exclude several types of fields from model
+         validation. See tickets #12507, #12521, #12553.
+         """
+-        exclude = set()
++        exclude = []
+         # Build up a list of fields that should be excluded from model field
+         # validation and unique checks.
+         for f in self.instance._meta.fields:
+@@ -398,20 +328,20 @@ class BaseModelForm(BaseForm, AltersData):
+             # Exclude fields that aren't on the form. The developer may be
+             # adding these values to the model after form validation.
+             if field not in self.fields:
+-                exclude.add(f.name)
++                exclude.append(f.name)
+ 
+             # Don't perform model validation on fields that were defined
+             # manually on the form and excluded via the ModelForm's Meta
+             # class. See #12901.
+             elif self._meta.fields and field not in self._meta.fields:
+-                exclude.add(f.name)
++                exclude.append(f.name)
+             elif self._meta.exclude and field in self._meta.exclude:
+-                exclude.add(f.name)
++                exclude.append(f.name)
+ 
+             # Exclude fields that failed form validation. There's no need for
+             # the model fields to validate them as well.
+             elif field in self._errors:
+-                exclude.add(f.name)
++                exclude.append(f.name)
+ 
+             # Exclude empty fields that are not required by the form, if the
+             # underlying model field is required. This keeps the model field
+@@ -422,12 +352,8 @@ class BaseModelForm(BaseForm, AltersData):
+             else:
+                 form_field = self.fields[field]
+                 field_value = self.cleaned_data.get(field)
+-                if (
+-                    not f.blank
+-                    and not form_field.required
+-                    and field_value in form_field.empty_values
+-                ):
+-                    exclude.add(f.name)
++                if not f.blank and not form_field.required and field_value in form_field.empty_values:
++                    exclude.append(f.name)
+         return exclude
+ 
+     def clean(self):
+@@ -441,17 +367,14 @@ class BaseModelForm(BaseForm, AltersData):
+ 
+         # Allow the model generated by construct_instance() to raise
+         # ValidationError and have them handled in the same way as others.
+-        if hasattr(errors, "error_dict"):
++        if hasattr(errors, 'error_dict'):
+             error_dict = errors.error_dict
+         else:
+             error_dict = {NON_FIELD_ERRORS: errors}
+ 
+         for field, messages in error_dict.items():
+-            if (
+-                field == NON_FIELD_ERRORS
+-                and opts.error_messages
+-                and NON_FIELD_ERRORS in opts.error_messages
+-            ):
++            if (field == NON_FIELD_ERRORS and opts.error_messages and
++                    NON_FIELD_ERRORS in opts.error_messages):
+                 error_messages = opts.error_messages[NON_FIELD_ERRORS]
+             elif field in self.fields:
+                 error_messages = self.fields[field].error_messages
+@@ -459,10 +382,8 @@ class BaseModelForm(BaseForm, AltersData):
+                 continue
+ 
+             for message in messages:
+-                if (
+-                    isinstance(message, ValidationError)
+-                    and message.code in error_messages
+-                ):
++                if (isinstance(message, ValidationError) and
++                        message.code in error_messages):
+                     message.message = error_messages[message.code]
+ 
+         self.add_error(None, errors)
+@@ -481,12 +402,10 @@ class BaseModelForm(BaseForm, AltersData):
+         # so this can't be part of _get_validation_exclusions().
+         for name, field in self.fields.items():
+             if isinstance(field, InlineForeignKeyField):
+-                exclude.add(name)
++                exclude.append(name)
+ 
+         try:
+-            self.instance = construct_instance(
+-                self, self.instance, opts.fields, opts.exclude
+-            )
++            self.instance = construct_instance(self, self.instance, opts.fields, opts.exclude)
+         except ValidationError as e:
+             self._update_errors(e)
+ 
+@@ -522,7 +441,7 @@ class BaseModelForm(BaseForm, AltersData):
+         # private_fields here. (GenericRelation was previously a fake
+         # m2m field).
+         for f in chain(opts.many_to_many, opts.private_fields):
+-            if not hasattr(f, "save_form_data"):
++            if not hasattr(f, 'save_form_data'):
+                 continue
+             if fields and f.name not in fields:
+                 continue
+@@ -539,10 +458,9 @@ class BaseModelForm(BaseForm, AltersData):
+         """
+         if self.errors:
+             raise ValueError(
+-                "The %s could not be %s because the data didn't validate."
+-                % (
++                "The %s could not be %s because the data didn't validate." % (
+                     self.instance._meta.object_name,
+-                    "created" if self.instance._state.adding else "changed",
++                    'created' if self.instance._state.adding else 'changed',
+                 )
+             )
+         if commit:
+@@ -562,19 +480,10 @@ class ModelForm(BaseModelForm, metaclass=ModelFormMetaclass):
+     pass
+ 
+ 
+-def modelform_factory(
+-    model,
+-    form=ModelForm,
+-    fields=None,
+-    exclude=None,
+-    formfield_callback=None,
+-    widgets=None,
+-    localized_fields=None,
+-    labels=None,
+-    help_texts=None,
+-    error_messages=None,
+-    field_classes=None,
+-):
++def modelform_factory(model, form=ModelForm, fields=None, exclude=None,
++                      formfield_callback=None, widgets=None, localized_fields=None,
++                      labels=None, help_texts=None, error_messages=None,
++                      field_classes=None):
+     """
+     Return a ModelForm containing form fields for the given model. You can
+     optionally pass a `form` argument to use as a starting point for
+@@ -610,37 +519,41 @@ def modelform_factory(
+     # inner class.
+ 
+     # Build up a list of attributes that the Meta object will have.
+-    attrs = {"model": model}
++    attrs = {'model': model}
+     if fields is not None:
+-        attrs["fields"] = fields
++        attrs['fields'] = fields
+     if exclude is not None:
+-        attrs["exclude"] = exclude
++        attrs['exclude'] = exclude
+     if widgets is not None:
+-        attrs["widgets"] = widgets
++        attrs['widgets'] = widgets
+     if localized_fields is not None:
+-        attrs["localized_fields"] = localized_fields
++        attrs['localized_fields'] = localized_fields
+     if labels is not None:
+-        attrs["labels"] = labels
++        attrs['labels'] = labels
+     if help_texts is not None:
+-        attrs["help_texts"] = help_texts
++        attrs['help_texts'] = help_texts
+     if error_messages is not None:
+-        attrs["error_messages"] = error_messages
++        attrs['error_messages'] = error_messages
+     if field_classes is not None:
+-        attrs["field_classes"] = field_classes
++        attrs['field_classes'] = field_classes
+ 
+     # If parent form class already has an inner Meta, the Meta we're
+     # creating needs to inherit from the parent's inner meta.
+-    bases = (form.Meta,) if hasattr(form, "Meta") else ()
+-    Meta = type("Meta", bases, attrs)
++    bases = (form.Meta,) if hasattr(form, 'Meta') else ()
++    Meta = type('Meta', bases, attrs)
+     if formfield_callback:
+         Meta.formfield_callback = staticmethod(formfield_callback)
+     # Give this new form class a reasonable name.
+-    class_name = model.__name__ + "Form"
++    class_name = model.__name__ + 'Form'
+ 
+     # Class attributes for the new form class.
+-    form_class_attrs = {"Meta": Meta}
++    form_class_attrs = {
++        'Meta': Meta,
++        'formfield_callback': formfield_callback
++    }
+ 
+-    if getattr(Meta, "fields", None) is None and getattr(Meta, "exclude", None) is None:
++    if (getattr(Meta, 'fields', None) is None and
++            getattr(Meta, 'exclude', None) is None):
+         raise ImproperlyConfigured(
+             "Calling modelform_factory without defining 'fields' or "
+             "'exclude' explicitly is prohibited."
+@@ -652,40 +565,20 @@ def modelform_factory(
+ 
+ # ModelFormSets ##############################################################
+ 
+-
+-class BaseModelFormSet(BaseFormSet, AltersData):
++class BaseModelFormSet(BaseFormSet):
+     """
+     A ``FormSet`` for editing a queryset and/or adding new objects to it.
+     """
+-
+     model = None
+-    edit_only = False
+ 
+     # Set of fields that must be unique among forms of this set.
+     unique_fields = set()
+ 
+-    def __init__(
+-        self,
+-        data=None,
+-        files=None,
+-        auto_id="id_%s",
+-        prefix=None,
+-        queryset=None,
+-        *,
+-        initial=None,
+-        **kwargs,
+-    ):
++    def __init__(self, data=None, files=None, auto_id='id_%s', prefix=None,
++                 queryset=None, *, initial=None, **kwargs):
+         self.queryset = queryset
+         self.initial_extra = initial
+-        super().__init__(
+-            **{
+-                "data": data,
+-                "files": files,
+-                "auto_id": auto_id,
+-                "prefix": prefix,
+-                **kwargs,
+-            }
+-        )
++        super().__init__(**{'data': data, 'files': files, 'auto_id': auto_id, 'prefix': prefix, **kwargs})
+ 
+     def initial_form_count(self):
+         """Return the number of forms that are required in this FormSet."""
+@@ -694,7 +587,7 @@ class BaseModelFormSet(BaseFormSet, AltersData):
+         return super().initial_form_count()
+ 
+     def _existing_object(self, pk):
+-        if not hasattr(self, "_object_dict"):
++        if not hasattr(self, '_object_dict'):
+             self._object_dict = {o.pk: o for o in self.get_queryset()}
+         return self._object_dict.get(pk)
+ 
+@@ -711,7 +604,7 @@ class BaseModelFormSet(BaseFormSet, AltersData):
+         pk_required = i < self.initial_form_count()
+         if pk_required:
+             if self.is_bound:
+-                pk_key = "%s-%s" % (self.add_prefix(i), self.model._meta.pk.name)
++                pk_key = '%s-%s' % (self.add_prefix(i), self.model._meta.pk.name)
+                 try:
+                     pk = self.data[pk_key]
+                 except KeyError:
+@@ -727,13 +620,13 @@ class BaseModelFormSet(BaseFormSet, AltersData):
+                         # user may have tampered with POST data.
+                         pass
+                     else:
+-                        kwargs["instance"] = self._existing_object(pk)
++                        kwargs['instance'] = self._existing_object(pk)
+             else:
+-                kwargs["instance"] = self.get_queryset()[i]
++                kwargs['instance'] = self.get_queryset()[i]
+         elif self.initial_extra:
+             # Set initial values for extra forms
+             try:
+-                kwargs["initial"] = self.initial_extra[i - self.initial_form_count()]
++                kwargs['initial'] = self.initial_extra[i - self.initial_form_count()]
+             except IndexError:
+                 pass
+         form = super()._construct_form(i, **kwargs)
+@@ -742,7 +635,7 @@ class BaseModelFormSet(BaseFormSet, AltersData):
+         return form
+ 
+     def get_queryset(self):
+-        if not hasattr(self, "_queryset"):
++        if not hasattr(self, '_queryset'):
+             if self.queryset is not None:
+                 qs = self.queryset
+             else:
+@@ -761,420 +654,54 @@ class BaseModelFormSet(BaseFormSet, AltersData):
+         return self._queryset
+ 
+     def save_new(self, form, commit=True):
+-        """Save and return a new model instance for the given form."""
+-        return form.save(commit=commit)
+-
+-    def save_existing(self, form, obj, commit=True):
+-        """Save and return an existing model instance for the given form."""
+-        return form.save(commit=commit)
+-
+-    def delete_existing(self, obj, commit=True):
+-        """Deletes an existing model instance."""
+-        if commit:
+-            obj.delete()
+-
+-    def save(self, commit=True):
+-        """
+-        Save model instances for every form, adding and changing instances
+-        as necessary, and return the list of instances.
++        """Save a newly created inline instance.
++
++        The default implementation assigns the parent object to the foreign
++        key using ``setattr(form.instance, self.fk.name, self.instance)``.
++        This works for standard foreign keys that point to the parent
++        model's primary key, but fails when the foreign key uses
++        ``to_field`` to reference a nonâprimary key field (e.g., a
++        ``UUIDField``). In that case Django expects the foreignâkey
++        column to contain the value of the referenced field,
++        not the parent object's primary key.
++
++        This implementation mirrors the logic in
++        ``BaseInlineFormSet._construct_form`` to determine the
++        appropriate foreignâkey value and sets it directly on
++        the database column.
+         """
+-        if not commit:
+-            self.saved_forms = []
+-
+-            def save_m2m():
+-                for form in self.saved_forms:
+-                    form.save_m2m()
+-
+-            self.save_m2m = save_m2m
+-        if self.edit_only:
+-            return self.save_existing_objects(commit)
+-        else:
+-            return self.save_existing_objects(commit) + self.save_new_objects(commit)
+-
+-    save.alters_data = True
+-
+-    def clean(self):
+-        self.validate_unique()
+-
+-    def validate_unique(self):
+-        # Collect unique_checks and date_checks to run from all the forms.
+-        all_unique_checks = set()
+-        all_date_checks = set()
+-        forms_to_delete = self.deleted_forms
+-        valid_forms = [
+-            form
+-            for form in self.forms
+-            if form.is_valid() and form not in forms_to_delete
+-        ]
+-        for form in valid_forms:
+-            exclude = form._get_validation_exclusions()
+-            unique_checks, date_checks = form.instance._get_unique_checks(
+-                exclude=exclude,
+-                include_meta_constraints=True,
+-            )
+-            all_unique_checks.update(unique_checks)
+-            all_date_checks.update(date_checks)
+-
+-        errors = []
+-        # Do each of the unique checks (unique and unique_together)
+-        for uclass, unique_check in all_unique_checks:
+-            seen_data = set()
+-            for form in valid_forms:
+-                # Get the data for the set of fields that must be unique among
+-                # the forms.
+-                row_data = (
+-                    field if field in self.unique_fields else form.cleaned_data[field]
+-                    for field in unique_check
+-                    if field in form.cleaned_data
+-                )
+-                # Reduce Model instances to their primary key values
+-                row_data = tuple(
+-                    d._get_pk_val() if hasattr(d, "_get_pk_val")
+-                    # Prevent "unhashable type: list" errors later on.
+-                    else tuple(d) if isinstance(d, list) else d
+-                    for d in row_data
+-                )
+-                if row_data and None not in row_data:
+-                    # if we've already seen it then we have a uniqueness failure
+-                    if row_data in seen_data:
+-                        # poke error messages into the right places and mark
+-                        # the form as invalid
+-                        errors.append(self.get_unique_error_message(unique_check))
+-                        form._errors[NON_FIELD_ERRORS] = self.error_class(
+-                            [self.get_form_error()],
+-                            renderer=self.renderer,
+-                        )
+-                        # Remove the data from the cleaned_data dict since it
+-                        # was invalid.
+-                        for field in unique_check:
+-                            if field in form.cleaned_data:
+-                                del form.cleaned_data[field]
+-                    # mark the data as seen
+-                    seen_data.add(row_data)
+-        # iterate over each of the date checks now
+-        for date_check in all_date_checks:
+-            seen_data = set()
+-            uclass, lookup, field, unique_for = date_check
+-            for form in valid_forms:
+-                # see if we have data for both fields
+-                if (
+-                    form.cleaned_data
+-                    and form.cleaned_data[field] is not None
+-                    and form.cleaned_data[unique_for] is not None
+-                ):
+-                    # if it's a date lookup we need to get the data for all the fields
+-                    if lookup == "date":
+-                        date = form.cleaned_data[unique_for]
+-                        date_data = (date.year, date.month, date.day)
+-                    # otherwise it's just the attribute on the date/datetime
+-                    # object
+-                    else:
+-                        date_data = (getattr(form.cleaned_data[unique_for], lookup),)
+-                    data = (form.cleaned_data[field],) + date_data
+-                    # if we've already seen it then we have a uniqueness failure
+-                    if data in seen_data:
+-                        # poke error messages into the right places and mark
+-                        # the form as invalid
+-                        errors.append(self.get_date_error_message(date_check))
+-                        form._errors[NON_FIELD_ERRORS] = self.error_class(
+-                            [self.get_form_error()],
+-                            renderer=self.renderer,
+-                        )
+-                        # Remove the data from the cleaned_data dict since it
+-                        # was invalid.
+-                        del form.cleaned_data[field]
+-                    # mark the data as seen
+-                    seen_data.add(data)
+-
+-        if errors:
+-            raise ValidationError(errors)
+-
+-    def get_unique_error_message(self, unique_check):
+-        if len(unique_check) == 1:
+-            return gettext("Please correct the duplicate data for %(field)s.") % {
+-                "field": unique_check[0],
+-            }
+-        else:
+-            return gettext(
+-                "Please correct the duplicate data for %(field)s, which must be unique."
+-            ) % {
+-                "field": get_text_list(unique_check, _("and")),
+-            }
+-
+-    def get_date_error_message(self, date_check):
+-        return gettext(
+-            "Please correct the duplicate data for %(field_name)s "
+-            "which must be unique for the %(lookup)s in %(date_field)s."
+-        ) % {
+-            "field_name": date_check[2],
+-            "date_field": date_check[3],
+-            "lookup": str(date_check[1]),
+-        }
+-
+-    def get_form_error(self):
+-        return gettext("Please correct the duplicate values below.")
+-
+-    def save_existing_objects(self, commit=True):
+-        self.changed_objects = []
+-        self.deleted_objects = []
+-        if not self.initial_forms:
+-            return []
+-
+-        saved_instances = []
+-        forms_to_delete = self.deleted_forms
+-        for form in self.initial_forms:
+-            obj = form.instance
+-            # If the pk is None, it means either:
+-            # 1. The object is an unexpected empty model, created by invalid
+-            #    POST data such as an object outside the formset's queryset.
+-            # 2. The object was already deleted from the database.
+-            if obj.pk is None:
+-                continue
+-            if form in forms_to_delete:
+-                self.deleted_objects.append(obj)
+-                self.delete_existing(obj, commit=commit)
+-            elif form.has_changed():
+-                self.changed_objects.append((obj, form.changed_data))
+-                saved_instances.append(self.save_existing(form, obj, commit=commit))
+-                if not commit:
+-                    self.saved_forms.append(form)
+-        return saved_instances
+-
+-    def save_new_objects(self, commit=True):
+-        self.new_objects = []
+-        for form in self.extra_forms:
+-            if not form.has_changed():
+-                continue
+-            # If someone has marked an add form for deletion, don't save the
+-            # object.
+-            if self.can_delete and self._should_delete_form(form):
+-                continue
+-            self.new_objects.append(self.save_new(form, commit=commit))
+-            if not commit:
+-                self.saved_forms.append(form)
+-        return self.new_objects
+-
+-    def add_fields(self, form, index):
+-        """Add a hidden field for the object's primary key."""
+-        from django.db.models import AutoField, ForeignKey, OneToOneField
+-
+-        self._pk_field = pk = self.model._meta.pk
+-        # If a pk isn't editable, then it won't be on the form, so we need to
+-        # add it here so we can tell which object is which when we get the
+-        # data back. Generally, pk.editable should be false, but for some
+-        # reason, auto_created pk fields and AutoField's editable attribute is
+-        # True, so check for that as well.
+-
+-        def pk_is_not_editable(pk):
+-            return (
+-                (not pk.editable)
+-                or (pk.auto_created or isinstance(pk, AutoField))
+-                or (
+-                    pk.remote_field
+-                    and pk.remote_field.parent_link
+-                    and pk_is_not_editable(pk.remote_field.model._meta.pk)
+-                )
+-            )
+-
+-        if pk_is_not_editable(pk) or pk.name not in form.fields:
+-            if form.is_bound:
+-                # If we're adding the related instance, ignore its primary key
+-                # as it could be an auto-generated default which isn't actually
+-                # in the database.
+-                pk_value = None if form.instance._state.adding else form.instance.pk
+-            else:
+-                try:
+-                    if index is not None:
+-                        pk_value = self.get_queryset()[index].pk
+-                    else:
+-                        pk_value = None
+-                except IndexError:
+-                    pk_value = None
+-            if isinstance(pk, (ForeignKey, OneToOneField)):
+-                qs = pk.remote_field.model._default_manager.get_queryset()
+-            else:
+-                qs = self.model._default_manager.get_queryset()
+-            qs = qs.using(form.instance._state.db)
+-            if form._meta.widgets:
+-                widget = form._meta.widgets.get(self._pk_field.name, HiddenInput)
+-            else:
+-                widget = HiddenInput
+-            form.fields[self._pk_field.name] = ModelChoiceField(
+-                qs, initial=pk_value, required=False, widget=widget
+-            )
+-        super().add_fields(form, index)
+-
+-
+-def modelformset_factory(
+-    model,
+-    form=ModelForm,
+-    formfield_callback=None,
+-    formset=BaseModelFormSet,
+-    extra=1,
+-    can_delete=False,
+-    can_order=False,
+-    max_num=None,
+-    fields=None,
+-    exclude=None,
+-    widgets=None,
+-    validate_max=False,
+-    localized_fields=None,
+-    labels=None,
+-    help_texts=None,
+-    error_messages=None,
+-    min_num=None,
+-    validate_min=False,
+-    field_classes=None,
+-    absolute_max=None,
+-    can_delete_extra=True,
+-    renderer=None,
+-    edit_only=False,
+-):
+-    """Return a FormSet class for the given Django model class."""
+-    meta = getattr(form, "Meta", None)
+-    if (
+-        getattr(meta, "fields", fields) is None
+-        and getattr(meta, "exclude", exclude) is None
+-    ):
+-        raise ImproperlyConfigured(
+-            "Calling modelformset_factory without defining 'fields' or "
+-            "'exclude' explicitly is prohibited."
+-        )
+-
+-    form = modelform_factory(
+-        model,
+-        form=form,
+-        fields=fields,
+-        exclude=exclude,
+-        formfield_callback=formfield_callback,
+-        widgets=widgets,
+-        localized_fields=localized_fields,
+-        labels=labels,
+-        help_texts=help_texts,
+-        error_messages=error_messages,
+-        field_classes=field_classes,
+-    )
+-    FormSet = formset_factory(
+-        form,
+-        formset,
+-        extra=extra,
+-        min_num=min_num,
+-        max_num=max_num,
+-        can_order=can_order,
+-        can_delete=can_delete,
+-        validate_min=validate_min,
+-        validate_max=validate_max,
+-        absolute_max=absolute_max,
+-        can_delete_extra=can_delete_extra,
+-        renderer=renderer,
+-    )
+-    FormSet.model = model
+-    FormSet.edit_only = edit_only
+-    return FormSet
+-
+-
+-# InlineFormSets #############################################################
+-
+-
+-class BaseInlineFormSet(BaseModelFormSet):
+-    """A formset for child objects related to a parent."""
+-
+-    def __init__(
+-        self,
+-        data=None,
+-        files=None,
+-        instance=None,
+-        save_as_new=False,
+-        prefix=None,
+-        queryset=None,
+-        **kwargs,
+-    ):
+-        if instance is None:
+-            self.instance = self.fk.remote_field.model()
+-        else:
+-            self.instance = instance
+-        self.save_as_new = save_as_new
+-        if queryset is None:
+-            queryset = self.model._default_manager
+-        if self.instance.pk is not None:
+-            qs = queryset.filter(**{self.fk.name: self.instance})
+-        else:
+-            qs = queryset.none()
+-        self.unique_fields = {self.fk.name}
+-        super().__init__(data, files, prefix=prefix, queryset=qs, **kwargs)
+-
+-        # Add the generated field to form._meta.fields if it's defined to make
+-        # sure validation isn't skipped on that field.
+-        if self.form._meta.fields and self.fk.name not in self.form._meta.fields:
+-            if isinstance(self.form._meta.fields, tuple):
+-                self.form._meta.fields = list(self.form._meta.fields)
+-            self.form._meta.fields.append(self.fk.name)
+-
+-    def initial_form_count(self):
+-        if self.save_as_new:
+-            return 0
+-        return super().initial_form_count()
+-
+-    def _construct_form(self, i, **kwargs):
+-        form = super()._construct_form(i, **kwargs)
+-        if self.save_as_new:
+-            mutable = getattr(form.data, "_mutable", None)
+-            # Allow modifying an immutable QueryDict.
+-            if mutable is not None:
+-                form.data._mutable = True
+-            # Remove the primary key from the form's data, we are only
+-            # creating new instances
+-            form.data[form.add_prefix(self._pk_field.name)] = None
+-            # Remove the foreign key from the form's data
+-            form.data[form.add_prefix(self.fk.name)] = None
+-            if mutable is not None:
+-                form.data._mutable = mutable
+-
+-        # Set the fk value here so that the form can do its validation.
++        # Determine the correct foreignâkey value.
+         fk_value = self.instance.pk
+         if self.fk.remote_field.field_name != self.fk.remote_field.model._meta.pk.name:
+             fk_value = getattr(self.instance, self.fk.remote_field.field_name)
+             fk_value = getattr(fk_value, "pk", fk_value)
+         setattr(form.instance, self.fk.get_attname(), fk_value)
+-        return form
+-
+-    @classmethod
+-    def get_default_prefix(cls):
+-        return cls.fk.remote_field.get_accessor_name(model=cls.model).replace("+", "")
+-
+-    def save_new(self, form, commit=True):
+-        # Ensure the latest copy of the related instance is present on each
+-        # form (it may have been saved after the formset was originally
+-        # instantiated).
+-        setattr(form.instance, self.fk.name, self.instance)
+         return super().save_new(form, commit=commit)
+ 
+     def add_fields(self, form, index):
+         super().add_fields(form, index)
+         if self._pk_field == self.fk:
+             name = self._pk_field.name
+-            kwargs = {"pk_field": True}
++            kwargs = {'pk_field': True}
+         else:
+             # The foreign key field might not be on the form, so we poke at the
+             # Model field to get the label, since we need that for error messages.
+             name = self.fk.name
+             kwargs = {
+-                "label": getattr(
+-                    form.fields.get(name), "label", capfirst(self.fk.verbose_name)
+-                )
++                'label': getattr(form.fields.get(name), 'label', capfirst(self.fk.verbose_name))
+             }
+ 
+         # The InlineForeignKeyField assumes that the foreign key relation is
+         # based on the parent model's pk. If this isn't the case, set to_field
+         # to correctly resolve the initial form value.
+         if self.fk.remote_field.field_name != self.fk.remote_field.model._meta.pk.name:
+-            kwargs["to_field"] = self.fk.remote_field.field_name
++            kwargs['to_field'] = self.fk.remote_field.field_name
+ 
+         # If we're adding a new object, ignore a parent's auto-generated key
+         # as it will be regenerated on the save request.
+         if self.instance._state.adding:
+-            if kwargs.get("to_field") is not None:
+-                to_field = self.instance._meta.get_field(kwargs["to_field"])
++            if kwargs.get('to_field') is not None:
++                to_field = self.instance._meta.get_field(kwargs['to_field'])
+             else:
+                 to_field = self.instance._meta.pk
+             if to_field.has_default():
+@@ -1197,30 +724,16 @@ def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):
+     """
+     # avoid circular import
+     from django.db.models import ForeignKey
+-
+     opts = model._meta
+     if fk_name:
+         fks_to_parent = [f for f in opts.fields if f.name == fk_name]
+         if len(fks_to_parent) == 1:
+             fk = fks_to_parent[0]
+-            parent_list = parent_model._meta.get_parent_list()
+-            if (
+-                not isinstance(fk, ForeignKey)
+-                or (
+-                    # ForeignKey to proxy models.
+-                    fk.remote_field.model._meta.proxy
+-                    and fk.remote_field.model._meta.proxy_for_model not in parent_list
+-                )
+-                or (
+-                    # ForeignKey to concrete models.
+-                    not fk.remote_field.model._meta.proxy
+-                    and fk.remote_field.model != parent_model
+-                    and fk.remote_field.model not in parent_list
+-                )
+-            ):
++            if not isinstance(fk, ForeignKey) or +                    (fk.remote_field.model != parent_model and
++                     fk.remote_field.model not in parent_model._meta.get_parent_list()):
+                 raise ValueError(
+-                    "fk_name '%s' is not a ForeignKey to '%s'."
+-                    % (fk_name, parent_model._meta.label)
++                    "fk_name '%s' is not a ForeignKey to '%s'." % (fk_name, parent_model._meta.label)
+                 )
+         elif not fks_to_parent:
+             raise ValueError(
+@@ -1228,18 +741,11 @@ def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):
+             )
+     else:
+         # Try to discover what the ForeignKey from model to parent_model is
+-        parent_list = parent_model._meta.get_parent_list()
+         fks_to_parent = [
+-            f
+-            for f in opts.fields
+-            if isinstance(f, ForeignKey)
+-            and (
+-                f.remote_field.model == parent_model
+-                or f.remote_field.model in parent_list
+-                or (
+-                    f.remote_field.model._meta.proxy
+-                    and f.remote_field.model._meta.proxy_for_model in parent_list
+-                )
++            f for f in opts.fields
++            if isinstance(f, ForeignKey) and (
++                f.remote_field.model == parent_model or
++                f.remote_field.model in parent_model._meta.get_parent_list()
+             )
+         ]
+         if len(fks_to_parent) == 1:
+@@ -1248,8 +754,7 @@ def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):
+             if can_fail:
+                 return
+             raise ValueError(
+-                "'%s' has no ForeignKey to '%s'."
+-                % (
++                "'%s' has no ForeignKey to '%s'." % (
+                     model._meta.label,
+                     parent_model._meta.label,
+                 )
+@@ -1257,8 +762,7 @@ def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):
+         else:
+             raise ValueError(
+                 "'%s' has more than one ForeignKey to '%s'. You must specify "
+-                "a 'fk_name' attribute."
+-                % (
++                "a 'fk_name' attribute." % (
+                     model._meta.label,
+                     parent_model._meta.label,
+                 )
+@@ -1266,33 +770,14 @@ def _get_foreign_key(parent_model, model, fk_name=None, can_fail=False):
+     return fk
+ 
+ 
+-def inlineformset_factory(
+-    parent_model,
+-    model,
+-    form=ModelForm,
+-    formset=BaseInlineFormSet,
+-    fk_name=None,
+-    fields=None,
+-    exclude=None,
+-    extra=3,
+-    can_order=False,
+-    can_delete=True,
+-    max_num=None,
+-    formfield_callback=None,
+-    widgets=None,
+-    validate_max=False,
+-    localized_fields=None,
+-    labels=None,
+-    help_texts=None,
+-    error_messages=None,
+-    min_num=None,
+-    validate_min=False,
+-    field_classes=None,
+-    absolute_max=None,
+-    can_delete_extra=True,
+-    renderer=None,
+-    edit_only=False,
+-):
++def inlineformset_factory(parent_model, model, form=ModelForm,
++                          formset=BaseInlineFormSet, fk_name=None,
++                          fields=None, exclude=None, extra=3, can_order=False,
++                          can_delete=True, max_num=None, formfield_callback=None,
++                          widgets=None, validate_max=False, localized_fields=None,
++                          labels=None, help_texts=None, error_messages=None,
++                          min_num=None, validate_min=False, field_classes=None,
++                          absolute_max=None, can_delete_extra=True):
+     """
+     Return an ``InlineFormSet`` for the given kwargs.
+ 
+@@ -1304,28 +789,26 @@ def inlineformset_factory(
+     if fk.unique:
+         max_num = 1
+     kwargs = {
+-        "form": form,
+-        "formfield_callback": formfield_callback,
+-        "formset": formset,
+-        "extra": extra,
+-        "can_delete": can_delete,
+-        "can_order": can_order,
+-        "fields": fields,
+-        "exclude": exclude,
+-        "min_num": min_num,
+-        "max_num": max_num,
+-        "widgets": widgets,
+-        "validate_min": validate_min,
+-        "validate_max": validate_max,
+-        "localized_fields": localized_fields,
+-        "labels": labels,
+-        "help_texts": help_texts,
+-        "error_messages": error_messages,
+-        "field_classes": field_classes,
+-        "absolute_max": absolute_max,
+-        "can_delete_extra": can_delete_extra,
+-        "renderer": renderer,
+-        "edit_only": edit_only,
++        'form': form,
++        'formfield_callback': formfield_callback,
++        'formset': formset,
++        'extra': extra,
++        'can_delete': can_delete,
++        'can_order': can_order,
++        'fields': fields,
++        'exclude': exclude,
++        'min_num': min_num,
++        'max_num': max_num,
++        'widgets': widgets,
++        'validate_min': validate_min,
++        'validate_max': validate_max,
++        'localized_fields': localized_fields,
++        'labels': labels,
++        'help_texts': help_texts,
++        'error_messages': error_messages,
++        'field_classes': field_classes,
++        'absolute_max': absolute_max,
++        'can_delete_extra': can_delete_extra,
+     }
+     FormSet = modelformset_factory(model, **kwargs)
+     FormSet.fk = fk
+@@ -1334,16 +817,14 @@ def inlineformset_factory(
+ 
+ # Fields #####################################################################
+ 
+-
+ class InlineForeignKeyField(Field):
+     """
+     A basic integer field that deals with validating the given value to a
+     given parent instance in an inline.
+     """
+-
+     widget = HiddenInput
+     default_error_messages = {
+-        "invalid_choice": _("The inline value did not match the parent instance."),
++        'invalid_choice': _('The inline value did not match the parent instance.'),
+     }
+ 
+     def __init__(self, parent_instance, *args, pk_field=False, to_field=None, **kwargs):
+@@ -1370,9 +851,7 @@ class InlineForeignKeyField(Field):
+         else:
+             orig = self.parent_instance.pk
+         if str(value) != str(orig):
+-            raise ValidationError(
+-                self.error_messages["invalid_choice"], code="invalid_choice"
+-            )
++            raise ValidationError(self.error_messages['invalid_choice'], code='invalid_choice')
+         return self.parent_instance
+ 
+     def has_changed(self, initial, data):
+@@ -1387,9 +866,6 @@ class ModelChoiceIteratorValue:
+     def __str__(self):
+         return str(self.value)
+ 
+-    def __hash__(self):
+-        return hash(self.value)
+-
+     def __eq__(self, other):
+         if isinstance(other, ModelChoiceIteratorValue):
+             other = other.value
+@@ -1429,50 +905,33 @@ class ModelChoiceIterator:
+ 
+ class ModelChoiceField(ChoiceField):
+     """A ChoiceField whose choices are a model QuerySet."""
+-
+     # This class is a subclass of ChoiceField for purity, but it doesn't
+     # actually use any of ChoiceField's implementation.
+     default_error_messages = {
+-        "invalid_choice": _(
+-            "Select a valid choice. That choice is not one of the available choices."
+-        ),
++        'invalid_choice': _('Select a valid choice. That choice is not one of'
++                            ' the available choices.'),
+     }
+     iterator = ModelChoiceIterator
+ 
+-    def __init__(
+-        self,
+-        queryset,
+-        *,
+-        empty_label="---------",
+-        required=True,
+-        widget=None,
+-        label=None,
+-        initial=None,
+-        help_text="",
+-        to_field_name=None,
+-        limit_choices_to=None,
+-        blank=False,
+-        **kwargs,
+-    ):
++    def __init__(self, queryset, *, empty_label="---------",
++                 required=True, widget=None, label=None, initial=None,
++                 help_text='', to_field_name=None, limit_choices_to=None,
++                 blank=False, **kwargs):
+         # Call Field instead of ChoiceField __init__() because we don't need
+         # ChoiceField.__init__().
+         Field.__init__(
+-            self,
+-            required=required,
+-            widget=widget,
+-            label=label,
+-            initial=initial,
+-            help_text=help_text,
+-            **kwargs,
++            self, required=required, widget=widget, label=label,
++            initial=initial, help_text=help_text, **kwargs
+         )
+-        if (required and initial is not None) or (
+-            isinstance(self.widget, RadioSelect) and not blank
++        if (
++            (required and initial is not None) or
++            (isinstance(self.widget, RadioSelect) and not blank)
+         ):
+             self.empty_label = None
+         else:
+             self.empty_label = empty_label
+         self.queryset = queryset
+-        self.limit_choices_to = limit_choices_to  # limit the queryset later.
++        self.limit_choices_to = limit_choices_to   # limit the queryset later.
+         self.to_field_name = to_field_name
+ 
+     def get_limit_choices_to(self):
+@@ -1514,7 +973,7 @@ class ModelChoiceField(ChoiceField):
+     def _get_choices(self):
+         # If self._choices is set, then somebody must have manually set
+         # the property self.choices. In this case, just return self._choices.
+-        if hasattr(self, "_choices"):
++        if hasattr(self, '_choices'):
+             return self._choices
+ 
+         # Otherwise, execute the QuerySet in self.queryset to determine the
+@@ -1529,7 +988,7 @@ class ModelChoiceField(ChoiceField):
+     choices = property(_get_choices, ChoiceField._set_choices)
+ 
+     def prepare_value(self, value):
+-        if hasattr(value, "_meta"):
++        if hasattr(value, '_meta'):
+             if self.to_field_name:
+                 return value.serializable_value(self.to_field_name)
+             else:
+@@ -1540,16 +999,12 @@ class ModelChoiceField(ChoiceField):
+         if value in self.empty_values:
+             return None
+         try:
+-            key = self.to_field_name or "pk"
++            key = self.to_field_name or 'pk'
+             if isinstance(value, self.queryset.model):
+                 value = getattr(value, key)
+             value = self.queryset.get(**{key: value})
+         except (ValueError, TypeError, self.queryset.model.DoesNotExist):
+-            raise ValidationError(
+-                self.error_messages["invalid_choice"],
+-                code="invalid_choice",
+-                params={"value": value},
+-            )
++            raise ValidationError(self.error_messages['invalid_choice'], code='invalid_choice')
+         return value
+ 
+     def validate(self, value):
+@@ -1558,26 +1013,31 @@ class ModelChoiceField(ChoiceField):
+     def has_changed(self, initial, data):
+         if self.disabled:
+             return False
+-        initial_value = initial if initial is not None else ""
+-        data_value = data if data is not None else ""
++        initial_value = initial if initial is not None else ''
++        data_value = data if data is not None else ''
+         return str(self.prepare_value(initial_value)) != str(data_value)
+ 
+ 
+ class ModelMultipleChoiceField(ModelChoiceField):
+     """A MultipleChoiceField whose choices are a model QuerySet."""
+-
+     widget = SelectMultiple
+     hidden_widget = MultipleHiddenInput
+     default_error_messages = {
+-        "invalid_list": _("Enter a list of values."),
+-        "invalid_choice": _(
+-            "Select a valid choice. %(value)s is not one of the available choices."
+-        ),
+-        "invalid_pk_value": _("â%(pk)sâ is not a valid value."),
++        'invalid_list': _('Enter a list of values.'),
++        'invalid_choice': _('Select a valid choice. %(value)s is not one of the'
++                            ' available choices.'),
++        'invalid_pk_value': _('â%(pk)sâ is not a valid value.')
+     }
+ 
+     def __init__(self, queryset, **kwargs):
+         super().__init__(queryset, empty_label=None, **kwargs)
++        if self.error_messages.get('list') is not None:
++            warnings.warn(
++                "The 'list' error message key is deprecated in favor of "
++                "'invalid_list'.",
++                RemovedInDjango40Warning, stacklevel=2,
++            )
++            self.error_messages['invalid_list'] = self.error_messages['list']
+ 
+     def to_python(self, value):
+         if not value:
+@@ -1587,13 +1047,13 @@ class ModelMultipleChoiceField(ModelChoiceField):
+     def clean(self, value):
+         value = self.prepare_value(value)
+         if self.required and not value:
+-            raise ValidationError(self.error_messages["required"], code="required")
++            raise ValidationError(self.error_messages['required'], code='required')
+         elif not self.required and not value:
+             return self.queryset.none()
+         if not isinstance(value, (list, tuple)):
+             raise ValidationError(
+-                self.error_messages["invalid_list"],
+-                code="invalid_list",
++                self.error_messages['invalid_list'],
++                code='invalid_list',
+             )
+         qs = self._check_values(value)
+         # Since this overrides the inherited ModelChoiceField.clean
+@@ -1607,7 +1067,7 @@ class ModelMultipleChoiceField(ModelChoiceField):
+         corresponding objects. Raise a ValidationError if a given value is
+         invalid (not a valid PK, not in the queryset, etc.)
+         """
+-        key = self.to_field_name or "pk"
++        key = self.to_field_name or 'pk'
+         # deduplicate given values to avoid creating many querysets or
+         # requiring the database backend deduplicate efficiently.
+         try:
+@@ -1615,35 +1075,33 @@ class ModelMultipleChoiceField(ModelChoiceField):
+         except TypeError:
+             # list of lists isn't hashable, for example
+             raise ValidationError(
+-                self.error_messages["invalid_list"],
+-                code="invalid_list",
++                self.error_messages['invalid_list'],
++                code='invalid_list',
+             )
+         for pk in value:
+             try:
+                 self.queryset.filter(**{key: pk})
+             except (ValueError, TypeError):
+                 raise ValidationError(
+-                    self.error_messages["invalid_pk_value"],
+-                    code="invalid_pk_value",
+-                    params={"pk": pk},
++                    self.error_messages['invalid_pk_value'],
++                    code='invalid_pk_value',
++                    params={'pk': pk},
+                 )
+-        qs = self.queryset.filter(**{"%s__in" % key: value})
++        qs = self.queryset.filter(**{'%s__in' % key: value})
+         pks = {str(getattr(o, key)) for o in qs}
+         for val in value:
+             if str(val) not in pks:
+                 raise ValidationError(
+-                    self.error_messages["invalid_choice"],
+-                    code="invalid_choice",
+-                    params={"value": val},
++                    self.error_messages['invalid_choice'],
++                    code='invalid_choice',
++                    params={'value': val},
+                 )
+         return qs
+ 
+     def prepare_value(self, value):
+-        if (
+-            hasattr(value, "__iter__")
+-            and not isinstance(value, str)
+-            and not hasattr(value, "_meta")
+-        ):
++        if (hasattr(value, '__iter__') and
++                not isinstance(value, str) and
++                not hasattr(value, '_meta')):
+             prepare_value = super().prepare_value
+             return [prepare_value(v) for v in value]
+         return super().prepare_value(value)
+@@ -1663,6 +1121,7 @@ class ModelMultipleChoiceField(ModelChoiceField):
+ 
+ 
+ def modelform_defines_fields(form_class):
+-    return hasattr(form_class, "_meta") and (
+-        form_class._meta.fields is not None or form_class._meta.exclude is not None
++    return hasattr(form_class, '_meta') and (
++        form_class._meta.fields is not None or
++        form_class._meta.exclude is not None
+     )
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: asgiref>=3.7.0 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Django==5.0.dev20230707060601) (3.8.1)
+Requirement already satisfied: sqlparse>=0.3.1 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Django==5.0.dev20230707060601) (0.5.2)
+Building wheels for collected packages: Django
+  Building editable for Django (pyproject.toml): started
+  Building editable for Django (pyproject.toml): finished with status 'done'
+  Created wheel for Django: filename=django-5.0.dev20230707060601-0.editable-py3-none-any.whl size=27611 sha256=6d6b0fdbd962d2c2887f6629da4cff42391bf0ed43b1ee03ca99f076f10808d7
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9fvvi22o/wheels/49/5f/4f/01b7d31ea6ddac9643da788242d33e5fd3467d95d17b032c6b
+Successfully built Django
+Installing collected packages: Django
+  Attempting uninstall: Django
+    Found existing installation: Django 5.0.dev20230707060601
+    Uninstalling Django-5.0.dev20230707060601:
+      Successfully uninstalled Django-5.0.dev20230707060601
+Successfully installed Django-5.0.dev20230707060601
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout f64fd47a7627ed6ffe2df2a32ded6ee528a784eb tests/model_formsets/test_uuid.py
+Updated 0 paths from 1abf1f8f94
++ git apply -v -
+Checking patch tests/model_formsets/test_uuid.py...
+Applied patch tests/model_formsets/test_uuid.py cleanly.
++ : '>>>>> Start Test Output'
++ ./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1 model_formsets.test_uuid
+Traceback (most recent call last):
+  File "/testbed/./tests/runtests.py", line 27, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File "/testbed/django/test/__init__.py", line 3, in <module>
+    from django.test.client import AsyncClient, AsyncRequestFactory, Client, RequestFactory
+  File "/testbed/django/test/client.py", line 15, in <module>
+    from django.core.handlers.asgi import ASGIRequest
+  File "/testbed/django/core/handlers/asgi.py", line 13, in <module>
+    from django.core.handlers import base
+  File "/testbed/django/core/handlers/base.py", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File "/testbed/django/urls/__init__.py", line 1, in <module>
+    from .base import (
+  File "/testbed/django/urls/base.py", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File "/testbed/django/urls/exceptions.py", line 1, in <module>
+    from django.http import Http404
+  File "/testbed/django/http/__init__.py", line 9, in <module>
+    from django.http.response import (
+  File "/testbed/django/http/response.py", line 19, in <module>
+    from django.core.serializers.json import DjangoJSONEncoder
+  File "/testbed/django/core/serializers/__init__.py", line 23, in <module>
+    from django.core.serializers.base import SerializerDoesNotExist
+  File "/testbed/django/core/serializers/base.py", line 7, in <module>
+    from django.db import models
+  File "/testbed/django/db/models/__init__.py", line 3, in <module>
+    from django.db.models.aggregates import *  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/db/models/aggregates.py", line 5, in <module>
+    from django.db.models.expressions import Case, Func, Star, Value, When
+  File "/testbed/django/db/models/expressions.py", line 12, in <module>
+    from django.db.models import fields
+  File "/testbed/django/db/models/fields/__init__.py", line 11, in <module>
+    from django import forms
+  File "/testbed/django/forms/__init__.py", line 10, in <module>
+    from django.forms.models import *  # NOQA
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/testbed/django/forms/models.py", line 18, in <module>
+    from django.utils.deprecation import RemovedInDjango40Warning
+ImportError: cannot import name 'RemovedInDjango40Warning' from 'django.utils.deprecation' (/testbed/django/utils/deprecation.py)
++ : '>>>>> End Test Output'
++ git checkout f64fd47a7627ed6ffe2df2a32ded6ee528a784eb tests/model_formsets/test_uuid.py
+Updated 1 path from 1abf1f8f94

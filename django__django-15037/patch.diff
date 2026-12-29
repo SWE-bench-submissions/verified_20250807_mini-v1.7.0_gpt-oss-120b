@@ -1,0 +1,306 @@
+diff --git a/django/core/management/commands/inspectdb.py b/django/core/management/commands/inspectdb.py
+index f9b4bfb477..2d555f62ab 100644
+--- a/django/core/management/commands/inspectdb.py
++++ b/django/core/management/commands/inspectdb.py
+@@ -93,8 +93,6 @@ class Command(BaseCommand):
+                 yield ''
+                 yield 'class %s(models.Model):' % table2model(table_name)
+                 known_models.append(table2model(table_name))
+-                used_column_names = []  # Holds column names used in the table so far
+-                column_to_field_name = {}  # Maps column names to names of model fields
+                 for row in table_description:
+                     comment_notes = []  # Holds Field notes, to be displayed in a Python comment.
+                     extra_params = {}  # Holds Field parameters such as 'db_column'.
+@@ -106,6 +104,8 @@ class Command(BaseCommand):
+                     extra_params.update(params)
+                     comment_notes.extend(notes)
+ 
++                    used_column_names.append(att_name)
++                    column_to_field_name[column_name] = att_name
+                     used_column_names.append(att_name)
+                     column_to_field_name[column_name] = att_name
+ 
+@@ -115,118 +115,51 @@ class Command(BaseCommand):
+                     elif column_name in unique_columns:
+                         extra_params['unique'] = True
+ 
+-                    if is_relation:
+-                        if extra_params.pop('unique', False) or extra_params.get('primary_key'):
+-                            rel_type = 'OneToOneField'
+-                        else:
+-                            rel_type = 'ForeignKey'
+-                        rel_to = (
+-                            "self" if relations[column_name][1] == table_name
+-                            else table2model(relations[column_name][1])
+-                        )
+-                        if rel_to in known_models:
+-                            field_type = '%s(%s' % (rel_type, rel_to)
+-                        else:
+-                            field_type = "%s('%s'" % (rel_type, rel_to)
+-                    else:
+-                        # Calling `get_field_type` to get the field type string and any
+-                        # additional parameters and notes.
+-                        field_type, field_params, field_notes = self.get_field_type(connection, table_name, row)
+-                        extra_params.update(field_params)
+-                        comment_notes.extend(field_notes)
+-
+-                        field_type += '('
+-
+-                    # Don't output 'id = meta.AutoField(primary_key=True)', because
+-                    # that's assumed if it doesn't exist.
+-                    if att_name == 'id' and extra_params == {'primary_key': True}:
+-                        if field_type == 'AutoField(':
+-                            continue
+-                        elif field_type == connection.features.introspected_field_types['AutoField'] + '(':
+-                            comment_notes.append('AutoField?')
+-
+-                    # Add 'null' and 'blank', if the 'null_ok' flag was present in the
+-                    # table description.
+-                    if row.null_ok:  # If it's NULL...
+-                        extra_params['blank'] = True
+-                        extra_params['null'] = True
+-
+-                    field_desc = '%s = %s%s' % (
+-                        att_name,
+-                        # Custom fields will have a dotted path
+-                        '' if '.' in field_type else 'models.',
+-                        field_type,
+-                    )
+-                    if field_type.startswith(('ForeignKey(', 'OneToOneField(')):
+-                        field_desc += ', models.DO_NOTHING'
+-
+-                    if extra_params:
+-                        if not field_desc.endswith('('):
+-                            field_desc += ', '
+-                        field_desc += ', '.join('%s=%r' % (k, v) for k, v in extra_params.items())
+-                    field_desc += ')'
+-                    if comment_notes:
+-                        field_desc += '  # ' + ' '.join(comment_notes)
+-                    yield '    %s' % field_desc
+-                is_view = any(info.name == table_name and info.type == 'v' for info in table_info)
+-                is_partition = any(info.name == table_name and info.type == 'p' for info in table_info)
+-                yield from self.get_meta(table_name, constraints, column_to_field_name, is_view, is_partition)
+-
+-    def normalize_col_name(self, col_name, used_column_names, is_relation):
+-        """
+-        Modify the column name to make it Python-compatible as a field name
+-        """
+-        field_params = {}
+-        field_notes = []
+-
+-        new_name = col_name.lower()
+-        if new_name != col_name:
+-            field_notes.append('Field name made lowercase.')
+-
+         if is_relation:
+-            if new_name.endswith('_id'):
+-                new_name = new_name[:-3]
++            # Determine relation type.
++            if extra_params.pop('unique', False) or extra_params.get('primary_key'):
++                rel_type = 'OneToOneField'
+             else:
+-                field_params['db_column'] = col_name
+-
+-        new_name, num_repl = re.subn(r'\W', '_', new_name)
+-        if num_repl > 0:
+-            field_notes.append('Field renamed to remove unsuitable characters.')
+-
+-        if new_name.find(LOOKUP_SEP) >= 0:
+-            while new_name.find(LOOKUP_SEP) >= 0:
+-                new_name = new_name.replace(LOOKUP_SEP, '_')
+-            if col_name.lower().find(LOOKUP_SEP) >= 0:
+-                # Only add the comment if the double underscore was in the original name
+-                field_notes.append("Field renamed because it contained more than one '_' in a row.")
+-
+-        if new_name.startswith('_'):
+-            new_name = 'field%s' % new_name
+-            field_notes.append("Field renamed because it started with '_'.")
+-
+-        if new_name.endswith('_'):
+-            new_name = '%sfield' % new_name
+-            field_notes.append("Field renamed because it ended with '_'.")
+-
+-        if keyword.iskeyword(new_name):
+-            new_name += '_field'
+-            field_notes.append('Field renamed because it was a Python reserved word.')
+-
+-        if new_name[0].isdigit():
+-            new_name = 'number_%s' % new_name
+-            field_notes.append("Field renamed because it wasn't a valid Python identifier.")
+-
+-        if new_name in used_column_names:
+-            num = 0
+-            while '%s_%d' % (new_name, num) in used_column_names:
+-                num += 1
+-            new_name = '%s_%d' % (new_name, num)
+-            field_notes.append('Field renamed because of name conflict.')
+-
+-        if col_name != new_name and field_notes:
+-            field_params['db_column'] = col_name
+-
+-        return new_name, field_params, field_notes
++                rel_type = 'ForeignKey'
++            # Determine the related model name.
++            if column_name in relations:
++                rel_to = ("self" if relations[column_name][1] == table_name else table2model(relations[column_name][1]))
++            else:
++                # Determine related table from constraints
++                rel_table = None
++                for cons in constraints.values():
++                    if cons.get("foreign_key") and column_name in cons["columns"]:
++                        rel_table = cons["foreign_key"][0]
++                        break
++                rel_to = table2model(rel_table) if rel_table else None
++            # Determine referenced column for the foreign key.
++            # If the foreign key points to a unique column that is not the primary key,
++            # add `to_field` to the field definition.
++            ref_column = None
++            for cons in constraints.values():
++                if cons.get('foreign_key') and column_name in cons['columns']:
++                    # cons['foreign_key'] is a tuple (other_table, other_column)
++                    ref_column = cons['foreign_key'][1]
++                    break
++            if ref_column:
++                try:
++                    pk_col = connection.introspection.get_primary_key_column(
++                        cursor, relations[column_name][1]
++                    )
++                except Exception:
++                    pk_col = None
++                if ref_column != pk_col:
++                    extra_params['to_field'] = ref_column
++            if rel_to in known_models:
++                field_type = "%s(%s" % (rel_type, rel_to)
++            else:
++                field_type = "%s('%s'" % (rel_type, rel_to)
++        else:
++            # Non‑relation field handling.
++            field_type, field_params, field_notes = self.get_field_type(connection, table_name, row)
++            extra_params.update(field_params)
++            comment_notes.extend(field_notes)
++            field_type += '('
+ 
+     def get_field_type(self, connection, table_name, row):
+         """
+@@ -297,3 +230,40 @@ class Command(BaseCommand):
+             tup = '(' + ', '.join(unique_together) + ',)'
+             meta += ["        unique_together = %s" % tup]
+         return meta
++    def normalize_col_name(self, col_name, used_column_names, is_relation):
++        """
++        Modify the column name to make it Python-compatible as a field name
++        """
++        field_params = {}
++        field_notes = []
++
++        new_name = col_name.lower()
++        if new_name != col_name:
++            field_notes.append('Field name made lowercase.')
++
++        if is_relation:
++            if new_name.endswith('_id'):
++                new_name = new_name[:-3]
++            else:
++                field_params['db_column'] = col_name
++
++        new_name, num_repl = re.subn(r'\W', '_', new_name)
++        if num_repl > 0:
++            field_notes.append('Field renamed to remove unsuitable characters.')
++
++        if new_name.find(LOOKUP_SEP) >= 0:
++            while new_name.find(LOOKUP_SEP) >= 0:
++                new_name = new_name.replace(LOOKUP_SEP, '_')
++            if col_name.lower().find(LOOKUP_SEP) >= 0:
++                # Only add the comment if the double underscore was in the original name
++                field_notes.append('Field renamed because it contained more than one "_" in a row.')
++
++        if new_name.startswith('_'):
++            new_name = 'field%s' % new_name
++            field_notes.append("Field renamed because it started with '_'.")
++
++        if new_name.endswith('_'):
++            new_name = '%sfield' % new_name
++            field_notes.append("Field renamed because it ended with '_'.")
++
++        return new_name, field_params, field_notes
+diff --git a/test.db b/test.db
+new file mode 100644
+index 0000000000..49e5ded6ab
+Binary files /dev/null and b/test.db differ
+diff --git a/test_inspectdb.py b/test_inspectdb.py
+new file mode 100644
+index 0000000000..22b7213aaa
+--- /dev/null
++++ b/test_inspectdb.py
+@@ -0,0 +1,56 @@
++import os
++import sys
++import django
++from django.conf import settings
++
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++DB_PATH = os.path.join(BASE_DIR, 'test.db')
++
++# Minimal Django settings
++if not settings.configured:
++    settings.configure(
++        DATABASES={
++            'default': {
++                'ENGINE': 'django.db.backends.sqlite3',
++                'NAME': DB_PATH,
++            }
++        },
++        INSTALLED_APPS=[],
++        DEFAULT_AUTO_FIELD='django.db.models.AutoField',
++    )
++django.setup()
++
++from django.db import connection
++from django.core.management import call_command
++from io import StringIO
++
++# Create tables matching the PR description
++with connection.cursor() as cursor:
++    cursor.execute("DROP TABLE IF EXISTS bar;")
++    cursor.execute("DROP TABLE IF EXISTS foo;")
++    cursor.execute("""
++        CREATE TABLE foo (
++            id INTEGER PRIMARY KEY AUTOINCREMENT,
++            other_id INTEGER UNIQUE
++        );
++    """)
++    cursor.execute("""
++        CREATE TABLE bar (
++            id INTEGER PRIMARY KEY AUTOINCREMENT,
++            other_id INTEGER,
++            CONSTRAINT myconst FOREIGN KEY(other_id) REFERENCES foo(other_id)
++        );
++    """)
++
++# Run inspectdb
++out = StringIO()
++call_command('inspectdb', stdout=out)
++output = out.getvalue()
++print(output)
++
++# Simple check: ensure `to_field='other_id'` appears in the generated model for Bar
++if "to_field='other_id'" in output or 'to_field="other_id"' in output:
++    sys.exit(0)
++else:
++    sys.stderr.write("FAIL: to_field not found in inspectdb output\\n")
++    sys.exit(1)
+diff --git a/tmp_settings.py b/tmp_settings.py
+new file mode 100644
+index 0000000000..d3d2b921c6
+--- /dev/null
++++ b/tmp_settings.py
+@@ -0,0 +1,9 @@
++import os
++BASE_DIR = os.path.dirname(os.path.abspath(__file__))
++DATABASES = {
++    'default': {
++        'ENGINE': 'django.db.backends.sqlite3',
++        'NAME': os.path.join(BASE_DIR, 'tmp.db'),
++    }
++}
++INSTALLED_APPS = []

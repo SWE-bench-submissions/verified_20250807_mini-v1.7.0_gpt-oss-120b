@@ -1,0 +1,36 @@
+diff --git a/astropy/units/quantity.py b/astropy/units/quantity.py
+index b98abfafb0..04ac9bb56e 100644
+--- a/astropy/units/quantity.py
++++ b/astropy/units/quantity.py
+@@ -640,7 +640,19 @@ class Quantity(np.ndarray):
+         # input to that expected (e.g., radian for np.sin), or to get
+         # consistent units between two inputs (e.g., in np.add) --
+         # and the unit of the result (or tuple of units for nout > 1).
+-        converters, unit = converters_and_unit(function, method, *inputs)
++        # Determine the converters and the result unit. If the inputs are
++        # incompatible (e.g., adding quantities with different, non‑compatible
++        # units) ``converters_and_unit`` raises ``UnitConversionError``.
++        # According to the NumPy ufunc protocol, ``__array_ufunc__`` should
++        # return ``NotImplemented`` in such cases so that the reflected
++        # operation can be attempted. Previously this exception propagated,
++        # causing a ValueError deep inside Astropy and preventing the reflected
++        # method from being called. We catch the error here and return
++        # ``NotImplemented`` to conform to the protocol.
++        try:
++            converters, unit = converters_and_unit(function, method, *inputs)
++        except UnitConversionError:
++            return NotImplemented
+ 
+         out = kwargs.get("out", None)
+         # Avoid loop back by turning any Quantity output into array views.
+diff --git a/pyproject.toml b/pyproject.toml
+index 486d6b9b3b..1c5f74f3a1 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

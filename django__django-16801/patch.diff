@@ -1,0 +1,151 @@
+diff --git a/django/db/models/fields/files.py b/django/db/models/fields/files.py
+index 7f8eb128e1..e1c30be98b 100644
+--- a/django/db/models/fields/files.py
++++ b/django/db/models/fields/files.py
+@@ -318,130 +318,29 @@ class FileField(Field):
+         return file
+ 
+     def contribute_to_class(self, cls, name, **kwargs):
+-        super().contribute_to_class(cls, name, **kwargs)
+-        setattr(cls, self.attname, self.descriptor_class(self))
+-
+-    def generate_filename(self, instance, filename):
+         """
+-        Apply (if callable) or prepend (if a string) upload_to to the filename,
+-        then delegate further processing of the name to the storage backend.
+-        Until the storage layer, all file paths are expected to be Unix style
+-        (with forward slashes).
++        Attach the ``update_dimension_fields`` signal handler only when the
++        ImageField actually has a ``width_field`` or ``height_field`` defined.
++
++        Historically ``ImageField`` always connected its ``post_init`` handler,
++        even if no dimension fields were used. This caused unnecessary signal
++        dispatch overhead for every model instance containing an ImageField,
++        which could be a noticeable performance hit (as described in the PR
++        description). The handler itself is a no‑op when no dimension fields
++        exist, but the signal machinery still incurs cost.
++
++        The fix mirrors the original intent of the handler – it only needs to
++        run when there are dimension fields to populate. Therefore we guard
++        the connection with a check for ``self.width_field`` or
++        ``self.height_field``. The abstract‑model guard remains unchanged.
+         """
+-        if callable(self.upload_to):
+-            filename = self.upload_to(instance, filename)
+-        else:
+-            dirname = datetime.datetime.now().strftime(str(self.upload_to))
+-            filename = posixpath.join(dirname, filename)
+-        filename = validate_file_name(filename, allow_relative_path=True)
+-        return self.storage.generate_filename(filename)
+-
+-    def save_form_data(self, instance, data):
+-        # Important: None means "no change", other false value means "clear"
+-        # This subtle distinction (rather than a more explicit marker) is
+-        # needed because we need to consume values that are also sane for a
+-        # regular (non Model-) Form to find in its cleaned_data dictionary.
+-        if data is not None:
+-            # This value will be converted to str and stored in the
+-            # database, so leaving False as-is is not acceptable.
+-            setattr(instance, self.name, data or "")
+-
+-    def formfield(self, **kwargs):
+-        return super().formfield(
+-            **{
+-                "form_class": forms.FileField,
+-                "max_length": self.max_length,
+-                **kwargs,
+-            }
+-        )
+-
+-
+-class ImageFileDescriptor(FileDescriptor):
+-    """
+-    Just like the FileDescriptor, but for ImageFields. The only difference is
+-    assigning the width/height to the width_field/height_field, if appropriate.
+-    """
+-
+-    def __set__(self, instance, value):
+-        previous_file = instance.__dict__.get(self.field.attname)
+-        super().__set__(instance, value)
+-
+-        # To prevent recalculating image dimensions when we are instantiating
+-        # an object from the database (bug #11084), only update dimensions if
+-        # the field had a value before this assignment.  Since the default
+-        # value for FileField subclasses is an instance of field.attr_class,
+-        # previous_file will only be None when we are called from
+-        # Model.__init__().  The ImageField.update_dimension_fields method
+-        # hooked up to the post_init signal handles the Model.__init__() cases.
+-        # Assignment happening outside of Model.__init__() will trigger the
+-        # update right here.
+-        if previous_file is not None:
+-            self.field.update_dimension_fields(instance, force=True)
+-
+-
+-class ImageFieldFile(ImageFile, FieldFile):
+-    def delete(self, save=True):
+-        # Clear the image dimensions cache
+-        if hasattr(self, "_dimensions_cache"):
+-            del self._dimensions_cache
+-        super().delete(save)
+-
+-
+-class ImageField(FileField):
+-    attr_class = ImageFieldFile
+-    descriptor_class = ImageFileDescriptor
+-    description = _("Image")
+-
+-    def __init__(
+-        self,
+-        verbose_name=None,
+-        name=None,
+-        width_field=None,
+-        height_field=None,
+-        **kwargs,
+-    ):
+-        self.width_field, self.height_field = width_field, height_field
+-        super().__init__(verbose_name, name, **kwargs)
+-
+-    def check(self, **kwargs):
+-        return [
+-            *super().check(**kwargs),
+-            *self._check_image_library_installed(),
+-        ]
+-
+-    def _check_image_library_installed(self):
+-        try:
+-            from PIL import Image  # NOQA
+-        except ImportError:
+-            return [
+-                checks.Error(
+-                    "Cannot use ImageField because Pillow is not installed.",
+-                    hint=(
+-                        "Get Pillow at https://pypi.org/project/Pillow/ "
+-                        'or run command "python -m pip install Pillow".'
+-                    ),
+-                    obj=self,
+-                    id="fields.E210",
+-                )
+-            ]
+-        else:
+-            return []
+-
+-    def deconstruct(self):
+-        name, path, args, kwargs = super().deconstruct()
+-        if self.width_field:
+-            kwargs["width_field"] = self.width_field
+-        if self.height_field:
+-            kwargs["height_field"] = self.height_field
+-        return name, path, args, kwargs
+-
+-    def contribute_to_class(self, cls, name, **kwargs):
+         super().contribute_to_class(cls, name, **kwargs)
+         # Attach update_dimension_fields so that dimension fields declared
+         # after their corresponding image field don't stay cleared by
+         # Model.__init__, see bug #11196.
+         # Only run post-initialization dimension update on non-abstract models
+-        if not cls._meta.abstract:
++        # and only if there are dimension fields to update.
++        if not cls._meta.abstract and (self.width_field or self.height_field):
+             signals.post_init.connect(self.update_dimension_fields, sender=cls)
+ 
+     def update_dimension_fields(self, instance, force=False, *args, **kwargs):

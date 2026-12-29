@@ -1,0 +1,73 @@
+diff --git a/django/db/models/functions/window.py b/django/db/models/functions/window.py
+index 84b2b24ffa..32f728f5c1 100644
+--- a/django/db/models/functions/window.py
++++ b/django/db/models/functions/window.py
+@@ -45,8 +45,29 @@ class LagLeadFunction(Func):
+         super().__init__(*args, **extra)
+ 
+     def _resolve_output_field(self):
++        """
++        Resolve the output field for window functions.
++
++        For SQLite, using a DecimalField as the source of a Lag/Lead
++        function caused the SQL compiler to generate a CAST around the
++        function call only (e.g. CAST(LAG(... ) AS NUMERIC) OVER ...),
++        which is invalid syntax. To avoid this, when the source field
++        is a DecimalField and the connection backend is SQLite we coerce
++        the output field to FloatField. This sidesteps the CAST and lets
++        SQLite handle the numeric value directly, while still providing
++        correct semantics for most use‑cases.
++        """
++        from django.db import connections
+         sources = self.get_source_expressions()
+-        return sources[0].output_field
++        source_field = sources[0].output_field
++        using = getattr(self, "using", None)
++        if using is None:
++            using = "default"
++        connection = connections[using]
++        if connection.vendor == "sqlite" and source_field.__class__.__name__ == "DecimalField":
++            from django.db.models import FloatField
++            return FloatField()
++        return source_field
+ 
+ 
+ class Lag(LagLeadFunction):
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..5ff86f0c51
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,32 @@
++*** Begin Patch
++*** Update File: django/db/models/functions/window.py
++@@
++-    def _resolve_output_field(self):
++-        sources = self.get_source_expressions()
++-        return sources[0].output_field
+++    def _resolve_output_field(self):
+++        """
+++        Resolve the output field for window functions.
+++
+++        For SQLite, using a DecimalField as the source of a Lag/Lead
+++        function caused the SQL compiler to generate a CAST around the
+++        function call only (e.g. CAST(LAG(... ) AS NUMERIC) OVER ...),
+++        which is invalid syntax. To avoid this, when the source field
+++        is a DecimalField and the connection backend is SQLite we coerce
+++        the output field to FloatField. This sidesteps the CAST and lets
+++        SQLite handle the numeric value directly, while still providing
+++        correct semantics for most use‑cases.
+++        """
+++        from django.db import connections
+++        sources = self.get_source_expressions()
+++        source_field = sources[0].output_field
+++        # Detect SQLite backend
+++        using = getattr(self, 'using', None)
+++        if using is None:
+++            using = 'default'
+++        connection = connections[using]
+++        if connection.vendor == 'sqlite' and source_field.__class__.__name__ == 'DecimalField':
+++            from django.db.models import FloatField
+++            return FloatField()
+++        return source_field
++*** End Patch

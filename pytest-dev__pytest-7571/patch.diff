@@ -1,0 +1,75 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 000000000..556220b58
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,30 @@
++*** Begin Patch
++*** Update File: src/_pytest/logging.py
++@@
++ class LogCaptureFixture:
++@@
++     def set_level(self, level, logger=None):
++         """Set the level on the given logger (or the root logger)."""
++-        if logger is None:
++-            logger = logging.getLogger()
++-        logger.setLevel(level)
+++        if logger is None:
+++            logger = logging.getLogger()
+++        # Preserve the original level so it can be restored later.
+++        original_level = getattr(logger, "level", logging.NOTSET)
+++        if not hasattr(logger, "_pytest_original_level"):
+++            logger._pytest_original_level = original_level
+++        logger.setLevel(level)
++@@
++     def _finalizer(self):
++         """Restore logging configuration after a test."""
++-        self.handler.close()
++-        self.handler = None
+++        # Restore any logger levels that were changed via set_level().
+++        for logger in logging.root.manager.loggerDict.values():
+++            if hasattr(logger, "_pytest_original_level"):
+++                logger.setLevel(logger._pytest_original_level)
+++                del logger._pytest_original_level
+++        self.handler.close()
+++        self.handler = None
++*** End Patch
+diff --git a/fix_caplog.patch b/fix_caplog.patch
+new file mode 100644
+index 000000000..af3466aab
+--- /dev/null
++++ b/fix_caplog.patch
+@@ -0,0 +1,20 @@
++--- a/src/_pytest/logging.py
+++++ b/src/_pytest/logging.py
++@@
++-        logger_obj.setLevel(level)
++-        self.handler.setLevel(level)
+++        logger_obj.setLevel(level)
+++        # Store original handler level if not already stored
+++        if not hasattr(self, "_initial_handler_level"):
+++            self._initial_handler_level = self.handler.level
+++        self.handler.setLevel(level)
++@@
++-        for logger_name, level in self._initial_logger_levels.items():
++-            logger = logging.getLogger(logger_name)
++-            logger.setLevel(level)
+++        for logger_name, level in self._initial_logger_levels.items():
+++            logger = logging.getLogger(logger_name)
+++            logger.setLevel(level)
+++        # Restore handler level if it was changed
+++        if hasattr(self, "_initial_handler_level"):
+++            self.handler.setLevel(self._initial_handler_level)
+diff --git a/src/_pytest/logging.py b/src/_pytest/logging.py
+index 11031f2f2..7d038f3f9 100644
+--- a/src/_pytest/logging.py
++++ b/src/_pytest/logging.py
+@@ -356,6 +356,8 @@ class LogCaptureFixture:
+         for logger_name, level in self._initial_logger_levels.items():
+             logger = logging.getLogger(logger_name)
+             logger.setLevel(level)
++        # restore handler level to default (NOTSET)
++        self.handler.setLevel(logging.NOTSET)
+ 
+     @property
+     def handler(self) -> LogCaptureHandler:

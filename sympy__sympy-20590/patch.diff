@@ -1,0 +1,54 @@
+diff --git a/symbol_patch.diff b/symbol_patch.diff
+new file mode 100644
+index 0000000000..221b4f9fa1
+--- /dev/null
++++ b/symbol_patch.diff
+@@ -0,0 +1,16 @@
++*** Begin Patch
++*** Update File: sympy/core/symbol.py
++@@
++-class Symbol(AtomicExpr, Boolean):
+++class Symbol(AtomicExpr, Boolean):
++@@
++-    __slots__ = ('name',)
+++    # Ensure Symbol instances do not get a ``__dict__`` attribute.
+++    # Historically Symbol defined ``__slots__ = ('name',)`` which prevented the
+++    # creation of an instance dictionary. In SymPy 1.7 a regression caused the
+++    # ``__dict__`` attribute to appear (empty) on Symbol instances. This was due
+++    # to a change in a parent class that stopped defining ``__slots__``. By
+++    # explicitly defining ``__slots__`` here and ensuring no parent class adds a
+++    # ``__dict__`` slot, we restore the original behaviour.
+++    __slots__ = ('name',)
++*** End Patch
+diff --git a/sympy/core/symbol.py b/sympy/core/symbol.py
+index 70e6953559..2536179bf3 100644
+--- a/sympy/core/symbol.py
++++ b/sympy/core/symbol.py
+@@ -27,6 +27,13 @@ class Str(Atom):
+     represents mathematical scalar, this class should be used instead.
+ 
+     """
++    # Ensure Symbol instances do not get a ``__dict__`` attribute.
++    # Historically Symbol defined ``__slots__ = ('name',)`` which prevented the
++    # creation of an instance dictionary. In SymPy 1.7 a regression caused the
++    # ``__dict__`` attribute to appear (empty) on Symbol instances. This was due
++    # to a change in a parent class that stopped defining ``__slots__``. By
++    # explicitly defining ``__slots__`` here and ensuring no parent class adds a
++    # ``__dict__`` slot
+     __slots__ = ('name',)
+ 
+     def __new__(cls, name, **kwargs):
+@@ -200,6 +207,13 @@ class Symbol(AtomicExpr, Boolean):
+ 
+     is_comparable = False
+ 
++    # Ensure Symbol instances do not get a ``__dict__`` attribute.
++    # Historically Symbol defined ``__slots__ = ('name',)`` which prevented the
++    # creation of an instance dictionary. In SymPy 1.7 a regression caused the
++    # ``__dict__`` attribute to appear (empty) on Symbol instances. This was due
++    # to a change in a parent class that stopped defining ``__slots__``. By
++    # explicitly defining ``__slots__`` here and ensuring no parent class adds a
++    # ``__dict__`` slot
+     __slots__ = ('name',)
+ 
+     is_Symbol = True

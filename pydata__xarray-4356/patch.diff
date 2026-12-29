@@ -1,0 +1,40 @@
+diff --git a/xarray/core/nanops.py b/xarray/core/nanops.py
+index 41c8d258..a97c06fe 100644
+--- a/xarray/core/nanops.py
++++ b/xarray/core/nanops.py
+@@ -25,22 +25,27 @@ def _replace_nan(a, val):
+ def _maybe_null_out(result, axis, mask, min_count=1):
+     """
+     xarray version of pandas.core.nanops._maybe_null_out
++
++    This implementation supports ``min_count`` for reductions over multiple
++    dimensions. When ``axis`` is an iterable, the total number of elements
++    reduced over is computed as the product of the sizes along those axes.
+     """
+-    if hasattr(axis, "__len__"):  # if tuple or list
+-        raise ValueError(
+-            "min_count is not available for reduction with more than one dimensions."
+-        )
++    if axis is None:
++        total_elements = mask.size
++    elif hasattr(axis, "__len__") and not isinstance(axis, (int, np.integer)):
++        total_elements = np.take(mask.shape, axis).prod()
++    else:
++        total_elements = mask.shape[axis]
+ 
+     if axis is not None and getattr(result, "ndim", False):
+-        null_mask = (mask.shape[axis] - mask.sum(axis) - min_count) < 0
++        null_mask = (total_elements - mask.sum(axis) - min_count) < 0
+         if null_mask.any():
+             dtype, fill_value = dtypes.maybe_promote(result.dtype)
+             result = result.astype(dtype)
+             result[null_mask] = fill_value
+-
+     elif getattr(result, "dtype", None) not in dtypes.NAT_TYPES:
+-        null_mask = mask.size - mask.sum()
+-        if null_mask < min_count:
++        null_mask = total_elements - mask.sum() < min_count
++        if null_mask:
+             result = np.nan
+ 
+     return result

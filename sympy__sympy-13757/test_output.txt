@@ -1,0 +1,1489 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   sympy/core/expr.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	fix_mul.patch
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit a5e6a101869e027e7930e694f8b1cfb082603453
+Merge: 8a3956d911 82317ab2d0
+Author: Kalevi Suominen <jksuom@gmail.com>
+Date:   Sat Dec 16 10:52:36 2017 +0200
+
+    Merge pull request #13678 from symbolique/master
+    
+    Fix is_real for trigonometric and hyperbolic functions
+
++ git -c core.fileMode=false diff a5e6a101869e027e7930e694f8b1cfb082603453
+diff --git a/sympy/core/expr.py b/sympy/core/expr.py
+index 72728c44ef..8e004c63d3 100644
+--- a/sympy/core/expr.py
++++ b/sympy/core/expr.py
+@@ -137,11 +137,33 @@ def __rsub__(self, other):
+     @_sympifyit('other', NotImplemented)
+     @call_highest_priority('__rmul__')
+     def __mul__(self, other):
++        """Multiplication.
++
++        The default implementation creates a ``Mul`` object. However, when the
++        right-hand operand is a :class:`sympy.polys.polytools.Poly`, the
++        ``Poly`` class provides its own ``__rmul__`` implementation that can
++        return a polynomial object directly. If ``Expr.__mul__`` creates a
++        ``Mul`` instance unconditionally, Python never gives ``Poly.__rmul__``
++        a chance to.__mul__`` does not return
++        ``NotImplemented``. This leads to expressions such as ``x*Poly(x)`` not
++        being evaluated to a polynomial.
++
++        To fix this, we check whether ``other`` is a ``Poly`` (or a subclass
++        thereof) **and** the left operand is a ``Symbol``. If both conditions are
++        met, we return ``NotImplemented`` so that Python will invoke
++        ``other.__rmul__(self)``. For all other cases we retain the original
++        behaviour.
++        """
++        try:
++            from sympy.polys.polytools import Poly
++            from sympy.core.symbol import Symbol
++            if isinstance(self, Symbol) and isinstance(other, Poly):
++                return NotImplemented
++        except Exception:
++            pass
++        from .mul import Mul
++        return Mul(self, other)
+         return Mul(self, other)
+-
+-    @_sympifyit('other', NotImplemented)
+-    @call_highest_priority('__mul__')
+-    def __rmul__(self, other):
+         return Mul(other, self)
+ 
+     @_sympifyit('other', NotImplemented)
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: mpmath>=0.19 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from sympy==1.1.2.dev0) (1.3.0)
+Installing collected packages: sympy
+  Attempting uninstall: sympy
+    Found existing installation: sympy 1.1.2.dev0
+    Uninstalling sympy-1.1.2.dev0:
+      Successfully uninstalled sympy-1.1.2.dev0
+  DEPRECATION: Legacy editable install of sympy==1.1.2.dev0 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for sympy
+Successfully installed sympy
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout a5e6a101869e027e7930e694f8b1cfb082603453 sympy/core/tests/test_match.py sympy/polys/tests/test_polytools.py
+Updated 0 paths from 03f321666c
++ git apply -v -
+Checking patch sympy/core/tests/test_match.py...
+Checking patch sympy/polys/tests/test_polytools.py...
+Applied patch sympy/core/tests/test_match.py cleanly.
+Applied patch sympy/polys/tests/test_polytools.py cleanly.
++ : '>>>>> Start Test Output'
++ PYTHONWARNINGS=ignore::UserWarning,ignore::SyntaxWarning
++ bin/test -C --verbose sympy/core/tests/test_match.py sympy/polys/tests/test_polytools.py
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class OrderedSet(collections.MutableSet):
+/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Mapping, defaultdict
+/testbed/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class OrderedSet(collections.MutableSet):
+/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  from collections import Callable
+============================= test process starts ==============================
+executable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]
+architecture:       64-bit
+cache:              no
+ground types:       python 
+numpy:              None
+random seed:        79943132
+hash randomization: on (PYTHONHASHSEED=3360951985)
+
+sympy/core/tests/test_match.py[37] 
+test_symbol ok
+test_add E
+test_power E
+test_match_exclude E
+test_mul E
+test_mul_noncommutative ok
+test_complex E
+test_functions E
+test_functions_X1 f
+test_interface ok
+test_derivative1 E
+test_derivative_bug1 ok
+test_derivative2 E
+test_match_deriv_bug1 E
+test_match_bug2 ok
+test_match_bug3 ok
+test_match_bug4 E
+test_match_bug5 ok
+test_match_bug6 E
+test_match_polynomial E
+test_exclude E
+test_floats ok
+test_Derivative_bug1 E
+test_match_wild_wild ok
+test__combine_inverse E
+test_issue_3773 E
+test_issue_3883 E
+test_issue_4418 E
+test_issue_4700 E
+test_issue_5168 E
+test_issue_4559 E
+test_issue_4883 f
+test_issue_4319 ok
+test_issue_3778 E
+test_issue_6103 ok
+test_issue_3539 E
+test_gh_issue_2711 ok                                                     [FAIL]
+
+sympy/polys/tests/test_polytools.py[142] 
+test_Poly_from_dict ok
+test_Poly_from_list ok
+test_Poly_from_poly ok
+test_Poly_from_expr ok
+test_Poly__new__ E
+test_Poly__args ok
+test_Poly__gens ok
+test_Poly_zero ok
+test_Poly_one ok
+test_Poly__unify ok
+test_Poly_free_symbols ok
+test_PurePoly_free_symbols ok
+test_Poly__eq__ ok
+test_PurePoly__eq__ ok
+test_PurePoly_Poly ok
+test_Poly_get_domain E
+test_Poly_set_domain E
+test_Poly_get_modulus ok
+test_Poly_set_modulus ok
+test_Poly_add_ground ok
+test_Poly_sub_ground ok
+test_Poly_mul_ground E
+test_Poly_quo_ground E
+test_Poly_exquo_ground E
+test_Poly_abs ok
+test_Poly_neg ok
+test_Poly_add ok
+test_Poly_sub ok
+test_Poly_mul E
+test_issue_13079 E
+test_Poly_sqr ok
+test_Poly_pow E
+test_Poly_divmod E
+test_Poly_eq_ne ok
+test_Poly_nonzero ok
+test_Poly_properties E
+test_Poly_is_irreducible E
+test_Poly_subs ok
+test_Poly_replace ok
+test_Poly_reorder ok
+test_Poly_ltrim ok
+test_Poly_has_only_gens ok
+test_Poly_to_ring E
+test_Poly_to_field E
+test_Poly_to_exact E
+test_Poly_retract ok
+test_Poly_slice E
+test_Poly_coeffs E
+test_Poly_monoms E
+test_Poly_terms E
+test_Poly_all_coeffs E
+test_Poly_all_monoms E
+test_Poly_all_terms E
+test_Poly_termwise E
+test_Poly_length ok
+test_Poly_as_dict E
+test_Poly_as_expr E
+test_Poly_lift E
+test_Poly_deflate ok
+test_Poly_inject ok
+test_Poly_eject ok
+test_Poly_exclude ok
+test_Poly__gen_to_level ok
+test_Poly_degree E
+test_Poly_degree_list ok
+test_Poly_total_degree ok
+test_Poly_homogenize ok
+test_Poly_homogeneous_order E
+test_Poly_LC E
+test_Poly_TC E
+test_Poly_EC E
+test_Poly_coeff E
+test_Poly_nth E
+test_Poly_LM E
+test_Poly_LM_custom_order ok
+test_Poly_EM E
+test_Poly_LT E
+test_Poly_ET E
+test_Poly_max_norm ok
+test_Poly_l1_norm ok
+test_Poly_clear_denoms E
+test_Poly_rat_clear_denoms ok
+test_Poly_integrate ok
+test_Poly_diff E
+test_issue_9585 E
+test_Poly_eval E
+test_Poly___call__ E
+test_parallel_poly_from_expr ok
+test_pdiv ok
+test_div E
+test_gcdex E
+test_revert E
+test_subresultants E
+test_resultant E
+test_discriminant E
+test_dispersion E
+test_gcd_list E
+test_lcm_list E
+test_gcd E
+test_gcd_numbers_vs_polys E
+test_terms_gcd E
+test_trunc E
+test_monic E
+test_content E
+test_primitive E
+test_compose E
+test_shift E
+test_transform E
+test_sturm E
+test_gff E
+test_norm E
+test_sqf_norm E
+test_sqf E
+test_factor E
+test_factor_large E
+test_factor_noeval f
+test_intervals E
+test_refine_root ok
+test_count_roots E
+test_Poly_root E
+test_real_roots E
+test_all_roots E
+test_nroots E
+test_ground_roots E
+test_nth_power_roots_poly ok
+test_torational_factor_list E
+test_cancel E
+test_reduced E
+test_groebner E
+test_fglm E
+test_is_zero_dimensional E
+test_GroebnerBasis E
+test_poly E
+test_keep_coeff E
+test_poly_matching_consistency f
+test_issue_5786 f
+test_noncommutative E
+test_to_rational_coeffs ok
+test_factor_terms ok
+test_issue_11198 ok
+test_Poly_precision ok
+test_issue_12400 ok                                                       [FAIL]
+
+
+________________________________________________________________________________
+___________________ sympy/core/tests/test_match.py:test_add ____________________
+  File "/testbed/sympy/core/tests/test_match.py", line 46, in test_add
+    e = 4*x + 5
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+__________________ sympy/core/tests/test_match.py:test_power ___________________
+  File "/testbed/sympy/core/tests/test_match.py", line 64, in test_power
+    e = (2*x)**2
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/core/tests/test_match.py:test_match_exclude _______________
+  File "/testbed/sympy/core/tests/test_match.py", line 79, in test_match_exclude
+    assert e.match(2*p) == {p: 3}
+TypeError: unsupported operand type(s) for *: 'int' and 'Wild'
+________________________________________________________________________________
+___________________ sympy/core/tests/test_match.py:test_mul ____________________
+  File "/testbed/sympy/core/tests/test_match.py", line 118, in test_mul
+    e = 4*x
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_________________ sympy/core/tests/test_match.py:test_complex __________________
+  File "/testbed/sympy/core/tests/test_match.py", line 180, in test_complex
+    assert (2*I).match(x*I) == {x: 2}
+TypeError: unsupported operand type(s) for *: 'int' and 'ImaginaryUnit'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_functions _________________
+  File "/testbed/sympy/core/tests/test_match.py", line 194, in test_functions
+    f = cos(5*x)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______________ sympy/core/tests/test_match.py:test_derivative1 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 237, in test_derivative1
+    assert (3*fd).match(p*fd) is not None
+TypeError: unsupported operand type(s) for *: 'int' and 'Derivative'
+________________________________________________________________________________
+_______________ sympy/core/tests/test_match.py:test_derivative2 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 266, in test_derivative2
+    assert e.match(a*Derivative(f(x), x, x) + b) is None
+  File "/testbed/sympy/core/basic.py", line 1531, in match
+    return pattern.matches(self, old=old)
+  File "/testbed/sympy/core/add.py", line 397, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 212, in _matches_commutative
+    d1 = w.matches(last_op, repl_dict)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 197, in _matches_commutative
+    newexpr = self._combine_inverse(expr, exact)
+  File "/testbed/sympy/core/mul.py", line 1028, in _combine_inverse
+    return lhs/rhs
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/numbers.py", line 1636, in __div__
+    return Number.__div__(self, other)
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/numbers.py", line 685, in __div__
+    return AtomicExpr.__div__(self, other)
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/operations.py", line 42, in __new__
+    c_part, nc_part, order_symbols = cls.flatten(args)
+  File "/testbed/sympy/core/mul.py", line 594, in flatten
+    if any(c.is_finite == False for c in c_part):
+  File "/testbed/sympy/core/mul.py", line 594, in <genexpr>
+    if any(c.is_finite == False for c in c_part):
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  [Previous line repeated 5 more times]
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/power.py", line 532, in _eval_is_imaginary
+    return (1/self).is_imaginary
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 204, in __rdiv__
+    return Mul(other, Pow(self, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Derivative'
+________________________________________________________________________________
+_____________ sympy/core/tests/test_match.py:test_match_deriv_bug1 _____________
+  File "/testbed/sympy/core/tests/test_match.py", line 279, in test_match_deriv_bug1
+    e = diff(l(x), x)/x - diff(diff(n(x), x), x)/2 -   File "/testbed/sympy/core/function.py", line 1900, in diff
+    return Derivative(f, *symbols, **kwargs)
+  File "/testbed/sympy/core/function.py", line 1227, in __new__
+    if isinstance(v, (collections.Iterable, Tuple, MatrixCommon, NDimArray)):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/collections/__init__.py", line 62, in __getattr__
+    warnings.warn("Using or importing the ABCs from 'collections' instead "
+DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_match_bug4 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 304, in test_match_bug4
+    assert e.match(-p*x) == {p: -1}
+  File "/testbed/sympy/core/basic.py", line 1531, in match
+    return pattern.matches(self, old=old)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 197, in _matches_commutative
+    newexpr = self._combine_inverse(expr, exact)
+  File "/testbed/sympy/core/mul.py", line 1028, in _combine_inverse
+    return lhs/rhs
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/mul.py", line 629, in _eval_power
+    return Mul(*[Pow(b, e, evaluate=False) for b in cargs]) *   File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 165, in __mul__
+    return Mul(self, other)
+  File "/testbed/sympy/core/operations.py", line 42, in __new__
+    c_part, nc_part, order_symbols = cls.flatten(args)
+  File "/testbed/sympy/core/mul.py", line 184, in flatten
+    if not a.is_zero and a.is_Rational:
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/mul.py", line 1100, in _eval_is_zero
+    z = a.is_zero
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  [Previous line repeated 5 more times]
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/power.py", line 532, in _eval_is_imaginary
+    return (1/self).is_imaginary
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 204, in __rdiv__
+    return Mul(other, Pow(self, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_match_bug6 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 318, in test_match_bug6
+    assert e.match(3*p*x) == {p: Rational(1)/3}
+TypeError: unsupported operand type(s) for *: 'int' and 'Wild'
+________________________________________________________________________________
+_____________ sympy/core/tests/test_match.py:test_match_polynomial _____________
+  File "/testbed/sympy/core/tests/test_match.py", line 328, in test_match_polynomial
+    eq = 4*x**3 + 3*x**2 + 2*x + 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_________________ sympy/core/tests/test_match.py:test_exclude __________________
+  File "/testbed/sympy/core/tests/test_match.py", line 345, in test_exclude
+    e = 3*x**2 + y*x + a
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_____________ sympy/core/tests/test_match.py:test_Derivative_bug1 ______________
+  File "/testbed/sympy/core/tests/test_match.py", line 372, in test_Derivative_bug1
+    eq = f(x).diff(x)
+  File "/testbed/sympy/core/expr.py", line 3030, in diff
+    return Derivative(self, *new_symbols, **assumptions)
+  File "/testbed/sympy/core/function.py", line 1227, in __new__
+    if isinstance(v, (collections.Iterable, Tuple, MatrixCommon, NDimArray)):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/collections/__init__.py", line 62, in __getattr__
+    warnings.warn("Using or importing the ABCs from 'collections' instead "
+DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+________________________________________________________________________________
+_____________ sympy/core/tests/test_match.py:test__combine_inverse _____________
+  File "/testbed/sympy/core/tests/test_match.py", line 403, in test__combine_inverse
+    assert Mul._combine_inverse(oo*I*y, y*I) == oo
+TypeError: unsupported operand type(s) for *: 'Infinity' and 'ImaginaryUnit'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_3773 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 418, in test_issue_3773
+    eq = z * sin(2*phi) * r**7
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_3883 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 436, in test_issue_3883
+    f = (-gamma * (x - mu)**2 - log(gamma) + log(2*pi))/2
+TypeError: unsupported operand type(s) for *: 'int' and 'Pi'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_4418 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 455, in test_issue_4418
+    eq = diff(g(x)*f(x).diff(x), x)
+  File "/testbed/sympy/core/expr.py", line 3030, in diff
+    return Derivative(self, *new_symbols, **assumptions)
+  File "/testbed/sympy/core/function.py", line 1227, in __new__
+    if isinstance(v, (collections.Iterable, Tuple, MatrixCommon, NDimArray)):
+  File "/opt/miniconda3/envs/testbed/lib/python3.9/collections/__init__.py", line 62, in __getattr__
+    warnings.warn("Using or importing the ABCs from 'collections' instead "
+DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_4700 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 474, in test_issue_4700
+    assert eq1.match(p) == {a: 0, b: sin(x)}
+  File "/testbed/sympy/core/basic.py", line 1531, in match
+    return pattern.matches(self, old=old)
+  File "/testbed/sympy/core/add.py", line 397, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 214, in _matches_commutative
+    d2 = self.xreplace(d1).matches(expr, d1)
+  File "/testbed/sympy/core/add.py", line 397, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 202, in _matches_commutative
+    return newpattern.matches(newexpr, repl_dict)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 197, in _matches_commutative
+    newexpr = self._combine_inverse(expr, exact)
+  File "/testbed/sympy/core/mul.py", line 1028, in _combine_inverse
+    return lhs/rhs
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/numbers.py", line 1636, in __div__
+    return Number.__div__(self, other)
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/numbers.py", line 685, in __div__
+    return AtomicExpr.__div__(self, other)
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/operations.py", line 42, in __new__
+    c_part, nc_part, order_symbols = cls.flatten(args)
+  File "/testbed/sympy/core/mul.py", line 594, in flatten
+    if any(c.is_finite == False for c in c_part):
+  File "/testbed/sympy/core/mul.py", line 594, in <genexpr>
+    if any(c.is_finite == False for c in c_part):
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  [Previous line repeated 2 more times]
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/power.py", line 532, in _eval_is_imaginary
+    return (1/self).is_imaginary
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 204, in __rdiv__
+    return Mul(other, Pow(self, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'f'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_5168 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 495, in test_issue_5168
+    assert (2*x).match(a) == {a: 2*x}
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_4559 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 514, in test_issue_4559
+    assert (3/x).match(w/y) == {w: 3, y: x}
+  File "/testbed/sympy/core/basic.py", line 1531, in match
+    return pattern.matches(self, old=old)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 214, in _matches_commutative
+    d2 = self.xreplace(d1).matches(expr, d1)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 197, in _matches_commutative
+    newexpr = self._combine_inverse(expr, exact)
+  File "/testbed/sympy/core/mul.py", line 1028, in _combine_inverse
+    return lhs/rhs
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_3778 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 593, in test_issue_3778
+    assert (2*sin(x)).match(sin(p) + sin(q) + c) == {q: x, c: 0, p: x}
+TypeError: unsupported operand type(s) for *: 'int' and 'sin'
+________________________________________________________________________________
+________________ sympy/core/tests/test_match.py:test_issue_3539 ________________
+  File "/testbed/sympy/core/tests/test_match.py", line 606, in test_issue_3539
+    assert (6/x).match(a*x) is None
+  File "/testbed/sympy/core/basic.py", line 1531, in match
+    return pattern.matches(self, old=old)
+  File "/testbed/sympy/core/mul.py", line 919, in matches
+    return AssocOp._matches_commutative(self, expr, repl_dict, old)
+  File "/testbed/sympy/core/operations.py", line 197, in _matches_commutative
+    newexpr = self._combine_inverse(expr, exact)
+  File "/testbed/sympy/core/mul.py", line 1028, in _combine_inverse
+    return lhs/rhs
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/operations.py", line 42, in __new__
+    c_part, nc_part, order_symbols = cls.flatten(args)
+  File "/testbed/sympy/core/mul.py", line 184, in flatten
+    if not a.is_zero and a.is_Rational:
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/mul.py", line 1100, in _eval_is_zero
+    z = a.is_zero
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  [Previous line repeated 1 more time]
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/power.py", line 532, in _eval_is_imaginary
+    return (1/self).is_imaginary
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 204, in __rdiv__
+    return Mul(other, Pow(self, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly__new__ _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 319, in test_Poly__new__
+    assert Poly(3*x**2 + 2*x + 1, domain='ZZ').all_coeffs() == [3, 2, 1]
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_get_domain ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 558, in test_Poly_get_domain
+    assert Poly(2*x).get_domain() == ZZ
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_set_domain ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 572, in test_Poly_set_domain
+    assert Poly(2*x + 1).set_domain(ZZ) == Poly(2*x + 1)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_mul_ground ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 612, in test_Poly_mul_ground
+    assert Poly(x + 1).mul_ground(2) == Poly(2*x + 2)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_quo_ground ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 616, in test_Poly_quo_ground
+    assert Poly(2*x + 4).quo_ground(2) == Poly(x + 2)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+__________ sympy/polys/tests/test_polytools.py:test_Poly_exquo_ground __________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 621, in test_Poly_exquo_ground
+    assert Poly(2*x + 4).exquo_ground(2) == Poly(x + 2)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_mul _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 677, in test_Poly_mul
+    assert Poly(x, x) * 2 == Poly(2*x, x)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_issue_13079 _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 683, in test_issue_13079
+    assert -2*Poly(x) == Poly(-2*x, x, domain='ZZ')
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_pow _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 695, in test_Poly_pow
+    assert Poly(2*y, x, y).pow(4) == Poly(16*y**4, x, y)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_divmod _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 724, in test_Poly_divmod
+    assert Poly(x)/Poly(x**2) == 1/x
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/polys/polytools.py", line 4111, in __div__
+    return f.as_expr()/g.as_expr()
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 199, in __div__
+    return Mul(self, Pow(other, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_properties ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 772, in test_Poly_properties
+    assert Poly(2*x - 1, x).is_monic is False
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_________ sympy/polys/tests/test_polytools.py:test_Poly_is_irreducible _________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 806, in test_Poly_is_irreducible
+    assert Poly(x**2 + 2*x + 1).is_irreducible is False
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_to_ring _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 876, in test_Poly_to_ring
+    assert Poly(2*x + 1, domain='ZZ').to_ring() == Poly(2*x + 1, domain='ZZ')
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_to_field ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 884, in test_Poly_to_field
+    assert Poly(2*x + 1, domain='ZZ').to_field() == Poly(2*x + 1, domain='QQ')
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_to_exact ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 894, in test_Poly_to_exact
+    assert Poly(2*x).to_exact() == Poly(2*x)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_slice ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 910, in test_Poly_slice
+    f = Poly(x**3 + 2*x**2 + 3*x + 4)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_coeffs _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 929, in test_Poly_coeffs
+    assert Poly(2*x + 1, x).coeffs() == [2, 1]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_monoms _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 942, in test_Poly_monoms
+    assert Poly(2*x + 1, x).monoms() == [(1,), (0,)]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_terms ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 955, in test_Poly_terms
+    assert Poly(2*x + 1, x).terms() == [((1,), 2), ((0,), 1)]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_all_coeffs ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 970, in test_Poly_all_coeffs
+    assert Poly(2*x + 1, x).all_coeffs() == [2, 1]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_all_monoms ___________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 980, in test_Poly_all_monoms
+    assert Poly(2*x + 1, x).all_monoms() == [(1,), (0,)]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_Poly_all_terms ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 990, in test_Poly_all_terms
+    assert Poly(2*x + 1, x).all_terms() == [((1,), 2), ((0,), 1)]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_termwise ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 999, in test_Poly_termwise
+    f = Poly(x**2 + 20*x + 400)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_as_dict _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1035, in test_Poly_as_dict
+    assert Poly(3*x**2*y*z**3 + 4*x*y + 5*x*z).as_dict() == {(2, 1, 3): 3,
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly_as_expr _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1050, in test_Poly_as_expr
+    3*x**2*y*z**3 + 4*x*y + 5*x*z).as_expr() == 3*x**2*y*z**3 + 4*x*y + 5*x*z
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_lift ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1066, in test_Poly_lift
+    assert Poly(x**4 - I*x + 17*I, x, gaussian=True).lift() == TypeError: unsupported operand type(s) for *: 'int' and 'ImaginaryUnit'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_degree _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1157, in test_Poly_degree
+    assert Poly(2*y, x, y).degree() == 0
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______ sympy/polys/tests/test_polytools.py:test_Poly_homogeneous_order ________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1237, in test_Poly_homogeneous_order
+    assert Poly(x**5 + 2*x**3*y**2 + 9*x*y**4).homogeneous_order() == 5
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_LC _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1244, in test_Poly_LC
+    assert Poly(2*x**2 + x, x).LC() == 2
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_TC _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1256, in test_Poly_TC
+    assert Poly(2*x**2 + x, x).TC() == 0
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_EC _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1262, in test_Poly_EC
+    assert Poly(2*x**2 + x, x).EC() == 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_Poly_coeff ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1280, in test_Poly_coeff
+    assert Poly(3*x*y**2 + 1, x, y).coeff_monomial(1) == 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_nth _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1309, in test_Poly_nth
+    assert Poly(3*x*y**2 + 1, x, y).nth(0, 0) == 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_LM _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1318, in test_Poly_LM
+    assert Poly(2*x**2 + x, x).LM() == (2,)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_EM _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1338, in test_Poly_EM
+    assert Poly(2*x**2 + x, x).EM() == (1,)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_LT _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1347, in test_Poly_LT
+    assert Poly(2*x**2 + x, x).LT() == ((2,), 2)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_Poly_ET _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1359, in test_Poly_ET
+    assert Poly(2*x**2 + x, x).ET() == ((1,), 1)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+__________ sympy/polys/tests/test_polytools.py:test_Poly_clear_denoms __________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1396, in test_Poly_clear_denoms
+    x + 3*sqrt(2), x, domain='EX') and poly.get_domain() == EX
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_diff ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1436, in test_Poly_diff
+    assert Poly(x**2 + x).diff() == Poly(2*x + 1)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_issue_9585 ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1454, in test_issue_9585
+    assert diff(Poly(x**2 + x)) == Poly(2*x + 1)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_eval ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1482, in test_Poly_eval
+    assert Poly(2*y, x, y).eval(7) == Poly(2*y, y)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_Poly___call__ ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1519, in test_Poly___call__
+    f = Poly(2*x*y + 3*x + y + 2*z)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_________________ sympy/polys/tests/test_polytools.py:test_div _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1671, in test_div
+    f, g = x**2 + 1, 2*x - 4
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_gcdex ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1735, in test_gcdex
+    f, g = 2*x, x**2 - 16
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_revert ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1779, in test_revert
+    g = Poly(61*x**6/720 + 5*x**4/24 + x**2/2 + 1)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_subresultants ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1785, in test_subresultants
+    f, g, h = x**2 - 2*x + 1, x**2 - 1, 2*x - 2
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_resultant ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1800, in test_resultant
+    f, g, h = x**2 - 2*x + 1, x**2 - 1, 0
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_discriminant _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1827, in test_discriminant
+    f, g = x**3 + 3*x**2 + 9*x - 13, -11664
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_dispersion ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1859, in test_dispersion
+    fp = poly(x**4 - 3*x**2 + 1, x)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_gcd_list _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1866, in test_gcd_list
+    F = [x**3 - 1, x**2 - 1, x**2 - 3*x + 2]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_lcm_list _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1887, in test_lcm_list
+    F = [x**3 - 1, x**2 - 1, x**2 - 3*x + 2]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_________________ sympy/polys/tests/test_polytools.py:test_gcd _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1942, in test_gcd
+    f, g = 1.0*x**2 - 1.0, 1.0*x - 1.0
+TypeError: unsupported operand type(s) for *: 'float' and 'Pow'
+________________________________________________________________________________
+________ sympy/polys/tests/test_polytools.py:test_gcd_numbers_vs_polys _________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 1982, in test_gcd_numbers_vs_polys
+    assert isinstance(gcd(3*x, 9), Integer)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_terms_gcd ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2007, in test_terms_gcd
+    assert terms_gcd(2*x + 3) == 2*x + 3
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_trunc ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2034, in test_trunc
+    f, g = x**5 + 2*x**4 + 3*x**3 + 4*x**2 + 5*x + 6, x**5 - x**4 + x**2 - x
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_monic ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2062, in test_monic
+    f, g = 2*x - 1, x - S(1)/2
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_content _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2083, in test_content
+    f, F = 4*x + 2, Poly(4*x + 2)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_primitive ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2096, in test_primitive
+    f, g = 4*x + 2, 2*x + 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_compose _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2120, in test_compose
+    f = x**12 + 20*x**10 + 150*x**8 + 500*x**6 + 625*x**4 - 2*x**3 - 10*x + 9
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_shift ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2150, in test_shift
+    assert Poly(x**2 - 2*x + 1, x).shift(2) == Poly(x**2 + 2*x + 1, x)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_transform ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2154, in test_transform
+    assert Poly(x**2 - 2*x + 1, x).transform(Poly(x + 1), Poly(x - 1)) == TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_sturm ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2197, in test_sturm
+    f = Poly(S(1024)/(15625*pi**8)*x**5
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_________________ sympy/polys/tests/test_polytools.py:test_gff _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2212, in test_gff
+    f = x**5 + 2*x**4 - x**3 - 2*x**2
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_norm _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2230, in test_norm
+    f = Poly(a*x + b*y, x, y, extension=(a, b))
+  File "/testbed/sympy/polys/polytools.py", line 112, in __new__
+    opt = options.build_options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 731, in build_options
+    return Options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 181, in __init__
+    self.__options__[option].postprocess(self)
+  File "/testbed/sympy/polys/polyoptions.py", line 556, in postprocess
+    options['domain'] = sympy.polys.domains.QQ.algebraic_field(
+  File "/testbed/sympy/polys/domains/rationalfield.py", line 26, in algebraic_field
+    return AlgebraicField(self, *extension)
+  File "/testbed/sympy/polys/domains/algebraicfield.py", line 33, in __init__
+    self.ext = to_number_field(ext)
+  File "/testbed/sympy/polys/numberfields.py", line 1045, in to_number_field
+    minpoly, coeffs = primitive_element(extension, gen, polys=True)
+  File "/testbed/sympy/polys/numberfields.py", line 836, in primitive_element
+    s, _, g = sqf_norm(g, x, extension=ext)
+  File "/testbed/sympy/polys/polytools.py", line 5798, in sqf_norm
+    F, opt = poly_from_expr(f, *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 4263, in poly_from_expr
+    opt = options.build_options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 731, in build_options
+    return Options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 181, in __init__
+    self.__options__[option].postprocess(self)
+  File "/testbed/sympy/polys/polyoptions.py", line 556, in postprocess
+    options['domain'] = sympy.polys.domains.QQ.algebraic_field(
+  File "/testbed/sympy/polys/domains/rationalfield.py", line 26, in algebraic_field
+    return AlgebraicField(self, *extension)
+  File "/testbed/sympy/polys/domains/algebraicfield.py", line 33, in __init__
+    self.ext = to_number_field(ext)
+  File "/testbed/sympy/polys/numberfields.py", line 1046, in to_number_field
+    root = sum([ coeff*ext for coeff, ext in zip(coeffs, extension) ])
+  File "/testbed/sympy/polys/numberfields.py", line 1046, in <listcomp>
+    root = sum([ coeff*ext for coeff, ext in zip(coeffs, extension) ])
+TypeError: unsupported operand type(s) for *: 'int' and 'AlgebraicNumber'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_sqf_norm _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2235, in test_sqf_norm
+    assert sqf_norm(x**2 - 2, extension=sqrt(3)) ==   File "/testbed/sympy/polys/polytools.py", line 5798, in sqf_norm
+    F, opt = poly_from_expr(f, *gens, **args)
+  File "/testbed/sympy/polys/polytools.py", line 4263, in poly_from_expr
+    opt = options.build_options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 731, in build_options
+    return Options(gens, args)
+  File "/testbed/sympy/polys/polyoptions.py", line 181, in __init__
+    self.__options__[option].postprocess(self)
+  File "/testbed/sympy/polys/polyoptions.py", line 556, in postprocess
+    options['domain'] = sympy.polys.domains.QQ.algebraic_field(
+  File "/testbed/sympy/polys/domains/rationalfield.py", line 26, in algebraic_field
+    return AlgebraicField(self, *extension)
+  File "/testbed/sympy/polys/domains/algebraicfield.py", line 33, in __init__
+    self.ext = to_number_field(ext)
+  File "/testbed/sympy/polys/numberfields.py", line 1046, in to_number_field
+    root = sum([ coeff*ext for coeff, ext in zip(coeffs, extension) ])
+  File "/testbed/sympy/polys/numberfields.py", line 1046, in <listcomp>
+    root = sum([ coeff*ext for coeff, ext in zip(coeffs, extension) ])
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_________________ sympy/polys/tests/test_polytools.py:test_sqf _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2251, in test_sqf
+    g = x**3 + 2*x**2 + 2*x + 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_factor ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2335, in test_factor
+    assert factor_list((2*x)**y, x) == (1, [(2, y), (x, y)])
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_factor_large _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2474, in test_factor_large
+    f = (x**2 + 4*x + 4)**10000000*(x**2 + 1)*(x**2 + 2*x + 1)**1234567
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_intervals ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2519, in test_intervals
+    f = Poly((2*x/5 - S(17)/3)*(4*x + S(1)/257))
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_count_roots _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2680, in test_count_roots
+    assert count_roots(x**2 + 2, inf=-2*I) == 2
+TypeError: unsupported operand type(s) for *: 'int' and 'ImaginaryUnit'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_Poly_root ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2697, in test_Poly_root
+    f = Poly(2*x**3 - 7*x**2 + 4*x + 4)
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_real_roots ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2723, in test_real_roots
+    f = 2*x**3 - 7*x**2 + 4*x + 4
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_all_roots ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2731, in test_all_roots
+    f = 2*x**3 - 7*x**2 + 4*x + 4
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_nroots ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2743, in test_nroots
+    assert Poly(x**2 + 1, x).nroots() == [-1.0*I, 1.0*I]
+TypeError: unsupported operand type(s) for *: 'float' and 'ImaginaryUnit'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_ground_roots _____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2809, in test_ground_roots
+    f = x**6 - 4*x**4 + 4*x**3 - x**2
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______ sympy/polys/tests/test_polytools.py:test_torational_factor_list ________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2838, in test_torational_factor_list
+    assert _torational_factor_list(p, x) == (-2, [
+  File "/testbed/sympy/polys/polytools.py", line 6142, in _torational_factor_list
+    res = to_rational_coeffs(p1)
+  File "/testbed/sympy/polys/polytools.py", line 6107, in to_rational_coeffs
+    r = _try_rescale(f, f1)
+  File "/testbed/sympy/polys/polytools.py", line 6037, in _try_rescale
+    coeffs = [simplify(coeffx) for coeffx in coeffs]
+  File "/testbed/sympy/polys/polytools.py", line 6037, in <listcomp>
+    coeffs = [simplify(coeffx) for coeffx in coeffs]
+  File "/testbed/sympy/simplify/simplify.py", line 615, in simplify
+    n, d = fraction(radsimp(1/denom, symbolic=False, max_terms=1))
+  File "/testbed/sympy/simplify/radsimp.py", line 863, in radsimp
+    n, d = fraction(handle(expr))
+  File "/testbed/sympy/simplify/radsimp.py", line 804, in handle
+    _d = nsimplify(d)
+  File "/testbed/sympy/simplify/simplify.py", line 1324, in nsimplify
+    re = nsimplify_real(re)
+  File "/testbed/sympy/simplify/simplify.py", line 1312, in nsimplify_real
+    expr = sympify(newexpr)
+  File "/testbed/sympy/core/sympify.py", line 363, in sympify
+    expr = parse_expr(a, local_dict=locals, transformations=transformations, evaluate=evaluate)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 894, in parse_expr
+    return eval_expr(code, local_dict, global_dict)
+  File "/testbed/sympy/parsing/sympy_parser.py", line 806, in eval_expr
+    expr = eval(
+  File "<string>", line 1, in <module>
+  File "/testbed/sympy/functions/elementary/miscellaneous.py", line 128, in sqrt
+    return Pow(arg, S.Half)
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/numbers.py", line 2288, in _eval_power
+    result = out_int*out_rad*Pow(sqr_int, Rational(sqr_gcd, expt.q))
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_cancel ________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2859, in test_cancel
+    f, g, p, q = 4*x**2 - 4, 2*x - 2, 2*x + 2, 1
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+_______________ sympy/polys/tests/test_polytools.py:test_reduced _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 2958, in test_reduced
+    f = 2*x**4 + y**2 - x**2 + y**3
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+______________ sympy/polys/tests/test_polytools.py:test_groebner _______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3014, in test_groebner
+    F = [3*x**2 + y*z - 5*x - 1, 2*x + 3*x*y + y**2, x - 3*y + x*z - 2*z**2]
+TypeError: unsupported operand type(s) for *: 'int' and 'Pow'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_fglm _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3053, in test_fglm
+    4*a + 3*d**9 - 4*d**5 - 3*d,
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_________ sympy/polys/tests/test_polytools.py:test_is_zero_dimensional _________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3100, in test_is_zero_dimensional
+    F = [x**2 - 2*x*z + 5, x*y**2 + y*z**3, 3*y**2 - 8*z**2]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+____________ sympy/polys/tests/test_polytools.py:test_GroebnerBasis ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3105, in test_GroebnerBasis
+    F = [x*y - 2*y, 2*y**2 - x**2]
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+________________ sympy/polys/tests/test_polytools.py:test_poly _________________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3156, in test_poly
+    assert poly(x*y + 2*x*z**2 + 17) == Poly(x*y + 2*x*z**2 + 17, x, y, z)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+________________________________________________________________________________
+_____________ sympy/polys/tests/test_polytools.py:test_keep_coeff ______________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3194, in test_keep_coeff
+    assert _keep_coeff(S(1.0), x) == 1.0*x
+TypeError: unsupported operand type(s) for *: 'float' and 'Symbol'
+________________________________________________________________________________
+___________ sympy/polys/tests/test_polytools.py:test_noncommutative ____________
+  File "/testbed/sympy/polys/tests/test_polytools.py", line 3223, in test_noncommutative
+    assert cancel(foo(e)) == foo(c)
+  File "/testbed/sympy/polys/polytools.py", line 6543, in cancel
+    f = factor_terms(f, radical=True)
+  File "/testbed/sympy/core/exprtools.py", line 1201, in factor_terms
+    return do(expr)
+  File "/testbed/sympy/core/exprtools.py", line 1197, in do
+    *[do(a) for a in p.args])
+  File "/testbed/sympy/core/exprtools.py", line 1197, in <listcomp>
+    *[do(a) for a in p.args])
+  File "/testbed/sympy/core/exprtools.py", line 1197, in do
+    *[do(a) for a in p.args])
+  File "/testbed/sympy/core/exprtools.py", line 1197, in <listcomp>
+    *[do(a) for a in p.args])
+  File "/testbed/sympy/core/exprtools.py", line 1170, in do
+    return expr.func(*newargs)
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/mul.py", line 629, in _eval_power
+    return Mul(*[Pow(b, e, evaluate=False) for b in cargs]) *   File "/testbed/sympy/core/operations.py", line 42, in __new__
+    c_part, nc_part, order_symbols = cls.flatten(args)
+  File "/testbed/sympy/core/mul.py", line 184, in flatten
+    if not a.is_zero and a.is_Rational:
+  File "/testbed/sympy/core/assumptions.py", line 248, in getit
+    return _ask(fact, self)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 303, in _ask
+    _ask(pk, obj)
+  File "/testbed/sympy/core/assumptions.py", line 291, in _ask
+    a = evaluate(obj)
+  File "/testbed/sympy/core/power.py", line 532, in _eval_is_imaginary
+    return (1/self).is_imaginary
+  File "/testbed/sympy/core/decorators.py", line 91, in __sympifyit_wrapper
+    return func(a, b)
+  File "/testbed/sympy/core/decorators.py", line 132, in binary_op_wrapper
+    return func(self, other)
+  File "/testbed/sympy/core/expr.py", line 204, in __rdiv__
+    return Mul(other, Pow(self, S.NegativeOne))
+  File "/testbed/sympy/core/power.py", line 227, in __new__
+    obj = b._eval_power(e)
+  File "/testbed/sympy/core/power.py", line 339, in _eval_power
+    return s*Pow(b, e*other)
+TypeError: unsupported operand type(s) for *: 'int' and 'Symbol'
+
+ tests finished: 66 passed, 5 expected to fail, 108 exceptions, in 1.21 seconds 
+DO *NOT* COMMIT!
++ : '>>>>> End Test Output'
++ git checkout a5e6a101869e027e7930e694f8b1cfb082603453 sympy/core/tests/test_match.py sympy/polys/tests/test_polytools.py
+Updated 2 paths from 03f321666c

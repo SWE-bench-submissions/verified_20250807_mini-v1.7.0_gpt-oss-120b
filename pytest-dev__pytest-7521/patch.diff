@@ -1,0 +1,94 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 000000000..09dd27745
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,24 @@
++diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
++index 0000000..1111111 100644
++--- a/src/_pytest/capture.py
+++++ b/src/_pytest/capture.py
++@@
++ class EncodedFile(io.TextIOWrapper):
++-    __slots__ = ()
+++    __slots__ = ()
+++
+++    def __init__(self, buffer, encoding, errors, write_through):
+++        """
+++        Initialize the TextIOWrapper without newline translation.
+++
+++        The default ``newline=None`` would translate ``\r`` to ``\n`` on read,
+++        which broke ``capfd`` behavior in pytest 6.0.0rc1. Setting ``newline=''``
+++        preserves carriage returns exactly as they were written.
+++        """
+++        super().__init__(
+++            buffer,
+++            encoding=encoding,
+++            errors=errors,
+++            newline="",
+++            write_through=write_through,
+++        )
+diff --git a/fix_capture.patch b/fix_capture.patch
+new file mode 100644
+index 000000000..d54d34332
+--- /dev/null
++++ b/fix_capture.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: src/_pytest/capture.py
++@@
++ class EncodedFile(io.TextIOWrapper):
++-    def __init__(self, buffer, encoding, errors, write_through):
++-        super().__init__(buffer, encoding=encoding, errors=errors, write_through=write_through)
+++    def __init__(self, buffer, encoding, errors, write_through):
+++        # Preserve carriage returns by disabling universal newline translation.
+++        # The default ``newline=None`` would translate ``\r`` to ``\n`` on read,
+++        # which broke ``capfd`` behavior in pytest 6.0.0rc1. Setting ``newline=''``
+++        # ensures that the raw bytes are decoded without any newline conversion.
+++        super().__init__(
+++            buffer,
+++            encoding=encoding,
+++            errors=errors,
+++            newline="",
+++            write_through=write_through,
+++        )
++*** End Patch
+diff --git a/fix_encodedfile.diff b/fix_encodedfile.diff
+new file mode 100644
+index 000000000..d54d34332
+--- /dev/null
++++ b/fix_encodedfile.diff
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: src/_pytest/capture.py
++@@
++ class EncodedFile(io.TextIOWrapper):
++-    def __init__(self, buffer, encoding, errors, write_through):
++-        super().__init__(buffer, encoding=encoding, errors=errors, write_through=write_through)
+++    def __init__(self, buffer, encoding, errors, write_through):
+++        # Preserve carriage returns by disabling universal newline translation.
+++        # The default ``newline=None`` would translate ``\r`` to ``\n`` on read,
+++        # which broke ``capfd`` behavior in pytest 6.0.0rc1. Setting ``newline=''``
+++        # ensures that the raw bytes are decoded without any newline conversion.
+++        super().__init__(
+++            buffer,
+++            encoding=encoding,
+++            errors=errors,
+++            newline="",
+++            write_through=write_through,
+++        )
++*** End Patch
+diff --git a/src/_pytest/capture.py b/src/_pytest/capture.py
+index 3f9c60fb9..8fff34494 100644
+--- a/src/_pytest/capture.py
++++ b/src/_pytest/capture.py
+@@ -176,6 +176,9 @@ def pytest_load_initial_conftests(early_config: Config):
+ 
+ class EncodedFile(io.TextIOWrapper):
+     __slots__ = ()
++    def __init__(self, buffer, encoding, errors, write_through):
++        # Preserve carriage returns by disabling universal newline translation.
++        super().__init__(buffer, encoding=encoding, errors=errors, newline="", write_through=write_through)
+ 
+     @property
+     def name(self) -> str:

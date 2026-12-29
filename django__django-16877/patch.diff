@@ -1,0 +1,19 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5289ef34a0..1e9346f91a 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -592,6 +592,14 @@ def join(value, arg, autoescape=True):
+     except TypeError:  # Fail silently if arg isn't iterable.
+         return value
+     return mark_safe(data)
++@register.filter(is_safe=True)
++
++def escapeseq(value):
++    """Escape each item in a sequence."""
++    try:
++        return [conditional_escape(item) for item in value]
++    except TypeError:
++        return value
+ 
+ 
+ @register.filter(is_safe=True)

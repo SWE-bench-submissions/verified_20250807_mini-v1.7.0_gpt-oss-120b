@@ -1,0 +1,32 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 844c01e95e..98292d78ea 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -665,6 +665,27 @@ class Model(metaclass=ModelBase):
+         """
+         Save the current instance. Override this in a subclass if you want to
+         control the saving process.
++        """
++        # If the primary key has been set to None, treat this as a new object.
++        # For multi-table inheritance, also clear the parent link field to avoid unintentionally updating the parent instance.
++        if self.pk is None:
++            self._state.adding = True
++            for field in self._meta.get_fields():
++                if getattr(field, "parent_link", False):
++                    setattr(self, field.name, None)
++        """
++        Save the current instance. Override this in a subclass if you want to
++        control the saving process.
++        """
++        # If the primary key has been set to None, treat this as a new object.
++        # For multi-table inheritance, also clear the parent link field to avoid unintentionally updating the parent instance.
++        if self.pk is None:
++            self._state.adding = True
++            for field in self._meta.get_fields():
++                if getattr(field, "parent_link", False):
++                    setattr(self, field.name, None)
++        Save the current instance. Override this in a subclass if you want to
++        control the saving process.
+ 
+         The 'force_insert' and 'force_update' parameters can be used to insist
+         that the "save" must be an SQL insert or update (or equivalent for

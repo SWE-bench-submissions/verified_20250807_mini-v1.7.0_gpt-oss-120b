@@ -1,0 +1,25 @@
+diff --git a/django/contrib/messages/storage/base.py b/django/contrib/messages/storage/base.py
+index 01422066a6..09ab8155f6 100644
+--- a/django/contrib/messages/storage/base.py
++++ b/django/contrib/messages/storage/base.py
+@@ -38,7 +38,19 @@ class Message:
+ 
+     @property
+     def level_tag(self):
+-        return LEVEL_TAGS.get(self.level, '')
++        """Return the tag for the message's level.
++
++        Historically this used the module-level ``LEVEL_TAGS`` constant, which
++        is populated when the module is first imported. This caused the value
++        to become stale when ``MESSAGE_TAGS`` is overridden (e.g. via the
++        ``@override_settings`` decorator in tests). By calling ``utils.
++        get_level_tags()`` at runtime we ensure the latest ``settings`` are
++        consulted, keeping the behaviour consistent with dynamic settings.
++        """
++        # ``utils.get_level_tags`` merges ``constants.DEFAULT_TAGS`` with the
++        # current ``settings.MESSAGE_TAGS`` value, so we fetch it each time the
++        # property is accessed.
++        return utils.get_level_tags().get(self.level, '')
+ 
+ 
+ class BaseStorage:

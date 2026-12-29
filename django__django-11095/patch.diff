@@ -1,0 +1,29 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 5e7b23f9a0..a4ca2675ba 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -570,6 +570,15 @@ class ModelAdmin(BaseModelAdmin):
+     actions_on_bottom = False
+     actions_selection_counter = True
+     checks_class = ModelAdminChecks
++    
++    def get_inlines(self, request, obj=None):
++        """Return the list of inline classes for this ModelAdmin.
++
++        By default this returns the ``inlines`` attribute. Sub‑classes can
++        override this method to provide a different list of inline classes
++        based on the request or the object being edited."""
++        return self.inlines
++
+ 
+     def __init__(self, model, admin_site):
+         self.model = model
+@@ -582,7 +591,7 @@ class ModelAdmin(BaseModelAdmin):
+ 
+     def get_inline_instances(self, request, obj=None):
+         inline_instances = []
+-        for inline_class in self.inlines:
++        for inline_class in self.get_inlines(request, obj):
+             inline = inline_class(self.model, self.admin_site)
+             if request:
+                 if not (inline.has_view_or_change_permission(request, obj) or

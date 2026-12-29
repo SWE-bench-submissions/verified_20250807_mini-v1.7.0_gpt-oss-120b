@@ -1,0 +1,94 @@
+diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py
+index 23c97e5474..ffbbe76f29 100644
+--- a/django/db/migrations/autodetector.py
++++ b/django/db/migrations/autodetector.py
+@@ -1224,10 +1224,24 @@ class MigrationAutodetector:
+             old_model_state = self.from_state.models[app_label, old_model_name]
+             new_model_state = self.to_state.models[app_label, model_name]
+ 
++            # Retrieve indexes from old and new model states.
+             old_indexes = old_model_state.options[option_name]
+             new_indexes = new_model_state.options[option_name]
+-            added_indexes = [idx for idx in new_indexes if idx not in old_indexes]
+-            removed_indexes = [idx for idx in old_indexes if idx not in new_indexes]
++
++            # Build mappings keyed by the deconstructed representation of each
++            # index. This ensures that indexes that are semantically identical
++            # (same name, fields, expressions, etc.) are considered equal even
++            # if they are distinct Python objects.
++            old_index_map = {idx.deconstruct(): idx for idx in old_indexes}
++            new_index_map = {idx.deconstruct(): idx for idx in new_indexes}
++
++            # Determine added and removed indexes based on these keys.
++            added_indexes = [
++                new_index_map[key] for key in new_index_map if key not in old_index_map
++            ]
++            removed_indexes = [
++                old_index_map[key] for key in old_index_map if key not in new_index_map
++            ]
+             renamed_indexes = []
+             # Find renamed indexes.
+             remove_from_added = []
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..a280aa2302
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,25 @@
++--- a/django/db/migrations/autodetector.py
+++++ b/django/db/migrations/autodetector.py
++@@
++-            old_indexes = old_model_state.options[option_name]
++-            new_indexes = new_model_state.options[option_name]
++-            added_indexes = [idx for idx in new_indexes if idx not in old_indexes]
++-            removed_indexes = [idx for idx in old_indexes if idx not in new_indexes]
+++            # Retrieve indexes from old and new model states.
+++            old_indexes = old_model_state.options[option_name]
+++            new_indexes = new_model_state.options[option_name]
+++
+++            # Build mappings keyed by the deconstructed representation of each
+++            # index. This ensures that indexes that are semantically identical
+++            # (same name, fields, expressions, etc.) are considered equal even
+++            # if they are distinct Python objects.
+++            old_index_map = {idx.deconstruct(): idx for idx in old_indexes}
+++            new_index_map = {idx.deconstruct(): idx for idx in new_indexes}
+++
+++            # Determine added and removed indexes based on these keys.
+++            added_indexes = [
+++                new_index_map[key] for key in new_index_map if key not in old_index_map
+++            ]
+++            removed_indexes = [
+++                old_index_map[key] for key in old_index_map if key not in new_index_map
+++            ]
+diff --git a/index_reduce.patch b/index_reduce.patch
+new file mode 100644
+index 0000000000..6ae4bcd144
+--- /dev/null
++++ b/index_reduce.patch
+@@ -0,0 +1,26 @@
++*** Begin Patch
++*** Update File: django/db/migrations/autodetector.py
++@@
++-            old_indexes = old_model_state.options[option_name]
++-            new_indexes = new_model_state.options[option_name]
++-            added_indexes = [idx for idx in new_indexes if idx not in old_indexes]
++-            removed_indexes = [idx for idx in old_indexes if idx not in new_indexes]
+++            # Retrieve indexes from old and new model states.
+++            old_indexes = old_model_state.options[option_name]
+++            new_indexes = new_model_state.options[option_name]
+++
+++            # Build mappings keyed by the deconstructed representation of each
+++            # index. This ensures that indexes that are semantically identical
+++            # (same name, fields, expressions, etc.) are considered equal even
+++            # if they are distinct Python objects.
+++            old_index_map = {idx.deconstruct(): idx for idx in old_indexes}
+++            new_index_map = {idx.deconstruct(): idx for idx in new_indexes}
+++
+++            # Determine added and removed indexes based on these keys.
+++            added_indexes = [
+++                new_index_map[key] for key in new_index_map if key not in old_index_map
+++            ]
+++            removed_indexes = [
+++                old_index_map[key] for key in old_index_map if key not in new_index_map
+++            ]
++*** End Patch

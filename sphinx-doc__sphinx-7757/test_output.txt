@@ -1,0 +1,1841 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   setup.py
+	modified:   sphinx/util/inspect.py
+	modified:   tox.ini
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	fix_posonly_defaults.patch
+	fix_signature_from_str.patch
+	new_impl.py
+	setup.py.rej
+	sphinx/util/inspect.py.tmp
+	tox.ini.rej
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 212fd67b9f0b4fae6a7c3501fdf1a9a5b2801329
+Merge: 0e6e66f76 aaf2dafd6
+Author: Takeshi KOMIYA <i.tkomiya@gmail.com>
+Date:   Sun May 31 12:21:16 2020 +0900
+
+    Merge pull request #7755 from stephenfin/doc/docutils-vs-sphinx
+    
+    [doc] Compare docutils and Sphinx
+
++ git -c core.fileMode=false diff 212fd67b9f0b4fae6a7c3501fdf1a9a5b2801329
+diff --git a/setup.py b/setup.py
+index 5e822fe9b..77b63df38 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/util/inspect.py b/sphinx/util/inspect.py
+index 15f0d66e2..891f7e415 100644
+--- a/sphinx/util/inspect.py
++++ b/sphinx/util/inspect.py
+@@ -520,33 +520,40 @@ def signature_from_str(signature: str) -> inspect.Signature:
+     args = definition.args
+     params = []
+ 
+-    if hasattr(args, "posonlyargs"):
+-        for arg in args.posonlyargs:  # type: ignore
+-            annotation = ast_unparse(arg.annotation) or Parameter.empty
+-            params.append(Parameter(arg.arg, Parameter.POSITIONAL_ONLY,
+-                                    annotation=annotation))
+-
+-    for i, arg in enumerate(args.args):
+-        if len(args.args) - i <= len(args.defaults):
+-            default = ast_unparse(args.defaults[-len(args.args) + i])
++    # Gather positionalâonly and regular arguments together.
++    posonly = getattr(args, "posonlyargs", [])
++    regular = args.args
++    all_pos = list(posonly) + list(regular)
++
++    # Defaults align to the rightmost arguments of all_pos.
++    defaults = list(args.defaults)
++    num_defaults = len(defaults)
++    default_start = len(all_pos) - num_defaults
++
++    for idx, arg in enumerate(all_pos):
++        kind = Parameter.POSITIONAL_ONLY if idx < len(posonly) else Parameter.POSITIONAL_OR_KEYWORD
++        if idx >= default_start:
++            default_node = defaults[idx - default_start]
++            default = ast_unparse(default_node) or Parameter.empty
+         else:
+             default = Parameter.empty
+-
+         annotation = ast_unparse(arg.annotation) or Parameter.empty
+-        params.append(Parameter(arg.arg, Parameter.POSITIONAL_OR_KEYWORD,
+-                                default=default, annotation=annotation))
++        params.append(Parameter(arg.arg, kind, default=default, annotation=annotation))
+ 
++    # *args
+     if args.vararg:
+         annotation = ast_unparse(args.vararg.annotation) or Parameter.empty
+         params.append(Parameter(args.vararg.arg, Parameter.VAR_POSITIONAL,
+                                 annotation=annotation))
+ 
++    # Keywordâonly arguments
+     for i, arg in enumerate(args.kwonlyargs):
+         default = ast_unparse(args.kw_defaults[i]) or Parameter.empty
+         annotation = ast_unparse(arg.annotation) or Parameter.empty
+         params.append(Parameter(arg.arg, Parameter.KEYWORD_ONLY, default=default,
+                                 annotation=annotation))
+ 
++    # **kwargs
+     if args.kwarg:
+         annotation = ast_unparse(args.kwarg.annotation) or Parameter.empty
+         params.append(Parameter(args.kwarg.arg, Parameter.VAR_KEYWORD,
+@@ -555,180 +562,3 @@ def signature_from_str(signature: str) -> inspect.Signature:
+     return_annotation = ast_unparse(definition.returns) or Parameter.empty
+ 
+     return inspect.Signature(params, return_annotation=return_annotation)
+-
+-
+-class Signature:
+-    """The Signature object represents the call signature of a callable object and
+-    its return annotation.
+-    """
+-
+-    empty = inspect.Signature.empty
+-
+-    def __init__(self, subject: Callable, bound_method: bool = False,
+-                 has_retval: bool = True) -> None:
+-        warnings.warn('sphinx.util.inspect.Signature() is deprecated',
+-                      RemovedInSphinx40Warning, stacklevel=2)
+-
+-        # check subject is not a built-in class (ex. int, str)
+-        if (isinstance(subject, type) and
+-                is_builtin_class_method(subject, "__new__") and
+-                is_builtin_class_method(subject, "__init__")):
+-            raise TypeError("can't compute signature for built-in type {}".format(subject))
+-
+-        self.subject = subject
+-        self.has_retval = has_retval
+-        self.partialmethod_with_noargs = False
+-
+-        try:
+-            self.signature = inspect.signature(subject)  # type: Optional[inspect.Signature]
+-        except IndexError:
+-            # Until python 3.6.4, cpython has been crashed on inspection for
+-            # partialmethods not having any arguments.
+-            # https://bugs.python.org/issue33009
+-            if hasattr(subject, '_partialmethod'):
+-                self.signature = None
+-                self.partialmethod_with_noargs = True
+-            else:
+-                raise
+-
+-        try:
+-            self.annotations = typing.get_type_hints(subject)
+-        except Exception:
+-            # get_type_hints() does not support some kind of objects like partial,
+-            # ForwardRef and so on.  For them, it raises an exception. In that case,
+-            # we try to build annotations from argspec.
+-            self.annotations = {}
+-
+-        if bound_method:
+-            # client gives a hint that the subject is a bound method
+-
+-            if inspect.ismethod(subject):
+-                # inspect.signature already considers the subject is bound method.
+-                # So it is not need to skip first argument.
+-                self.skip_first_argument = False
+-            else:
+-                self.skip_first_argument = True
+-        else:
+-            # inspect.signature recognizes type of method properly without any hints
+-            self.skip_first_argument = False
+-
+-    @property
+-    def parameters(self) -> Mapping:
+-        if self.partialmethod_with_noargs:
+-            return {}
+-        else:
+-            return self.signature.parameters
+-
+-    @property
+-    def return_annotation(self) -> Any:
+-        if self.signature:
+-            if self.has_retval:
+-                return self.signature.return_annotation
+-            else:
+-                return Parameter.empty
+-        else:
+-            return None
+-
+-    def format_args(self, show_annotation: bool = True) -> str:
+-        def get_annotation(param: Parameter) -> Any:
+-            if isinstance(param.annotation, str) and param.name in self.annotations:
+-                return self.annotations[param.name]
+-            else:
+-                return param.annotation
+-
+-        args = []
+-        last_kind = None
+-        for i, param in enumerate(self.parameters.values()):
+-            # skip first argument if subject is bound method
+-            if self.skip_first_argument and i == 0:
+-                continue
+-
+-            arg = StringIO()
+-
+-            # insert '*' between POSITIONAL args and KEYWORD_ONLY args::
+-            #     func(a, b, *, c, d):
+-            if param.kind == param.KEYWORD_ONLY and last_kind in (param.POSITIONAL_OR_KEYWORD,
+-                                                                  param.POSITIONAL_ONLY,
+-                                                                  None):
+-                args.append('*')
+-
+-            if param.kind in (param.POSITIONAL_ONLY,
+-                              param.POSITIONAL_OR_KEYWORD,
+-                              param.KEYWORD_ONLY):
+-                arg.write(param.name)
+-                if show_annotation and param.annotation is not param.empty:
+-                    arg.write(': ')
+-                    arg.write(stringify_annotation(get_annotation(param)))
+-                if param.default is not param.empty:
+-                    if param.annotation is param.empty or show_annotation is False:
+-                        arg.write('=')
+-                        arg.write(object_description(param.default))
+-                    else:
+-                        arg.write(' = ')
+-                        arg.write(object_description(param.default))
+-            elif param.kind == param.VAR_POSITIONAL:
+-                arg.write('*')
+-                arg.write(param.name)
+-                if show_annotation and param.annotation is not param.empty:
+-                    arg.write(': ')
+-                    arg.write(stringify_annotation(get_annotation(param)))
+-            elif param.kind == param.VAR_KEYWORD:
+-                arg.write('**')
+-                arg.write(param.name)
+-                if show_annotation and param.annotation is not param.empty:
+-                    arg.write(': ')
+-                    arg.write(stringify_annotation(get_annotation(param)))
+-
+-            args.append(arg.getvalue())
+-            last_kind = param.kind
+-
+-        if self.return_annotation is Parameter.empty or show_annotation is False:
+-            return '(%s)' % ', '.join(args)
+-        else:
+-            if 'return' in self.annotations:
+-                annotation = stringify_annotation(self.annotations['return'])
+-            else:
+-                annotation = stringify_annotation(self.return_annotation)
+-
+-            return '(%s) -> %s' % (', '.join(args), annotation)
+-
+-    def format_annotation(self, annotation: Any) -> str:
+-        """Return formatted representation of a type annotation."""
+-        return stringify_annotation(annotation)
+-
+-    def format_annotation_new(self, annotation: Any) -> str:
+-        """format_annotation() for py37+"""
+-        return stringify_annotation(annotation)
+-
+-    def format_annotation_old(self, annotation: Any) -> str:
+-        """format_annotation() for py36 or below"""
+-        return stringify_annotation(annotation)
+-
+-
+-def getdoc(obj: Any, attrgetter: Callable = safe_getattr,
+-           allow_inherited: bool = False, cls: Any = None, name: str = None) -> str:
+-    """Get the docstring for the object.
+-
+-    This tries to obtain the docstring for some kind of objects additionally:
+-
+-    * partial functions
+-    * inherited docstring
+-    * inherited decorated methods
+-    """
+-    doc = attrgetter(obj, '__doc__', None)
+-    if ispartial(obj) and doc == obj.__class__.__doc__:
+-        return getdoc(obj.func)
+-    elif doc is None and allow_inherited:
+-        doc = inspect.getdoc(obj)
+-
+-        if doc is None and cls:
+-            # inspect.getdoc() does not support some kind of inherited and decorated methods.
+-            # This tries to obtain the docstring from super classes.
+-            for basecls in getattr(cls, '__mro__', []):
+-                meth = safe_getattr(basecls, name, None)
+-                if meth is not None:
+-                    doc = inspect.getdoc(meth)
+-                    if doc:
+-                        break
+-
+-    return doc
+diff --git a/tox.ini b/tox.ini
+index d9f040544..bf39854b6 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -28,7 +28,7 @@ extras =
+ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+ commands=
+-    pytest --durations 25 {posargs}
++    pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e '.[test]'
+Obtaining file:///testbed
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: sphinxcontrib-applehelp<=1.0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.0.4)
+Requirement already satisfied: sphinxcontrib-devhelp<=1.0.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.0.2)
+Requirement already satisfied: sphinxcontrib-jsmath in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.0.1)
+Requirement already satisfied: sphinxcontrib-htmlhelp<=2.0.4 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.0.1)
+Requirement already satisfied: sphinxcontrib-serializinghtml<=1.1.9 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.1.5)
+Requirement already satisfied: sphinxcontrib-qthelp<=1.0.6 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.0.3)
+Requirement already satisfied: Jinja2<3.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.11.3)
+Requirement already satisfied: Pygments>=2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.18.0)
+Requirement already satisfied: docutils>=0.12 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (0.21.2)
+Requirement already satisfied: snowballstemmer>=1.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.2.0)
+Requirement already satisfied: babel>=1.3 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.16.0)
+Requirement already satisfied: alabaster<0.7.12,>=0.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (0.7.11)
+Requirement already satisfied: imagesize in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.4.1)
+Requirement already satisfied: requests>=2.5.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.32.3)
+Requirement already satisfied: setuptools in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (75.1.0)
+Requirement already satisfied: packaging in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (24.1)
+Requirement already satisfied: markupsafe<=2.0.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (2.0.1)
+Requirement already satisfied: pytest in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (8.3.3)
+Requirement already satisfied: pytest-cov in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (5.0.0)
+Requirement already satisfied: html5lib in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.1)
+Requirement already satisfied: typed_ast in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (1.5.5)
+Requirement already satisfied: cython in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from Sphinx==3.1.0.dev20250808) (3.0.11)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==3.1.0.dev20250808) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==3.1.0.dev20250808) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==3.1.0.dev20250808) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests>=2.5.0->Sphinx==3.1.0.dev20250808) (2024.8.30)
+Requirement already satisfied: six>=1.9 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==3.1.0.dev20250808) (1.16.0)
+Requirement already satisfied: webencodings in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from html5lib->Sphinx==3.1.0.dev20250808) (0.5.1)
+Requirement already satisfied: iniconfig in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==3.1.0.dev20250808) (2.0.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==3.1.0.dev20250808) (1.5.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==3.1.0.dev20250808) (1.2.2)
+Requirement already satisfied: tomli>=1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->Sphinx==3.1.0.dev20250808) (2.0.2)
+Requirement already satisfied: coverage>=5.2.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from coverage[toml]>=5.2.1->pytest-cov->Sphinx==3.1.0.dev20250808) (7.6.4)
+Installing collected packages: Sphinx
+  Attempting uninstall: Sphinx
+    Found existing installation: Sphinx 3.1.0.dev20241024
+    Uninstalling Sphinx-3.1.0.dev20241024:
+      Successfully uninstalled Sphinx-3.1.0.dev20241024
+  DEPRECATION: Legacy editable install of Sphinx[test]==3.1.0.dev20250808 from file:///testbed (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+  Running setup.py develop for Sphinx
+Successfully installed Sphinx
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 212fd67b9f0b4fae6a7c3501fdf1a9a5b2801329 tests/test_util_inspect.py
+Updated 0 paths from 07b183054
++ git apply -v -
+Checking patch tests/test_util_inspect.py...
+Applied patch tests/test_util_inspect.py cleanly.
++ : '>>>>> Start Test Output'
++ tox --current-env -epy39 -v -- tests/test_util_inspect.py
+py39: commands[0]> pytest -rA --durations 25 tests/test_util_inspect.py
+============================= test session starts ==============================
+platform linux -- Python 3.9.20, pytest-8.3.3, pluggy-1.5.0
+cachedir: .tox/py39/.pytest_cache
+libraries: Sphinx-3.1.0+/212fd67b9, docutils-0.21.2
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /testbed
+configfile: setup.cfg
+plugins: cov-5.0.0
+collected 34 items
+
+tests/test_util_inspect.py .....E.................EEEEEEEE.F.            [100%]
+
+==================================== ERRORS ====================================
+______________ ERROR at setup of test_signature_annotations_py38 _______________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb81732a00>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb81732af0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb81300820>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb81732ac0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb81732a00>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb81732af0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+_____________________ ERROR at setup of test_isclassmethod _____________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810f0430>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb8112e520>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb810c5b80>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb8112e7f0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810f0430>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb8112e520>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+____________________ ERROR at setup of test_isstaticmethod _____________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810d74c0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80c6a880>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb810e0700>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb80c998b0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810d74c0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80c6a880>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+__________________ ERROR at setup of test_iscoroutinefunction __________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80d73430>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80d73610>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb810b1f70>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb80d73c70>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80d73430>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80d73610>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+______________________ ERROR at setup of test_isfunction _______________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80c9daf0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80c9d220>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb80d843a0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb80c9d520>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80c9daf0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80c9d220>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+_______________________ ERROR at setup of test_isbuiltin _______________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80e3a4f0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80e3abb0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb810ed700>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb80e3aa60>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80e3a4f0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80e3abb0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+_____________________ ERROR at setup of test_isdescriptor ______________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810fa370>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb810fae50>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb80f288b0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb810fac10>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb810fa370>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb810fae50>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+_________________ ERROR at setup of test_isattributedescriptor _________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb81937e20>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb81937160>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/ext-autodoc')})
+make_app = <function make_app.<locals>.make at 0x7ffb80e649d0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb81a729d0>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb81937e20>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb81937160>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+______________________ ERROR at setup of test_isproperty _______________________
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80a1d9d0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80a1d3a0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+>               mod = import_module(extname)
+
+sphinx/registry.py:407: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """
+        sphinx.ext.autodoc
+        ~~~~~~~~~~~~~~~~~~
+    
+        Automatically insert docstrings for functions, classes or whole modules into
+        the doctree, thus avoiding duplication between docstrings and documentation
+        for those who like elaborate docstrings.
+    
+        :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
+        :license: BSD, see LICENSE for details.
+    """
+    
+    import importlib
+    import re
+    import warnings
+    from inspect import Parameter, Signature
+    from types import ModuleType
+    from typing import (
+        Any, Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple, Type, Union
+    )
+    
+    from docutils.statemachine import StringList
+    
+    import sphinx
+    from sphinx.application import Sphinx
+    from sphinx.config import Config, ENUM
+    from sphinx.deprecation import RemovedInSphinx40Warning, RemovedInSphinx50Warning
+    from sphinx.environment import BuildEnvironment
+    from sphinx.ext.autodoc.importer import import_object, get_module_members, get_object_members
+    from sphinx.ext.autodoc.mock import mock
+    from sphinx.locale import _, __
+    from sphinx.pycode import ModuleAnalyzer, PycodeError
+    from sphinx.util import inspect
+    from sphinx.util import logging
+    from sphinx.util import split_full_qualified_name
+    from sphinx.util.docstrings import extract_metadata, prepare_docstring
+>   from sphinx.util.inspect import getdoc, object_description, safe_getattr, stringify_signature
+E   ImportError: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py)
+
+sphinx/ext/autodoc/__init__.py:37: ImportError
+
+During handling of the above exception, another exception occurred:
+
+test_params = {'shared_result': None}
+app_params = app_params(args=[], kwargs={'srcdir': path('/tmp/pytest-of-root/pytest-0/root')})
+make_app = <function make_app.<locals>.make at 0x7ffb80f5d5e0>
+shared_result = <sphinx.testing.fixtures.SharedResult object at 0x7ffb80c8d910>
+
+    @pytest.fixture(scope='function')
+    def app(test_params: Dict, app_params: Tuple[Dict, Dict], make_app: Callable,
+            shared_result: SharedResult) -> Generator[SphinxTestApp, None, None]:
+        """
+        provides sphinx.application.Sphinx object
+        """
+        args, kwargs = app_params
+>       app_ = make_app(*args, **kwargs)
+
+sphinx/testing/fixtures.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+sphinx/testing/fixtures.py:181: in make
+    app_ = SphinxTestApp(*args, **kwargs)  # type: Any
+sphinx/testing/util.py:134: in __init__
+    super().__init__(srcdir, confdir, outdir, doctreedir,
+sphinx/application.py:244: in __init__
+    self.setup_extension(extension)
+sphinx/application.py:398: in setup_extension
+    self.registry.load_extension(self, extname)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <sphinx.registry.SphinxComponentRegistry object at 0x7ffb80a1d9d0>
+app = <[AttributeError("'NoneType' object has no attribute 'name'") raised in repr()] SphinxTestApp object at 0x7ffb80a1d3a0>
+extname = 'sphinx.ext.autodoc'
+
+    def load_extension(self, app: "Sphinx", extname: str) -> None:
+        """Load a Sphinx extension."""
+        if extname in app.extensions:  # alread loaded
+            return
+        if extname in EXTENSION_BLACKLIST:
+            logger.warning(__('the extension %r was already merged with Sphinx since '
+                              'version %s; this extension is ignored.'),
+                           extname, EXTENSION_BLACKLIST[extname])
+            return
+    
+        # update loading context
+        prefix = __('while setting up extension %s:') % extname
+        with prefixed_warnings(prefix):
+            try:
+                mod = import_module(extname)
+            except ImportError as err:
+                logger.verbose(__('Original exception:
+') + traceback.format_exc())
+>               raise ExtensionError(__('Could not import extension %s') % extname, err)
+E               sphinx.errors.ExtensionError: Could not import extension sphinx.ext.autodoc (exception: cannot import name 'getdoc' from 'sphinx.util.inspect' (/testbed/sphinx/util/inspect.py))
+
+sphinx/registry.py:410: ExtensionError
+=================================== FAILURES ===================================
+____________________ test_getdoc_inherited_decorated_method ____________________
+
+    def test_getdoc_inherited_decorated_method():
+        class Foo:
+            def meth(self):
+                """docstring."""
+    
+        class Bar(Foo):
+            @functools.lru_cache()
+            def meth(self):
+                # inherited and decorated method
+                pass
+    
+>       assert inspect.getdoc(Bar.meth, getattr, False, Bar, "meth") is None
+E       AttributeError: module 'sphinx.util.inspect' has no attribute 'getdoc'
+
+tests/test_util_inspect.py:590: AttributeError
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /testbed/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /testbed/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154
+  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/directives/patches.py:15
+  /testbed/sphinx/directives/patches.py:15: DeprecationWarning: The `docutils.parsers.rst.directive.html` module will be removed in Docutils 2.0. Since Docutils 0.18, the "Meta" node is defined in `docutils.parsers.rst.directives.misc`.
+    from docutils.parsers.rst.directives import images, html, tables
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+============================= slowest 25 durations =============================
+0.23s setup    tests/test_util_inspect.py::test_signature_annotations_py38
+0.01s setup    tests/test_util_inspect.py::test_isproperty
+0.01s setup    tests/test_util_inspect.py::test_isclassmethod
+0.01s setup    tests/test_util_inspect.py::test_isfunction
+0.01s setup    tests/test_util_inspect.py::test_isattributedescriptor
+0.01s setup    tests/test_util_inspect.py::test_isstaticmethod
+0.01s setup    tests/test_util_inspect.py::test_isbuiltin
+0.01s setup    tests/test_util_inspect.py::test_isdescriptor
+0.01s setup    tests/test_util_inspect.py::test_iscoroutinefunction
+
+(16 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========================== short test summary info ============================
+PASSED tests/test_util_inspect.py::test_signature
+PASSED tests/test_util_inspect.py::test_signature_partial
+PASSED tests/test_util_inspect.py::test_signature_methods
+PASSED tests/test_util_inspect.py::test_signature_partialmethod
+PASSED tests/test_util_inspect.py::test_signature_annotations
+PASSED tests/test_util_inspect.py::test_signature_from_str_basic
+PASSED tests/test_util_inspect.py::test_signature_from_str_default_values
+PASSED tests/test_util_inspect.py::test_signature_from_str_annotations
+PASSED tests/test_util_inspect.py::test_signature_from_str_complex_annotations
+PASSED tests/test_util_inspect.py::test_signature_from_str_kwonly_args
+PASSED tests/test_util_inspect.py::test_signature_from_str_positionaly_only_args
+PASSED tests/test_util_inspect.py::test_signature_from_str_invalid
+PASSED tests/test_util_inspect.py::test_safe_getattr_with_default
+PASSED tests/test_util_inspect.py::test_safe_getattr_with_exception
+PASSED tests/test_util_inspect.py::test_safe_getattr_with_property_exception
+PASSED tests/test_util_inspect.py::test_safe_getattr_with___dict___override
+PASSED tests/test_util_inspect.py::test_dictionary_sorting
+PASSED tests/test_util_inspect.py::test_set_sorting
+PASSED tests/test_util_inspect.py::test_set_sorting_fallback
+PASSED tests/test_util_inspect.py::test_frozenset_sorting
+PASSED tests/test_util_inspect.py::test_frozenset_sorting_fallback
+PASSED tests/test_util_inspect.py::test_dict_customtype
+PASSED tests/test_util_inspect.py::test_unpartial
+PASSED tests/test_util_inspect.py::test_is_builtin_class_method
+ERROR tests/test_util_inspect.py::test_signature_annotations_py38 - sphinx.er...
+ERROR tests/test_util_inspect.py::test_isclassmethod - sphinx.errors.Extensio...
+ERROR tests/test_util_inspect.py::test_isstaticmethod - sphinx.errors.Extensi...
+ERROR tests/test_util_inspect.py::test_iscoroutinefunction - sphinx.errors.Ex...
+ERROR tests/test_util_inspect.py::test_isfunction - sphinx.errors.ExtensionEr...
+ERROR tests/test_util_inspect.py::test_isbuiltin - sphinx.errors.ExtensionErr...
+ERROR tests/test_util_inspect.py::test_isdescriptor - sphinx.errors.Extension...
+ERROR tests/test_util_inspect.py::test_isattributedescriptor - sphinx.errors....
+ERROR tests/test_util_inspect.py::test_isproperty - sphinx.errors.ExtensionEr...
+FAILED tests/test_util_inspect.py::test_getdoc_inherited_decorated_method - A...
+============== 1 failed, 24 passed, 7 warnings, 9 errors in 0.81s ==============
+py39: exit 1 (1.25 seconds) /testbed> pytest -rA --durations 25 tests/test_util_inspect.py pid=86
+  py39: FAIL code 1 (1.26=setup[0.01]+cmd[1.25] seconds)
+  evaluation failed :( (1.33 seconds)
++ : '>>>>> End Test Output'
++ git checkout 212fd67b9f0b4fae6a7c3501fdf1a9a5b2801329 tests/test_util_inspect.py
+Updated 1 path from 07b183054

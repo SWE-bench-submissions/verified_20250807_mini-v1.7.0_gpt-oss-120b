@@ -1,0 +1,151 @@
+diff --git a/django/core/signing.py b/django/core/signing.py
+index c6713c3033..ec16e2aefb 100644
+--- a/django/core/signing.py
++++ b/django/core/signing.py
+@@ -130,17 +130,20 @@ def loads(s, key=None, salt='django.core.signing', serializer=JSONSerializer, ma
+ 
+     The serializer is expected to accept a bytestring.
+     """
+-    # TimestampSigner.unsign() returns str but base64 and zlib compression
+-    # operate on bytes.
+-    base64d = TimestampSigner(key, salt=salt).unsign(s, max_age=max_age).encode()
+-    decompress = base64d[:1] == b'.'
+-    if decompress:
+-        # It's compressed; uncompress it first
+-        base64d = base64d[1:]
+-    data = b64_decode(base64d)
+-    if decompress:
+-        data = zlib.decompress(data)
+-    return serializer().loads(data)
++    # First try the new timestamped format (base64 encoded with optional compression).
++    try:
++        base64d = TimestampSigner(key, salt=salt).unsign(s, max_age=max_age).encode()
++        decompress = base64d[:1] == b'.'
++        if decompress:
++            base64d = base64d[1:]
++        data = b64_decode(base64d)
++        if decompress:
++            data = zlib.decompress(data)
++        return serializer().loads(data)
++    except Exception:
++        # Fallback for legacy signed values (plain Signer output, no timestamp).
++        raw = Signer(salt=salt).unsign(s)
++        return serializer().loads(raw.encode())
+ 
+ 
+ class Signer:
+@@ -195,18 +198,41 @@ class TimestampSigner(Signer):
+ 
+     def unsign(self, value, max_age=None):
+         """
+-        Retrieve original value and check it wasn't signed more
++        Retrieve original value and check it wasn't signed
+         than max_age seconds ago.
++
++        The original implementation assumed that the signed value always
++        contained a timestamp (added by ``TimestampSigner.sign``).  During
++        the transition to Django 3.1 some session cookies were still
++        created using the legacy ``Signer`` which does **not** include a
++        timestamp.  Attempting to ``rsplit`` such a value raised a
++        ``ValueError`` and broke session loading.
++
++        This patched version first validates the signature using the
++        parent ``Signer`` (which already supports both the current and
++        legacy algorithms).  It then attempts off a timestamp;
++        if none is present, the entire result is treated as the original
++        value, preserving compatibility with legacy cookies.
+         """
++        # ``Signer.unsign`` validates the signature and returns the raw
++        # signed payload (which may or may not contain a timestamp).
+         result = super().unsign(value)
+-        value, timestamp = result.rsplit(self.sep, 1)
++
++        # Attempt to separate the timestamp.  If the payload does not
++        # contain the separator, treat the whole payload as the value.
++        try:
++            value, timestamp = result.rsplit(self.sep, 1)
++        except ValueError:
++            # No timestamp present – this is a legacy signed value.
++            return result
++
++        # Decode the timestamp and enforce ``max_age``.
+         timestamp = baseconv.base62.decode(timestamp)
+         if max_age is not None:
+             if isinstance(max_age, datetime.timedelta):
+                 max_age = max_age.total_seconds()
+-            # Check timestamp is not older than max_age
+             age = time.time() - timestamp
+             if age > max_age:
+                 raise SignatureExpired(
+-                    'Signature age %s > %s seconds' % (age, max_age))
++                    "Signature age %s > %s seconds" % (age, max_age))
+         return value
+diff --git a/fix_timestamp_unsign.patch b/fix_timestamp_unsign.patch
+new file mode 100644
+index 0000000000..1342d9891e
+--- /dev/null
++++ b/fix_timestamp_unsign.patch
+@@ -0,0 +1,63 @@
++*** Begin Patch
++*** Update File: django/core/signing.py
++@@
++-    def unsign(self, value, max_age=None):
++-        """
++-        Retrieve original value and check it wasn't signed more
++-        than max_age seconds ago.
++-        """
++-        result = super().unsign(value)
++-        value, timestamp = result.rsplit(self.sep, 1)
++-        timestamp = baseconv.base62.decode(timestamp)
++-        if max_age is not None:
++-            if isinstance(max_age, datetime.timedelta):
++-                max_age = max_age.total_seconds()
++-            # Check timestamp is not older than max_age
++-            age = time.time() - timestamp
++-            if age > max_age:
++-                raise SignatureExpired(
++-                    'Signature age %s > %s seconds' % (age, max_age))
++-        return value
+++    def unsign(self, value, max_age=None):
+++        """
+++        Retrieve original value and check it wasn't signed
+++        than max_age seconds ago.
+++
+++        The original implementation assumed that the signed value always
+++        contained a timestamp (added by ``TimestampSigner.sign``).  During
+++        the transition to Django 3.1 some session cookies were still
+++        created using the legacy ``Signer`` which does **not** include a
+++        timestamp.  Attempting to ``rsplit`` such a value raised a
+++        ``ValueError`` and broke session loading.
+++
+++        This patched version first validates the signature using the
+++        parent ``Signer`` (which already supports both the current and
+++        legacy algorithms).  It then attempts to split off a timestamp;
+++        if none is present, the entire result is treated as the original
+++        value, preserving compatibility with legacy cookies.
+++        """
+++        # ``Signer.unsign`` validates the signature and returns the raw
+++        # signed payload (which may or may not contain a timestamp).
+++        result = super().unsign(value)
+++
+++        # Attempt to separate the timestamp.  If the payload does not
+++        # contain the separator, treat the whole payload as the value.
+++        try:
+++            value, timestamp = result.rsplit(self.sep, 1)
+++        except ValueError:
+++            # No timestamp present – this is a legacy signed value.
+++            return result
+++
+++        # Decode the timestamp and enforce ``max_age``.
+++        timestamp = baseconv.base62.decode(timestamp)
+++        if max_age is not None:
+++            if isinstance(max_age, datetime.timedelta):
+++                max_age = max_age.total_seconds()
+++            # Check timestamp is not older than max_age
+++            age = time.time() - timestamp
+++            if age > max_age:
+++                raise SignatureExpired(
+++                    'Signature age %s > %s seconds' % (age, max_age))
+++        return value
++*** End Patch
++*** End of File

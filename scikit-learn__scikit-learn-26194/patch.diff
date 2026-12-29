@@ -1,0 +1,21 @@
+diff --git a/sklearn/metrics/_ranking.py b/sklearn/metrics/_ranking.py
+index 0cdead923..76a5e1062 100644
+--- a/sklearn/metrics/_ranking.py
++++ b/sklearn/metrics/_ranking.py
+@@ -1083,7 +1083,15 @@ def roc_curve(
+     # to make sure that the curve starts at (0, 0)
+     tps = np.r_[0, tps]
+     fps = np.r_[0, fps]
+-    thresholds = np.r_[thresholds[0] + 1, thresholds]
++    # Ensure the first threshold is larger than any score.
++    # For probability estimates (max <= 1), adding 1 would push the
++    # threshold outside the [0, 1] range. Instead, add a tiny epsilon.
++    if thresholds[0] <= 1:
++        eps = np.finfo(thresholds.dtype).eps
++        extra = thresholds[0] + eps
++    else:
++        extra = thresholds[0] + 1
++    thresholds = np.r_[extra, thresholds]
+ 
+     if fps[-1] <= 0:
+         warnings.warn(

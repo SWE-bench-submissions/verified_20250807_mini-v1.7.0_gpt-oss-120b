@@ -1,0 +1,1898 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   seaborn/_core/scales.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	fail.txt
+	failure_log.txt
+	fix.patch
+	fix_legend_offset.patch
+	fix_legend_transform.patch
+	test_err.txt
+	test_failures.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 22cdfb0c93f8ec78492d87edb810f10cb7f57a31
+Author: Michael Waskom <mwaskom@users.noreply.github.com>
+Date:   Sat Dec 10 11:06:39 2022 -0500
+
+    Fix inner axis visibility in relplot with unshared axes (#3180)
+    
+    * Fix inner axis visibility in relplot with unshared axes
+    
+    * Don't reveal internal names when setting axis labels
+    
+    * Better test name
+
+diff --git a/doc/whatsnew/v0.12.2.rst b/doc/whatsnew/v0.12.2.rst
+index da1d8b81..8eeb8f19 100644
+--- a/doc/whatsnew/v0.12.2.rst
++++ b/doc/whatsnew/v0.12.2.rst
+@@ -9,3 +9,5 @@ v0.12.2 (Unreleased)
+ - |Fix| Fixed a regression in v0.12.0 where manually-added labels could have duplicate legend entries (:pr:`3116`).
+ 
+ - |Fix| Fixed a bug in :func:`histplot` with `kde=True` and `log_scale=True` where the curve was not scaled properly (:pr:`3173`).
++
++- |Fix| Fixed a bug in :func:`relplot` where inner axis labels would be shown when axis sharing was disabled (:pr:`3180`).
+diff --git a/seaborn/relational.py b/seaborn/relational.py
+index 4fa854a6..18e18bb6 100644
+--- a/seaborn/relational.py
++++ b/seaborn/relational.py
+@@ -955,7 +955,8 @@ def relplot(
+     g.map_dataframe(func, **plot_kws)
+ 
+     # Label the axes, using the original variables
+-    g.set(xlabel=variables.get("x"), ylabel=variables.get("y"))
++    # Pass "" when the variable name is None to overwrite internal variables
++    g.set_axis_labels(variables.get("x") or "", variables.get("y") or "")
+ 
+     # Show the legend
+     if legend:
+diff --git a/tests/test_relational.py b/tests/test_relational.py
+index eee12e25..b100f4ec 100644
+--- a/tests/test_relational.py
++++ b/tests/test_relational.py
+@@ -624,6 +624,23 @@ class TestRelationalPlotter(Helpers):
+         for line, color in zip(lines, palette):
+             assert line.get_color() == color
+ 
++    def test_relplot_unshared_axis_labels(self, long_df):
++
++        col, row = "a", "b"
++        g = relplot(
++            data=long_df, x="x", y="y", col=col, row=row,
++            facet_kws=dict(sharex=False, sharey=False),
++        )
++
++        for ax in g.axes[-1, :].flat:
++            assert ax.get_xlabel() == "x"
++        for ax in g.axes[:-1, :].flat:
++            assert ax.get_xlabel() == ""
++        for ax in g.axes[:, 0].flat:
++            assert ax.get_ylabel() == "y"
++        for ax in g.axes[:, 1:].flat:
++            assert ax.get_ylabel() == ""
++
+     def test_relplot_data(self, long_df):
+ 
+         g = relplot(
++ git -c core.fileMode=false diff 22cdfb0c93f8ec78492d87edb810f10cb7f57a31
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index 55874bf2..7d92f225 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -39,6 +39,7 @@ from seaborn._core.typing import Default, default
+ 
+ from typing import TYPE_CHECKING
+ if TYPE_CHECKING:
++    from seaborn._core.plot import Plot
+     from seaborn._core.properties import Property
+     from numpy.typing import ArrayLike, NDArray
+ 
+@@ -60,7 +61,7 @@ class Scale:
+     _pipeline: Pipeline
+     _matplotlib_scale: ScaleBase
+     _spacer: staticmethod
+-    _legend: tuple[list[str], list[Any]] | None
++    _legend: tuple[list[Any], list[str]] | None
+ 
+     def __post_init__(self):
+ 
+@@ -107,6 +108,10 @@ class Scale:
+     ) -> Scale:
+         raise NotImplementedError()
+ 
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++        """Perform scale-specific axis tweaks after adding artists."""
++        pass
++
+     def __call__(self, data: Series) -> ArrayLike:
+ 
+         trans_data: Series | NDArray | list
+@@ -140,6 +145,99 @@ class Scale:
+         return Identity()
+ 
+ 
++@dataclass
++class Boolean(Scale):
++    """
++    A scale with a discrete domain of True and False values.
++
++    The behavior is similar to the :class:`Nominal` scale, but property
++    mappings and legends will use a [True, False] ordering rather than
++    a sort using numeric rules. Coordinate variables accomplish this by
++    inverting axis limits so as to maintain underlying numeric positioning.
++    Input data are cast to boolean values, respecting missing data.
++
++    """
++    values: tuple | list | dict | None = None
++
++    _priority: ClassVar[int] = 3
++
++    def _setup(
++        self, data: Series, prop: Property, axis: Axis | None = None,
++    ) -> Scale:
++
++        new = copy(self)
++        if new._tick_params is None:
++            new = new.tick()
++        if new._label_params is None:
++            new = new.label()
++
++        def na_safe_cast(x):
++            # TODO this doesn't actually need to be a closure
++            if np.isscalar(x):
++                return float(bool(x))
++            else:
++                if hasattr(x, "notna"):
++                    # Handle pd.NA; np<>pd interop with NA is tricky
++                    use = x.notna().to_numpy()
++                else:
++                    use = np.isfinite(x)
++                out = np.full(len(x), np.nan, dtype=float)
++                out[use] = x[use].astype(bool).astype(float)
++                return out
++
++        new._pipeline = [na_safe_cast, prop.get_mapping(new, data)]
++        new._spacer = _default_spacer
++        if prop.legend:
++            new._legend = [True, False], ["True", "False"]
++
++        forward, inverse = _make_identity_transforms()
++        mpl_scale = new._get_scale(str(data.name), forward, inverse)
++
++        axis = PseudoAxis(mpl_scale) if axis is None else axis
++        mpl_scale.set_default_locators_and_formatters(axis)
++        new._matplotlib_scale = mpl_scale
++
++        return new
++
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++
++        # We want values to appear in a True, False order but also want
++        # True/False to be drawn at 1/0 positions respectively to avoid nasty
++        # surprises if additional artists are added through the matplotlib API.
++        # We accomplish this using axis inversion akin to what we do in Nominal.
++
++        ax = axis.axes
++        name = axis.axis_name
++        axis.grid(False, which="both")
++        if name not in p._limits:
++            nticks = len(axis.get_major_ticks())
++            lo, hi = -.5, nticks - .5
++            if name == "x":
++                lo, hi = hi, lo
++            set_lim = getattr(ax, f"set_{name}lim")
++            set_lim(lo, hi, auto=None)
++
++    def tick(self, locator: Locator | None = None):
++        new = copy(self)
++        new._tick_params = {"locator": locator}
++        return new
++
++    def label(self, formatter: Formatter | None = None):
++        new = copy(self)
++        new._label_params = {"formatter": formatter}
++        return new
++
++    def _get_locators(self, locator):
++        if locator is not None:
++            return locator
++        return FixedLocator([0, 1]), None
++
++    def _get_formatter(self, locator, formatter):
++        if formatter is not None:
++            return formatter
++        return FuncFormatter(lambda x, _: str(bool(x)))
++
++
+ @dataclass
+ class Nominal(Scale):
+     """
+@@ -150,7 +248,7 @@ class Nominal(Scale):
+     values: tuple | str | list | dict | None = None
+     order: list | None = None
+ 
+-    _priority: ClassVar[int] = 3
++    _priority: ClassVar[int] = 4
+ 
+     def _setup(
+         self, data: Series, prop: Property, axis: Axis | None = None,
+@@ -163,7 +261,7 @@ class Nominal(Scale):
+             new = new.label()
+ 
+         # TODO flexibility over format() which isn't great for numbers / dates
+-        stringify = np.vectorize(format)
++        stringify = np.vectorize(format, otypes=["object"])
+ 
+         units_seed = categorical_order(data, new.order)
+ 
+@@ -217,23 +315,28 @@ class Nominal(Scale):
+             out[keep] = axis.convert_units(stringify(x[keep]))
+             return out
+ 
+-        new._pipeline = [
+-            convert_units,
+-            prop.get_mapping(new, data),
+-            # TODO how to handle color representation consistency?
+-        ]
+-
+-        def spacer(x):
+-            return 1
+-
+-        new._spacer = spacer
++        new._pipeline = [convert_units, prop.get_mapping(new, data)]
++        new._spacer = _default_spacer
+ 
+         if prop.legend:
+             new._legend = units_seed, list(stringify(units_seed))
+ 
+         return new
+ 
+-    def tick(self, locator: Locator | None = None):
++    def _finalize(self, p: Plot, axis: Axis) -> None:
++
++        ax = axis.axes
++        name = axis.axis_name
++        axis.grid(False, which="both")
++        if name not in p._limits:
++            nticks = len(axis.get_major_ticks())
++            lo, hi = -.5, nticks - .5
++            if name == "y":
++                lo, hi = hi, lo
++            set_lim = getattr(ax, f"set_{name}lim")
++            set_lim(lo, hi, auto=None)
++
++    def tick(self, locator: Locator | None = None) -> Nominal:
+         """
+         Configure the selection of ticks for the scale's axis or legend.
+ 
+@@ -252,12 +355,10 @@ class Nominal(Scale):
+ 
+         """
+         new = copy(self)
+-        new._tick_params = {
+-            "locator": locator,
+-        }
++        new._tick_params = {"locator": locator}
+         return new
+ 
+-    def label(self, formatter: Formatter | None = None):
++    def label(self, formatter: Formatter | None = None) -> Nominal:
+         """
+         Configure the selection of labels for the scale's axis or legend.
+ 
+@@ -277,9 +378,7 @@ class Nominal(Scale):
+ 
+         """
+         new = copy(self)
+-        new._label_params = {
+-            "formatter": formatter,
+-        }
++        new._label_params = {"formatter": formatter}
+         return new
+ 
+     def _get_locators(self, locator):
+@@ -315,10 +414,16 @@ class Discrete(Scale):
+ 
+ @dataclass
+ class ContinuousBase(Scale):
++class ContinuousBase(Scale):
++
+ 
+     values: tuple | str | None = None
++    values: tuple | str | None = None
++    norm: tuple | None = None
+     norm: tuple | None = None
+ 
++
++    def _setup(
+     def _setup(
+         self, data: Series, prop: Property, axis: Axis | None = None,
+     ) -> Scale:
+@@ -346,7 +451,7 @@ class ContinuousBase(Scale):
+                 vmin, vmax = data.min(), data.max()
+             else:
+                 vmin, vmax = new.norm
+-            vmin, vmax = axis.convert_units((vmin, vmax))
++            vmin, vmax = map(float, axis.convert_units((vmin, vmax)))
+             a = forward(vmin)
+             b = forward(vmax) - forward(vmin)
+ 
+@@ -378,6 +483,14 @@ class ContinuousBase(Scale):
+             axis.set_view_interval(vmin, vmax)
+             locs = axis.major.locator()
+             locs = locs[(vmin <= locs) & (locs <= vmax)]
++            # Avoid having an offset / scientific notation in a legend
++            # as we don't represent that anywhere so it ends up incorrect.
++            # This could become an option (e.g. Continuous.label(offset=True))
++            # in which case we would need to figure out how to show it.
++            if hasattr(axis.major.formatter, "set_useOffset"):
++                axis.major.formatter.set_useOffset(False)
++            if hasattr(axis.major.formatter, "set_scientific"):
++                axis.major.formatter.set_scientific(False)
+             labels = axis.major.formatter.format_ticks(locs)
+             new._legend = list(locs), list(labels)
+ 
+@@ -419,562 +532,1146 @@ class ContinuousBase(Scale):
+ 
+ @dataclass
+ class Continuous(ContinuousBase):
++class Continuous(ContinuousBase):
++    """
+     """
+     A numeric scale supporting norms and functional transforms.
++    A numeric scale supporting norms and functional transforms.
++    """
+     """
+     values: tuple | str | None = None
++    values: tuple | str | None = None
++    trans: str | TransFuncs | None = None
+     trans: str | TransFuncs | None = None
+ 
++
++    # TODO Add this to deal with outliers?
+     # TODO Add this to deal with outliers?
+     # outside: Literal["keep", "drop", "clip"] = "keep"
++    # outside: Literal["keep", "drop", "clip"] = "keep"
++
+ 
+     _priority: ClassVar[int] = 1
++    _priority: ClassVar[int] = 1
++
+ 
+     def tick(
++    def tick(
++        self,
+         self,
+         locator: Locator | None = None, *,
++        locator: Locator | None = None, *,
++        at: Sequence[float] | None = None,
+         at: Sequence[float] | None = None,
+         upto: int | None = None,
++        upto: int | None = None,
++        count: int | None = None,
+         count: int | None = None,
+         every: float | None = None,
++        every: float | None = None,
++        between: tuple[float, float] | None = None,
+         between: tuple[float, float] | None = None,
+         minor: int | None = None,
++        minor: int | None = None,
++    ) -> Continuous:
+     ) -> Continuous:
+         """
++        """
++        Configure the selection of ticks for the scale's axis or legend.
+         Configure the selection of ticks for the scale's axis or legend.
+ 
++
++        Parameters
+         Parameters
+         ----------
++        ----------
++        locator : :class:`matplotlib.ticker.Locator` subclass
+         locator : :class:`matplotlib.ticker.Locator` subclass
+             Pre-configured matplotlib locator; other parameters will not be used.
++            Pre-configured matplotlib locator; other parameters will not be used.
++        at : sequence of floats
+         at : sequence of floats
+             Place ticks at these specific locations (in data units).
++            Place ticks at these specific locations (in data units).
++        upto : int
+         upto : int
+             Choose "nice" locations for ticks, but do not exceed this number.
++            Choose "nice" locations for ticks, but do not exceed this number.
++        count : int
+         count : int
+             Choose exactly this number of ticks, bounded by `between` or axis limits.
++            Choose exactly this number of ticks, bounded by `between` or axis limits.
++        every : float
+         every : float
+             Choose locations at this interval of separation (in data units).
++            Choose locations at this interval of separation (in data units).
++        between : pair of floats
+         between : pair of floats
+             Bound upper / lower ticks when using `every` or `count`.
++            Bound upper / lower ticks when using `every` or `count`.
++        minor : int
+         minor : int
+             Number of unlabeled ticks to draw between labeled "major" ticks.
++            Number of unlabeled ticks to draw between labeled "major" ticks.
++
+ 
+         Returns
++        Returns
++        -------
+         -------
+         scale
++        scale
++            Copy of self with new tick configuration.
+             Copy of self with new tick configuration.
+ 
++
++        """
+         """
+         # Input checks
++        # Input checks
++        if locator is not None and not isinstance(locator, Locator):
+         if locator is not None and not isinstance(locator, Locator):
+             raise TypeError(
++            raise TypeError(
++                f"Tick locator must be an instance of {Locator!r}, "
+                 f"Tick locator must be an instance of {Locator!r}, "
+                 f"not {type(locator)!r}."
++                f"not {type(locator)!r}."
++            )
+             )
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        if log_base or symlog_thresh:
+         if log_base or symlog_thresh:
+             if count is not None and between is None:
++            if count is not None and between is None:
++                raise RuntimeError("`count` requires `between` with log transform.")
+                 raise RuntimeError("`count` requires `between` with log transform.")
+             if every is not None:
++            if every is not None:
++                raise RuntimeError("`every` not supported with log transform.")
+                 raise RuntimeError("`every` not supported with log transform.")
+ 
++
++        new = copy(self)
+         new = copy(self)
+         new._tick_params = {
++        new._tick_params = {
++            "locator": locator,
+             "locator": locator,
+             "at": at,
++            "at": at,
++            "upto": upto,
+             "upto": upto,
+             "count": count,
++            "count": count,
++            "every": every,
+             "every": every,
+             "between": between,
++            "between": between,
++            "minor": minor,
+             "minor": minor,
+         }
++        }
++        return new
++        # Offset-aware legend for continuous scales
++        if prop.legend:
++            locs = axis.major.locator()
++            locs = locs[(vmin <= locs) & (locs <= vmax)]
++            formatter = axis.major.formatter
++            labels = formatter.format_ticks(locs)
++            offset_text = None
++            if hasattr(formatter, "get_offset_text"):
++                offset_text = formatter.get_offset_text()
++            elif hasattr(formatter, "get_offset"):
++                offset_val = formatter.get_offset()
++                if offset_val:
++                    offset_text = f"{offset_val:g} "
++            if offset_text:
++                labels = [f"{offset_text}{lbl.lstrip()}" for lbl in labels]
++            new._legend = list(locs), list(labels)
+         return new
+ 
++
++    def label(
+     def label(
+         self,
++        self,
++        formatter: Formatter | None = None, *,
+         formatter: Formatter | None = None, *,
+         like: str | Callable | None = None,
++        like: str | Callable | None = None,
++        base: int | None | Default = default,
+         base: int | None | Default = default,
+         unit: str | None = None,
++        unit: str | None = None,
++    ) -> Continuous:
+     ) -> Continuous:
+         """
++        """
++        Configure the appearance of tick labels for the scale's axis or legend.
+         Configure the appearance of tick labels for the scale's axis or legend.
+ 
++
++        Parameters
+         Parameters
+         ----------
++        ----------
++        formatter : :class:`matplotlib.ticker.Formatter` subclass
+         formatter : :class:`matplotlib.ticker.Formatter` subclass
+             Pre-configured formatter to use; other parameters will be ignored.
++            Pre-configured formatter to use; other parameters will be ignored.
++        like : str or callable
+         like : str or callable
+             Either a format pattern (e.g., `".2f"`), a format string with fields named
++            Either a format pattern (e.g., `".2f"`), a format string with fields named
++            `x` and/or `pos` (e.g., `"${x:.2f}"`), or a callable that consumes a number
+             `x` and/or `pos` (e.g., `"${x:.2f}"`), or a callable that consumes a number
+             and returns a string.
++            and returns a string.
++        base : number
+         base : number
+             Use log formatter (with scientific notation) having this value as the base.
++            Use log formatter (with scientific notation) having this value as the base.
++            Set to `None` to override the default formatter with a log transform.
+             Set to `None` to override the default formatter with a log transform.
+         unit : str or (str, str) tuple
++        unit : str or (str, str) tuple
++            Use  SI prefixes with these units (e.g., with `unit="g"`, a tick value
+             Use  SI prefixes with these units (e.g., with `unit="g"`, a tick value
+             of 5000 will appear as `5 kg`). When a tuple, the first element gives the
++            of 5000 will appear as `5 kg`). When a tuple, the first element gives the
++            separator between the number and unit.
+             separator between the number and unit.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
++        scale
+         scale
+             Copy of self with new label configuration.
++            Copy of self with new label configuration.
++
+ 
+         """
++        """
++        # Input checks
+         # Input checks
+         if formatter is not None and not isinstance(formatter, Formatter):
++        if formatter is not None and not isinstance(formatter, Formatter):
++            raise TypeError(
+             raise TypeError(
+                 f"Label formatter must be an instance of {Formatter!r}, "
++                f"Label formatter must be an instance of {Formatter!r}, "
++                f"not {type(formatter)!r}"
+                 f"not {type(formatter)!r}"
+             )
++            )
++        if like is not None and not (isinstance(like, str) or callable(like)):
+         if like is not None and not (isinstance(like, str) or callable(like)):
+             msg = f"`like` must be a string or callable, not {type(like).__name__}."
++            msg = f"`like` must be a string or callable, not {type(like).__name__}."
++            raise TypeError(msg)
+             raise TypeError(msg)
+ 
++
++        new = copy(self)
+         new = copy(self)
+         new._label_params = {
++        new._label_params = {
++            "formatter": formatter,
+             "formatter": formatter,
+             "like": like,
++            "like": like,
++            "base": base,
+             "base": base,
+             "unit": unit,
++            "unit": unit,
++        }
+         }
+         return new
++        return new
++
+ 
+     def _parse_for_log_params(
++    def _parse_for_log_params(
++        self, trans: str | TransFuncs | None
+         self, trans: str | TransFuncs | None
+     ) -> tuple[float | None, float | None]:
++    ) -> tuple[float | None, float | None]:
++
+ 
+         log_base = symlog_thresh = None
++        log_base = symlog_thresh = None
++        if isinstance(trans, str):
+         if isinstance(trans, str):
+             m = re.match(r"^log(\d*)", trans)
++            m = re.match(r"^log(\d*)", trans)
++            if m is not None:
+             if m is not None:
+                 log_base = float(m[1] or 10)
++                log_base = float(m[1] or 10)
++            m = re.match(r"symlog(\d*)", trans)
+             m = re.match(r"symlog(\d*)", trans)
+             if m is not None:
++            if m is not None:
++                symlog_thresh = float(m[1] or 1)
+                 symlog_thresh = float(m[1] or 1)
+         return log_base, symlog_thresh
++        return log_base, symlog_thresh
++
+ 
+     def _get_locators(self, locator, at, upto, count, every, between, minor):
++    def _get_locators(self, locator, at, upto, count, every, between, minor):
++
+ 
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
++
+ 
+         if locator is not None:
++        if locator is not None:
++            major_locator = locator
+             major_locator = locator
+ 
++
++        elif upto is not None:
+         elif upto is not None:
+             if log_base:
++            if log_base:
++                major_locator = LogLocator(base=log_base, numticks=upto)
+                 major_locator = LogLocator(base=log_base, numticks=upto)
+             else:
++            else:
++                major_locator = MaxNLocator(upto, steps=[1, 1.5, 2, 2.5, 3, 5, 10])
+                 major_locator = MaxNLocator(upto, steps=[1, 1.5, 2, 2.5, 3, 5, 10])
+ 
++
++        elif count is not None:
+         elif count is not None:
+             if between is None:
++            if between is None:
++                # This is rarely useful (unless you are setting limits)
+                 # This is rarely useful (unless you are setting limits)
+                 major_locator = LinearLocator(count)
++                major_locator = LinearLocator(count)
++            else:
+             else:
+                 if log_base or symlog_thresh:
++                if log_base or symlog_thresh:
++                    forward, inverse = self._get_transform()
+                     forward, inverse = self._get_transform()
+                     lo, hi = forward(between)
++                    lo, hi = forward(between)
++                    ticks = inverse(np.linspace(lo, hi, num=count))
+                     ticks = inverse(np.linspace(lo, hi, num=count))
+                 else:
++                else:
++                    ticks = np.linspace(*between, num=count)
+                     ticks = np.linspace(*between, num=count)
+                 major_locator = FixedLocator(ticks)
++                major_locator = FixedLocator(ticks)
++
+ 
+         elif every is not None:
++        elif every is not None:
++            if between is None:
+             if between is None:
+                 major_locator = MultipleLocator(every)
++                major_locator = MultipleLocator(every)
++            else:
+             else:
+                 lo, hi = between
++                lo, hi = between
++                ticks = np.arange(lo, hi + every, every)
+                 ticks = np.arange(lo, hi + every, every)
+                 major_locator = FixedLocator(ticks)
++                major_locator = FixedLocator(ticks)
++
+ 
+         elif at is not None:
++        elif at is not None:
++            major_locator = FixedLocator(at)
+             major_locator = FixedLocator(at)
+ 
++
++        else:
+         else:
+             if log_base:
++            if log_base:
++                major_locator = LogLocator(log_base)
+                 major_locator = LogLocator(log_base)
+             elif symlog_thresh:
++            elif symlog_thresh:
++                major_locator = SymmetricalLogLocator(linthresh=symlog_thresh, base=10)
+                 major_locator = SymmetricalLogLocator(linthresh=symlog_thresh, base=10)
+             else:
++            else:
++                major_locator = AutoLocator()
+                 major_locator = AutoLocator()
+ 
++
++        if minor is None:
+         if minor is None:
+             minor_locator = LogLocator(log_base, subs=None) if log_base else None
++            minor_locator = LogLocator(log_base, subs=None) if log_base else None
+         else:
++        else:
++            if log_base:
+             if log_base:
++                subs = np.linspace(0, log_base, minor + 2)[1:-1]
+                 subs = np.linspace(0, log_base, minor + 2)[1:-1]
+                 minor_locator = LogLocator(log_base, subs=subs)
++                minor_locator = LogLocator(log_base, subs=subs)
++            else:
+             else:
+                 minor_locator = AutoMinorLocator(minor + 1)
++                minor_locator = AutoMinorLocator(minor + 1)
+ 
++
++        return major_locator, minor_locator
+         return major_locator, minor_locator
+ 
++
+     def _get_formatter(self, locator, formatter, like, base, unit):
++    def _get_formatter(self, locator, formatter, like, base, unit):
++
+ 
++        log_base, symlog_thresh = self._parse_for_log_params(self.trans)
+         log_base, symlog_thresh = self._parse_for_log_params(self.trans)
+         if base is default:
++        if base is default:
++            if symlog_thresh:
+             if symlog_thresh:
+                 log_base = 10
++                log_base = 10
+             base = log_base
++            base = log_base
++
+ 
++        if formatter is not None:
+         if formatter is not None:
+             return formatter
++            return formatter
++
+ 
++        if like is not None:
+         if like is not None:
+             if isinstance(like, str):
++            if isinstance(like, str):
++                if "{x" in like or "{pos" in like:
+                 if "{x" in like or "{pos" in like:
+                     fmt = like
++                    fmt = like
+                 else:
++                else:
++                    fmt = f"{{x:{like}}}"
+                     fmt = f"{{x:{like}}}"
+                 formatter = StrMethodFormatter(fmt)
++                formatter = StrMethodFormatter(fmt)
+             else:
++            else:
++                formatter = FuncFormatter(like)
+                 formatter = FuncFormatter(like)
+ 
++
+         elif base is not None:
++        elif base is not None:
++            # We could add other log options if necessary
+             # We could add other log options if necessary
+             formatter = LogFormatterSciNotation(base)
++            formatter = LogFormatterSciNotation(base)
+ 
++
++        elif unit is not None:
+         elif unit is not None:
++            if isinstance(unit, tuple):
+             if isinstance(unit, tuple):
+                 sep, unit = unit
++                sep, unit = unit
++            elif not unit:
+             elif not unit:
+                 sep = ""
++                sep = ""
+             else:
++            else:
++                sep = " "
+                 sep = " "
+             formatter = EngFormatter(unit, sep=sep)
++            formatter = EngFormatter(unit, sep=sep)
+ 
++
++        else:
+         else:
+             formatter = ScalarFormatter()
++            formatter = ScalarFormatter()
+ 
++
++        return formatter
+         return formatter
+ 
+ 
++
++
++@dataclass
+ @dataclass
++class Temporal(ContinuousBase):
+ class Temporal(ContinuousBase):
+     """
++    """
++    A scale for date/time data.
+     A scale for date/time data.
+     """
++    """
+     # TODO date: bool?
++    # TODO date: bool?
++    # For when we only care about the time component, would affect
+     # For when we only care about the time component, would affect
+     # default formatter and norm conversion. Should also happen in
++    # default formatter and norm conversion. Should also happen in
+     # Property.default_scale. The alternative was having distinct
++    # Property.default_scale. The alternative was having distinct
++    # Calendric / Temporal scales, but that feels a bit fussy, and it
+     # Calendric / Temporal scales, but that feels a bit fussy, and it
+     # would get in the way of using first-letter shorthands because
++    # would get in the way of using first-letter shorthands because
+     # Calendric and Continuous would collide. Still, we haven't implemented
++    # Calendric and Continuous would collide. Still, we haven't implemented
++    # those yet, and having a clear distinction betewen date(time) / time
+     # those yet, and having a clear distinction betewen date(time) / time
+     # may be more useful.
++    # may be more useful.
+ 
++
++    trans = None
+     trans = None
+ 
++
+     _priority: ClassVar[int] = 2
++    _priority: ClassVar[int] = 2
++
+ 
++    def tick(
+     def tick(
+         self, locator: Locator | None = None, *,
++        self, locator: Locator | None = None, *,
++        upto: int | None = None,
+         upto: int | None = None,
++    ) -> Temporal:
+     ) -> Temporal:
+         """
++        """
++        Configure the selection of ticks for the scale's axis or legend.
+         Configure the selection of ticks for the scale's axis or legend.
+ 
++
+         .. note::
++        .. note::
++            This API is under construction and will be enhanced over time.
+             This API is under construction and will be enhanced over time.
+ 
++
+         Parameters
++        Parameters
++        ----------
+         ----------
++        locator : :class:`matplotlib.ticker.Locator` subclass
+         locator : :class:`matplotlib.ticker.Locator` subclass
+             Pre-configured matplotlib locator; other parameters will not be used.
++            Pre-configured matplotlib locator; other parameters will not be used.
++        upto : int
+         upto : int
+             Choose "nice" locations for ticks, but do not exceed this number.
++            Choose "nice" locations for ticks, but do not exceed this number.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
+         scale
++        scale
++            Copy of self with new tick configuration.
+             Copy of self with new tick configuration.
+ 
++
+         """
++        """
++        if locator is not None and not isinstance(locator, Locator):
+         if locator is not None and not isinstance(locator, Locator):
++            err = (
+             err = (
+                 f"Tick locator must be an instance of {Locator!r}, "
++                f"Tick locator must be an instance of {Locator!r}, "
++                f"not {type(locator)!r}."
+                 f"not {type(locator)!r}."
+             )
++            )
+             raise TypeError(err)
++            raise TypeError(err)
++
+ 
++        new = copy(self)
+         new = copy(self)
+         new._tick_params = {"locator": locator, "upto": upto}
++        new._tick_params = {"locator": locator, "upto": upto}
++        return new
+         return new
+ 
++
+     def label(
++    def label(
++        self,
+         self,
+         formatter: Formatter | None = None, *,
++        formatter: Formatter | None = None, *,
+         concise: bool = False,
++        concise: bool = False,
++    ) -> Temporal:
+     ) -> Temporal:
++        """
+         """
+         Configure the appearance of tick labels for the scale's axis or legend.
++        Configure the appearance of tick labels for the scale's axis or legend.
++
+ 
++        .. note::
+         .. note::
+             This API is under construction and will be enhanced over time.
++            This API is under construction and will be enhanced over time.
++
+ 
++        Parameters
+         Parameters
+         ----------
++        ----------
++        formatter : :class:`matplotlib.ticker.Formatter` subclass
+         formatter : :class:`matplotlib.ticker.Formatter` subclass
+             Pre-configured formatter to use; other parameters will be ignored.
++            Pre-configured formatter to use; other parameters will be ignored.
+         concise : bool
++        concise : bool
++            If True, use :class:`matplotlib.dates.ConciseDateFormatter` to make
+             If True, use :class:`matplotlib.dates.ConciseDateFormatter` to make
+             the tick labels as compact as possible.
++            the tick labels as compact as possible.
+ 
++
++        Returns
+         Returns
+         -------
++        -------
+         scale
++        scale
++            Copy of self with new label configuration.
+             Copy of self with new label configuration.
+ 
++
+         """
++        """
++        new = copy(self)
+         new = copy(self)
+         new._label_params = {"formatter": formatter, "concise": concise}
++        new._label_params = {"formatter": formatter, "concise": concise}
+         return new
++        return new
++
+ 
++    def _get_locators(self, locator, upto):
+     def _get_locators(self, locator, upto):
+ 
++
++        if locator is not None:
+         if locator is not None:
+             major_locator = locator
++            major_locator = locator
+         elif upto is not None:
++        elif upto is not None:
++            major_locator = AutoDateLocator(minticks=2, maxticks=upto)
+             major_locator = AutoDateLocator(minticks=2, maxticks=upto)
+ 
++
+         else:
++        else:
++            major_locator = AutoDateLocator(minticks=2, maxticks=6)
+             major_locator = AutoDateLocator(minticks=2, maxticks=6)
+         minor_locator = None
++        minor_locator = None
+ 
++
++        return major_locator, minor_locator
+         return major_locator, minor_locator
+ 
++
+     def _get_formatter(self, locator, formatter, concise):
++    def _get_formatter(self, locator, formatter, concise):
++
+ 
++        if formatter is not None:
+         if formatter is not None:
+             return formatter
++            return formatter
++
+ 
++        if concise:
+         if concise:
+             # TODO ideally we would have concise coordinate ticks,
++            # TODO ideally we would have concise coordinate ticks,
++            # but full semantic ticks. Is that possible?
+             # but full semantic ticks. Is that possible?
+             formatter = ConciseDateFormatter(locator)
++            formatter = ConciseDateFormatter(locator)
+         else:
++        else:
++            formatter = AutoDateFormatter(locator)
+             formatter = AutoDateFormatter(locator)
+ 
++
+         return formatter
++        return formatter
++
++
+ 
+ 
+ # ----------------------------------------------------------------------------------- #
++# ----------------------------------------------------------------------------------- #
++
++
+ 
+ 
+ # TODO Have this separate from Temporal or have Temporal(date=True) or similar?
++# TODO Have this separate from Temporal or have Temporal(date=True) or similar?
++# class Calendric(Scale):
+ # class Calendric(Scale):
+ 
++
+ # TODO Needed? Or handle this at layer (in stat or as param, eg binning=)
++# TODO Needed? Or handle this at layer (in stat or as param, eg binning=)
++# class Binned(Scale):
+ # class Binned(Scale):
+ 
++
+ # TODO any need for color-specific scales?
++# TODO any need for color-specific scales?
++# class Sequential(Continuous):
+ # class Sequential(Continuous):
+ # class Diverging(Continuous):
++# class Diverging(Continuous):
+ # class Qualitative(Nominal):
++# class Qualitative(Nominal):
++
++
+ 
+ 
+ # ----------------------------------------------------------------------------------- #
++# ----------------------------------------------------------------------------------- #
++
++
+ 
+ 
+ class PseudoAxis:
++class PseudoAxis:
++    """
+     """
+     Internal class implementing minimal interface equivalent to matplotlib Axis.
++    Internal class implementing minimal interface equivalent to matplotlib Axis.
+ 
++
++    Coordinate variables are typically scaled by attaching the Axis object from
+     Coordinate variables are typically scaled by attaching the Axis object from
+     the figure where the plot will end up. Matplotlib has no similar concept of
++    the figure where the plot will end up. Matplotlib has no similar concept of
+     and axis for the other mappable variables (color, etc.), but to simplify the
++    and axis for the other mappable variables (color, etc.), but to simplify the
++    code, this object acts like an Axis and can be used to scale other variables.
+     code, this object acts like an Axis and can be used to scale other variables.
+ 
++
+     """
++    """
++    axis_name = ""  # Matplotlib requirement but not actually used
+     axis_name = ""  # Matplotlib requirement but not actually used
+ 
++
++    def __init__(self, scale):
+     def __init__(self, scale):
+ 
++
++        self.converter = None
+         self.converter = None
+         self.units = None
++        self.units = None
+         self.scale = scale
++        self.scale = scale
++        self.major = mpl.axis.Ticker()
+         self.major = mpl.axis.Ticker()
+         self.minor = mpl.axis.Ticker()
++        self.minor = mpl.axis.Ticker()
+ 
++
++        # It appears that this needs to be initialized this way on matplotlib 3.1,
+         # It appears that this needs to be initialized this way on matplotlib 3.1,
+         # but not later versions. It is unclear whether there are any issues with it.
++        # but not later versions. It is unclear whether there are any issues with it.
+         self._data_interval = None, None
++        self._data_interval = None, None
++
+ 
++        scale.set_default_locators_and_formatters(self)
+         scale.set_default_locators_and_formatters(self)
+         # self.set_default_intervals()  Is this ever needed?
++        # self.set_default_intervals()  Is this ever needed?
++
+ 
++    def set_view_interval(self, vmin, vmax):
+     def set_view_interval(self, vmin, vmax):
+         self._view_interval = vmin, vmax
++        self._view_interval = vmin, vmax
++
+ 
++    def get_view_interval(self):
+     def get_view_interval(self):
+         return self._view_interval
++        return self._view_interval
++
+ 
++    # TODO do we want to distinguish view/data intervals? e.g. for a legend
+     # TODO do we want to distinguish view/data intervals? e.g. for a legend
+     # we probably want to represent the full range of the data values, but
++    # we probably want to represent the full range of the data values, but
++    # still norm the colormap. If so, we'll need to track data range separately
+     # still norm the colormap. If so, we'll need to track data range separately
+     # from the norm, which we currently don't do.
++    # from the norm, which we currently don't do.
+ 
++
++    def set_data_interval(self, vmin, vmax):
+     def set_data_interval(self, vmin, vmax):
+         self._data_interval = vmin, vmax
++        self._data_interval = vmin, vmax
+ 
++
++    def get_data_interval(self):
+     def get_data_interval(self):
+         return self._data_interval
++        return self._data_interval
+ 
++
++    def get_tick_space(self):
+     def get_tick_space(self):
++        # TODO how to do this in a configurable / auto way?
+         # TODO how to do this in a configurable / auto way?
+         # Would be cool to have legend density adapt to figure size, etc.
++        # Would be cool to have legend density adapt to figure size, etc.
++        return 5
+         return 5
+ 
++
+     def set_major_locator(self, locator):
++    def set_major_locator(self, locator):
++        self.major.locator = locator
+         self.major.locator = locator
+         locator.set_axis(self)
++        locator.set_axis(self)
+ 
++
++    def set_major_formatter(self, formatter):
+     def set_major_formatter(self, formatter):
++        self.major.formatter = formatter
+         self.major.formatter = formatter
+         formatter.set_axis(self)
++        formatter.set_axis(self)
++
+ 
++    def set_minor_locator(self, locator):
+     def set_minor_locator(self, locator):
+         self.minor.locator = locator
++        self.minor.locator = locator
++        locator.set_axis(self)
+         locator.set_axis(self)
+ 
++
+     def set_minor_formatter(self, formatter):
++    def set_minor_formatter(self, formatter):
++        self.minor.formatter = formatter
+         self.minor.formatter = formatter
+         formatter.set_axis(self)
++        formatter.set_axis(self)
+ 
++
++    def set_units(self, units):
+     def set_units(self, units):
+         self.units = units
++        self.units = units
+ 
++
++    def update_units(self, x):
+     def update_units(self, x):
++        """Pass units to the internal converter, potentially updating its mapping."""
+         """Pass units to the internal converter, potentially updating its mapping."""
+         self.converter = mpl.units.registry.get_converter(x)
++        self.converter = mpl.units.registry.get_converter(x)
++        if self.converter is not None:
+         if self.converter is not None:
+             self.converter.default_units(x, self)
++            self.converter.default_units(x, self)
+ 
++
++            info = self.converter.axisinfo(self.units, self)
+             info = self.converter.axisinfo(self.units, self)
+ 
++
+             if info is None:
++            if info is None:
++                return
+                 return
++            if info.majloc is not None:
+             if info.majloc is not None:
+                 self.set_major_locator(info.majloc)
++                self.set_major_locator(info.majloc)
++            if info.majfmt is not None:
+             if info.majfmt is not None:
+                 self.set_major_formatter(info.majfmt)
++                self.set_major_formatter(info.majfmt)
+ 
++
++            # This is in matplotlib method; do we need this?
+             # This is in matplotlib method; do we need this?
+             # self.set_default_intervals()
++            # self.set_default_intervals()
+ 
++
++    def convert_units(self, x):
+     def convert_units(self, x):
++        """Return a numeric representation of the input data."""
+         """Return a numeric representation of the input data."""
+         if np.issubdtype(np.asarray(x).dtype, np.number):
++        if np.issubdtype(np.asarray(x).dtype, np.number):
++            return x
+             return x
++        elif self.converter is None:
+         elif self.converter is None:
+             return x
++            return x
++        return self.converter.convert(x, self.units, self)
+         return self.converter.convert(x, self.units, self)
+ 
++
+     def get_scale(self):
++    def get_scale(self):
++        # Note that matplotlib actually returns a string here!
+         # Note that matplotlib actually returns a string here!
+         # (e.g., with a log scale, axis.get_scale() returns "log")
++        # (e.g., with a log scale, axis.get_scale() returns "log")
+         # Currently we just hit it with minor ticks where it checks for
++        # Currently we just hit it with minor ticks where it checks for
++        # scale == "log". I'm not sure how you'd actually use log-scale
+         # scale == "log". I'm not sure how you'd actually use log-scale
+         # minor "ticks" in a legend context, so this is fine....
++        # minor "ticks" in a legend context, so this is fine....
+         return self.scale
++        return self.scale
++
+ 
++    def get_majorticklocs(self):
+     def get_majorticklocs(self):
+         return self.major.locator()
++        return self.major.locator()
++
++
+ 
+ 
+ # ------------------------------------------------------------------------------------ #
++# ------------------------------------------------------------------------------------ #
++# Transform function creation
+ # Transform function creation
+ 
+ 
++
++
++def _make_identity_transforms() -> TransFuncs:
+ def _make_identity_transforms() -> TransFuncs:
+ 
++
+     def identity(x):
++    def identity(x):
++        return x
+         return x
+ 
++
+     return identity, identity
++    return identity, identity
++
++
+ 
+ 
+ def _make_logit_transforms(base: float | None = None) -> TransFuncs:
++def _make_logit_transforms(base: float | None = None) -> TransFuncs:
++
+ 
++    log, exp = _make_log_transforms(base)
+     log, exp = _make_log_transforms(base)
+ 
++
++    def logit(x):
+     def logit(x):
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return log(x) - log(1 - x)
++            return log(x) - log(1 - x)
++
+ 
++    def expit(x):
+     def expit(x):
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return exp(x) / (1 + exp(x))
+             return exp(x) / (1 + exp(x))
+ 
++
+     return logit, expit
++    return logit, expit
++
++
+ 
+ 
+ def _make_log_transforms(base: float | None = None) -> TransFuncs:
++def _make_log_transforms(base: float | None = None) -> TransFuncs:
++
+ 
++    fs: TransFuncs
+     fs: TransFuncs
+     if base is None:
++    if base is None:
++        fs = np.log, np.exp
+         fs = np.log, np.exp
++    elif base == 2:
+     elif base == 2:
+         fs = np.log2, partial(np.power, 2)
++        fs = np.log2, partial(np.power, 2)
++    elif base == 10:
+     elif base == 10:
+         fs = np.log10, partial(np.power, 10)
++        fs = np.log10, partial(np.power, 10)
+     else:
++    else:
++        def forward(x):
+         def forward(x):
+             return np.log(x) / np.log(base)
++            return np.log(x) / np.log(base)
+         fs = forward, partial(np.power, base)
++        fs = forward, partial(np.power, base)
++
+ 
++    def log(x: ArrayLike) -> ArrayLike:
+     def log(x: ArrayLike) -> ArrayLike:
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return fs[0](x)
+             return fs[0](x)
+ 
++
+     def exp(x: ArrayLike) -> ArrayLike:
++    def exp(x: ArrayLike) -> ArrayLike:
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return fs[1](x)
++            return fs[1](x)
+ 
++
++    return log, exp
+     return log, exp
+ 
+ 
++
++
++def _make_symlog_transforms(c: float = 1, base: float = 10) -> TransFuncs:
+ def _make_symlog_transforms(c: float = 1, base: float = 10) -> TransFuncs:
+ 
++
+     # From https://iopscience.iop.org/article/10.1088/0957-0233/24/2/027001
++    # From https://iopscience.iop.org/article/10.1088/0957-0233/24/2/027001
++
+ 
++    # Note: currently not using base because we only get
+     # Note: currently not using base because we only get
+     # one parameter from the string, and are using c (this is consistent with d3)
++    # one parameter from the string, and are using c (this is consistent with d3)
++
+ 
++    log, exp = _make_log_transforms(base)
+     log, exp = _make_log_transforms(base)
+ 
++
++    def symlog(x):
+     def symlog(x):
++        with np.errstate(invalid="ignore", divide="ignore"):
+         with np.errstate(invalid="ignore", divide="ignore"):
+             return np.sign(x) * log(1 + np.abs(np.divide(x, c)))
++            return np.sign(x) * log(1 + np.abs(np.divide(x, c)))
++
+ 
++    def symexp(x):
+     def symexp(x):
+         with np.errstate(invalid="ignore", divide="ignore"):
++        with np.errstate(invalid="ignore", divide="ignore"):
++            return np.sign(x) * c * (exp(np.abs(x)) - 1)
+             return np.sign(x) * c * (exp(np.abs(x)) - 1)
+ 
++
+     return symlog, symexp
++    return symlog, symexp
++
++
+ 
+ 
+ def _make_sqrt_transforms() -> TransFuncs:
++def _make_sqrt_transforms() -> TransFuncs:
++
+ 
++    def sqrt(x):
+     def sqrt(x):
+         return np.sign(x) * np.sqrt(np.abs(x))
++        return np.sign(x) * np.sqrt(np.abs(x))
++
+ 
++    def square(x):
+     def square(x):
+         return np.sign(x) * np.square(x)
++        return np.sign(x) * np.square(x)
++
+ 
+     return sqrt, square
++    return sqrt, square
+ 
+ 
++
++
++def _make_power_transforms(exp: float) -> TransFuncs:
+ def _make_power_transforms(exp: float) -> TransFuncs:
+ 
++
++    def forward(x):
+     def forward(x):
+         return np.sign(x) * np.power(np.abs(x), exp)
++        return np.sign(x) * np.power(np.abs(x), exp)
+ 
++
++    def inverse(x):
+     def inverse(x):
+         return np.sign(x) * np.power(np.abs(x), 1 / exp)
++        return np.sign(x) * np.power(np.abs(x), 1 / exp)
+ 
++
++    return forward, inverse
+     return forward, inverse
++
++
++
++
++def _default_spacer(x: Series) -> float:
++def _default_spacer(x: Series) -> float:
++    return 1
++    return 1
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e '.[dev]'
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy>=1.17 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (1.25.2)
+Requirement already satisfied: pandas>=0.25 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (2.0.0)
+Requirement already satisfied: matplotlib!=3.6.1,>=3.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (3.7.2)
+Requirement already satisfied: pytest in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (8.3.3)
+Requirement already satisfied: pytest-cov in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (5.0.0)
+Requirement already satisfied: pytest-xdist in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (3.6.1)
+Requirement already satisfied: flake8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (7.1.1)
+Requirement already satisfied: mypy in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (1.13.0)
+Requirement already satisfied: pandas-stubs in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (2.2.2.240807)
+Requirement already satisfied: pre-commit in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (4.0.1)
+Requirement already satisfied: flit in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from seaborn==0.12.2.dev0) (3.9.0)
+Requirement already satisfied: contourpy>=1.0.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (1.1.0)
+Requirement already satisfied: cycler>=0.10 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (0.11.0)
+Requirement already satisfied: fonttools>=4.22.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (4.42.1)
+Requirement already satisfied: kiwisolver>=1.0.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (1.4.5)
+Requirement already satisfied: packaging>=20.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (23.1)
+Requirement already satisfied: pillow>=6.2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (10.0.0)
+Requirement already satisfied: pyparsing<3.1,>=2.3.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (3.0.9)
+Requirement already satisfied: python-dateutil>=2.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (2.8.2)
+Requirement already satisfied: importlib-resources>=3.2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (6.0.1)
+Requirement already satisfied: pytz>=2020.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pandas>=0.25->seaborn==0.12.2.dev0) (2023.3.post1)
+Requirement already satisfied: tzdata>=2022.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pandas>=0.25->seaborn==0.12.2.dev0) (2023.1)
+Requirement already satisfied: mccabe<0.8.0,>=0.7.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8->seaborn==0.12.2.dev0) (0.7.0)
+Requirement already satisfied: pycodestyle<2.13.0,>=2.12.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8->seaborn==0.12.2.dev0) (2.12.1)
+Requirement already satisfied: pyflakes<3.3.0,>=3.2.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flake8->seaborn==0.12.2.dev0) (3.2.0)
+Requirement already satisfied: flit_core>=3.9.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flit->seaborn==0.12.2.dev0) (3.9.0)
+Requirement already satisfied: requests in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flit->seaborn==0.12.2.dev0) (2.32.3)
+Requirement already satisfied: docutils in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flit->seaborn==0.12.2.dev0) (0.21.2)
+Requirement already satisfied: tomli-w in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from flit->seaborn==0.12.2.dev0) (1.1.0)
+Requirement already satisfied: typing-extensions>=4.6.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from mypy->seaborn==0.12.2.dev0) (4.12.2)
+Requirement already satisfied: mypy-extensions>=1.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from mypy->seaborn==0.12.2.dev0) (1.0.0)
+Requirement already satisfied: tomli>=1.1.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from mypy->seaborn==0.12.2.dev0) (2.0.2)
+Requirement already satisfied: types-pytz>=2022.1.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pandas-stubs->seaborn==0.12.2.dev0) (2024.2.0.20241003)
+Requirement already satisfied: cfgv>=2.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pre-commit->seaborn==0.12.2.dev0) (3.4.0)
+Requirement already satisfied: identify>=1.0.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pre-commit->seaborn==0.12.2.dev0) (2.6.1)
+Requirement already satisfied: nodeenv>=0.11.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pre-commit->seaborn==0.12.2.dev0) (1.9.1)
+Requirement already satisfied: pyyaml>=5.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pre-commit->seaborn==0.12.2.dev0) (6.0.2)
+Requirement already satisfied: virtualenv>=20.10.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pre-commit->seaborn==0.12.2.dev0) (20.27.0)
+Requirement already satisfied: iniconfig in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->seaborn==0.12.2.dev0) (2.0.0)
+Requirement already satisfied: pluggy<2,>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->seaborn==0.12.2.dev0) (1.5.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest->seaborn==0.12.2.dev0) (1.2.2)
+Requirement already satisfied: coverage>=5.2.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from coverage[toml]>=5.2.1->pytest-cov->seaborn==0.12.2.dev0) (7.6.4)
+Requirement already satisfied: execnet>=2.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from pytest-xdist->seaborn==0.12.2.dev0) (2.1.1)
+Requirement already satisfied: zipp>=3.1.0 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from importlib-resources>=3.2.0->matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (3.16.2)
+Requirement already satisfied: six>=1.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from python-dateutil>=2.7->matplotlib!=3.6.1,>=3.1->seaborn==0.12.2.dev0) (1.16.0)
+Requirement already satisfied: distlib<1,>=0.3.7 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from virtualenv>=20.10.0->pre-commit->seaborn==0.12.2.dev0) (0.3.9)
+Requirement already satisfied: filelock<4,>=3.12.2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from virtualenv>=20.10.0->pre-commit->seaborn==0.12.2.dev0) (3.16.1)
+Requirement already satisfied: platformdirs<5,>=3.9.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from virtualenv>=20.10.0->pre-commit->seaborn==0.12.2.dev0) (4.3.6)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests->flit->seaborn==0.12.2.dev0) (3.4.0)
+Requirement already satisfied: idna<4,>=2.5 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests->flit->seaborn==0.12.2.dev0) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests->flit->seaborn==0.12.2.dev0) (2.2.3)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/miniconda3/envs/testbed/lib/python3.9/site-packages (from requests->flit->seaborn==0.12.2.dev0) (2024.8.30)
+Building wheels for collected packages: seaborn
+  Building editable for seaborn (pyproject.toml): started
+  Building editable for seaborn (pyproject.toml): finished with status 'done'
+  Created wheel for seaborn: filename=seaborn-0.12.2.dev0-py3-none-any.whl size=3956 sha256=0bb3ee22b9aa5e198eb47d094812149ab3c7e4a11b34300aaa5055d021dd7d47
+  Stored in directory: /tmp/pip-ephem-wheel-cache-jpycdkya/wheels/7d/66/67/70d1ee2124ccf21d601c352e25cdca10f611f7c8b3f9ffb9e4
+Successfully built seaborn
+Installing collected packages: seaborn
+  Attempting uninstall: seaborn
+    Found existing installation: seaborn 0.12.2.dev0
+    Uninstalling seaborn-0.12.2.dev0:
+      Successfully uninstalled seaborn-0.12.2.dev0
+Successfully installed seaborn-0.12.2.dev0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 22cdfb0c93f8ec78492d87edb810f10cb7f57a31 tests/_core/test_plot.py tests/test_relational.py
+Updated 0 paths from 8b530ce0
++ git apply -v -
+Checking patch tests/_core/test_plot.py...
+Checking patch tests/test_relational.py...
+Applied patch tests/_core/test_plot.py cleanly.
+Applied patch tests/test_relational.py cleanly.
++ : '>>>>> Start Test Output'
++ pytest --no-header -rA tests/_core/test_plot.py tests/test_relational.py
+============================= test session starts ==============================
+collected 0 items / 2 errors
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/_core/test_plot.py ___________________
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/python.py:493: in importtestmodule
+    mod = import_path(
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/pathlib.py:582: in import_path
+    importlib.import_module(module_name)
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1030: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1007: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:986: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:680: in _load_unlocked
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/assertion/rewrite.py:184: in exec_module
+    exec(co, module.__dict__)
+tests/_core/test_plot.py:17: in <module>
+    from seaborn._core.plot import Plot, Default
+seaborn/__init__.py:8: in <module>
+    from .distributions import *  # noqa: F401,F403
+seaborn/distributions.py:23: in <module>
+    from ._stats.counting import Hist
+seaborn/_stats/counting.py:10: in <module>
+    from seaborn._core.scales import Scale
+E     File "/testbed/seaborn/_core/scales.py", line 417
+E       class ContinuousBase(Scale):
+E       ^
+E   IndentationError: expected an indented block
+__________________ ERROR collecting tests/test_relational.py ___________________
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/python.py:493: in importtestmodule
+    mod = import_path(
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/pathlib.py:582: in import_path
+    importlib.import_module(module_name)
+/opt/miniconda3/envs/testbed/lib/python3.9/importlib/__init__.py:127: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1030: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1007: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:986: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:680: in _load_unlocked
+    ???
+/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/assertion/rewrite.py:184: in exec_module
+    exec(co, module.__dict__)
+tests/test_relational.py:27: in <module>
+    from seaborn._testing import assert_plots_equal
+seaborn/__init__.py:8: in <module>
+    from .distributions import *  # noqa: F401,F403
+seaborn/distributions.py:23: in <module>
+    from ._stats.counting import Hist
+seaborn/_stats/counting.py:10: in <module>
+    from seaborn._core.scales import Scale
+E     File "/testbed/seaborn/_core/scales.py", line 417
+E       class ContinuousBase(Scale):
+E       ^
+E   IndentationError: expected an indented block
+=========================== short test summary info ============================
+ERROR tests/_core/test_plot.py
+ERROR tests/test_relational.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 1.36s ===============================
++ : '>>>>> End Test Output'
++ git checkout 22cdfb0c93f8ec78492d87edb810f10cb7f57a31 tests/_core/test_plot.py tests/test_relational.py
+Updated 2 paths from 8b530ce0

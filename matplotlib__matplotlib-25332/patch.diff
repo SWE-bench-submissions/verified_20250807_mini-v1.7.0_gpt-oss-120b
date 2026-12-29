@@ -1,0 +1,13 @@
+diff --git a/lib/matplotlib/figure.py b/lib/matplotlib/figure.py
+index b4c38368bf..2bb84c9165 100644
+--- a/lib/matplotlib/figure.py
++++ b/lib/matplotlib/figure.py
+@@ -3158,6 +3158,8 @@ None}, default: None
+ 
+     def __getstate__(self):
+         state = super().__getstate__()
++        # _align_label_groups holds weak‑reference dictionaries used by align_labels. These weak references cannot be pickled, which leads to TypeError: cannot pickle 'weakref.ReferenceType' when a figure that has performed label alignment is pickled. By removing the attribute from the saved state we allow pickling while keeping the alignment functionality intact (the attribute will be recreated lazily when alignment is requested again on the unpickled figure).
++        state.pop('_align_label_groups', None)
+ 
+         # The canvas cannot currently be pickled, but this has the benefit
+         # of meaning that a figure can be detached from one canvas, and

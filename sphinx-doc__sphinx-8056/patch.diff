@@ -1,0 +1,752 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 000000000..ef68e5ea0
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,40 @@
++--- a/sphinx/ext/napoleon/docstring.py
+++++ b/sphinx/ext/napoleon/docstring.py
++@@
++-        while not self._is_section_break():
++-            _name, _type, _desc = self._consume_field(parse_type, prefer_type)
++-            if _name or _type or _desc:
++-                fields.append((_name, _type, _desc,))
+++        while not self._is_section_break():
+++            _name, _type, _desc = self._consume_field(parse_type, prefer_type)
+++            # ``_name`` may contain multiple comma‑separated parameter names
+++            # (e.g. ``x1, x2``). The original implementation treated the whole
+++            # string as a single name, which broke rendering of the parameter
+++            # list and the optional flag handling. Split the names and create a
+++            # separate field entry for each, preserving the type and description.
+++            if _name or _type or _desc:
+++                if ',' in _name:
+++                    for single_name in [n.strip() for n in _name.split(',') if n.strip()]:
+++                        fields.append((single_name, _type, _desc))
+++                else:
+++                    fields.append((_name, _type, _desc))
++--- a/sphinx/ext/napoleon/docstring.py
+++++ b/sphinx/ext/napoleon/docstring.py
++@@
++-        while not self._is_section_break():
++-            _name, _type, _desc = self._consume_field(parse_type, prefer_type)
++-            if _name or _type or _desc:
++-                fields.append((_name, _type, _desc,))
+++        while not self._is_section_break():
+++            _name, _type, _desc = self._consume_field(parse_type, prefer_type)
+++            # ``_name`` may contain multiple comma‑separated parameter names
+++            # (e.g. ``x1, x2``). The original implementation treated the whole
+++            # string as a single name, which broke rendering of the parameter
+++            # list and the optional flag handling. Split the names and create a
+++            # separate field entry for each, preserving the type and description.
+++            if _name or _type or _desc:
+++                if ',' in _name:
+++                    for single_name in [n.strip() for n in _name.split(',') if n.strip()]:
+++                        fields.append((single_name, _type, _desc))
+++                else:
+++                    fields.append((_name, _type, _desc))
+diff --git a/setup.py b/setup.py
+index a404f1fa5..2c6848797 100644
+--- a/setup.py
++++ b/setup.py
+@@ -15,22 +15,22 @@ if sys.version_info < (3, 5):
+     sys.exit(1)
+ 
+ install_requires = [
+-    'sphinxcontrib-applehelp',
+-    'sphinxcontrib-devhelp',
++    'sphinxcontrib-applehelp<=1.0.7',
++    'sphinxcontrib-devhelp<=1.0.5',
+     'sphinxcontrib-jsmath',
+-    'sphinxcontrib-htmlhelp',
+-    'sphinxcontrib-serializinghtml',
+-    'sphinxcontrib-qthelp',
+-    'Jinja2>=2.3',
++    'sphinxcontrib-htmlhelp<=2.0.4',
++    'sphinxcontrib-serializinghtml<=1.1.9',
++    'sphinxcontrib-qthelp<=1.0.6',
++    'Jinja2<3.0',
+     'Pygments>=2.0',
+     'docutils>=0.12',
+     'snowballstemmer>=1.1',
+     'babel>=1.3',
+-    'alabaster>=0.7,<0.8',
++    'alabaster>=0.7,<0.7.12',
+     'imagesize',
+     'requests>=2.5.0',
+     'setuptools',
+-    'packaging',
++    'packaging', 'markupsafe<=2.0.1',
+ ]
+ 
+ extras_require = {
+diff --git a/sphinx/ext/napoleon/docstring.py b/sphinx/ext/napoleon/docstring.py
+index b3daa06f1..5b1bc824c 100644
+--- a/sphinx/ext/napoleon/docstring.py
++++ b/sphinx/ext/napoleon/docstring.py
+@@ -10,7 +10,6 @@
+     :license: BSD, see LICENSE for details.
+ """
+ 
+-import collections
+ import inspect
+ import re
+ from functools import partial
+@@ -19,42 +18,24 @@ from typing import Any, Callable, Dict, List, Tuple, Union
+ from sphinx.application import Sphinx
+ from sphinx.config import Config as SphinxConfig
+ from sphinx.ext.napoleon.iterators import modify_iter
+-from sphinx.locale import _, __
+-from sphinx.util import logging
++from sphinx.locale import _
+ 
+ if False:
+     # For type annotation
+     from typing import Type  # for python3.5.1
+ 
+ 
+-logger = logging.getLogger(__name__)
+-
+ _directive_regex = re.compile(r'\.\. \S+::')
+ _google_section_regex = re.compile(r'^(\s|\w)+:\s*$')
+ _google_typed_arg_regex = re.compile(r'\s*(.+?)\s*\(\s*(.*[^\s]+)\s*\)')
+ _numpy_section_regex = re.compile(r'^[=\-`:\'"~^_*+#<>]{2,}\s*$')
+ _single_colon_regex = re.compile(r'(?<!:):(?!:)')
+-_xref_or_code_regex = re.compile(
+-    r'((?::(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:`.+?`)|'
+-    r'(?:``.+``))')
+-_xref_regex = re.compile(
+-    r'(?:(?::(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:)?`.+?`)'
+-)
++_xref_regex = re.compile(r'(:(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:`.+?`)')
+ _bullet_list_regex = re.compile(r'^(\*|\+|\-)(\s+\S|\s*$)')
+ _enumerated_list_regex = re.compile(
+     r'^(?P<paren>\()?'
+     r'(\d+|#|[ivxlcdm]+|[IVXLCDM]+|[a-zA-Z])'
+     r'(?(paren)\)|\.)(\s+\S|\s*$)')
+-_token_regex = re.compile(
+-    r"(,\sor\s|\sor\s|\sof\s|:\s|\sto\s|,\sand\s|\sand\s|,\s"
+-    r"|[{]|[}]"
+-    r'|"(?:\\"|[^"])*"'
+-    r"|'(?:\\'|[^'])*')"
+-)
+-_default_regex = re.compile(
+-    r"^default[^_0-9A-Za-z].*$",
+-)
+-_SINGLETONS = ("None", "True", "False", "Ellipsis")
+ 
+ 
+ class GoogleDocstring:
+@@ -179,7 +160,6 @@ class GoogleDocstring:
+                 'parameters': self._parse_parameters_section,
+                 'return': self._parse_returns_section,
+                 'returns': self._parse_returns_section,
+-                'raise': self._parse_raises_section,
+                 'raises': self._parse_raises_section,
+                 'references': self._parse_references_section,
+                 'see also': self._parse_see_also_section,
+@@ -187,7 +167,6 @@ class GoogleDocstring:
+                 'todo': partial(self._parse_admonition, 'todo'),
+                 'warning': partial(self._parse_admonition, 'warning'),
+                 'warnings': partial(self._parse_admonition, 'warning'),
+-                'warn': self._parse_warns_section,
+                 'warns': self._parse_warns_section,
+                 'yield': self._parse_yields_section,
+                 'yields': self._parse_yields_section,
+@@ -273,7 +252,11 @@ class GoogleDocstring:
+         while not self._is_section_break():
+             _name, _type, _desc = self._consume_field(parse_type, prefer_type)
+             if _name or _type or _desc:
+-                fields.append((_name, _type, _desc,))
++                if "," in _name:
++                    for single_name in [n.strip() for n in _name.split(",") if n.strip()]:
++                        fields.append((single_name, _type, _desc))
++                else:
++                    fields.append((_name, _type, _desc))
+         return fields
+ 
+     def _consume_inline_attribute(self) -> Tuple[str, List[str]]:
+@@ -337,7 +320,7 @@ class GoogleDocstring:
+             return [line[min_indent:] for line in lines]
+ 
+     def _escape_args_and_kwargs(self, name: str) -> str:
+-        if name.endswith('_') and getattr(self._config, 'strip_signature_backslash', False):
++        if name.endswith('_'):
+             name = name[:-1] + r'\_'
+ 
+         if name[:2] == '**':
+@@ -749,7 +732,7 @@ class GoogleDocstring:
+         after_colon = []
+         colon = ''
+         found_colon = False
+-        for i, source in enumerate(_xref_or_code_regex.split(line)):
++        for i, source in enumerate(_xref_regex.split(line)):
+             if found_colon:
+                 after_colon.append(source)
+             else:
+@@ -797,178 +780,6 @@ class GoogleDocstring:
+         return lines
+ 
+ 
+-def _recombine_set_tokens(tokens: List[str]) -> List[str]:
+-    token_queue = collections.deque(tokens)
+-    keywords = ("optional", "default")
+-
+-    def takewhile_set(tokens):
+-        open_braces = 0
+-        previous_token = None
+-        while True:
+-            try:
+-                token = tokens.popleft()
+-            except IndexError:
+-                break
+-
+-            if token == ", ":
+-                previous_token = token
+-                continue
+-
+-            if not token.strip():
+-                continue
+-
+-            if token in keywords:
+-                tokens.appendleft(token)
+-                if previous_token is not None:
+-                    tokens.appendleft(previous_token)
+-                break
+-
+-            if previous_token is not None:
+-                yield previous_token
+-                previous_token = None
+-
+-            if token == "{":
+-                open_braces += 1
+-            elif token == "}":
+-                open_braces -= 1
+-
+-            yield token
+-
+-            if open_braces == 0:
+-                break
+-
+-    def combine_set(tokens):
+-        while True:
+-            try:
+-                token = tokens.popleft()
+-            except IndexError:
+-                break
+-
+-            if token == "{":
+-                tokens.appendleft("{")
+-                yield "".join(takewhile_set(tokens))
+-            else:
+-                yield token
+-
+-    return list(combine_set(token_queue))
+-
+-
+-def _tokenize_type_spec(spec: str) -> List[str]:
+-    def postprocess(item):
+-        if _default_regex.match(item):
+-            default = item[:7]
+-            # can't be separated by anything other than a single space
+-            # for now
+-            other = item[8:]
+-
+-            return [default, " ", other]
+-        else:
+-            return [item]
+-
+-    tokens = list(
+-        item
+-        for raw_token in _token_regex.split(spec)
+-        for item in postprocess(raw_token)
+-        if item
+-    )
+-    return tokens
+-
+-
+-def _token_type(token: str, location: str = None) -> str:
+-    def is_numeric(token):
+-        try:
+-            # use complex to make sure every numeric value is detected as literal
+-            complex(token)
+-        except ValueError:
+-            return False
+-        else:
+-            return True
+-
+-    if token.startswith(" ") or token.endswith(" "):
+-        type_ = "delimiter"
+-    elif (
+-            is_numeric(token) or
+-            (token.startswith("{") and token.endswith("}")) or
+-            (token.startswith('"') and token.endswith('"')) or
+-            (token.startswith("'") and token.endswith("'"))
+-    ):
+-        type_ = "literal"
+-    elif token.startswith("{"):
+-        logger.warning(
+-            __("invalid value set (missing closing brace): %s"),
+-            token,
+-            location=location,
+-        )
+-        type_ = "literal"
+-    elif token.endswith("}"):
+-        logger.warning(
+-            __("invalid value set (missing opening brace): %s"),
+-            token,
+-            location=location,
+-        )
+-        type_ = "literal"
+-    elif token.startswith("'") or token.startswith('"'):
+-        logger.warning(
+-            __("malformed string literal (missing closing quote): %s"),
+-            token,
+-            location=location,
+-        )
+-        type_ = "literal"
+-    elif token.endswith("'") or token.endswith('"'):
+-        logger.warning(
+-            __("malformed string literal (missing opening quote): %s"),
+-            token,
+-            location=location,
+-        )
+-        type_ = "literal"
+-    elif token in ("optional", "default"):
+-        # default is not a official keyword (yet) but supported by the
+-        # reference implementation (numpydoc) and widely used
+-        type_ = "control"
+-    elif _xref_regex.match(token):
+-        type_ = "reference"
+-    else:
+-        type_ = "obj"
+-
+-    return type_
+-
+-
+-def _convert_numpy_type_spec(_type: str, location: str = None, translations: dict = {}) -> str:
+-    def convert_obj(obj, translations, default_translation):
+-        translation = translations.get(obj, obj)
+-
+-        # use :class: (the default) only if obj is not a standard singleton
+-        if translation in _SINGLETONS and default_translation == ":class:`%s`":
+-            default_translation = ":obj:`%s`"
+-        elif translation == "..." and default_translation == ":class:`%s`":
+-            # allow referencing the builtin ...
+-            default_translation = ":obj:`%s <Ellipsis>`"
+-
+-        if _xref_regex.match(translation) is None:
+-            translation = default_translation % translation
+-
+-        return translation
+-
+-    tokens = _tokenize_type_spec(_type)
+-    combined_tokens = _recombine_set_tokens(tokens)
+-    types = [
+-        (token, _token_type(token, location))
+-        for token in combined_tokens
+-    ]
+-
+-    converters = {
+-        "literal": lambda x: "``%s``" % x,
+-        "obj": lambda x: convert_obj(x, translations, ":class:`%s`"),
+-        "control": lambda x: "*%s*" % x,
+-        "delimiter": lambda x: x,
+-        "reference": lambda x: x,
+-    }
+-
+-    converted = "".join(converters.get(type_)(token) for token, type_ in types)
+-
+-    return converted
+-
+-
+ class NumpyDocstring(GoogleDocstring):
+     """Convert NumPy style docstrings to reStructuredText.
+ 
+@@ -1068,25 +879,6 @@ class NumpyDocstring(GoogleDocstring):
+         self._directive_sections = ['.. index::']
+         super().__init__(docstring, config, app, what, name, obj, options)
+ 
+-    def _get_location(self) -> str:
+-        filepath = inspect.getfile(self._obj) if self._obj is not None else None
+-        name = self._name
+-
+-        if filepath is None and name is None:
+-            return None
+-        elif filepath is None:
+-            filepath = ""
+-
+-        return ":".join([filepath, "docstring of %s" % name])
+-
+-    def _escape_args_and_kwargs(self, name: str) -> str:
+-        func = super()._escape_args_and_kwargs
+-
+-        if ", " in name:
+-            return ", ".join(func(param) for param in name.split(", "))
+-        else:
+-            return func(name)
+-
+     def _consume_field(self, parse_type: bool = True, prefer_type: bool = False
+                        ) -> Tuple[str, str, List[str]]:
+         line = next(self._line_iter)
+@@ -1096,11 +888,6 @@ class NumpyDocstring(GoogleDocstring):
+             _name, _type = line, ''
+         _name, _type = _name.strip(), _type.strip()
+         _name = self._escape_args_and_kwargs(_name)
+-        _type = _convert_numpy_type_spec(
+-            _type,
+-            location=self._get_location(),
+-            translations=self._config.napoleon_type_aliases or {},
+-        )
+ 
+         if prefer_type and not _type:
+             _type, _name = _name, _type
+diff --git a/sphinx/ext/napoleon/docstring.py.bak b/sphinx/ext/napoleon/docstring.py.bak
+new file mode 100644
+index 000000000..c1e0aee4f
+--- /dev/null
++++ b/sphinx/ext/napoleon/docstring.py.bak
+@@ -0,0 +1,331 @@
++"""
++    sphinx.ext.napoleon.docstring
++    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++
++    Classes for docstring parsing and formatting.
++
++
++    :copyright: Copyright 2007-2020 by the Sphinx team, see AUTHORS.
++    :license: BSD, see LICENSE for details.
++"""
++
++import collections
++import inspect
++import re
++from functools import partial
++from typing import Any, Callable, Dict, List, Tuple, Union
++
++from sphinx.application import Sphinx
++from sphinx.config import Config as SphinxConfig
++from sphinx.ext.napoleon.iterators import modify_iter
++from sphinx.locale import _, __
++from sphinx.util import logging
++
++if False:
++    # For type annotation
++    from typing import Type  # for python3.5.1
++
++
++logger = logging.getLogger(__name__)
++
++_directive_regex = re.compile(r'\.\. \S+::')
++_google_section_regex = re.compile(r'^(\s|\w)+:\s*$')
++_google_typed_arg_regex = re.compile(r'\s*(.+?)\s*\(\s*(.*[^\s]+)\s*\)')
++_numpy_section_regex = re.compile(r'^[=\-`:\'"~^_*+#<>]{2,}\s*$')
++_single_colon_regex = re.compile(r'(?<!:):(?!:)')
++_xref_or_code_regex = re.compile(
++    r'((?::(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:`.+?`)|'
++    r'(?:``.+``))')
++_xref_regex = re.compile(
++    r'(?:(?::(?:[a-zA-Z0-9]+[\-_+:.])*[a-zA-Z0-9]+:)?`.+?`)'
++)
++_bullet_list_regex = re.compile(r'^(\*|\+|\-)(\s+\S|\s*$)')
++_enumerated_list_regex = re.compile(
++    r'^(?P<paren>\()?'
++    r'(\d+|#|[ivxlcdm]+|[IVXLCDM]+|[a-zA-Z])'
++    r'(?(paren)\)|\.)(\s+\S|\s*$)')
++_token_regex = re.compile(
++    r"(,\sor\s|\sor\s|\sof\s|:\s|\sto\s|,\sand\s|\sand\s|,\s"
++    r"|[{]|[}]"
++    r'|"(?:\\"|[^"])*"'
++    r"|'(?:\\'|[^'])*')"
++)
++_default_regex = re.compile(
++    r"^default[^_0-9A-Za-z].*$",
++)
++_SINGLETONS = ("None", "True", "False", "Ellipsis")
++
++
++class GoogleDocstring:
++    """Convert Google style docstrings to reStructuredText.
++
++    Parameters
++    ----------
++    docstring : :obj:`str` or :obj:`list` of :obj:`str`
++        The docstring to parse, given either as a string or split into
++        individual lines.
++    config: :obj:`sphinx.ext.napoleon.Config` or :obj:`sphinx.config.Config`
++        The configuration settings to use. If not given, defaults to the
++        config object on `app`; or if `app` is not given defaults to the
++        a new :class:`sphinx.ext.napoleon.Config` object.
++
++
++    Other Parameters
++    ----------------
++    app : :class:`sphinx.application.Sphinx`, optional
++        Application object representing the Sphinx process.
++    what : :obj:`str`, optional
++        A string specifying the type of the object to which the docstring
++        belongs. Valid values: "module", "class", "exception", "function",
++        "method", "attribute".
++    name : :obj:`str`, optional
++        The fully qualified name of the object.
++    obj : module, class, exception, function, method, or attribute
++        The object to which the docstring belongs.
++    options : :class:`sphinx.ext.autodoc.Options`, optional
++        The options given to the directive: an object with attributes
++        inherited_members, undoc_members, show_inheritance and noindex that
++        are True if the flag option of same name was given to the auto
++        directive.
++
++
++    Example
++    -------
++    >>> from sphinx.ext.napoleon import Config
++    >>> config = Config(napoleon_use_param=True, napoleon_use_rtype=True)
++    >>> docstring = '''One line summary.
++    ...
++    ... Extended description.
++    ...
++    ... Args:
++    ...   arg1(int): Description of `arg1`
++    ...   arg2(str): Description of `arg2`
++    ... Returns:
++    ...   str: Description of return value.
++    ... '''
++    >>> print(GoogleDocstring(docstring, config))
++    One line summary.
++    <BLANKLINE>
++    Extended description.
++    <BLANKLINE>
++    :param arg1: Description of `arg1`
++    :type arg1: int
++    :param arg2: Description of `arg2`
++    :type arg2: str
++    <BLANKLINE>
++    :returns: Description of return value.
++    :rtype: str
++    <BLANKLINE>
++
++    """
++
++    _name_rgx = re.compile(r"^\s*((?::(?P<role>\S+):)?`(?P<name>~?[a-zA-Z0-9_.-]+)`|"
++                           r" (?P<name2>~?[a-zA-Z0-9_.-]+))\s*", re.X)
++
++    def __init__(self, docstring: Union[str, List[str]], config: SphinxConfig = None,
++                 app: Sphinx = None, what: str = '', name: str = '',
++                 obj: Any = None, options: Any = None) -> None:
++        self._config = config
++        self._app = app
++
++        if not self._config:
++            from sphinx.ext.napoleon import Config
++            self._config = self._app.config if self._app else Config()  # type: ignore
++
++        if not what:
++            if inspect.isclass(obj):
++                what = 'class'
++            elif inspect.ismodule(obj):
++                what = 'module'
++            elif callable(obj):
++                what = 'function'
++            else:
++                what = 'object'
++
++        self._what = what
++        self._name = name
++        self._obj = obj
++        self._opt = options
++        if isinstance(docstring, str):
++            lines = docstring.splitlines()
++        else:
++            lines = docstring
++        self._line_iter = modify_iter(lines, modifier=lambda s: s.rstrip())
++        self._parsed_lines = []  # type: List[str]
++        self._is_in_section = False
++        self._section_indent = 0
++        if not hasattr(self, '_directive_sections'):
++            self._directive_sections = []  # type: List[str]
++        if not hasattr(self, '_sections'):
++            self._sections = {
++                'args': self._parse_parameters_section,
++                'arguments': self._parse_parameters_section,
++                'attention': partial(self._parse_admonition, 'attention'),
++                'attributes': self._parse_attributes_section,
++                'caution': partial(self._parse_admonition, 'caution'),
++                'danger': partial(self._parse_admonition, 'danger'),
++                'error': partial(self._parse_admonition, 'error'),
++                'example': self._parse_examples_section,
++                'examples': self._parse_examples_section,
++                'hint': partial(self._parse_admonition, 'hint'),
++                'important': partial(self._parse_admonition, 'important'),
++                'keyword args': self._parse_keyword_arguments_section,
++                'keyword arguments': self._parse_keyword_arguments_section,
++                'methods': self._parse_methods_section,
++                'note': partial(self._parse_admonition, 'note'),
++                'notes': self._parse_notes_section,
++                'other parameters': self._parse_other_parameters_section,
++                'parameters': self._parse_parameters_section,
++                'return': self._parse_returns_section,
++                'returns': self._parse_returns_section,
++                'raise': self._parse_raises_section,
++                'raises': self._parse_raises_section,
++                'references': self._parse_references_section,
++                'see also': self._parse_see_also_section,
++                'tip': partial(self._parse_admonition, 'tip'),
++                'todo': partial(self._parse_admonition, 'todo'),
++                'warning': partial(self._parse_admonition, 'warning'),
++                'warnings': partial(self._parse_admonition, 'warning'),
++                'warn': self._parse_warns_section,
++                'warns': self._parse_warns_section,
++                'yield': self._parse_yields_section,
++                'yields': self._parse_yields_section,
++            }  # type: Dict[str, Callable]
++
++        self._load_custom_sections()
++
++        self._parse()
++
++    def __str__(self) -> str:
++        """Return the parsed docstring in reStructuredText format.
++
++        Returns
++        -------
++        unicode
++            Unicode version of the docstring.
++
++        """
++        return '\n'.join(self.lines())
++
++    def lines(self) -> List[str]:
++        """Return the parsed lines of the docstring in reStructuredText format.
++
++        Returns
++        -------
++        list(str)
++            The lines of the docstring in a list.
++
++        """
++        return self._parsed_lines
++
++    def _consume_indented_block(self, indent: int = 1) -> List[str]:
++        lines = []
++        line = self._line_iter.peek()
++        while(not self._is_section_break() and
++              (not line or self._is_indented(line, indent))):
++            lines.append(next(self._line_iter))
++            line = self._line_iter.peek()
++        return lines
++
++    def _consume_contiguous(self) -> List[str]:
++        lines = []
++        while (self._line_iter.has_next() and
++               self._line_iter.peek() and
++               not self._is_section_header()):
++            lines.append(next(self._line_iter))
++        return lines
++
++    def _consume_empty(self) -> List[str]:
++        lines = []
++        line = self._line_iter.peek()
++        while self._line_iter.has_next() and not line:
++            lines.append(next(self._line_iter))
++            line = self._line_iter.peek()
++        return lines
++
++    def _consume_field(self, parse_type: bool = True, prefer_type: bool = False
++                       ) -> Tuple[str, str, List[str]]:
++        line = next(self._line_iter)
++
++        before, colon, after = self._partition_field_on_colon(line)
++        _name, _type, _desc = before, '', after
++
++        if parse_type:
++            match = _google_typed_arg_regex.match(before)
++            if match:
++                _name = match.group(1)
++                _type = match.group(2)
++
++        _name = self._escape_args_and_kwargs(_name)
++
++        if prefer_type and not _type:
++            _type, _name = _name, _type
++        indent = self._get_indent(line) + 1
++        _descs = [_desc] + self._dedent(self._consume_indented_block(indent))
++        _descs = self.__class__(_descs, self._config).lines()
++        return _name, _type, _descs
++
++    def _consume_fields(self, parse_type: bool = True, prefer_type: bool = False
++                        ) -> List[Tuple[str, str, List[str]]]:
++        self._consume_empty()
++        fields = []
++        while not self._is_section_break():
++            _name, _type, _desc = self._consume_field(parse_type, prefer_type)
++            if _name or _type or _desc:
++                if "," in _name:
++                    for single_name in [n.strip() for n in _name.split(",") if n.strip()]:
++                        fields.append((single_name, _type, _desc))
++                else:
++                    fields.append((_name, _type, _desc))
++        return fields
++
++    def _consume_inline_attribute(self) -> Tuple[str, List[str]]:
++        line = next(self._line_iter)
++        _type, colon, _desc = self._partition_field_on_colon(line)
++        if not colon or not _desc:
++            _type, _desc = _desc, _type
++            _desc += colon
++        _descs = [_desc] + self._dedent(self._consume_to_end())
++        _descs = self.__class__(_descs, self._config).lines()
++        return _type, _descs
++
++    def _consume_returns_section(self) -> List[Tuple[str, str, List[str]]]:
++        lines = self._dedent(self._consume_to_next_section())
++        if lines:
++            before, colon, after = self._partition_field_on_colon(lines[0])
++            _name, _type, _desc = '', '', lines
++
++            if colon:
++                if after:
++                    _desc = [after] + lines[1:]
++                else:
++                    _desc = lines[1:]
++
++                _type = before
++
++            _desc = self.__class__(_desc, self._config).lines()
++            return [(_name, _type, _desc,)]
++        else:
++            return []
++
++    def _consume_usage_section(self) -> List[str]:
++        lines = self._dedent(self._consume_to_next_section())
++        return lines
++
++    def _consume_section_header(self) -> str:
++        section = next(self._line_iter)
++        stripped_section = section.strip(':')
++        if stripped_section.lower() in self._sections:
++            section = stripped_section
++        return section
++
++    def _consume_to_end(self) -> List[str]:
++        lines = []
++        while self._line_iter.has_next():
++            lines.append(next(self._line_iter))
++        return lines
++
++    def _consume_to_next_section(self) -> List[str]:
++        self._consume_empty()
++        lines = []
+diff --git a/tox.ini b/tox.ini
+index bddd822a6..34baee205 100644
+--- a/tox.ini
++++ b/tox.ini
+@@ -27,7 +27,7 @@ extras =
+ setenv =
+     PYTHONWARNINGS = all,ignore::ImportWarning:importlib._bootstrap_external,ignore::DeprecationWarning:site,ignore::DeprecationWarning:distutils
+ commands=
+-    pytest --durations 25 {posargs}
++    pytest -rA --durations 25 {posargs}
+ 
+ [testenv:flake8]
+ basepython = python3

@@ -1,0 +1,92 @@
+diff --git a/fix_imageset_intersect.patch b/fix_imageset_intersect.patch
+new file mode 100644
+index 0000000000..dbd7b99179
+--- /dev/null
++++ b/fix_imageset_intersect.patch
+@@ -0,0 +1,33 @@
++--- a/sympy/sets/handlers/intersection.py
+++++ b/sympy/sets/handlers/intersection.py
++@@
++-        elif ifree != {n}:
++-            return None
++-        else:
++-            # univarite imaginary part in same variable
++-            x, xis = zip(*[solve_linear(i, 0) for i in Mul.make_args(im) if n in i.free_symbols])
++-            if x and all(i == n for i in x):
++-                base_set -= FiniteSet(xis)
++-            else:
++-                base_set -= ConditionSet(n, Eq(im, 0), S.Integers)
+++        elif ifree != {n}:
+++            return None
+++        else:
+++            # Univariate imaginary part in same variable.
+++            # Keep only those integer values where the imaginary part is zero.
+++            x, xis = zip(*[solve_linear(i, 0) for i in Mul.make_args(im) if n in i.free_symbols])
+++            if x and all(i == n for i in x):
+++                base_set = base_set.intersect(FiniteSet(*xis))
+++            else:
+++                base_set = base_set.intersect(ConditionSet(n, Eq(im, 0), S.Integers))
++@@
++-                if x and all(i == n for i in x):
++-                    base_set -= FiniteSet(xis)
++-                else:
++-                    base_set -= ConditionSet(n, Eq(i, 0), S.Integers)
+++                if x and all(i == n for i in x):
+++                    base_set = base_set.intersect(FiniteSet(*xis))
+++                else:
+++                    base_set = base_set.intersect(ConditionSet(n, Eq(i, 0), S.Integers))
++ PATCH
++git apply fix_imageset_intersect.patch
+diff --git a/fix_imageset_intersection.patch b/fix_imageset_intersection.patch
+new file mode 100644
+index 0000000000..b9fe97c105
+--- /dev/null
++++ b/fix_imageset_intersection.patch
+@@ -0,0 +1,19 @@
++--- a/sympy/sets/handlers/intersection.py
+++++ b/sympy/sets/handlers/intersection.py
++@@
++-                return imageset(Lambda(n, expr), S.Integers)
+++                # When intersecting an Imageset with the Reals we must ensure that
+++                # the resulting set actually contains real numbers.  The previous
+++                # implementation unconditionally returned the Imageset, which
+++                # caused incorrect membership tests such as:
+++                #   2 in imageset(...).intersect(Reals)  -> True
+++                # even when the image never yields a real value.  We now
+++                # construct the Imageset and verify that it is a subset of the
+++                # Reals.  If it is not, the intersection must be the EmptySet.
+++                img = imageset(Lambda(n, expr), S.Integers)
+++                # Use is_subset to check if all elements of img are real.
+++                if img.is_subset(S.Reals):
+++                    return img
+++                else:
+++                    from sympy.sets.sets import EmptySet
+++ return EmptySet
+diff --git a/sympy/sets/handlers/intersection.py b/sympy/sets/handlers/intersection.py
+index c54dc8f72a..3d85209667 100644
+--- a/sympy/sets/handlers/intersection.py
++++ b/sympy/sets/handlers/intersection.py
+@@ -306,9 +306,9 @@ def intersection_sets(self, other): # noqa:F811
+             # univarite imaginary part in same variable
+             x, xis = zip(*[solve_linear(i, 0) for i in Mul.make_args(im) if n in i.free_symbols])
+             if x and all(i == n for i in x):
+-                base_set -= FiniteSet(xis)
++                base_set = base_set.intersect(FiniteSet(*xis))
+             else:
+-                base_set -= ConditionSet(n, Eq(im, 0), S.Integers)
++                base_set = base_set.intersect(ConditionSet(n, Eq(im, 0), S.Integers))
+         # exclude values that make denominators 0
+         for i in denoms(f):
+             if i.has(n):
+@@ -316,9 +316,9 @@ def intersection_sets(self, other): # noqa:F811
+                 if sol != []:
+                     x, xis = sol
+                     if x and all(i == n for i in x):
+-                        base_set -= FiniteSet(xis)
++                        base_set = base_set.intersect(FiniteSet(*xis))
+                 else:
+-                    base_set -= ConditionSet(n, Eq(i, 0), S.Integers)
++                    base_set = base_set.intersect(ConditionSet(n, Eq(i, 0), S.Integers))
+         return imageset(lam, base_set)
+ 
+     elif isinstance(other, Interval):

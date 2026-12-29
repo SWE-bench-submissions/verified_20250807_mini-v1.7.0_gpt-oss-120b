@@ -1,0 +1,4044 @@
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''1'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''2'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_1='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   src/flask/blueprints.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	blueprint_init_fix.patch
+	fix_blueprint_init.patch
+
+no changes added to commit (use "git add" and/or "git commit -a")
++ git show
+commit 7ee9ceb71e868944a46e1ff00b506772a53a4f1d
+Merge: 2f67e0fe cac56a2b
+Author: David Lord <davidism@gmail.com>
+Date:   Sat Mar 11 08:23:08 2023 -0800
+
+    Merge branch '2.2.x'
+
+diff --cc CHANGES.rst
+index 8159ea45,a8762477..498d5e51
+--- a/CHANGES.rst
++++ b/CHANGES.rst
+@@@ -1,42 -1,11 +1,50 @@@
+ +Version 2.3.0
+ +-------------
+ +
+ +Unreleased
+ +
+ +-   Remove previously deprecated code. :pr:`4995`
+ +
+ +    -   The ``push`` and ``pop`` methods of the deprecated ``_app_ctx_stack`` and
+ +        ``_request_ctx_stack`` objects are removed. ``top`` still exists to give
+ +        extensions more time to update, but it will be removed.
+ +    -   The ``FLASK_ENV`` environment variable, ``ENV`` config key, and ``app.env``
+ +        property are removed.
+ +    -   The ``session_cookie_name``, ``send_file_max_age_default``, ``use_x_sendfile``,
+ +        ``propagate_exceptions``, and ``templates_auto_reload`` properties on ``app``
+ +        are removed.
+ +    -   The ``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and
+ +        ``JSONIFY_PRETTYPRINT_REGULAR`` config keys are removed.
+ +    -   The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators
+ +        are removed.
+ +    -   ``json_encoder`` and ``json_decoder`` attributes on app and blueprint, and the
+ +        corresponding ``json.JSONEncoder`` and ``JSONDecoder`` classes, are removed.
+ +    -   The ``json.htmlsafe_dumps`` and ``htmlsafe_dump`` functions are removed.
+ +    -   Calling setup methods on blueprints after registration is an error instead of a
+ +        warning. :pr:`4997`
+ +
+ +-   Importing ``escape`` and ``Markup`` from ``flask`` is deprecated. Import them
+ +    directly from ``markupsafe`` instead. :pr:`4996`
+ +-   The ``app.got_first_request`` property is deprecated. :pr:`4997`
+ +-   The ``locked_cached_property`` decorator is deprecated. Use a lock inside the
+ +    decorated function if locking is needed. :issue:`4993`
+ +-   Remove uses of locks that could cause requests to block each other very briefly.
+ +    :issue:`4993`
+ +-   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
+ +    :pr:`4947`
+ +-   Ensure subdomains are applied with nested blueprints. :issue:`4834`
+ +-   ``config.from_file`` can use ``text=False`` to indicate that the parser wants a
+ +    binary file instead. :issue:`4989`
+ +
+ +
++ Version 2.2.4
++ -------------
++ 
++ Unreleased
++ 
++ -   Update for compatibility with Werkzeug 2.3.
++ 
++ 
+  Version 2.2.3
+  -------------
+  
+diff --cc src/flask/app.py
+index 0070de89,d904d6ba..3bbe1bb2
+--- a/src/flask/app.py
++++ b/src/flask/app.py
+@@@ -8,7 -9,9 +8,8 @@@ import weakre
+  from collections.abc import Iterator as _abc_Iterator
+  from datetime import timedelta
+  from itertools import chain
+ -from threading import Lock
+  from types import TracebackType
++ from urllib.parse import quote as _url_quote
+  
+  import click
+  from werkzeug.datastructures import Headers
+@@@ -25,8 -28,6 +26,7 @@@ from werkzeug.routing import RequestRed
+  from werkzeug.routing import RoutingException
+  from werkzeug.routing import Rule
+  from werkzeug.serving import is_running_from_reloader
+- from werkzeug.urls import url_quote
+ +from werkzeug.utils import cached_property
+  from werkzeug.utils import redirect as _wz_redirect
+  from werkzeug.wrappers import Response as BaseResponse
+  
++ git -c core.fileMode=false diff 7ee9ceb71e868944a46e1ff00b506772a53a4f1d
+diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py
+index eb50585d..df8b99f9 100644
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -194,48 +194,50 @@ class Blueprint(Scaffold):
+             raise ValueError("'name' may not contain a dot '.' character.")
+ 
+         self.name = name
+-        self.url_prefix = url_prefix
+-        self.subdomain = subdomain
++        if not self.name:
++            raise ValueError("'name' may not be empty.")
++
+         self.deferred_functions: t.List[DeferredSetupFunction] = []
+ 
+         if url_defaults is None:
+             url_defaults = {}
+ 
+-        self.url_values_defaults = url_defaults
+-        self.cli_group = cli_group
+-        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+-
+-    def _check_setup_finished(self, f_name: str) -> None:
+-        if self._got_registered_once:
+-            raise AssertionError(
+-                f"The setup method '{f_name}' can no longer be called on the blueprint"
+-                f" '{self.name}'. It has already been registered at least once, any"
+-                " changes will not be applied consistently.
+"
+-                "Make sure all imports, decorators, functions, etc. needed to set up"
+-                " the blueprint are done before registering it."
+-            )
++    def __init__(
++        self,
++        name: str,
++        import_name: str,
++        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++        static_url_path: t.Optional[str] = None,
++        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++        url_prefix: t.Optional[str] = None,
++        subdomain: t.Optional[str] = None,
++        url_defaults: t.Optional[dict] = None,
++        root_path: t.Optional[str] = None,
++        cli_group: t.Optional[str] = _sentinel,  # type: ignore
++    ):
++        super().__init__(
++            import_name=import_name,
++            static_folder=static_folder,
++            static_url_path=static_url_path,
++            template_folder=template_folder,
++            root_path=root_path,
++        )
+ 
+-    @setupmethod
+-    def record(self, func: t.Callable) -> None:
+-        """Registers a function that is called when the blueprint is
+-        registered on the application.  This function is called with the
+-        state as argument as returned by the :meth:`make_setup_state`
+-        method.
+-        """
+-        self.deferred_functions.append(func)
++        # Validate blueprint name
++        if "." in name:
++            raise ValueError("name may not contain a dot . character.")
++        self.name = name
++        if not self.name:
++            raise ValueError("name may not be empty.")
+ 
+-    @setupmethod
+-    def record_once(self, func: t.Callable) -> None:
+-        """Works like :meth:`record` but wraps the function in another
+-        function that will ensure the function is only called once.  If the
+-        blueprint is registered a second time on the application, the
+-        function passed is not called.
+-        """
++        self.deferred_functions: t.List[DeferredSetupFunction] = []
+ 
+-        def wrapper(state: BlueprintSetupState) -> None:
+-            if state.first_registration:
+-                func(state)
++        if url_defaults is None:
++            url_defaults = {}
+ 
++        self.url_values_defaults = url_defaults
++        self.cli_group = cli_group
++        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+         self.record(update_wrapper(wrapper, func))
+ 
+     def make_setup_state(
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z x ']'
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1='(testbed) '
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ eval 'PS1='''(base) '''
+export PATH='''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3'''
+export CONDA_SHLVL='''3'''
+export CONDA_DEFAULT_ENV='''base'''
+export CONDA_PROMPT_MODIFIER='''(base) '''
+export CONDA_PREFIX_2='''/opt/miniconda3/envs/testbed'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=3
++++ CONDA_SHLVL=3
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ CONDA_PREFIX_2=/opt/miniconda3/envs/testbed
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
++ eval 'PS1='''(testbed) '''
+export PATH='''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'''
+export CONDA_PREFIX='''/opt/miniconda3/envs/testbed'''
+export CONDA_SHLVL='''4'''
+export CONDA_DEFAULT_ENV='''testbed'''
+export CONDA_PROMPT_MODIFIER='''(testbed) '''
+export CONDA_PREFIX_3='''/opt/miniconda3'''
+export CONDA_EXE='''/opt/miniconda3/bin/conda'''
+export _CE_M=''''''
+export _CE_CONDA=''''''
+export CONDA_PYTHON_EXE='''/opt/miniconda3/bin/python''''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=4
+++ CONDA_SHLVL=4
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_3=/opt/miniconda3
+++ CONDA_PREFIX_3=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ python -m pip install -e .
+Obtaining file:///testbed
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: Werkzeug>=2.2.2 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Flask==2.3.0.dev0) (2.3.7)
+Requirement already satisfied: Jinja2>=3.0 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Flask==2.3.0.dev0) (3.1.2)
+Requirement already satisfied: itsdangerous>=2.0 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Flask==2.3.0.dev0) (2.1.2)
+Requirement already satisfied: click>=8.0 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Flask==2.3.0.dev0) (8.1.3)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/miniconda3/envs/testbed/lib/python3.11/site-packages (from Jinja2>=3.0->Flask==2.3.0.dev0) (2.1.1)
+Building wheels for collected packages: Flask
+  Building editable for Flask (pyproject.toml): started
+  Building editable for Flask (pyproject.toml): finished with status 'done'
+  Created wheel for Flask: filename=flask-2.3.0.dev0-0.editable-py3-none-any.whl size=3962 sha256=2b16a3952b4692ff9b81e6eb001f76660f5603edd29413a2e7aa4a202fe4eb43
+  Stored in directory: /tmp/pip-ephem-wheel-cache-gfeoyxdi/wheels/49/5f/4f/01b7d31ea6ddac9643da788242d33e5fd3467d95d17b032c6b
+Successfully built Flask
+Installing collected packages: Flask
+  Attempting uninstall: Flask
+    Found existing installation: Flask 2.3.0.dev0
+    Uninstalling Flask-2.3.0.dev0:
+      Successfully uninstalled Flask-2.3.0.dev0
+Successfully installed Flask-2.3.0.dev0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
++ git checkout 7ee9ceb71e868944a46e1ff00b506772a53a4f1d tests/test_blueprints.py
+Updated 0 paths from c3d16a15
++ git apply -v -
+Checking patch tests/test_blueprints.py...
+Applied patch tests/test_blueprints.py cleanly.
++ : '>>>>> Start Test Output'
++ pytest -rA tests/test_blueprints.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.10, pytest-7.3.0, pluggy-1.0.0
+rootdir: /testbed
+configfile: pyproject.toml
+collected 60 items
+
+tests/test_blueprints.py FFFFFFFFFFFFFFFFFFF..FFFFFFFFFFFFFFFFFFFFFFFFFF [ 78%]
+FFFFFFFFFFFFF                                                            [100%]
+
+=================================== FAILURES ===================================
+____________________ test_blueprint_specific_error_handling ____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_specific_error_handling(app, client):
+>       frontend = flask.Blueprint("frontend", __name__)
+
+tests/test_blueprints.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'frontend'>, name = 'frontend'
+import_name = 'test_blueprints', static_folder = None, static_url_path = None
+template_folder = None, url_prefix = None, subdomain = None, url_defaults = {}
+root_path = None, cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________ test_blueprint_specific_user_error_handling __________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_specific_user_error_handling(app, client):
+        class MyDecoratorException(Exception):
+            pass
+    
+        class MyFunctionException(Exception):
+            pass
+    
+>       blue = flask.Blueprint("blue", __name__)
+
+tests/test_blueprints.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'blue'>, name = 'blue', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_blueprint_app_error_handling _______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_app_error_handling(app, client):
+>       errors = flask.Blueprint("errors", __name__)
+
+tests/test_blueprints.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'errors'>, name = 'errors', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_blueprint_prefix_slash[-/-/] _______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '', rule = '/', url = '/'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_blueprint_prefix_slash[/--/] _______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/', rule = '', url = '/'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_blueprint_prefix_slash[/-/-/] ______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/', rule = '/', url = '/'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________ test_blueprint_prefix_slash[/foo--/foo] ____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo', rule = '', url = '/foo'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+__________________ test_blueprint_prefix_slash[/foo/--/foo/] ___________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo/', rule = '', url = '/foo/'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________ test_blueprint_prefix_slash[-/bar-/bar] ____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '', rule = '/bar', url = '/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________ test_blueprint_prefix_slash[/foo/-/bar-/foo/bar] _______________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo/', rule = '/bar', url = '/foo/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________ test_blueprint_prefix_slash[/foo/-bar-/foo/bar] ________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo/', rule = 'bar', url = '/foo/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________ test_blueprint_prefix_slash[/foo-/bar-/foo/bar] ________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo', rule = '/bar', url = '/foo/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________ test_blueprint_prefix_slash[/foo/-//bar-/foo/bar] _______________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo/', rule = '//bar', url = '/foo/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo/', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________ test_blueprint_prefix_slash[/foo//-/bar-/foo/bar] _______________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+prefix = '/foo//', rule = '/bar', url = '/foo/bar'
+
+    @pytest.mark.parametrize(
+        ("prefix", "rule", "url"),
+        (
+            ("", "/", "/"),
+            ("/", "", "/"),
+            ("/", "/", "/"),
+            ("/foo", "", "/foo"),
+            ("/foo/", "", "/foo/"),
+            ("", "/bar", "/bar"),
+            ("/foo/", "/bar", "/foo/bar"),
+            ("/foo/", "bar", "/foo/bar"),
+            ("/foo", "/bar", "/foo/bar"),
+            ("/foo/", "//bar", "/foo/bar"),
+            ("/foo//", "/bar", "/foo/bar"),
+        ),
+    )
+    def test_blueprint_prefix_slash(app, client, prefix, rule, url):
+>       bp = flask.Blueprint("test", __name__, url_prefix=prefix)
+
+tests/test_blueprints.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/foo//', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________________ test_blueprint_url_defaults __________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_url_defaults(app, client):
+>       bp = flask.Blueprint("test", __name__)
+
+tests/test_blueprints.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+________________________ test_blueprint_url_processors _________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_url_processors(app, client):
+>       bp = flask.Blueprint("frontend", __name__, url_prefix="/<lang_code>")
+
+tests/test_blueprints.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'frontend'>, name = 'frontend'
+import_name = 'test_blueprints', static_folder = None, static_url_path = None
+template_folder = None, url_prefix = '/<lang_code>', subdomain = None
+url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+__________________________ test_templates_and_static ___________________________
+
+test_apps = None
+
+    def test_templates_and_static(test_apps):
+>       from blueprintapp import app
+
+tests/test_blueprints.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_apps/blueprintapp/__init__.py:5: in <module>
+    from blueprintapp.apps.admin import admin  # noqa: E402
+tests/test_apps/blueprintapp/apps/admin/__init__.py:4: in <module>
+    admin = Blueprint(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'admin'>, name = 'admin'
+import_name = 'blueprintapp.apps.admin', static_folder = 'static'
+static_url_path = None, template_folder = 'templates', url_prefix = '/admin'
+subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________________ test_default_static_max_age __________________________
+
+app = <Flask 'flask_test'>
+
+    def test_default_static_max_age(app):
+        class MyBlueprint(flask.Blueprint):
+            def get_send_file_max_age(self, filename):
+                return 100
+    
+>       blueprint = MyBlueprint("blueprint", __name__, static_folder="static")
+
+tests/test_blueprints.py:228: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <MyBlueprint 'blueprint'>, name = 'blueprint'
+import_name = 'test_blueprints', static_folder = 'static'
+static_url_path = None, template_folder = None, url_prefix = None
+subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'MyBlueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________________________ test_templates_list ______________________________
+
+test_apps = None
+
+    def test_templates_list(test_apps):
+>       from blueprintapp import app
+
+tests/test_blueprints.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_apps/blueprintapp/__init__.py:5: in <module>
+    from blueprintapp.apps.admin import admin  # noqa: E402
+tests/test_apps/blueprintapp/apps/admin/__init__.py:4: in <module>
+    admin = Blueprint(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'admin'>, name = 'admin'
+import_name = 'blueprintapp.apps.admin', static_folder = 'static'
+static_url_path = None, template_folder = 'templates', url_prefix = '/admin'
+subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+__________________________ test_dotted_names_from_app __________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_dotted_names_from_app(app, client):
+>       test = flask.Blueprint("test", __name__)
+
+tests/test_blueprints.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'test'>, name = 'test', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_empty_url_defaults ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_empty_url_defaults(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________________ test_route_decorator_custom_endpoint _____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_route_decorator_custom_endpoint(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+________________ test_route_decorator_custom_endpoint_with_dots ________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_route_decorator_custom_endpoint_with_dots(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:328: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_endpoint_decorator ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_endpoint_decorator(app, client):
+        from werkzeug.routing import Rule
+    
+        app.url_map.add(Rule("/foo", endpoint="bar"))
+    
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________________________ test_template_filter _____________________________
+
+app = <Flask 'flask_test'>
+
+    def test_template_filter(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_add_template_filter ___________________________
+
+app = <Flask 'flask_test'>
+
+    def test_add_template_filter(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+________________________ test_template_filter_with_name ________________________
+
+app = <Flask 'flask_test'>
+
+    def test_template_filter_with_name(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_add_template_filter_with_name ______________________
+
+app = <Flask 'flask_test'>
+
+    def test_add_template_filter_with_name(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:402: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________ test_template_filter_with_template ______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_filter_with_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+________________ test_template_filter_after_route_with_template ________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_filter_after_route_with_template(app, client):
+        @app.route("/")
+        def index():
+            return flask.render_template("template_filter.html", value="abcd")
+    
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+____________________ test_add_template_filter_with_template ____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_add_template_filter_with_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________ test_template_filter_with_name_and_template __________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_filter_with_name_and_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:465: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________ test_add_template_filter_with_name_and_template ________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_add_template_filter_with_name_and_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:482: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+______________________________ test_template_test ______________________________
+
+app = <Flask 'flask_test'>
+
+    def test_template_test(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:499: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+____________________________ test_add_template_test ____________________________
+
+app = <Flask 'flask_test'>
+
+    def test_add_template_test(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:512: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________________ test_template_test_with_name _________________________
+
+app = <Flask 'flask_test'>
+
+    def test_template_test_with_name(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:525: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________________ test_add_template_test_with_name _______________________
+
+app = <Flask 'flask_test'>
+
+    def test_add_template_test_with_name(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:538: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________________ test_template_test_with_template _______________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_test_with_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:551: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________ test_template_test_after_route_with_template _________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_test_after_route_with_template(app, client):
+        @app.route("/")
+        def index():
+            return flask.render_template("template_test.html", value=False)
+    
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:572: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________________ test_add_template_test_with_template _____________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_add_template_test_with_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:584: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+__________________ test_template_test_with_name_and_template ___________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_template_test_with_name_and_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:601: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+________________ test_add_template_test_with_name_and_template _________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_add_template_test_with_name_and_template(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:618: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_context_processing ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_context_processing(app, client):
+>       answer_bp = flask.Blueprint("answer_bp", __name__)
+
+tests/test_blueprints.py:635: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'answer_bp'>, name = 'answer_bp'
+import_name = 'test_blueprints', static_folder = None, static_url_path = None
+template_folder = None, url_prefix = None, subdomain = None, url_defaults = {}
+root_path = None, cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________________________ test_template_global _____________________________
+
+app = <Flask 'flask_test'>
+
+    def test_template_global(app):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:675: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_request_processing ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_request_processing(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:696: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________________ test_app_request_processing __________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_app_request_processing(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:727: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_app_url_processors ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_app_url_processors(app, client):
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:766: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+____________________________ test_nested_blueprint _____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_nested_blueprint(app, client):
+>       parent = flask.Blueprint("parent", __name__)
+
+tests/test_blueprints.py:793: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+__________________________ test_nested_callback_order __________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_nested_callback_order(app, client):
+>       parent = flask.Blueprint("parent", __name__)
+
+tests/test_blueprints.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________ test_nesting_url_prefixes[/parent-/child-None-None] ______________
+
+parent_init = '/parent', child_init = '/child', parent_registration = None
+child_registration = None, app = <Flask 'flask_test'>
+client = <FlaskClient <Flask 'flask_test'>>
+
+    @pytest.mark.parametrize(
+        "parent_init, child_init, parent_registration, child_registration",
+        [
+            ("/parent", "/child", None, None),
+            ("/parent", None, None, "/child"),
+            (None, None, "/parent", "/child"),
+            ("/other", "/something", "/parent", "/child"),
+        ],
+    )
+    def test_nesting_url_prefixes(
+        parent_init,
+        child_init,
+        parent_registration,
+        child_registration,
+        app,
+        client,
+    ) -> None:
+>       parent = flask.Blueprint("parent", __name__, url_prefix=parent_init)
+
+tests/test_blueprints.py:938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/parent', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________ test_nesting_url_prefixes[/parent-None-None-/child] ______________
+
+parent_init = '/parent', child_init = None, parent_registration = None
+child_registration = '/child', app = <Flask 'flask_test'>
+client = <FlaskClient <Flask 'flask_test'>>
+
+    @pytest.mark.parametrize(
+        "parent_init, child_init, parent_registration, child_registration",
+        [
+            ("/parent", "/child", None, None),
+            ("/parent", None, None, "/child"),
+            (None, None, "/parent", "/child"),
+            ("/other", "/something", "/parent", "/child"),
+        ],
+    )
+    def test_nesting_url_prefixes(
+        parent_init,
+        child_init,
+        parent_registration,
+        child_registration,
+        app,
+        client,
+    ) -> None:
+>       parent = flask.Blueprint("parent", __name__, url_prefix=parent_init)
+
+tests/test_blueprints.py:938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/parent', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_____________ test_nesting_url_prefixes[None-None-/parent-/child] ______________
+
+parent_init = None, child_init = None, parent_registration = '/parent'
+child_registration = '/child', app = <Flask 'flask_test'>
+client = <FlaskClient <Flask 'flask_test'>>
+
+    @pytest.mark.parametrize(
+        "parent_init, child_init, parent_registration, child_registration",
+        [
+            ("/parent", "/child", None, None),
+            ("/parent", None, None, "/child"),
+            (None, None, "/parent", "/child"),
+            ("/other", "/something", "/parent", "/child"),
+        ],
+    )
+    def test_nesting_url_prefixes(
+        parent_init,
+        child_init,
+        parent_registration,
+        child_registration,
+        app,
+        client,
+    ) -> None:
+>       parent = flask.Blueprint("parent", __name__, url_prefix=parent_init)
+
+tests/test_blueprints.py:938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________ test_nesting_url_prefixes[/other-/something-/parent-/child] __________
+
+parent_init = '/other', child_init = '/something'
+parent_registration = '/parent', child_registration = '/child'
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    @pytest.mark.parametrize(
+        "parent_init, child_init, parent_registration, child_registration",
+        [
+            ("/parent", "/child", None, None),
+            ("/parent", None, None, "/child"),
+            (None, None, "/parent", "/child"),
+            ("/other", "/something", "/parent", "/child"),
+        ],
+    )
+    def test_nesting_url_prefixes(
+        parent_init,
+        child_init,
+        parent_registration,
+        child_registration,
+        app,
+        client,
+    ) -> None:
+>       parent = flask.Blueprint("parent", __name__, url_prefix=parent_init)
+
+tests/test_blueprints.py:938: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = '/other', subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_nesting_subdomains ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_nesting_subdomains(app, client) -> None:
+        subdomain = "api"
+>       parent = flask.Blueprint("parent", __name__)
+
+tests/test_blueprints.py:954: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_______________________ test_child_and_parent_subdomain ________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_child_and_parent_subdomain(app, client) -> None:
+        child_subdomain = "api"
+        parent_subdomain = "parent"
+>       parent = flask.Blueprint("parent", __name__)
+
+tests/test_blueprints.py:976: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'parent'>, name = 'parent', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+_________________________ test_unique_blueprint_names __________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_unique_blueprint_names(app, client) -> None:
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:1002: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+____________________________ test_self_registration ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_self_registration(app, client) -> None:
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:1019: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+___________________________ test_blueprint_renaming ____________________________
+
+app = <Flask 'flask_test'>, client = <FlaskClient <Flask 'flask_test'>>
+
+    def test_blueprint_renaming(app, client) -> None:
+>       bp = flask.Blueprint("bp", __name__)
+
+tests/test_blueprints.py:1025: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Blueprint 'bp'>, name = 'bp', import_name = 'test_blueprints'
+static_folder = None, static_url_path = None, template_folder = None
+url_prefix = None, subdomain = None, url_defaults = {}, root_path = None
+cli_group = <object object at 0x7fd7553a52a0>
+
+    def __init__(
+        self,
+        name: str,
+        import_name: str,
+        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        static_url_path: t.Optional[str] = None,
+        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+        url_prefix: t.Optional[str] = None,
+        subdomain: t.Optional[str] = None,
+        url_defaults: t.Optional[dict] = None,
+        root_path: t.Optional[str] = None,
+        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+    ):
+        super().__init__(
+            import_name=import_name,
+            static_folder=static_folder,
+            static_url_path=static_url_path,
+            template_folder=template_folder,
+            root_path=root_path,
+        )
+    
+        # Validate blueprint name
+        if "." in name:
+            raise ValueError("name may not contain a dot . character.")
+        self.name = name
+        if not self.name:
+            raise ValueError("name may not be empty.")
+    
+        self.deferred_functions: t.List[DeferredSetupFunction] = []
+    
+        if url_defaults is None:
+            url_defaults = {}
+    
+        self.url_values_defaults = url_defaults
+        self.cli_group = cli_group
+        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+>       self.record(update_wrapper(wrapper, func))
+E       AttributeError: 'Blueprint' object has no attribute 'record'
+
+src/flask/blueprints.py:241: AttributeError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_blueprints.py::test_dotted_name_not_allowed
+PASSED tests/test_blueprints.py::test_empty_name_not_allowed
+FAILED tests/test_blueprints.py::test_blueprint_specific_error_handling - Att...
+FAILED tests/test_blueprints.py::test_blueprint_specific_user_error_handling
+FAILED tests/test_blueprints.py::test_blueprint_app_error_handling - Attribut...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[-/-/] - Attribut...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/--/] - Attribut...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/-/-/] - Attribu...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo--/foo] - At...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/--/foo/] - ...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[-/bar-/bar] - At...
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-/bar-/foo/bar]
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-bar-/foo/bar]
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo-/bar-/foo/bar]
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo/-//bar-/foo/bar]
+FAILED tests/test_blueprints.py::test_blueprint_prefix_slash[/foo//-/bar-/foo/bar]
+FAILED tests/test_blueprints.py::test_blueprint_url_defaults - AttributeError...
+FAILED tests/test_blueprints.py::test_blueprint_url_processors - AttributeErr...
+FAILED tests/test_blueprints.py::test_templates_and_static - AttributeError: ...
+FAILED tests/test_blueprints.py::test_default_static_max_age - AttributeError...
+FAILED tests/test_blueprints.py::test_templates_list - AttributeError: 'Bluep...
+FAILED tests/test_blueprints.py::test_dotted_names_from_app - AttributeError:...
+FAILED tests/test_blueprints.py::test_empty_url_defaults - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_route_decorator_custom_endpoint - Attri...
+FAILED tests/test_blueprints.py::test_route_decorator_custom_endpoint_with_dots
+FAILED tests/test_blueprints.py::test_endpoint_decorator - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_template_filter - AttributeError: 'Blue...
+FAILED tests/test_blueprints.py::test_add_template_filter - AttributeError: '...
+FAILED tests/test_blueprints.py::test_template_filter_with_name - AttributeEr...
+FAILED tests/test_blueprints.py::test_add_template_filter_with_name - Attribu...
+FAILED tests/test_blueprints.py::test_template_filter_with_template - Attribu...
+FAILED tests/test_blueprints.py::test_template_filter_after_route_with_template
+FAILED tests/test_blueprints.py::test_add_template_filter_with_template - Att...
+FAILED tests/test_blueprints.py::test_template_filter_with_name_and_template
+FAILED tests/test_blueprints.py::test_add_template_filter_with_name_and_template
+FAILED tests/test_blueprints.py::test_template_test - AttributeError: 'Bluepr...
+FAILED tests/test_blueprints.py::test_add_template_test - AttributeError: 'Bl...
+FAILED tests/test_blueprints.py::test_template_test_with_name - AttributeErro...
+FAILED tests/test_blueprints.py::test_add_template_test_with_name - Attribute...
+FAILED tests/test_blueprints.py::test_template_test_with_template - Attribute...
+FAILED tests/test_blueprints.py::test_template_test_after_route_with_template
+FAILED tests/test_blueprints.py::test_add_template_test_with_template - Attri...
+FAILED tests/test_blueprints.py::test_template_test_with_name_and_template - ...
+FAILED tests/test_blueprints.py::test_add_template_test_with_name_and_template
+FAILED tests/test_blueprints.py::test_context_processing - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_template_global - AttributeError: 'Blue...
+FAILED tests/test_blueprints.py::test_request_processing - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_app_request_processing - AttributeError...
+FAILED tests/test_blueprints.py::test_app_url_processors - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_nested_blueprint - AttributeError: 'Blu...
+FAILED tests/test_blueprints.py::test_nested_callback_order - AttributeError:...
+FAILED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-/child-None-None]
+FAILED tests/test_blueprints.py::test_nesting_url_prefixes[/parent-None-None-/child]
+FAILED tests/test_blueprints.py::test_nesting_url_prefixes[None-None-/parent-/child]
+FAILED tests/test_blueprints.py::test_nesting_url_prefixes[/other-/something-/parent-/child]
+FAILED tests/test_blueprints.py::test_nesting_subdomains - AttributeError: 'B...
+FAILED tests/test_blueprints.py::test_child_and_parent_subdomain - AttributeE...
+FAILED tests/test_blueprints.py::test_unique_blueprint_names - AttributeError...
+FAILED tests/test_blueprints.py::test_self_registration - AttributeError: 'Bl...
+FAILED tests/test_blueprints.py::test_blueprint_renaming - AttributeError: 'B...
+========================= 58 failed, 2 passed in 1.74s =========================
++ : '>>>>> End Test Output'
++ git checkout 7ee9ceb71e868944a46e1ff00b506772a53a4f1d tests/test_blueprints.py
+Updated 1 path from c3d16a15

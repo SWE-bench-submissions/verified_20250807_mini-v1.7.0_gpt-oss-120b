@@ -1,0 +1,84 @@
+diff --git a/django/db/backends/ddl_references.py b/django/db/backends/ddl_references.py
+index 44e49806f8..2d80f325c3 100644
+--- a/django/db/backends/ddl_references.py
++++ b/django/db/backends/ddl_references.py
+@@ -104,19 +104,28 @@ class IndexName(TableColumns):
+ 
+ 
+ class IndexColumns(Columns):
++    """Hold a reference to index columns with optional opclasses and suffixes."""
++
+     def __init__(self, table, columns, quote_name, col_suffixes=(), opclasses=()):
+         self.opclasses = opclasses
+         super().__init__(table, columns, quote_name, col_suffixes)
+ 
+     def __str__(self):
++        """
++        Return a comma‑separated list of column definitions for an index.
++
++        Each column is rendered as:
++            "<quoted_name>" <opclass> [<suffix>]
++        The optional suffix (e.g. "DESC") is added only when it is non‑empty,
++        preventing stray whitespace such as ``text_pattern_ops ``.
++        """
+         def col_str(column, idx):
+             # Index.__init__() guarantees that self.opclasses is the same
+             # length as self.columns.
+-            col = '{} {}'.format(self.quote_name(column), self.opclasses[idx])
+-            try:
+-                col = '{} {}'.format(col, self.col_suffixes[idx])
+-            except IndexError:
+-                pass
++            col = f"{self.quote_name(column)} {self.opclasses[idx]}"
++            # Append the suffix only if it exists and is non‑empty.
++            if idx < len(self.col_suffixes) and self.col_suffixes[idx]:
++                col = f"{col} {self.col_suffixes[idx]}"
+             return col
+ 
+         return ', '.join(col_str(column, idx) for idx, column in enumerate(self.columns))
+diff --git a/fix_indexcolumns.patch b/fix_indexcolumns.patch
+new file mode 100644
+index 0000000000..0701b45a5f
+--- /dev/null
++++ b/fix_indexcolumns.patch
+@@ -0,0 +1,40 @@
++*** Begin Patch
++*** Update File: django/db/backends/ddl_references.py
++@@
++ class IndexColumns(Columns):
++@@
++-    def __str__(self):
++-        def col_str(column, idx):
++-            # Index.__init__() guarantees that self.opclasses is the same
++-            # length as self.columns.
++-            col = '{} {}'.format(self.quote_name(column), self.opclasses[idx])
++-            try:
++-                col = '{} {}'.format(col, self.col_suffixes[idx])
++-            except IndexError:
++-                pass
++-            return col
++-
++-        return ', '.join(col_str(column, idx) for idx, column in enumerate(self.columns))
+++    def __str__(self):
+++        """
+++        Return a comma‑separated list of column definitions for an index.
+++
+++        Each column is rendered as:
+++            "<quoted_name>" <opclass> [<suffix>]
+++        The optional suffix (e.g. "DESC") should only be added when it is
+++        non‑empty. Previously the implementation always added a space before
+++        the suffix, even if the suffix was an empty string, resulting in
+++        stray whitespace like ``text_pattern_ops ``. This method now checks
+++        that the suffix exists and is truthy before appending it.
+++        """
+++        def col_str(column, idx):
+++            # Index.__init__() guarantees that self.opclasses is the same
+++            # length as self.columns.
+++            col = f\"{self.quote_name(column)} {self.opclasses[idx]}\"
+++            # Append the suffix only if it is provided and non‑empty.
+++            if idx < len(self.col_suffixes) and self.col_suffixes[idx]:
+++                col = f\"{col} {self.col_suffixes[idx]}\"
+++            return col
+++
+++        return ', '.join(col_str(column, idx) for idx, column in enumerate(self.columns))
++*** End Patch

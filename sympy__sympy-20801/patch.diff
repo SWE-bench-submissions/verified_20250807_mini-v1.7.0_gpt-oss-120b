@@ -1,0 +1,31 @@
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index 79f6a7d165..e21614f0b2 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -1389,7 +1389,7 @@ def __eq__(self, other):
+         if not self:
+             return not other
+         if isinstance(other, Boolean):
+-            return False
++            return other == self
+         if other.is_NumberSymbol:
+             if other.is_irrational:
+                 return False
+diff --git a/sympy/logic/boolalg.py b/sympy/logic/boolalg.py
+index fbcba1f8d4..9ccaabeb9e 100644
+--- a/sympy/logic/boolalg.py
++++ b/sympy/logic/boolalg.py
+@@ -68,6 +68,13 @@ class Boolean(Basic):
+ 
+     kind = BooleanKind
+ 
++    def __eq__(self, other):
++        """Equality for Boolean objects. Delegates to numeric equality when other is a Number."""
++        from sympy.core.numbers import Number
++        if isinstance(other, Number):
++            return other == self
++        return Basic.__eq__(self, other)
++
+     @sympify_return([('other', 'Boolean')], NotImplemented)
+     def __and__(self, other):
+         return And(self, other)

@@ -1,0 +1,176 @@
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index fafc1beee8..bb17bf5653 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -490,6 +490,11 @@ KeyTransform.register_lookup(KeyTransformIEndsWith)
+ KeyTransform.register_lookup(KeyTransformRegex)
+ KeyTransform.register_lookup(KeyTransformIRegex)
+ 
++# Register the generic `In` lookup for key transforms. This enables
++# `MyModel.objects.filter(jsonfield__key__in=[...])` on backends without
++# native JSON containment support (MySQL, Oracle, SQLite).
++KeyTransform.register_lookup(lookups.In)
++
+ KeyTransform.register_lookup(KeyTransformLt)
+ KeyTransform.register_lookup(KeyTransformLte)
+ KeyTransform.register_lookup(KeyTransformGt)
+@@ -503,3 +508,33 @@ class KeyTransformFactory:
+ 
+     def __call__(self, *args, **kwargs):
+         return KeyTransform(self.key_name, *args, **kwargs)
++
++# Custom __in lookup for JSON key transforms
++from django.db.models import lookups
++
++# Custom __in lookup for JSON key transforms
++from django.db.models import lookups
++
++class KeyTransformIn(lookups.In):
++    def as_sql(self, compiler, connection):
++        # Get the SQL and params for the transformed left‑hand side.
++        lhs_sql, lhs_params = self.lhs.as_sql(compiler, connection)
++        # Determine the RHS values.
++        rhs = self.rhs
++        if not isinstance(rhs, (list, tuple)):
++            rhs = [rhs]
++        # Determine if all RHS values are integers.
++        all_int = all(isinstance(v, int) for v in rhs)
++        # Cast the left‑hand side to the appropriate type for backends.
++        if connection.vendor in {"sqlite", "mysql", "oracle"}:
++            cast_type = "INTEGER" if all_int else "TEXT"
++            lhs_sql = f"CAST({lhs_sql} AS {cast_type})"
++        # Build placeholders for the IN clause.
++        placeholders = ", ".join(["%s"] * len(rhs))
++        # Combine parameters.
++        params = list(lhs_params) + list(rhs)
++        return f"{lhs_sql} IN ({placeholders})", params
++
++KeyTransform.register_lookup(KeyTransformIn)
++
++
+diff --git a/django/db/models/fields/json_in_patch.py b/django/db/models/fields/json_in_patch.py
+new file mode 100644
+index 0000000000..587e714735
+--- /dev/null
++++ b/django/db/models/fields/json_in_patch.py
+@@ -0,0 +1,4 @@
++from django.db.models import lookups
++from django.db.models.fields.json import KeyTransform
++# Register the generic In lookup for key transforms.
++KeyTransform.register_lookup(lookups.In)
+diff --git a/fix_json_in.patch b/fix_json_in.patch
+new file mode 100644
+index 0000000000..d6fc57afbd
+--- /dev/null
++++ b/fix_json_in.patch
+@@ -0,0 +1,14 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/json.py
++@@
++     def as_sqlite(self, compiler, connection):
++         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
++         json_path = compile_json_path(key_transforms)
++         return 'JSON_EXTRACT(%s, %%s)' % lhs, tuple(params) + (json_path,)
++
+++# Register the generic ``In`` lookup for key transforms. This enables
+++# ``MyModel.objects.filter(jsonfield__key__in=[...])`` on backends
+++# without native JSON containment support (MySQL, Oracle, SQLite).
+++KeyTransform.register_lookup(lookups.In)
++*** End Patch
++*** End Patch
+diff --git a/json_in_lookup.patch b/json_in_lookup.patch
+new file mode 100644
+index 0000000000..8289538340
+--- /dev/null
++++ b/json_in_lookup.patch
+@@ -0,0 +1,16 @@
++diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
++index 0000000..0000000
++--- a/django/db/models/fields/json.py
+++++ b/django/db/models/fields/json.py
++@@
++     def as_sqlite(self, compiler, connection):
++         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
++         json_path = compile_json_path(key_transforms)
++         return 'JSON_EXTRACT(%s, %%s)' % lhs, tuple(params) + (json_path,)
++
+++# Register the generic ``In`` lookup for key transforms. This enables
+++# ``MyModel.objects.filter(jsonfield__key__in=[...])`` on backends without
+++# native JSON containment support (MySQL, Oracle, SQLite).
+++KeyTransform.register_lookup(lookups.In)
++ PATCH
++git apply json_in_lookup.patch
+diff --git a/json_key_transform_in.patch b/json_key_transform_in.patch
+new file mode 100644
+index 0000000000..93a99d9da0
+--- /dev/null
++++ b/json_key_transform_in.patch
+@@ -0,0 +1,30 @@
++diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
++index 0000000..0000000
++--- a/django/db/models/fields/json.py
+++++ b/django/db/models/fields/json.py
++@@
++     def as_sqlite(self, compiler, connection):
++         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
++         json_path = compile_json_path(key_transforms)
++         return 'JSON_EXTRACT(%s, %%s)' % lhs, tuple(params) + (json_path,)
++
+++# ----------------------------------------------------------------------
+++# Custom ``__in`` lookup for JSON key transforms.
+++# ----------------------------------------------------------------------
+++.lookups import In as BaseIn
+++
+++class KeyTransformIn(BaseIn):
+++    """
+++    ``__in`` lookup for ``KeyTransform``.
+++
+++    The generic ``In`` lookup does not work with transforms because it
+++    expects the left‑hand side to be a simple column reference. This
+++    subclass reuses the ``In`` implementation but ensures that the
+++    transformed expression (e.g. ``JSON_EXTRACT``) is used as the lhs.
+++    """
+++    pass
+++
+++# Register the custom ``In`` lookup for key transforms.
+++KeyTransform.register_lookup(KeyTransformIn)
++ PATCH
++git apply json_key_transform_in.patch
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..26e19c89a2
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,17 @@
++SECRET_KEY = "test"
++INSTALLED_APPS = [
++    "django.contrib.contenttypes",
++    "django.contrib.auth",
++    "django.contrib.sessions",
++    "django.contrib.messages",
++    "django.contrib.staticfiles",
++    "tests",
++]
++DATABASES = {
++    "default": {
++        "ENGINE": "django.db.backends.sqlite3",
++        "NAME": ":memory:",
++    }
++}
++ROOT_URLCONF = "tests.urls"
++USE_TZ = True
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..b03eb081e2
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,6 @@
++from django.db import models
++
++class TestModel(models.Model):
++    data = models.JSONField()
++    class Meta:
++        app_label = 'testapp'

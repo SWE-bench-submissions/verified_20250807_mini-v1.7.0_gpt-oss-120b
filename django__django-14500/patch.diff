@@ -1,0 +1,93 @@
+diff --git a/django/db/migrations/executor.py b/django/db/migrations/executor.py
+index 57042a8690..6231a42cbf 100644
+--- a/django/db/migrations/executor.py
++++ b/django/db/migrations/executor.py
+@@ -237,25 +237,11 @@ class MigrationExecutor:
+ 
+     def record_migration(self, migration):
+         # For replacement migrations, record individual statuses
+-        if migration.replaces:
+-            for app_label, name in migration.replaces:
+-                self.recorder.record_applied(app_label, name)
+-        else:
+-            self.recorder.record_applied(migration.app_label, migration.name)
+-
+-    def unapply_migration(self, state, migration, fake=False):
+-        """Run a migration backwards."""
+-        if self.progress_callback:
+-            self.progress_callback("unapply_start", migration, fake)
+-        if not fake:
+-            with self.connection.schema_editor(atomic=migration.atomic) as schema_editor:
+-                state = migration.unapply(state, schema_editor)
+-        # For replacement migrations, record individual statuses
+         if migration.replaces:
+             for app_label, name in migration.replaces:
+                 self.recorder.record_unapplied(app_label, name)
+-        else:
+-            self.recorder.record_unapplied(migration.app_label, migration.name)
++        # Always record the migration being unapplied.
++        self.recorder.record_unapplied(migration.app_label, migration.name)
+         # Report progress
+         if self.progress_callback:
+             self.progress_callback("unapply_success", migration, fake)
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..432264a17d
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,19 @@
++*** Begin Patch
++*** Update File: django/db/migrations/executor.py
++@@
++-        # For replacement migrations, record individual statuses
++-        if migration.replaces:
++-            for app_label, name in migration.replaces:
++-                self.recorder.record_unapplied(app_label, name)
++-        else:
++-            self.recorder.record_unapplied(migration.app_label, migration.name)
+++        # For replacement migrations, record individual statuses for the
+++        # migrations that were replaced *and* record the squashed migration
+++        # itself as unapplied. Previously the squashed migration itself was
+++        # omitted, leaving it marked as applied after an unapply operation.
+++        if migration.replaces:
+++            for app_label, name in migration.replaces:
+++                self.recorder.record_unapplied(app_label, name)
+++        # Always record the migration being unapplied.
+++        self.recorder.record_unapplied(migration.app_label, migration.name)
++*** End Patch
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..ad30c2667b
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,30 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = [
++    'django.contrib.auth',
++    'django.contrib.contenttypes',
++    'django.contrib.sessions',
++    'django.contrib.messages',
++    'django.contrib.staticfiles',
++    'django.contrib.admin',
++    'django.contrib.sites',
++]
++DATABASES = {
++    'default': {
++        'ENGINE': 'django.db.backends.sqlite3',
++        'NAME': ':memory:',
++    }
++}
++DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
++INSTALLED_APPS += [
++    'django.contrib.admin',
++    'django.contrib.admindocs',
++    'django.contrib.flatpages',
++    'django.contrib.gis',
++    'django.contrib.humanize',
++    'django.contrib.messages',
++    'django.contrib.postgres',
++    'django.contrib.redirects',
++    'django.contrib.sites',
++    'django.contrib.syndication',
++    'django.contrib.sitemaps',
++]

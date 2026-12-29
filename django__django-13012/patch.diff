@@ -1,0 +1,286 @@
+diff --git a/demo_settings.py b/demo_settings.py
+new file mode 100644
+index 0000000000..15c25c7196
+--- /dev/null
++++ b/demo_settings.py
+@@ -0,0 +1,9 @@
++SECRET_KEY = 'test'
++INSTALLED_APPS = ['demoapp']
++DATABASES = {
++    'default': {
++        'ENGINE': 'django.db.backends.sqlite3',
++        'NAME': ':memory:',
++    }
++}
++DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+diff --git a/demoapp/__init__.py b/demoapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/demoapp/models.py b/demoapp/models.py
+new file mode 100644
+index 0000000000..5de4ce0993
+--- /dev/null
++++ b/demoapp/models.py
+@@ -0,0 +1,5 @@
++from django.db import models
++
++class Model(models.Model):
++    column_a = models.CharField(max_length=10)
++    column_b = models.IntegerField()
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index c1a76584f0..e902269140 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -348,24 +348,26 @@ class BaseExpression:
+         return copy.copy(self)
+ 
+     def get_group_by_cols(self, alias=None):
+-        if not self.contains_aggregate:
+-            return [self]
+-        cols = []
+-        for source in self.get_source_expressions():
+-            cols.extend(source.get_group_by_cols())
+-        return cols
+-
+-    def get_source_fields(self):
+-        """Return the underlying field types used by this aggregate."""
+-        return [e._output_field_or_none for e in self.get_source_expressions()]
+-
+-    def asc(self, **kwargs):
+-        return OrderBy(self, **kwargs)
+-
+-    def desc(self, **kwargs):
+-        return OrderBy(self, descending=True, **kwargs)
+-
+-    def reverse_ordering(self):
++        """
++        Return the columns that need to be included in the GROUP BY clause for
++        this expression.
++
++        For most expressions this is the expression itself unless it contains
++        aggregates, in which case we delegate to its source expressions.
++        However, constant expressions (e.g., ``Value(3)`` or an
++        ``ExpressionWrapper`` around a ``Value``) have no column references and
++        should not contribute to GROUP BY. They are leaf nodes with no source
++        expressions, so we return an empty list for them.
++        """
++        if self.contains_aggregate:
++            cols = []
++            for source in self.get_source_expressions():
++                cols.extend(source.get_group_by_cols())
++            return cols
++        # Leaf expressions without aggregates (constants) should not be added.
++        if not self.get_source_expressions():
++            return []
++        return [self]
+         return self
+ 
+     def flatten(self):
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index abbb1e37cb..48e87e52e5 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -117,14 +117,18 @@ class SQLCompiler:
+         ref_sources = {
+             expr.source for expr in expressions if isinstance(expr, Ref)
+         }
++        from django.db.models.expressions import ExpressionWrapper
++
+         for expr, _, _ in select:
+             # Skip members of the select clause that are already included
+             # by reference.
+             if expr in ref_sources:
+                 continue
+             cols = expr.get_group_by_cols()
+-            for col in cols:
+-                expressions.append(col)
++            # Only add columns that actually contribute to GROUP BY.
++            if cols:
++                for col in cols:
++                    expressions.append(col)
+         for expr, (sql, params, is_ref) in order_by:
+             # Skip References to the select clause, as all expressions in the
+             # select clause are already part of the group by.
+diff --git a/fix_get_group_by_cols.patch b/fix_get_group_by_cols.patch
+new file mode 100644
+index 0000000000..dd8dc84de4
+--- /dev/null
++++ b/fix_get_group_by_cols.patch
+@@ -0,0 +1,35 @@
++diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
++index 0000000..0000000
++--- a/django/db/models/expressions.py
+++++ b/django/db/models/expressions.py
++@@
++-    def get_group_by_cols(self, alias=None):
++-        if not self.contains_aggregate:
++-            return [self]
++-        cols = []
++-        for source in self.get_source_expressions():
++-            cols.extend(source.get_group_by_cols())
++-        return cols
+++    def get_group_by_cols(self, alias=None):
+++        """
+++        Return the columns that need to be included in the GROUP BY clause for
+++        this expression.
+++
+++        For most expressions this is the expression itself unless it contains
+++        aggregates, in which case we delegate to its source expressions.
+++        However, constant expressions (e.g., ``Value(3)`` or an
+++        ``ExpressionWrapper`` around a ``Value``) have no column references and
+++        should not contribute to GROUP BY. They are leaf nodes with no source
+++        expressions, so we return an empty list for them.
+++        """
+++        # If the expression contains aggregates, recurse into its sources.
+++        if self.contains_aggregate:
+++            cols = []
+++            for source in self.get_source_expressions():
+++                cols.extend(source.get_group_by_cols())
+++            return cols
+++        # Leaf expressions without aggregates (constants) should not be added.
+++        if not self.get_source_expressions():
+++            return []
+++        # Otherwise, include the expression itself.
+++        return [self]
+diff --git a/fix_group_by.patch b/fix_group_by.patch
+new file mode 100644
+index 0000000000..a3feb1d3d2
+--- /dev/null
++++ b/fix_group_by.patch
+@@ -0,0 +1,30 @@
++diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
++index 0000000..0000000
++--- a/django/db/models/sql/compiler.py
+++++ b/django/db/models/sql/compiler.py
++@@
++-        for expr, _, _ in select:
++-            # Skip members of the select clause that are already included
++-            # by reference.
++-            if expr in ref_sources:
++-                continue
++-            cols = expr.get_group_by_cols()
++-            for col in cols:
++-                expressions.append(col)
+++        from django.db.models.expressions import ExpressionWrapper
+++        for expr, _, _ in select:
+++            # Skip members of the select clause that are already included
+++            # by reference.
+++            if expr in ref_sources:
+++                continue
+++            # Skip constant expressions from GROUP BY. A constant can be a plain
+++            # ``Value`` instance or an ``ExpressionWrapper`` that wraps a ``Value``.
+++            is_constant = (
+++                isinstance(expr, Value) or
+++                (isinstance(expr, ExpressionWrapper) and isinstance(getattr(expr, 'expression', None), Value))
+++            )
+++            if is_constant:
+++                continue
+++            cols = expr.get_group_by_cols()
+++            for col in cols:
+++                expressions.append(col)
+diff --git a/run_demo.py b/run_demo.py
+new file mode 100644
+index 0000000000..1a9101952a
+--- /dev/null
++++ b/run_demo.py
+@@ -0,0 +1,22 @@
++import os
++import django
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'demo_settings')
++django.setup()
++
++from django.db import connection
++from django.db.models import Value, IntegerField, Sum, ExpressionWrapper
++from demoapp.models import Model
++
++# Create the table
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Model)
++
++# Insert a test row
++Model.objects.create(column_a='test', column_b=5)
++
++# Query using ExpressionWrapper around a constant Value
++expr = ExpressionWrapper(Value(3, output_field=IntegerField()), output_field=IntegerField())
++qs = Model.objects.annotate(expr_res=expr).values('expr_res', 'column_a').annotate(total=Sum('column_b'))
++
++# Print the generated SQL
++print(qs.query)
+diff --git a/run_demo_debug.py b/run_demo_debug.py
+new file mode 100644
+index 0000000000..48cf69f2c1
+--- /dev/null
++++ b/run_demo_debug.py
+@@ -0,0 +1,22 @@
++import os, django
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'demo_settings')
++django.setup()
++from django.db import connection
++from django.db.models import Value, IntegerField, Sum, ExpressionWrapper
++from demoapp.models import Model
++
++# Create table and insert data
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Model)
++Model.objects.create(column_a='test', column_b=5)
++
++# Build queryset with ExpressionWrapper around a constant
++expr = ExpressionWrapper(Value(3, output_field=IntegerField()), output_field=IntegerField())
++qs = Model.objects.annotate(expr_res=expr).values('expr_res', 'column_a')
++
++# Inspect the select list entries
++select = qs.query.select
++print("Select entries and their types:")
++for entry in select:
++    expr_obj = entry[0]
++    print(repr(expr_obj), type(expr_obj))
+diff --git a/run_demo_debug2.py b/run_demo_debug2.py
+new file mode 100644
+index 0000000000..93f4fbfdc6
+--- /dev/null
++++ b/run_demo_debug2.py
+@@ -0,0 +1,20 @@
++import os, django
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'demo_settings')
++django.setup()
++from django.db import connection
++from django.db.models import Value, IntegerField, Sum, ExpressionWrapper
++from demoapp.models import Model
++
++# Ensure the table exists and has data
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Model)
++Model.objects.create(column_a='test', column_b=5)
++
++# Build the queryset with the constant ExpressionWrapper
++expr = ExpressionWrapper(Value(3, output_field=IntegerField()), output_field=IntegerField())
++qs = Model.objects.annotate(expr_res=expr).values('expr_res', 'column_a')
++
++# Print the select list structure
++print("Select list entries:")
++for entry in qs.query.select:
++    print(entry)
+diff --git a/run_demo_debug3.py b/run_demo_debug3.py
+new file mode 100644
+index 0000000000..d52210b5da
+--- /dev/null
++++ b/run_demo_debug3.py
+@@ -0,0 +1,18 @@
++import os, django
++os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'demo_settings')
++django.setup()
++from django.db import connection
++from django.db.models import Value, IntegerField, ExpressionWrapper
++from demoapp.models import Model
++
++# Ensure the table exists and has data
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Model)
++Model.objects.create(column_a='test', column_b=5)
++
++# Build queryset with constant ExpressionWrapper
++expr = ExpressionWrapper(Value(3, output_field=IntegerField()), output_field=IntegerField())
++qs = Model.objects.annotate(expr_res=expr).values('expr_res', 'column_a')
++print("Select list entries and their types:")
++for entry in qs.query.select:
++    print(entry, type(entry))

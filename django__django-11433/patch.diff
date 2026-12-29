@@ -1,0 +1,54 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 5edbbd376f..c7d53d5bac 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -48,11 +48,6 @@ def construct_instance(form, instance, fields=None, exclude=None):
+             continue
+         # Leave defaults for fields that aren't in POST data, except for
+         # checkbox inputs because they don't appear in POST data if not checked.
+-        if (f.has_default() and
+-                form[f.name].field.widget.value_omitted_from_data(form.data, form.files, form.add_prefix(f.name))):
+-            continue
+-        # Defer saving file-type fields until after the other fields, so a
+-        # callable upload_to can use the values from other fields.
+         if isinstance(f, models.FileField):
+             file_field_list.append(f)
+         else:
+diff --git a/test_cleaned_data.py b/test_cleaned_data.py
+new file mode 100644
+index 0000000000..ee08c09875
+--- /dev/null
++++ b/test_cleaned_data.py
+@@ -0,0 +1,32 @@
++import django
++from django.conf import settings
++if not settings.configured:
++    settings.configure(
++        SECRET_KEY='test',
++        INSTALLED_APPS=[
++            'django.contrib.contenttypes',
++            'django.contrib.auth',
++        ],
++        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++    )
++django.setup()
++from django.db import models
++from django.forms import ModelForm
++from django.forms.models import construct_instance
++
++class MyModel(models.Model):
++    name = models.CharField(max_length=100, default='default_name')
++    class Meta:
++        app_label = 'testapp'
++
++class MyForm(ModelForm):
++    class Meta:
++        model = MyModel
++        fields = []  # no fields in the form
++
++form = MyForm(data={})
++form.is_valid()
++form.cleaned_data = {'name': 'new_name'}
++instance = MyModel()
++instance = construct_instance(form, instance)
++print('Result:', instance.name)

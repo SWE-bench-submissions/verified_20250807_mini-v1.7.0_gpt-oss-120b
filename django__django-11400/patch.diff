@@ -1,0 +1,374 @@
+diff --git a/admin_filters.patch b/admin_filters.patch
+new file mode 100644
+index 0000000000..7b73d7e693
+--- /dev/null
++++ b/admin_filters.patch
+@@ -0,0 +1,49 @@
++diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
++index 0000000..0000000 100644
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = tuple(field_field.model._meta.ordering)
++-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = related_admin.get_ordering(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++-    def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++ if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )
+diff --git a/admin_filters_fix.diff b/admin_filters_fix.diff
+new file mode 100644
+index 0000000000..5c49b91d38
+--- /dev/null
++++ b/admin_filters_fix.diff
+@@ -0,0 +1,48 @@
++diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = ()
++-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = relateding(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++-    def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )
+diff --git a/diff.patch b/diff.patch
+new file mode 100644
+index 0000000000..779085f41c
+--- /dev/null
++++ b/diff.patch
+@@ -0,0 +1,48 @@
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = ()
++-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = related_admin.get_ordering(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++-    def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )
++*** End Patch
+diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
+index d65e01d5e2..f682ccce0c 100644
+--- a/django/contrib/admin/filters.py
++++ b/django/contrib/admin/filters.py
+@@ -194,7 +194,22 @@ class RelatedFieldListFilter(FieldListFilter):
+         return [self.lookup_kwarg, self.lookup_kwarg_isnull]
+ 
+     def field_choices(self, field, request, model_admin):
+-        ordering = ()
++        """
++        Return the choices for the related field, applying ordering.
++
++        The ordering is taken from the related model's ModelAdmin if it is
++        registered, otherwise it falls back to the ordering defined in the
++        related model's Meta class. This mirrors the behaviour of the
++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
++        ordering is supplied.
++        """
++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++        if related_admin is not None:
++            ordering = related_admin.get_ordering(request)
++        else:
++            ordering = tuple(field.remote_field.model._meta.ordering)
++        return field.get_choices(include_blank=False, ordering=ordering)
++        ordering = tuple(field_field.model._meta.ordering)
+         related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+         if related_admin is not None:
+             ordering = related_admin.get_ordering(request)
+@@ -418,5 +433,22 @@ FieldListFilter.register(lambda f: True, AllValuesFieldListFilter)
+ 
+ class RelatedOnlyFieldListFilter(RelatedFieldListFilter):
+     def field_choices(self, field, request, model_admin):
++        """
++        Return the limited choices for the related field, applying ordering.
++
++        As with ``RelatedFieldListFilter``, ordering is derived from the related
++        ModelAdmin if present, otherwise from the related model's Meta ordering.
++        """
++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++        if related_admin is not None:
++            ordering = related_admin.get_ordering(request)
++        else:
++            ordering = tuple(field.remote_field.model._meta.ordering)
++        pk_qs = model_admin.get_queryset(request).distinct().values_list("%s__pk" % self.field_path, flat=True)
++        return field.get_choices(
++            include_blank=False,
++            limit_choices_to={"pk__in": pk_qs},
++            ordering=ordering,
++        )
+         pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+         return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..7a9b3a6a8e
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,47 @@
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = ()
++-        related = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = related_admin.get_ordering(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField which respects ``Meta.ordering`` when explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++- def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )
+diff --git a/ordering_fix.diff b/ordering_fix.diff
+new file mode 100644
+index 0000000000..5b06d2d013
+--- /dev/null
++++ b/ordering_fix.diff
+@@ -0,0 +1,48 @@
++diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = ()
++-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = related_admin.get_ordering(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++-    def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )
+diff --git a/ordering_fix.patch b/ordering_fix.patch
+new file mode 100644
+index 0000000000..ef6f423cb7
+--- /dev/null
++++ b/ordering_fix.patch
+@@ -0,0 +1,47 @@
++--- a/django/contrib/admin/filters.py
+++++ b/django/contrib/admin/filters.py
++@@
++-    def field_choices(self, field, request, model_admin):
++-        ordering = ()
++-        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
++-        if related_admin is not None:
++-            ordering = related_admin.get_ordering(request)
++-        return field.get_choices(include_blank=False, ordering=ordering)
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the choices for the related field, applying ordering.
+++
+++        The ordering is taken from the related model's ModelAdmin if it is
+++        registered, otherwise it falls back to the ordering defined in the
+++        related model's Meta class. This mirrors the behaviour of the
+++        ``ModelChoiceField`` which respects ``Meta.ordering`` when no explicit
+++        ordering is supplied.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        return field.get_choices(include_blank=False, ordering=ordering)
++@@
++-    def field_choices(self, field, request, model_admin):
++-        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
++-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
+++    def field_choices(self, field, request, model_admin):
+++        """
+++        Return the limited choices for the related field, applying ordering.
+++
+++        As with ``RelatedFieldListFilter``, ordering is derived from the related
+++        ModelAdmin if present, otherwise from the related model's Meta ordering.
+++        """
+++        related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+++        if related_admin is not None:
+++            ordering = related_admin.get_ordering(request)
+++        else:
+++            ordering = tuple(field.remote_field.model._meta.ordering)
+++        pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+++        return field.get_choices(
+++            include_blank=False,
+++            limit_choices_to={'pk__in': pk_qs},
+++            ordering=ordering,
+++        )

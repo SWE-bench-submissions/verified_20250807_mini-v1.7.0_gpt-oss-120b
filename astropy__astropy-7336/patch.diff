@@ -1,0 +1,51 @@
+diff --git a/astropy/units/decorators.py b/astropy/units/decorators.py
+index 8bece5a850..c47a145865 100644
+--- a/astropy/units/decorators.py
++++ b/astropy/units/decorators.py
+@@ -220,7 +220,17 @@ class QuantityInput:
+             # Call the original function with any equivalencies in force.
+             with add_enabled_equivalencies(self.equivalencies):
+                 return_ = wrapped_function(*func_args, **func_kwargs)
+-            if wrapped_signature.return_annotation is not inspect.Signature.empty:
++            # Only attempt to convert the return value if a return annotation
++            # is provided *and* it is not ``None`` (i.e., the function is
++            # expected to return a Quantity).  ``__init__`` methods typically
++            # annotate the return type as ``None``; in that case ``return_`` is
++            # ``None`` and calling ``.to`` would raise an AttributeError.
++            # Additionally, guard against the (unlikely) case where the
++            # function returns ``None`` even though a non‑None annotation is
++            # present.
++            if (wrapped_signature.return_annotation is not inspect.Signature.empty 
++                and wrapped_signature.return_annotation is not None 
++                and return_ is not None):
+                 return return_.to(wrapped_signature.return_annotation)
+             else:
+                 return return_
+diff --git a/fix_quantity_input.patch b/fix_quantity_input.patch
+new file mode 100644
+index 0000000000..36ab21e059
+--- /dev/null
++++ b/fix_quantity_input.patch
+@@ -0,0 +1,22 @@
++*** Begin Patch
++*** Update File: astropy/units/decorators.py
++@@
++-            if wrapped_signature.return_annotation is not inspect.Signature.empty:
++-                return return_.to(wrapped_signature.return_annotation)
++-            else:
++-                return return_
+++            # Only attempt to convert the return value if a return annotation
+++            # is provided *and* it is not ``None`` (i.e., the function is
+++            # expected to return a Quantity).  ``__init__`` methods typically
+++            # annotate the return type as ``None``; in that case ``return_`` is
+++            # ``None`` and calling ``.to`` would raise an AttributeError.
+++            # Additionally, guard against the (unlikely) case where the
+++            # function returns ``None`` even though a non‑None annotation is
+++            # present.
+++            if (wrapped_signature.return_annotation is not inspect.Signature.empty
+++                and wrapped_signature.return_annotation is not None
+++                and return_ is not None):
+++                return return_.to(wrapped_signature.return_annotation)
+++            else:
+++                return return_
++*** End Patch

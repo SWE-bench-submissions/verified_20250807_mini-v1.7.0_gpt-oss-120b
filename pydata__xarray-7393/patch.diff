@@ -1,0 +1,61 @@
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 00000000..1cbba50d
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,55 @@
++*** Begin Patch
++*** Update File: xarray/core/indexes.py
++@@
++-    def stack(self, product_vars: dict[Any, Variable], new_dim: Hashable) -> "PandasMultiIndex":
++-        """Stack multiple coordinate variables into a MultiIndex."""
++-        # NOTE: this method is called from Dataset._stack_once
++-        # product_vars is an ordered dict of variable name -> Variable
++-        # new_dim is the name of the new stacked dimension
++-        # The order of the levels in the MultiIndex follows the order of product_vars
++-        # The MultiIndex levels are built from the coordinate values of each variable.
++-        # The MultiIndex names are the variable names.
++-        import pandas as pd
++-
++-        # Build a list of arrays for each level
++-        arrays = [var.values for var in product_vars.values()]
++-        names = list(product_vars.keys())
++-
++-        # Create the pandas MultiIndex
++-        index = pd.MultiIndex.from_arrays(arrays, names=names)
++-
++-        # Return a new PandasMultiIndex wrapping the pandas MultiIndex
++-        return self._replace(index=index)
+++    def stack(self, product_vars: dict[Any, Variable], new_dim: Hashable) -> "PandasMultiIndex":
+++        """Stack multiple coordinate variables into a MultiIndex.
+++
+++        Historically pandas upcasts integer dtypes (e.g., ``int32``) to ``int64``
+++        when constructing a ``MultiIndex``.  This caused the dtype of stacked
+++        coordinates to change unexpectedly.  To preserve the original integer
+++        dtype, we construct the ``MultiIndex`` as before and then explicitly
+++        cast each level back to the dtype of the corresponding variable if it
+++        is an integer type that is not ``int64``.
+++        """
+++        import pandas as pd
+++        import numpy as np
+++
+++        # Build a list of arrays for each level from the coordinate variables.
+++        arrays = [var.values for var in product_vars.values()]
+++        names = list(product_vars.keys())
+++
+++        # Create the pandas MultiIndex.
+++        index = pd.MultiIndex.from_arrays(arrays, names=names)
+++
+++        # Preserve integer dtypes: pandas upcasts integer levels to int64.
+++        # Iterate over the levels and original variables, casting back to the
+++        # original dtype when appropriate.
+++        new_levels = list(index.levels)
+++        for i, (var_name, var) in enumerate(product_vars.items()):
+++            if np.issubdtype(var.dtype, np.integer) and var.dtype != np.int64:
+++                new_levels[i] = new_levels[i].astype(var.dtype)
+++        if new_levels != list(index.levels):
+++            index = index.set_levels(new_levels)
+++
+++        # Return a new PandasMultiIndex wrapping the pandas MultiIndex.
+++        return self._replace(index=index)
++*** End Patch

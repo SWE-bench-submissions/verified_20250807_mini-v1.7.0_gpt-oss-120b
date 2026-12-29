@@ -1,0 +1,31 @@
+diff --git a/django/contrib/admin/checks.py b/django/contrib/admin/checks.py
+index c395b0bde2..fbc6303ba7 100644
+--- a/django/contrib/admin/checks.py
++++ b/django/contrib/admin/checks.py
+@@ -769,19 +769,22 @@ class BaseModelAdminChecks:
+             try:
+                 obj.model._meta.get_field(field_name)
+             except FieldDoesNotExist:
++                return [
++                # Include the actual field name in the error message for better clarity.
+                 return [
+                     checks.Error(
+-                        "The value of '%s' is not a callable, an attribute of "
+-                        "'%s', or an attribute of '%s'."
+-                        % (
++                        "The value of '%s' refers to '%s', which is not a callable, an attribute of '%s' or an attribute of '%s'." % (
+                             label,
++                            field_name,
+                             obj.__class__.__name__,
+                             obj.model._meta.label,
+                         ),
+-                        obj=obj.__class__,
++                        obj=obj,
+                         id="admin.E035",
+                     )
+                 ]
++                    )
++                ]
+             else:
+                 return []
+ 

@@ -1,0 +1,127 @@
+diff --git a/decimalfield_to_python.patch b/decimalfield_to_python.patch
+new file mode 100644
+index 0000000000..52812f6a29
+--- /dev/null
++++ b/decimalfield_to_python.patch
+@@ -0,0 +1,38 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/__init__.py
++@@
++ class DecimalField(Field):
++@@
++     def __init__(self, verbose_name=None, name=None, max_digits=None,
++                  decimal_places=None, **kwargs):
++         self.max_digits, self.decimal_places = max_digits, decimal_places
++         super().__init__(verbose_name, name, **kwargs)
+++
+++    def to_python(self, value):
+++        """Convert the input value to a ``Decimal``.
+++
+++        The original implementation attempted to coerce ``value`` using
+++        ``Decimal(value)`` which raises ``TypeError`` for unsupported types
+++        such as ``dict``. Model field validation should raise ``ValidationError``
+++        with the ``invalid`` error message instead. This method now explicitly
+++        checks for ``dict`` (and other non‑numeric types) and raises
+++        ``ValidationError`` accordingly.
+++        """
+++        from decimal import Decimal, InvalidOperation
+++        from django.core.exceptions import ValidationError
+++
+++        if isinstance(value, dict):
+++            raise ValidationError(
+++                self.error_messages['invalid'],
+++                code='invalid',
+++                params={'value': value},
+++            )
+++        try:
+++            return None if value is None else Decimal(value)
+++        except (TypeError, ValueError, InvalidOperation):
+++            raise ValidationError(
+++                self.error_messages['invalid'],
+++                code='invalid',
+++                params={'value': value},
+++            )
++*** End Patch
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index 0fd69059ee..52b89a57cd 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -1401,6 +1401,35 @@ class DecimalField(Field):
+         self.max_digits, self.decimal_places = max_digits, decimal_places
+         super().__init__(verbose_name, name, **kwargs)
+ 
++    def to_python(self, value):
++        """Convert the input value to a ``Decimal``.
++        
++        The original implementation attempted to coerce ``value`` using
++        ``Decimal(value)`` which raises ``TypeError`` for unsupported types
++        such as ``dict``. Model field validation should raise ``ValidationError``
++        with the ``invalid`` error message instead. This method now explicitly
++        checks for ``dict`` (and other non‑numeric types) and raises
++        ``ValidationError`` accordingly.
++        """
++        from decimal import Decimal, InvalidOperation
++        from django.core.exceptions import ValidationError
++
++        if isinstance(value, dict):
++            raise ValidationError(
++                self.error_messages["invalid"],
++                code="invalid",
++                params={"value": value},
++            )
++        try:
++            return None if value is None else Decimal(value)
++        except (TypeError, ValueError, InvalidOperation):
++            raise ValidationError(
++                self.error_messages["invalid"],
++                code="invalid",
++                params={"value": value},
++            )
++
++
+     def check(self, **kwargs):
+         errors = super().check(**kwargs)
+ 
+diff --git a/fix_decimalfield.patch b/fix_decimalfield.patch
+new file mode 100644
+index 0000000000..877cf8dd5a
+--- /dev/null
++++ b/fix_decimalfield.patch
+@@ -0,0 +1,37 @@
++*** Begin Patch
++*** Update File: django/db/models/fields/__init__.py
++@@
++ class DecimalField(Field):
++@@
++     description = _("Decimal number")
++@@
++     def __init__(self,__(verbose_name, name, **kwargs)
+++
+++    def to_python(self, value):
+++        """Convert the input value to a ``Decimal``.
+++
+++        The original implementation attempted to coerce ``value`` using
+++        ``Decimal(value)`` which raises ``TypeError`` for unsupported types
+++        such as ``dict``. Model field validation should raise ``ValidationError``
+++        with the ``invalid`` error message instead. This method now explicitly
+++        checks for ``dict`` (and other non‑numeric types) and raises
+++        ``ValidationError`` accordingly.
+++        """
+++        from decimal import Decimal, InvalidOperation
+++        from django.core.exceptions import ValidationError
+++
+++        if isinstance(value, dict):
+++            raise ValidationError(
+++                self.error_messages['invalid'],
+++                code='invalid',
+++                params={'value': value},
+++            )
+++        try:
+++            return None if value is None else Decimal(value)
+++        except (TypeError, ValueError, InvalidOperation):
+++            raise ValidationError(
+++                self.error_messages['invalid'],
+++                code='invalid',
+++                params={'value': value},
+++            )
++*** End Patch

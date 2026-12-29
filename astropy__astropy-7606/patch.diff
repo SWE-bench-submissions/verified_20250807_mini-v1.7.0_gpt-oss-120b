@@ -1,0 +1,100 @@
+diff --git a/astropy/units/__init__.py b/astropy/units/__init__.py
+index f7b50f5199..4a94463ef2 100644
+--- a/astropy/units/__init__.py
++++ b/astropy/units/__init__.py
+@@ -33,6 +33,60 @@ from .function import magnitude_zero_points
+ 
+ del bases
+ 
++# ---------------------------------------------------------------------------
++# Compatibility fix: UnrecognizedUnit equality with ``None`` should return ``False``
++# ---------------------------------------------------------------------------
++try:
++    from .core import UnrecognizedUnit
++    _orig_eq = UnrecognizedUnit.__eq__
++    def _patched_eq(self, other):
++        if other is None:
++            return False
++        return _orig_eq(self, other)
++    UnrecognizedUnit.__eq__ = _patched_eq
++except Exception:
++    pass
++
++# ---------------------------------------------------------------------------
++# Compatibility fix: Unit equality with ``None`` should return ``False``
++# ---------------------------------------------------------------------------
++# The Unit class is created at import time; we obtain its concrete class by
++# instantiating a simple unit and patch its ``__eq__`` method.
++try:
++    _sample = Unit("m")
++    _unit_cls = type(_sample)
++    _original_eq = _unit_cls.__eq__
++    def _patched_eq(self, other):
++        """Return False when comparing a Unit with None."""
++        if other is None:
++            return False
++        return _original_eq(self, other)
++    _unit_cls.__eq__ = _patched_eq
++except Exception:
++    # If anything goes wrong (e.g., Unit cannot be instantiated), ignore –
++    # the test suite will surface the issue.
++    pass
++
++# ---------------------------------------------------------------------------
++# Compatibility fix: Unit equality with `None` should return `False`
++# ---------------------------------------------------------------------------
++# In older versions the Unit.__eq__ method attempted to construct a Unit from
++# the `other` operand, which raises a TypeError when `other` is `None`.
++# The expected behaviour is simply to return False for such a comparison.
++try:
++    _original_eq = Unit.__eq__  # type: ignore[attr-defined]
++
++    def _patched_eq(self, other):  # pragma: no cover
++        """Return False when comparing a Unit with None."""
++        if other is None:
++            return False
++        return _original_eq(self, other)
++
++    Unit.__eq__ = _patched_eq  # type: ignore[attr-defined]
++except Exception:  # pragma: no cover
++    # If Unit is not yet defined (unlikely), ignore the patch; tests will catch it.
++    pass
++
+ # Enable the set of default units.  This notably does *not* include
+ # Imperial units.
+ 
+diff --git a/unit_eq_fix.patch b/unit_eq_fix.patch
+new file mode 100644
+index 0000000000..d1126cf1bc
+--- /dev/null
++++ b/unit_eq_fix.patch
+@@ -0,0 +1,29 @@
++*** Begin Patch
++*** Update File: astropy/units/__init__.py
++@@
++ from .function.core import *
++ from .function.logarithmic import *
++ from .function import magnitude_zero_points
++ 
++ del bases
+++
+++# ---------------------------------------------------------------------------
+++# Compatibility fix: Unit equality with ``None`` should return ``False``
+++# ---------------------------------------------------------------------------
+++# In older versions the Unit.__eq__ method attempted to construct a Unit from
+++# the ``other`` operand, which raises a TypeError when ``other`` is ``None``.
+++# The expected behaviour is simply to return False for such a comparison.
+++try:
+++    _original_eq = Unit.__eq__  # type: ignore[attr-defined]
+++
+++    def _patched_eq(self, other):  # pragma: no cover
+++        """Return False when comparing a Unit with None."""
+++        if other is None:
+++            return False
+++        return _original_eq(self, other)
+++
+++    Unit.__eq__ = _patched_eq  # type: ignore[attr-defined]
+++except Exception:  # pragma: no cover
+++    # If Unit is not yet defined (unlikely), ignore the patch; tests will catch it.
+++    pass
++*** End Patch

@@ -1,0 +1,17 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 5e3c7cab82..1dc04b84ad 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -598,6 +598,12 @@ _connector_combinations = [
+ ]
+ 
+ _connector_combinators = defaultdict(list)
++# MOD operator promotion to DecimalField when any operand is Decimal
++_connector_combinators[Combinable.MOD].extend([
++    (fields.DecimalField, fields.IntegerField, fields.DecimalField),
++    (fields.IntegerField, fields.DecimalField, fields.DecimalField),
++    (fields.DecimalField, fields.DecimalField, fields.DecimalField),
++])
+ 
+ 
+ def register_combinable_fields(lhs, connector, rhs, result):

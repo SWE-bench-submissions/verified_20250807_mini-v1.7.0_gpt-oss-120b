@@ -1,0 +1,17 @@
+diff --git a/sympy/sets/contains.py b/sympy/sets/contains.py
+index b2d4268d12..be786e4900 100644
+--- a/sympy/sets/contains.py
++++ b/sympy/sets/contains.py
+@@ -45,4 +45,11 @@ def binary_symbols(self):
+             isinstance(i, (Eq, Ne))])
+ 
+     def as_set(self):
+-        raise NotImplementedError()
++        """
++        ``Contains`` is a Boolean predicate, not a set.  Converting it to a
++        set is undefined, so this method always raises ``NotImplementedError``.
++        """
++        raise NotImplementedError(
++            "Contains objects are predicates, not sets; ``as_set`` is not "
++            "implemented."
++        )

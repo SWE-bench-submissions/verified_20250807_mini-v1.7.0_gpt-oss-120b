@@ -1,0 +1,68 @@
+diff --git a/django/db/backends/mysql/compiler.py b/django/db/backends/mysql/compiler.py
+index 3682d6da05..2c6285f4cd 100644
+--- a/django/db/backends/mysql/compiler.py
++++ b/django/db/backends/mysql/compiler.py
+@@ -15,7 +15,7 @@ class SQLInsertCompiler(compiler.SQLInsertCompiler, SQLCompiler):
+ 
+ class SQLDeleteCompiler(compiler.SQLDeleteCompiler, SQLCompiler):
+     def as_sql(self):
+-        if self.connection.features.update_can_self_select or self.single_alias:
++        if self.connection.features.update_can_self_select:
+             return super().as_sql()
+         # MySQL and MariaDB < 10.3.2 doesn't support deletion with a subquery
+         # which is what the default implementation of SQLDeleteCompiler uses
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..23beb1c3c9
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,49 @@
++*** Begin Patch
++*** Update File: django/db/backends/mysql/compiler.py
++@@
++-    def as_sql(self):
++-        if self.connection.features.update_can_self_select or self.single_alias:
++-            return super().as_sql()
++-        # MySQL and MariaDB < 10.3.2 doesn't support deletion with a subquery
++-        # which is what the default implementation of SQLDeleteCompiler uses
++-        # when multiple tables are involved. Use the MySQL/MariaDB specific
++-        # DELETE table FROM table syntax instead to avoid performing the
++-        # operation in two queries.
++-        result = [
++-            'DELETE %s FROM' % self.quote_name_unless_alias(
++-                self.query.get_initial_alias()
++-            )
++-        ]
++-        from_sql, from_params = self.get_from_clause()
++-        result.extend(from_sql)
++-        where, params = self.compile(self.query.where)
++-        if where:
++-            result.append('WHERE %s' % where)
++-        return ' '.join(result), tuple(from_params) + tuple(params)
+++    def as_sql(self):
+++        # ``self.single_alias`` is true for simple queries that involve only a
+++        # single table. In Django 3.1 the default ``SQLDeleteCompiler`` would
+++        # generate a ``DELETE ... WHERE id IN (SELECT ...)`` subquery, which
+++        # breaks ``LOCK TABLES`` usage on MySQL and causes a performance
+++        # regression. By only delegating to the parent implementation when
+++        # ``update_can_self_select`` is true, we ensure that simple deletes
+++        # use the MySQL‑specific ``DELETE tbl FROM tbl`` syntax without a
+++        # subquery.
+++        if self.connection.features.update_can_self_select:
+++            return super().as_sql()
+++        # MySQL and MariaDB < 10.3.2 doesn't support deletion with a subquery
+++        # which is what the default implementation of SQLDeleteCompiler uses
+++        # when multiple tables are involved. Use the MySQL/MariaDB specific
+++        # DELETE table FROM table syntax instead to avoid performing the
+++        # operation in two queries.
+++        result = [
+++            'DELETE %s FROM' % self.quote_name_unless_alias                self.query.get_initial_alias()
+++            )
+++        ]
+++        from_sql, from_params = self.get_from_clause()
+++        result.extend(from_sql)
+++        where, params = self.compile(self.query.where)
+++        if where:
+++            result.append('WHERE %s' % where)
+++        return ' '.join(result), tuple(from_params) + tuple(params)
++*** End Patch

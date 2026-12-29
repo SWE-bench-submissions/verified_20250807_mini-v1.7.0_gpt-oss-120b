@@ -1,0 +1,118 @@
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index 5f2e64761e..681c23b8df 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -131,11 +131,25 @@ def call_command(command_name, *args, **options):
+ 
+     parser_actions = list(get_actions(parser))
+     # Any required arguments which are passed in via **options must be passed
+-    # to parse_args().
++    # to ``parse_args()``. The original implementation only considered actions
++    # that were individually marked as ``required``. Required mutually exclusive
++    # groups (added via ``parser.add_mutually_exclusive_group(required=True)``)
++    # do not set ``required`` on the individual actions, so they were ignored.
++    # We now also include options from required groups when they are supplied
++    # via keyword arguments.
++    # Add required individual actions.
+     parse_args += [
+-        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
++        "{}={}".format(min(opt.option_strings), arg_options[opt.dest])
+         for opt in parser_actions if opt.required and opt.dest in options
+     ]
++    # Add required mutually exclusive group actions.
++    for group in getattr(parser, "_mutually_exclusive_groups", []):
++        if getattr(group, "required", False):
++            for opt in getattr(group, "_group_actions", []):
++                if opt.dest in options:
++                    parse_args.append(
++                        "{}={}".format(min(opt.option_strings), arg_options[opt.dest])
++                    )
+     defaults = parser.parse_args(args=parse_args)
+     defaults = dict(defaults._get_kwargs(), **arg_options)
+     # Raise an error if any unknown options were passed.
+diff --git a/fix_mutually_exclusive.diff b/fix_mutually_exclusive.diff
+new file mode 100644
+index 0000000000..96e87625e5
+--- /dev/null
++++ b/fix_mutually_exclusive.diff
+@@ -0,0 +1,29 @@
++--- a/django/core/management/__init__.py
+++++ b/django/core/management/__init__.py
++@@
++-    # Any required arguments which are passed in via **options must be passed
++-    # to parse_args().
++-    parse_args += [
++-        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
++-        for opt in parser_actions if opt.required and opt.dest in options
++-    ]
+++    # Any required arguments which are passed in via **options must be passed
+++    # to ``parse_args()``. The original implementation only considered actions
+++    # that were individually marked as ``required``. Required mutually exclusive
+++    # groups (added via ``parser.add_mutually_exclusive_group(required=True)``)
+++    # do not set ``required`` on the individual actions, so they were ignored.
+++    # We now also include options from required groups when they are supplied
+++    # via keyword arguments.
+++    # Add required individual actions.
+++    parse_args += [
+++        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+++        for opt in parser_actions if opt.required and opt.dest in options
+++    ]
+++    # Add required mutually exclusive group actions.
+++    for group in getattr(parser, '_mutually_exclusive_groups', []):
+++        if getattr(group, 'required', False):
+++            for opt in getattr(group, '_group_actions', []):
+++                if opt.dest in options:
+++                    parse_args.append(
+++                        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+++                    )
+diff --git a/fix_mutually_exclusive.patch b/fix_mutually_exclusive.patch
+new file mode 100644
+index 0000000000..a07c31bd6d
+--- /dev/null
++++ b/fix_mutually_exclusive.patch
+@@ -0,0 +1,29 @@
++--- a/django/core/management/__init__.py
+++++ b/django/core/management/__init__.py
++@@
++-    # Any required arguments which are passed in via **options must be passed
++-    # to parse_args().
++-    parse_args += [
++-        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
++-        for opt in parser_actions if opt.required and opt.dest in options
++-    ]
+++    # Any required arguments which are passed in via **options must be passed
+++    # to ``parse_args()``. The original implementation only considered actions
+++    # that were individually marked as ``required``. Required mutually exclusive
+++    # groups (``parser.add_mutually_exclusive_group(required=True)``) do not set
+++    # ``required`` on the individual actions, so they were ignored. We now also
+++    # include options from required groups when they are supplied via keyword
+++    # arguments.
+++    # Add required individual actions.
+++    parse_args += [
+++        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+++        for opt in parser_actions if opt.required and opt.dest in options
+++    ]
+++    # Add required mutually exclusive group actions.
+++    for group in getattr(parser, '_mutually_exclusive_groups', []):
+++        if getattr(group, 'required', False):
+++            for opt in getattr(group, '_group_actions', []):
+++                if opt.dest in options:
+++                    parse_args.append(
+++                        '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+++                    )
+diff --git a/myapp/__init__.py b/myapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/management/__init__.py b/myapp/management/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/management/commands/__init__.py b/myapp/management/commands/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/management/commands/mycmd.py b/myapp/management/commands/mycmd.py
+new file mode 100644
+index 0000000000..fe35a0951b
+--- /dev/null
++++ b/myapp/management/commands/mycmd.py
+@@ -0,0 +1 @@
++from django.core.management.base import BaseCommand\nclass Command(BaseCommand):\n    def add_arguments(self, parser):\n        group = parser.add_mutually_exclusive_group(required=True)\n        group.add_argument('--shop-id', dest='shop_id', type=int)\n        group.add_argument('--shop', dest='shop_name', type=str)\n    def handle(self, *args, **options):\n        print('Executed with', options)

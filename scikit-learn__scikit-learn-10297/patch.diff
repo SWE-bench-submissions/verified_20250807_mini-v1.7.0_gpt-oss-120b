@@ -1,0 +1,170 @@
+diff --git a/sklearn/linear_model/ridge.py b/sklearn/linear_model/ridge.py
+index 911c74ae3..41d4ca284 100644
+--- a/sklearn/linear_model/ridge.py
++++ b/sklearn/linear_model/ridge.py
+@@ -1245,137 +1245,35 @@ class RidgeCV(_BaseRidgeCV, RegressorMixin):
+ 
+ 
+ class RidgeClassifierCV(LinearClassifierMixin, _BaseRidgeCV):
+-    """Ridge classifier with built-in cross-validation.
+-
+-    By default, it performs Generalized Cross-Validation, which is a form of
+-    efficient Leave-One-Out cross-validation. Currently, only the n_features >
+-    n_samples case is handled efficiently.
+-
+-    Read more in the :ref:`User Guide <ridge_regression>`.
+-
+-    Parameters
+-    ----------
+-    alphas : numpy array of shape [n_alphas]
+-        Array of alpha values to try.
+-        Regularization strength; must be a positive float. Regularization
+-        improves the conditioning of the problem and reduces the variance of
+-        the estimates. Larger values specify stronger regularization.
+-        Alpha corresponds to ``C^-1`` in other linear models such as
+-        LogisticRegression or LinearSVC.
+-
+-    fit_intercept : boolean
+-        Whether to calculate the intercept for this model. If set
+-        to false, no intercept will be used in calculations
+-        (e.g. data is expected to be already centered).
+-
+-    normalize : boolean, optional, default False
+-        This parameter is ignored when ``fit_intercept`` is set to False.
+-        If True, the regressors X will be normalized before regression by
+-        subtracting the mean and dividing by the l2-norm.
+-        If you wish to standardize, please use
+-        :class:`sklearn.preprocessing.StandardScaler` before calling ``fit``
+-        on an estimator with ``normalize=False``.
+-
+-    scoring : string, callable or None, optional, default: None
+-        A string (see model evaluation documentation) or
+-        a scorer callable object / function with signature
+-        ``scorer(estimator, X, y)``.
+-
+-    cv : int, cross-validation generator or an iterable, optional
+-        Determines the cross-validation splitting strategy.
+-        Possible inputs for cv are:
+-
+-        - None, to use the efficient Leave-One-Out cross-validation
+-        - integer, to specify the number of folds.
+-        - An object to be used as a cross-validation generator.
+-        - An iterable yielding train/test splits.
+-
+-        Refer :ref:`User Guide <cross_validation>` for the various
+-        cross-validation strategies that can be used here.
+-
+-    class_weight : dict or 'balanced', optional
+-        Weights associated with classes in the form ``{class_label: weight}``.
+-        If not given, all classes are supposed to have weight one.
+-
+-        The "balanced" mode uses the values of y to automatically adjust
+-        weights inversely proportional to class frequencies in the input data
+-        as ``n_samples / (n_classes * np.bincount(y))``
+-
+-    Attributes
+-    ----------
+-    cv_values_ : array, shape = [n_samples, n_alphas] or \
+-    shape = [n_samples, n_responses, n_alphas], optional
+-        Cross-validation values for each alpha (if `store_cv_values=True` and
+-    `cv=None`). After `fit()` has been called, this attribute will contain \
+-    the mean squared errors (by default) or the values of the \
+-    `{loss,score}_func` function (if provided in the constructor).
+-
+-    coef_ : array, shape = [n_features] or [n_targets, n_features]
+-        Weight vector(s).
+-
+-    intercept_ : float | array, shape = (n_targets,)
+-        Independent term in decision function. Set to 0.0 if
+-        ``fit_intercept = False``.
+-
+-    alpha_ : float
+-        Estimated regularization parameter
+-
+-    See also
+-    --------
+-    Ridge : Ridge regression
+-    RidgeClassifier : Ridge classifier
+-    RidgeCV : Ridge regression with built-in cross validation
+-
+-    Notes
+-    -----
+-    For multi-class classification, n_class classifiers are trained in
+-    a one-versus-all approach. Concretely, this is implemented by taking
+-    advantage of the multi-variate response support in Ridge.
+-    """
+-    def __init__(self, alphas=(0.1, 1.0, 10.0), fit_intercept=True,
+-                 normalize=False, scoring=None, cv=None, class_weight=None):
+-        super(RidgeClassifierCV, self).__init__(
+-            alphas=alphas, fit_intercept=fit_intercept, normalize=normalize,
+-            scoring=scoring, cv=cv)
+-        self.class_weight = class_weight
+-
+-    def fit(self, X, y, sample_weight=None):
+-        """Fit the ridge classifier.
++    def __init__(self, alphas=(0.1, 1.0, 10.0), fit_intercept=True, normalize=False,
++                 scoring=None, cv=None, class_weight=None, store_cv_values=False):
++        """Ridge classifier with built‑in cross‑validation.
+ 
+         Parameters
+         ----------
+-        X : array-like, shape (n_samples, n_features)
+-            Training vectors, where n_samples is the number of samples
+-            and n_features is the number of features.
+-
+-        y : array-like, shape (n_samples,)
+-            Target values. Will be cast to X's dtype if necessary
+-
+-        sample_weight : float or numpy array of shape (n_samples,)
+-            Sample weight.
+-
+-        Returns
+-        -------
+-        self : object
++        alphas : array-like, default=None
++            List of alphas to try. If None, a default grid is used.
++        fit_intercept : bool, default=True
++            Whether to calculate the intercept for this model.
++        normalize : bool, default=False
++            This parameter is ignored when ``fit_intercept`` is False.
++        scoring : str, callable or None, default=None
++            Scoring strategy used to evaluate the predictions on the test set.
++        cv : int, cross‑validation generator or iterable, default=None
++            Determines the cross‑validation splitting strategy.
++        class_weight : dict or "balanced" or None, default=None
++            Weights associated with classes. Stored as an attribute but not
++            passed to the base ``_BaseRidgeCV`` initializer because that
++            class does not handle class weighting.
++        store_cv_values : bool, default=False
++            Whether to store the cross‑validation values for each alpha.
+         """
+-        check_X_y(X, y, accept_sparse=['csr', 'csc', 'coo'],
+-                  multi_output=True)
+-
+-        self._label_binarizer = LabelBinarizer(pos_label=1, neg_label=-1)
+-        Y = self._label_binarizer.fit_transform(y)
+-        if not self._label_binarizer.y_type_.startswith('multilabel'):
+-            y = column_or_1d(y, warn=True)
+-
+-        if self.class_weight:
+-            if sample_weight is None:
+-                sample_weight = 1.
+-            # modify the sample weights with the corresponding class weight
+-            sample_weight = (sample_weight *
+-                             compute_sample_weight(self.class_weight, y))
+-
+-        _BaseRidgeCV.fit(self, X, Y, sample_weight=sample_weight)
+-        return self
+-
+-    @property
+-    def classes_(self):
+-        return self._label_binarizer.classes_
++        super(RidgeClassifierCV, self).__init__(
++            alphas=alphas,
++            fit_intercept=fit_intercept,
++            normalize=normalize,
++            scoring=scoring,
++            cv=cv,
++            store_cv_values=store_cv_values,
++        )
++        self.class_weight = class_weight

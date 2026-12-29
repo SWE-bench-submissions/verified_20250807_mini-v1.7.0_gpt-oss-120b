@@ -1,0 +1,36 @@
+diff --git a/sklearn/impute/_iterative.py b/sklearn/impute/_iterative.py
+index 1d918bc0c..d0b92d5cf 100644
+--- a/sklearn/impute/_iterative.py
++++ b/sklearn/impute/_iterative.py
+@@ -52,6 +52,17 @@ def _assign_where(X1, X2, cond):
+ 
+ 
+ class IterativeImputer(_BaseImputer):
++    def __init__(self, fill_value=np.nan, **kwargs):
++        """
++        Parameters
++        ----------
++        fill_value : float, default=np.nan
++            Value used to replace missing entries when ``initial_strategy=constant``.
++        **kwargs : dict
++            Other IterativeImputer parameters passed to the parent class.
++        """
++        self.fill_value = fill_value
++        super().__init__(**kwargs)
+     """Multivariate imputer that estimates each feature from all the others.
+ 
+     A strategy for imputing missing values by modeling each feature with
+@@ -610,7 +621,12 @@ class IterativeImputer(_BaseImputer):
+         X_missing_mask = _get_mask(X, self.missing_values)
+         mask_missing_values = X_missing_mask.copy()
+         if self.initial_imputer_ is None:
+-            self.initial_imputer_ = SimpleImputer(
++        self.initial_imputer_ = SimpleImputer(
++            missing_values=self.missing_values,
++            strategy=self.initial_strategy,
++            fill_value=self.fill_value,
++            keep_empty_features=self.keep_empty_features,
++        )
+                 missing_values=self.missing_values,
+                 strategy=self.initial_strategy,
+                 keep_empty_features=self.keep_empty_features,

@@ -1,0 +1,31 @@
+diff --git a/lib/matplotlib/colorbar.py b/lib/matplotlib/colorbar.py
+index c59b0ac815..dd24d7c0ac 100644
+--- a/lib/matplotlib/colorbar.py
++++ b/lib/matplotlib/colorbar.py
+@@ -664,7 +664,7 @@ class Colorbar:
+                            [X[i + 1, 0], Y[i + 1, 1]]])
+             patch = mpatches.PathPatch(mpath.Path(xy),
+                                        facecolor=self.cmap(self.norm(C[i][0])),
+-                                       hatch=hatches[i], linewidth=0,
++                                       hatch=hatches[i], linewidth=0.5*mpl.rcParams['axes.linewidth'], edgecolor=mpl.rcParams['axes.edgecolor'],
+                                        antialiased=False, alpha=self.alpha)
+             self.ax.add_patch(patch)
+             patches.append(patch)
+@@ -727,7 +727,7 @@ class Colorbar:
+             val = -1 if self._long_axis().get_inverted() else 0
+             color = self.cmap(self.norm(self._values[val]))
+             patch = mpatches.PathPatch(
+-                mpath.Path(xy), facecolor=color, linewidth=0,
++                mpath.Path(xy), facecolor=color, linewidth=0.5*mpl.rcParams['axes.linewidth'], edgecolor=mpl.rcParams['axes.edgecolor'],
+                 antialiased=False, transform=self.ax.transAxes,
+                 hatch=hatches[0], clip_on=False,
+                 # Place it right behind the standard patches, which is
+@@ -749,7 +749,7 @@ class Colorbar:
+             color = self.cmap(self.norm(self._values[val]))
+             patch = mpatches.PathPatch(
+                 mpath.Path(xy), facecolor=color,
+-                linewidth=0, antialiased=False,
++                linewidth=0.5*mpl.rcParams['axes.linewidth'], edgecolor=mpl.rcParams['axes.edgecolor'], antialiased=False,
+                 transform=self.ax.transAxes, hatch=hatches[-1], clip_on=False,
+                 # Place it right behind the standard patches, which is
+                 # needed if we updated the extends

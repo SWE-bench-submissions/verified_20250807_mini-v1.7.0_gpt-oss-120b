@@ -1,0 +1,30 @@
+diff --git a/sympy/physics/quantum/tensorproduct.py b/sympy/physics/quantum/tensorproduct.py
+index 9dd10d219e..db667a153f 100644
+--- a/sympy/physics/quantum/tensorproduct.py
++++ b/sympy/physics/quantum/tensorproduct.py
+@@ -205,6 +205,25 @@ def _pretty(self, printer, *args):
+                 else:
+                     pform = prettyForm(*pform.right('x' + ' '))
+         return pform
++    def _eval_power(self, exponent):
++        """
++        Evaluate powers of a TensorProduct.
++
++        For an integer exponent ``n`` the tensor product is distributed over
++        each argument, i.e. ``TensorProduct(A, B)**n`` becomes
++        ``TensorProduct(A**n, B**n)``.  This mirrors the behavior of the
++        ``expand(tensorproduct=True)`` method for multiplication and allows
++        simplification of expressions such as ``tp(1, a)**2`` where ``a``
++        is a non‑commutative symbol.
++
++        Only non‑negative integer exponents are handled directly; other
++        exponents fall back to the default ``Pow`` handling.
++        """
++        if exponent.is_Integer and exponent >= 0:
++            new_args = [arg**exponent for arg in self.args]
++            return TensorProduct(*new_args)
++        return Pow(self, exponent)
++
+ 
+     def _latex(self, printer, *args):
+ 

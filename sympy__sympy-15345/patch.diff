@@ -1,0 +1,139 @@
+diff --git a/fix_max_mcode.patch b/fix_max_mcode.patch
+new file mode 100644
+index 0000000000..a528169cd2
+--- /dev/null
++++ b/fix_max_mcode.patch
+@@ -0,0 +1,30 @@
++*** Begin Patch
++*** Update File: sympy/functions/elementary/miscellaneous.py
++@@
++ class Max(MinMaxBase, Application):
++@@
++     >>> Max (1, x, oo)
++     oo
++@@
++     * Algorithm
++@@
++     References
++@@
++     ==========
+++
+++    def _mcode(self, printer, *args):
+++        """
+++        Return a Mathematica representation of Max that preserves the original
+++        argument order. ``printer`` is an instance of ``MCodePrinter``.
+++        The ``args`` tuple contains the already‑printed arguments in the order
+++        they appear in ``self.args`` (which for Max is sorted). To retain the
+++        user‑provided order we use ``self._args`` – the attribute set by
+++        ``MinMaxBase`` before sorting – if it exists; otherwise fall back to the
+++        sorted ``self.args``.
+++        """
+++        # ``self._args`` holds the original arguments as passed to Max.
+++        original = getattr(self, "_args", self.args)
+++        # Print each original argument using the printer.
+++        printed = [printer.doprint(arg) for arg in original]
+++        return "Max[" + ", ".join(printed) + "]"
++*** End Patch
+diff --git a/sympy/functions/elementary/miscellaneous.py b/sympy/functions/elementary/miscellaneous.py
+index 87960d5863..440cc1865e 100644
+--- a/sympy/functions/elementary/miscellaneous.py
++++ b/sympy/functions/elementary/miscellaneous.py
+@@ -123,6 +123,20 @@ def sqrt(arg, evaluate=None):
+     sympy.polys.rootoftools.rootof, root, real_root
+ 
+     References
++\n    def _mcode(self, printer, *args):
++        """
++        Return a Mathematica representation of Max that preserves the original
++        argument order. ``printer`` is an instance of ``MCodePrinter``.
++        The ``args`` tuple contains the already‑printed arguments in the order
++        they appear in ``self.args`` (which for Max is sorted). To retain the
++        user‑provided order we use ``self._args`` – the attribute set by
++        ``MinMaxBase`` before sorting – if it exists; otherwise fall back to the
++        sorted ``self.args``.
++        """
++        original = getattr(self, "_args", self.args)
++        printed = [printer.doprint(arg) for arg in original]
++        return "Max[" + ", ".join(printed) + "]"
++
+     ==========
+ 
+     .. [1] http://en.wikipedia.org/wiki/Square_root
+@@ -176,6 +190,20 @@ def cbrt(arg, evaluate=None):
+     sympy.polys.rootoftools.rootof, root, real_root
+ 
+     References
++\n    def _mcode(self, printer, *args):
++        """
++        Return a Mathematica representation of Max that preserves the original
++        argument order. ``printer`` is an instance of ``MCodePrinter``.
++        The ``args`` tuple contains the already‑printed arguments in the order
++        they appear in ``self.args`` (which for Max is sorted). To retain the
++        user‑provided order we use ``self._args`` – the attribute set by
++        ``MinMaxBase`` before sorting – if it exists; otherwise fall back to the
++        sorted ``self.args``.
++        """
++        original = getattr(self, "_args", self.args)
++        printed = [printer.doprint(arg) for arg in original]
++        return "Max[" + ", ".join(printed) + "]"
++
+     ==========
+ 
+     * http://en.wikipedia.org/wiki/Cube_root
+@@ -262,6 +290,20 @@ def root(arg, n, k=0, evaluate=None):
+     sqrt, real_root
+ 
+     References
++\n    def _mcode(self, printer, *args):
++        """
++        Return a Mathematica representation of Max that preserves the original
++        argument order. ``printer`` is an instance of ``MCodePrinter``.
++        The ``args`` tuple contains the already‑printed arguments in the order
++        they appear in ``self.args`` (which for Max is sorted). To retain the
++        user‑provided order we use ``self._args`` – the attribute set by
++        ``MinMaxBase`` before sorting – if it exists; otherwise fall back to the
++        sorted ``self.args``.
++        """
++        original = getattr(self, "_args", self.args)
++        printed = [printer.doprint(arg) for arg in original]
++        return "Max[" + ", ".join(printed) + "]"
++
+     ==========
+ 
+     * http://en.wikipedia.org/wiki/Square_root
+@@ -717,6 +759,20 @@ class Max(MinMaxBase, Application):
+        - if A == B then B can be removed
+ 
+     References
++\n    def _mcode(self, printer, *args):
++        """
++        Return a Mathematica representation of Max that preserves the original
++        argument order. ``printer`` is an instance of ``MCodePrinter``.
++        The ``args`` tuple contains the already‑printed arguments in the order
++        they appear in ``self.args`` (which for Max is sorted). To retain the
++        user‑provided order we use ``self._args`` – the attribute set by
++        ``MinMaxBase`` before sorting – if it exists; otherwise fall back to the
++        sorted ``self.args``.
++        """
++        original = getattr(self, "_args", self.args)
++        printed = [printer.doprint(arg) for arg in original]
++        return "Max[" + ", ".join(printed) + "]"
++
+     ==========
+ 
+     .. [1] http://en.wikipedia.org/wiki/Directed_complete_partial_order
+diff --git a/sympy/printing/mathematica.py b/sympy/printing/mathematica.py
+index ea7e3a2d94..964b926353 100644
+--- a/sympy/printing/mathematica.py
++++ b/sympy/printing/mathematica.py
+@@ -36,6 +36,10 @@
+ 
+ 
+ class MCodePrinter(CodePrinter):
++    def _print_Max(self, expr):
++        """Print Max with original argument order for Mathematica."""
++        original = getattr(expr, "_args", expr.args)
++        return "Max[" + ", ".join(self.doprint(arg) for arg in original) + "]"
+     """A printer to convert python expressions to
+     strings of the Wolfram's Mathematica code
+     """

@@ -1,0 +1,144 @@
+diff --git a/fix_json_script.patch b/fix_json_script.patch
+new file mode 100644
+index 0000000000..18a87cb5be
+--- /dev/null
++++ b/fix_json_script.patch
+@@ -0,0 +1,41 @@
++*** Begin Patch
++*** Update File: django/utils/html.py
++@@
++-def json_script(value, element_id):
++-    """
++-    Escape JSON for safe inclusion in a <script> tag.
++-
++-    The JSON is escaped to avoid breaking out of the <script> tag.
++-    The element_id is used as the id attribute of the <script> tag.
++-    """
++-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++-    return format_html(
++-        '<script type="application/json" id="{}">{}</script>',
++-        element_id,
++-        mark_safe(json_str),
++-    )
+++def json_script(value, element_id=None):
+++    """
+++    Escape JSON for safe inclusion in a <script> tag.
+++
+++    The JSON is escaped to avoid breaking out of the <script> tag.
+++    ``element_id`` is optional; if provided it will be rendered as the
+++    ``id`` attribute of the ``<script>`` element.  When omitted the
+++    ``id`` attribute is omitted entirely, which is useful when the
+++    script tag is placed inside a ``<template>`` element or otherwise
+++    does not need to be referenced by id.
+++    """
+++    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
+++    if element_id is None:
+++        # No id attribute – render a plain script tag.
+++        return format_html(
+++            '<script type="application/json">{}</script>',
+++            mark_safe(json_str),
+++        )
+++    # Preserve original behaviour when an id is supplied.
+++    return format_html(
+++        '<script type="application/json" id="{}">{}</script>',
+++        element_id,
+++        mark_safe(json_str),
+++    )
++*** End Patch
+diff --git a/json_script.patch b/json_script.patch
+new file mode 100644
+index 0000000000..61f3ec5d47
+--- /dev/null
++++ b/json_script.patch
+@@ -0,0 +1,41 @@
++*** Begin Patch
++*** Update File: django/utils/html.py
++@@
++-def json_script(value, element_id):
++-    """
++-    Escape JSON for safe inclusion in a <script> tag.
++-
++-    The JSON is escaped to avoid breaking out of the <script> tag.
++-    The element_id is used as the id attribute of the <script> tag.
++-    """
++-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++-    return format_html(
++-        '<script type="application/json" id="{}">{}</script>',
++-        element_id,
++-        mark_safe(json_str),
++-    )
+++def json_script(value, element_id=None):
+++    """
+++    Escape JSON for safe inclusion in a <script> tag.
+++
+++    The JSON is escaped to avoid breaking out of the <script> tag.
+++    ``element_id`` is optional; if provided it will be rendered as the
+++    ``id`` attribute of the ``<script>`` element. When omitted the ``id``
+++    attribute is omitted entirely, which is useful when the script tag is
+++    placed inside a ``<template>`` element or otherwise does not need to be
+++    referenced by id.
+++    """
+++    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
+++    if element_id is None:
+++        # No id attribute – render a plain script tag.
+++        return format_html(
+++            '<script type="application/json">{}</script>',
+++            mark_safe(json_str),
+++        )
+++    # Preserve original behaviour when an id is supplied.
+++    return format_html(
+++        '<script type="application/json" id="{}">{}</script>',
+++        element_id,
+++        mark_safe(json_str),
+++    )
++*** End Patch
+diff --git a/make_json_script_optional.patch b/make_json_script_optional.patch
+new file mode 100644
+index 0000000000..8be0a23f5d
+--- /dev/null
++++ b/make_json_script_optional.patch
+@@ -0,0 +1,44 @@
++*** Begin Patch
++*** Update File: django/utils/html.py
++@@
++-def json_script(value, element_id):
++-    """
++-    Escape all the HTML/XML special characters with their unicode escapes, so
++-    value is safe to be output anywhere except for inside a tag attribute. Wrap
++-    the escaped JSON in a script tag.
++-    """
++-    from django.core.serializers.json import DjangoJSONEncoder
++-    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
++-    return format_html(
++-        '<script id="{}" type="application/json">{}</script>',
++-        element_id, mark_safe(json_str)
++-    )
+++def json_script(value, element_id=None):
+++    """
+++    Escape all the HTML/XML special characters with their unicode escapes, so
+++    value is safe to be output anywhere except for inside a tag attribute. Wrap
+++    the escaped JSON in a script tag.
+++
+++    ``element_id`` is optional; if provided it will be rendered as the ``id``
+++    attribute of the ``<script>`` element. When omitted the ``id`` attribute is
+++    omitted entirely, which is useful when the script tag is placed inside a
+++    ``<template>`` element or otherwise does not need to be referenced by id.
+++    """
+++    from django.core.serializers.json import DjangoJSONEncoder
+++    json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
+++    if element_id is None:
+++        return format_html(
+++            '<script type="application/json">{}</script>',
+++            mark_safe(json_str)
+++        )
+++    return format_html(
+++        '<script id="{}" type="application/json">{}</script>',
+++        element_id, mark_safe(json_str)
+++    )
++*** Update File: django/template/defaultfilters.py
++@@
++-def json_script(value, element_id):
++-    return _json_script(value, element_id)
+++def json_script(value, element_id=None):
+++    return _json_script(value, element_id)
++*** End Patch

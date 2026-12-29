@@ -1,0 +1,42 @@
+diff --git a/django/core/handlers/asgi.py b/django/core/handlers/asgi.py
+index 7fbabe4510..67cce4c215 100644
+--- a/django/core/handlers/asgi.py
++++ b/django/core/handlers/asgi.py
+@@ -158,7 +158,14 @@ class ASGIHandler(base.BaseHandler):
+             await self.send_response(error_response, send)
+             return
+         # Get the response, using the async mode of BaseHandler.
++        # Obtain the response from the async handler chain.
++        # In some edge cases (e.g., when a synchronous middleware's ``process_response`` is
++        # wrapped with ``sync_to_async``) the result can be a coroutine object.
++        # ``process_response`` expects an ``HttpResponse`` instance, so we need
++        # to ensure the coroutine is awaited before further processing.
+         response = await self.get_response_async(request)
++        if asyncio.iscoroutine(response):
++            response = await response
+         response._handler_class = self.__class__
+         # Increase chunk size on file responses (ASGI servers handles low-level
+         # chunking).
+diff --git a/fix_asgi.patch b/fix_asgi.patch
+new file mode 100644
+index 0000000000..97209f206c
+--- /dev/null
++++ b/fix_asgi.patch
+@@ -0,0 +1,17 @@
++diff --git a/django/core/handlers/asgi.py b/django/core/handlers/asgi.py
++index 0000000..0000000
++--- a/django/core/handlers/asgi.py
+++++ b/django/core/handlers/asgi.py
++@@
++-        response = await self.get_response_async(request)
++-        response._handler_class = self.__class__
+++        # Obtain the response from the async handler chain. In some edge cases
+++        # (e.g., when a synchronous middleware's ``process_response`` is
+++        # wrapped with ``sync_to_async``) the result can be a coroutine object.
+++        # ``process_response`` expects an ``HttpResponse`` instance, so we need
+++        # to ensure the coroutine is awaited before further processing.
+++        response = await self.get_response_async(request)
+++        if asyncio.iscoroutine(response):
+++            # ``response`` is a coroutine that will resolve to an HttpResponse.
+++            response = await response
+++        response._handler_class = self.__class__

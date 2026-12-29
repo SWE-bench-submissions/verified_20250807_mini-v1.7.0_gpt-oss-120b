@@ -1,0 +1,66 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index ab611afca7..d93dce7ecb 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -1323,7 +1323,7 @@ class ModelMultipleChoiceField(ModelChoiceField):
+         if self.required and not value:
+             raise ValidationError(self.error_messages['required'], code='required')
+         elif not self.required and not value:
+-            return self.queryset.none()
++            return []
+         if not isinstance(value, (list, tuple)):
+             raise ValidationError(
+                 self.error_messages['invalid_list'],
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..d5a26e81b0
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,8 @@
++diff --git a/django/forms/models.py b/django/forms/models.py
++--- a/django/forms/models.py
+++++ b/django/forms/models.py
++@@
++-        elif not self.required and not value:
++-            return self.queryset.none()
+++        elif not self.required and not value:
+++            return []
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..fa722070e9
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,2 @@
++SECRET_KEY = 'test-secret-key'
++INSTALLED_APPS = []
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..95540bc2f1
+--- /dev/null
++++ b/testapp/__init__.py
+@@ -0,0 +1 @@
++default_app_config = 'testapp.apps.TestAppConfig'
+diff --git a/testapp/apps.py b/testapp/apps.py
+new file mode 100644
+index 0000000000..afe56d6c7d
+--- /dev/null
++++ b/testapp/apps.py
+@@ -0,0 +1,4 @@
++from django.apps import AppConfig
++class TestAppConfig(AppConfig):
++    name = 'testapp'
++    label = 'testapp'
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..52da4fa2b8
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,8 @@
++from django.db import models
++class Publication(models.Model):
++    class Meta:
++        app_label = 'testapp'
++class Article(models.Model):
++    publications = models.ManyToManyField('testapp.Publication', blank=True)
++    class Meta:
++        app_label = 'testapp'

@@ -1,0 +1,204 @@
+diff --git a/blueprint_init_fix.patch b/blueprint_init_fix.patch
+new file mode 100644
+index 00000000..51e99228
+--- /dev/null
++++ b/blueprint_init_fix.patch
+@@ -0,0 +1,72 @@
++--- a/src/flask/blueprints.py
+++++ b/src/flask/blueprints.py
++@@
++-    def __init__(
++-        self,
++-        name: str,
++-        import_name: str,
++-        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++-        static_url_path: t.Optional[str] = None,
++-        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++-        url_prefix: t.Optional[str] = None,
++-        subdomain: t.Optional[str] = None,
++-        url_defaults: t.Optional[dict] = None,
++-        root_path: t.Optional[str] = None,
++-        cli_group: t.Optional[str] = _sentinel,  # type: ignore
++-    ):
++-        super().__init__(
++-            import_name=import_name,
++-            static_folder=static_folder,
++-            static_url_path=static_url_path,
++-            template_folder=template_folder,
++-            root_path=root_path,
++-        )
++-
++-        if "." in name:
++-            raise ValueError("'name' may not contain a dot '.' character.")
++-
++-        self.name = name
++-        self.deferred_functions: t.List[DeferredSetupFunction] = []
++-
++-        if url_defaults is None:
++-            url_defaults = {}
++-
++-        self.url_values_defaults = url_defaults
++-        self.cli_group = cli_group
++-        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+++    def __init__(
+++        self,
+++        name: str,
+++        import_name: str,
+++        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+++        static_url_path: t.Optional[str] = None,
+++        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
+++        url_prefix: t.Optional[str] = None,
+++        subdomain: t.Optional[str] = None,
+++        url_defaults: t.Optional[dict] = None,
+++        root_path: t.Optional[str] = None,
+++        cli_group: t.Optional[str] = _sentinel,  # type: ignore
+++    ):
+++        super().__init__(
+++            import_name=import_name,
+++            static_folder=static_folder,
+++            static_url_path=static_url_path,
+++            template_folder=template_folder,
+++            root_path=root_path,
+++        )
+++
+++        # Validate blueprint name
+++        if "." in name:
+++            raise ValueError("'name' may not contain a dot '.' character.")
+++        self.name = name
+++        if not self.name:
+++            raise ValueError("'name' may not be empty.")
+++
+++        self.deferred_functions: t.List[DeferredSetupFunction] = []
+++
+++        if url_defaults is None:
+++            url_defaults = {}
+++
+++        self.url_values_defaults = url_defaults
+++        self.cli_group = cli_group
+++        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+diff --git a/fix_blueprint_init.patch b/fix_blueprint_init.patch
+new file mode 100644
+index 00000000..9e027276
+--- /dev/null
++++ b/fix_blueprint_init.patch
+@@ -0,0 +1,32 @@
++--- a/src/flask/blueprints.py
+++++ b/src/flask/blueprints.py
++@@
++-        if "." in name:
++-            raise ValueError("'name' may not contain a dot '.' character.")
++-
++-        self.name = name
++-        self.deferred_functions: t.List[DeferredSetupFunction] = []
++-
++-        if url_defaults is None:
++-        if not self.name:
++-            raise ValueError("'name' may not be empty.")
++-            url_defaults = {}
++-
++-        self.url_values_defaults = url_defaults
++-        self.cli_group = cli_group
++-        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+++        # Validate blueprint name
+++        if "." in name:
+++            raise ValueError("'name' may not contain a dot '.' character.")
+++        self.name = name
+++        if not self.name:
+++            raise ValueError("'name' may not be empty.")
+++
+++        self.deferred_functions: t.List[DeferredSetupFunction] = []
+++
+++        if url_defaults is None:
+++            url_defaults = {}
+++
+++        self.url_values_defaults = url_defaults
+++        self.cli_group = cli_group
+++        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+diff --git a/src/flask/blueprints.py b/src/flask/blueprints.py
+index eb50585d..df8b99f9 100644
+--- a/src/flask/blueprints.py
++++ b/src/flask/blueprints.py
+@@ -194,48 +194,50 @@ class Blueprint(Scaffold):
+             raise ValueError("'name' may not contain a dot '.' character.")
+ 
+         self.name = name
+-        self.url_prefix = url_prefix
+-        self.subdomain = subdomain
++        if not self.name:
++            raise ValueError("'name' may not be empty.")
++
+         self.deferred_functions: t.List[DeferredSetupFunction] = []
+ 
+         if url_defaults is None:
+             url_defaults = {}
+ 
+-        self.url_values_defaults = url_defaults
+-        self.cli_group = cli_group
+-        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+-
+-    def _check_setup_finished(self, f_name: str) -> None:
+-        if self._got_registered_once:
+-            raise AssertionError(
+-                f"The setup method '{f_name}' can no longer be called on the blueprint"
+-                f" '{self.name}'. It has already been registered at least once, any"
+-                " changes will not be applied consistently.\n"
+-                "Make sure all imports, decorators, functions, etc. needed to set up"
+-                " the blueprint are done before registering it."
+-            )
++    def __init__(
++        self,
++        name: str,
++        import_name: str,
++        static_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++        static_url_path: t.Optional[str] = None,
++        template_folder: t.Optional[t.Union[str, os.PathLike]] = None,
++        url_prefix: t.Optional[str] = None,
++        subdomain: t.Optional[str] = None,
++        url_defaults: t.Optional[dict] = None,
++        root_path: t.Optional[str] = None,
++        cli_group: t.Optional[str] = _sentinel,  # type: ignore
++    ):
++        super().__init__(
++            import_name=import_name,
++            static_folder=static_folder,
++            static_url_path=static_url_path,
++            template_folder=template_folder,
++            root_path=root_path,
++        )
+ 
+-    @setupmethod
+-    def record(self, func: t.Callable) -> None:
+-        """Registers a function that is called when the blueprint is
+-        registered on the application.  This function is called with the
+-        state as argument as returned by the :meth:`make_setup_state`
+-        method.
+-        """
+-        self.deferred_functions.append(func)
++        # Validate blueprint name
++        if "." in name:
++            raise ValueError("name may not contain a dot . character.")
++        self.name = name
++        if not self.name:
++            raise ValueError("name may not be empty.")
+ 
+-    @setupmethod
+-    def record_once(self, func: t.Callable) -> None:
+-        """Works like :meth:`record` but wraps the function in another
+-        function that will ensure the function is only called once.  If the
+-        blueprint is registered a second time on the application, the
+-        function passed is not called.
+-        """
++        self.deferred_functions: t.List[DeferredSetupFunction] = []
+ 
+-        def wrapper(state: BlueprintSetupState) -> None:
+-            if state.first_registration:
+-                func(state)
++        if url_defaults is None:
++            url_defaults = {}
+ 
++        self.url_values_defaults = url_defaults
++        self.cli_group = cli_group
++        self._blueprints: t.List[t.Tuple["Blueprint", dict]] = []
+         self.record(update_wrapper(wrapper, func))
+ 
+     def make_setup_state(

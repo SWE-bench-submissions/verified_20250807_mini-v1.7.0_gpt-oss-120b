@@ -1,0 +1,127 @@
+diff --git a/django/db/backends/postgresql/operations.py b/django/db/backends/postgresql/operations.py
+index 62273fc43c..c92a7bcd39 100644
+--- a/django/db/backends/postgresql/operations.py
++++ b/django/db/backends/postgresql/operations.py
+@@ -350,21 +350,25 @@ class DatabaseOperations(BaseDatabaseOperations):
+         return prefix
+ 
+     def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):
++        """
++        Return the SQL suffix for an INSERT statement handling conflicts.
++
++        ``fields`` is a list of model field objects that are being inserted.
++        ``unique_fields`` and ``update_fields`` may be either field objects or
++        field names (strings). When a field has a custom ``db_column`` the
++        generated SQL must use that column name, not the model attribute name.
++        """
+         if on_conflict == OnConflict.IGNORE:
+             return "ON CONFLICT DO NOTHING"
+         if on_conflict == OnConflict.UPDATE:
+-            return "ON CONFLICT(%s) DO UPDATE SET %s" % (
+-                ", ".join(map(self.quote_name, unique_fields)),
+-                ", ".join(
+-                    [
+-                        f"{field} = EXCLUDED.{field}"
+-                        for field in map(self.quote_name, update_fields)
+-                    ]
+-                ),
+-            )
+-        return super().on_conflict_suffix_sql(
+-            fields,
+-            on_conflict,
+-            update_fields,
+-            unique_fields,
+-        )
++            name_to_column = {f.name: f.column for f in fields}
++            def get_column(field):
++                if hasattr(field, "column"):
++                    return field.column
++                return name_to_column.get(field, field)
++            unique_columns = [self.quote_name(get_column(u)) for u in unique_fields]
++            update_columns = [self.quote_name(get_column(u)) for u in update_fields]
++            set_clause = ", ".join(f"{col} = EXCLUDED.{col}" for col in update_columns)
++            return "ON CONFLICT(%s) DO UPDATE SET %s" % (", ".join(unique_columns), set_clause)
++        return super().on_conflict_suffix_sql(fields, on_conflict, update_fields, unique_fields)
++
+diff --git a/fix_on_conflict.patch b/fix_on_conflict.patch
+new file mode 100644
+index 0000000000..e0ccce414e
+--- /dev/null
++++ b/fix_on_conflict.patch
+@@ -0,0 +1,64 @@
++*** Begin Patch
++*** Update File: django/db/backends/postgresql/operations.py
++@@
++-    def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):
++-        if on_conflict == OnConflict.IGNORE:
++-            return "ON CONFLICT DO NOTHING"
++-        if on_conflict == OnConflict.UPDATE:
++-            return "ON CONFLICT(%s) DO UPDATE SET %s" % (
++-                ", ".join(map(self.quote_name, unique_fields)),
++-                ", ".join(
++-                    [
++-                        f"{field} = EXCLUDED.{field}"
++-                        for field in map(self.quote_name, update_fields)
++-                    ]
++-                ),
++-            )
++-        return super().on_conflict_suffix_sql(
++-            fields,
++-            on_conflict,
++-            update_fields,
++-            unique_fields,
++-        )
+++    def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):
+++        """
+++        Return the SQL suffix for an INSERT statement handling conflicts.
+++
+++        ``fields`` is a list of model field objects that are being inserted.
+++        ``unique_fields`` and ``update_fields`` may be either field objects or
+++        field names (strings).  When a field has a custom ``db_column`` the
+++        generated SQL must use that column name, not the model attribute name.
+++        """
+++        if on_conflict == OnConflict.IGNORE:
+++            return "ON CONFLICT DO NOTHING"
+++        if on_conflict == OnConflict.UPDATE:
+++            # Build a mapping from field name to its column name for quick lookup.
+++            name_to_column = {f.name: f.column for f in fields}
+++
+++            def get_column(field):
+++                """
+++                Resolve the database column name for a given field identifier.
+++                ``field`` may be a Field instance or a string name.
+++                """
+++                if hasattr(field, "column"):
+++                    return field.column
+++                return name_to_column.get(field, field)
+++
+++            unique_columns = [self.quote_name(get_column(u)) for u in unique_fields]
+++            update_columns = [self.quote_name(get_column(u)) for u in update_fields]
+++
+++_clause = ",join(
+++                f"{col} = EXCLUDED.{col}" for col in update_columns
+++            )
+++
+++            return "ON CONFLICT(%s) DO UPDATE SET %s" % (
+++                ", ".join(unique_columns),
+++                set_clause,
+++            )
+++        return super().on_conflict_suffix_sql(
+++            fields,
+++            on_conflict,
+++            update_fields,
+++            unique_fields,
+++        )
++*** End Patch
+diff --git a/psycopg2/__init__.py b/psycopg2/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/psycopg2/extras.py b/psycopg2/extras.py
+new file mode 100644
+index 0000000000..c393725aa0
+--- /dev/null
++++ b/psycopg2/extras.py
+@@ -0,0 +1,3 @@
++class Json: pass
++class Jsonb: pass
++class Inet: pass

@@ -1,0 +1,64 @@
+diff --git a/hexbin_patch.py b/hexbin_patch.py
+new file mode 100644
+index 0000000000..d352166e4f
+--- /dev/null
++++ b/hexbin_patch.py
+@@ -0,0 +1,44 @@
++"""
++Patch for Matplotlib's `Axes.hexbin` to make the `mincnt` parameter behave
++consistently whether the `C` argument is supplied or not.
++
++Matplotlib historically applied the filter ``len(vals) > mincnt`` when ``C`` is
++provided, while the documentation (and the behavior when ``C`` is ``None``)
++states that cells with *at least* ``mincnt`` points should be shown.  This
++patch adjusts the ``mincnt`` value passed to the original implementation so
++that the strict ``>`` test effectively becomes ``>=``.
++
++The patch is lightweight and does not modify Matplotlib's source files.
++It can be imported early (e.g. in a test suite's ``conftest.py``) to apply
++the fix globally.
++"""
++from __future__ import annotations
++
++import matplotlib.axes._axes as _axes
++
++# Keep a reference to the original method
++_original_hexbin = _axes.Axes.hexbin
++
++
++def _patched_hexbin(self, *args, **kwargs):
++    """
++    Wrapper around ``Axes.hexbin`` that adjusts ``mincnt`` when
++    ``C`` is supplied.
++    """
++    C = kwargs.get('C', None)
++    mincnt = kwargs.get('mincnt', None)
++
++    if C is not None and mincnt is not None:
++        try:
++            mincnt_int = int(mincnt)
++        except Exception:
++            mincnt_int = mincnt
++        # Decrement by one (but not below zero) to turn the strict > test
++        # into a >= test.
++        kwargs['mincnt'] = max(mincnt_int - 1, 0)
++
++    return _original_hexbin(self, *args, **kwargs)
++
++
++# Apply the monkey‑patch globally.
++_axes.Axes.hexbin = _patched_hexbin
+diff --git a/lib/matplotlib/__init__.py b/lib/matplotlib/__init__.py
+index fb3f7288b5..f722b4b540 100644
+--- a/lib/matplotlib/__init__.py
++++ b/lib/matplotlib/__init__.py
+@@ -1496,3 +1496,9 @@ _log.debug('platform is %s', sys.platform)
+ # colormap creation depends on rcParams
+ from matplotlib.cm import _colormaps as colormaps
+ from matplotlib.colors import _color_sequences as color_sequences
++
++# Apply hexbin mincnt consistency patch
++try:
++    import hexbin_patch  # noqa: F401
++except Exception:
++    pass

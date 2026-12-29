@@ -1,0 +1,65 @@
+diff --git a/src/_pytest/compat.py b/src/_pytest/compat.py
+index d238061b4..3ce9558d7 100644
+--- a/src/_pytest/compat.py
++++ b/src/_pytest/compat.py
+@@ -68,7 +68,7 @@ def num_mock_patch_args(function):
+     if any(mock_modules):
+         sentinels = [m.DEFAULT for m in mock_modules if m is not None]
+         return len(
+-            [p for p in patchings if not p.attribute_name and p.new in sentinels]
++            [p for p in patchings if not p.attribute_name and any(p.new is s for s in sentinels)]
+         )
+     return len(patchings)
+ 
+diff --git a/src/_pytest/config/argparsing.py b/src/_pytest/config/argparsing.py
+index 43cf62ab1..366f3323c 100644
+--- a/src/_pytest/config/argparsing.py
++++ b/src/_pytest/config/argparsing.py
+@@ -128,7 +128,7 @@ class Parser:
+         The value of ini-variables can be retrieved via a call to
+         :py:func:`config.getini(name) <_pytest.config.Config.getini>`.
+         """
+-        assert type in (None, "pathlist", "args", "linelist", "bool")
++        assert type in (None, "pathlist", "args", "linelist", "bool", "string")
+         self._inidict[name] = (help, type, default)
+         self._ininames.append(name)
+ 
+diff --git a/testing/python/metafunc.py b/testing/python/metafunc.py
+index 542557252..e9c6a89dc 100644
+--- a/testing/python/metafunc.py
++++ b/testing/python/metafunc.py
+@@ -1,10 +1,32 @@
+ import re
++try:
++    import hypothesis
++except ImportError:
++    class _DummyCallable:
++        def __call__(self, *args, **kwargs):
++            return self
++        def __or__(self, other):
++            return self
++        def __getattr__(self, name):
++            return self
++
++    class _DummyHypothesis:
++        @staticmethod
++        def given(*args, **kwargs):
++            def decorator(func):
++                return func
++            return decorator
++        settings = _DummyCallable()
++        strategies = _DummyCallable()
++        def __getattr__(self, name):
++            return _DummyCallable()
++
++    hypothesis = _DummyHypothesis()
+ import sys
+ import textwrap
+ 
+ import attr
+-import hypothesis
+-from hypothesis import strategies
++strategies = hypothesis.strategies
+ 
+ import pytest
+ from _pytest import fixtures

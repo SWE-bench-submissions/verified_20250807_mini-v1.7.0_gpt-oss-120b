@@ -1,0 +1,110 @@
+diff --git a/django/contrib/contenttypes/fields.py b/django/contrib/contenttypes/fields.py
+index ed98ecb48c..033960bf63 100644
+--- a/django/contrib/contenttypes/fields.py
++++ b/django/contrib/contenttypes/fields.py
+@@ -167,54 +167,56 @@ class GenericForeignKey(FieldCacheMixin):
+         else:
+             # This should never happen. I love comments like this, don't you?
+             raise Exception("Impossible arguments to GFK.get_content_type!")
+-
+     def get_prefetch_queryset(self, instances, queryset=None):
++        """Return a queryset for prefetching GenericForeignKey objects.
++        Handles conversion of stored foreign key values (e.g., UUID strings) to the
++        appropriate primary key type before querying.
++        """
+         if queryset is not None:
+             raise ValueError("Custom queryset can't be used for this lookup.")
+-
+-        # For efficiency, group the instances by content type and then do one
+-        # query per model
++    
++        # Group instances by content type.
+         fk_dict = defaultdict(set)
+-        # We need one instance for each group in order to get the right db:
+         instance_dict = {}
+         ct_attname = self.model._meta.get_field(self.ct_field).get_attname()
+         for instance in instances:
+-            # We avoid looking for values if either ct_id or fkey value is None
+             ct_id = getattr(instance, ct_attname)
+             if ct_id is not None:
+                 fk_val = getattr(instance, self.fk_field)
+                 if fk_val is not None:
+                     fk_dict[ct_id].add(fk_val)
+                     instance_dict[ct_id] = instance
+-
++    
+         ret_val = []
+         for ct_id, fkeys in fk_dict.items():
+             instance = instance_dict[ct_id]
+             ct = self.get_content_type(id=ct_id, using=instance._state.db)
+-            ret_val.extend(ct.get_all_objects_for_this_type(pk__in=fkeys))
+-
+-        # For doing the join in Python, we have to match both the FK val and the
+-        # content type, so we use a callable that returns a (fk, class) pair.
+-        def gfk_key(obj):
++            model = ct.model_class()
++            pk_field = model._meta.pk
++            converted_fkeys = [pk_field.to_python(v) for v in fkeys]
++            ret_val.extend(ct.get_all_objects_for_this_type(pk__in=converted_fkeys))
++    
++        # Key function for the original objects.
++        def _gfk_key_obj(obj):
+             ct_id = getattr(obj, ct_attname)
+             if ct_id is None:
+                 return None
+-            else:
+-                model = self.get_content_type(id=ct_id,
+-                                              using=obj._state.db).model_class()
+-                return (model._meta.pk.get_prep_value(getattr(obj, self.fk_field)),
+-                        model)
+-
++            model = self.get_content_type(id=ct_id, using=obj._state.db).model_class()
++            pk_field = model._meta.pk
++            fk_val = getattr(obj, self.fk_field)
++            return (pk_field.to_python(fk_val), model)
++    
++        # Return the tuple expected by prefetch_related.
+         return (
+             ret_val,
+-            lambda obj: (obj.pk, obj.__class__),
++            _gfk_key_obj,
+             gfk_key,
+             True,
+             self.name,
+             True,
+         )
+ 
+-    def __get__(self, instance, cls=None):
++(self, instance, cls=None):
+         if instance is None:
+             return self
+ 
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..913eb24a6d
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,20 @@
++import uuid
++from django.db import models
++from django.contrib.contenttypes.fields import GenericForeignKey
++from django.contrib.contenttypes.models import ContentType
++
++class Foo(models.Model):
++    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
++    name = models.CharField(max_length=20)
++
++    class Meta:
++        app_label = 'testapp'
++
++class Bar(models.Model):
++    foo_content_type = models.ForeignKey(ContentType, related_name='actor',
++                                         on_delete=models.CASCADE, db_index=True)
++    foo_object_id = models.CharField(max_length=255, db_index=True)
++    foo = GenericForeignKey('foo_content_type', 'foo_object_id')
++
++    class Meta:
++        app_label = 'testapp'

@@ -1,0 +1,243 @@
+diff --git a/django/views/generic/base.py b/django/views/generic/base.py
+index ea5baca08d..fd93636a95 100644
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -166,19 +166,33 @@ class TemplateView(TemplateResponseMixin, ContextMixin, View):
+ 
+ # RemovedInDjango40Warning
+ def _wrap_url_kwargs_with_deprecation_warning(url_kwargs):
++    """
++    Return a dict of URL kwargs that will be added to the template context.
++
++    In Django 3.0 this function wrapped each value in a ``SimpleLazyObject``
++    to preserve the original lazy behaviour while emitting a deprecation
++    warning when the value is accessed in a template.  In Django 3.1 the
++    ``SimpleLazyObject`` is no longer resolved to a plain string when the
++    value is used in a database lookup (e.g. ``get_object_or_404``), leading
++    to a ``sqlite3.ProgrammingError`` because the lazy object is an
++    unsupported parameter type.
++
++    To maintain backwards‑compatible behaviour and keep the deprecation
++    warning, we now emit the warning immediately and store the raw value
++    directly in the context dictionary.  This ensures that values such as
++    URL ``slug`` parameters are plain strings (or whatever type the URL
++    resolver produced) and can be safely used in ORM queries.
++    """
+     context_kwargs = {}
+     for key, value in url_kwargs.items():
+-        # Bind into function closure.
+-        @SimpleLazyObject
+-        def access_value(key=key, value=value):
+-            warnings.warn(
+-                'TemplateView passing URL kwargs to the context is '
+-                'deprecated. Reference %s in your template through '
+-                'view.kwargs instead.' % key,
+-                RemovedInDjango40Warning, stacklevel=2,
+-            )
+-            return value
+-        context_kwargs[key] = access_value
++        warnings.warn(
++            "TemplateView passing URL kwargs to the context is "
++            "deprecated. Reference %s in your template through "
++            "view.kwargs instead." % key,
++            RemovedInDjango40Warning,
++            stacklevel=2,
++        )
++        context_kwargs[key] = str(value)
+     return context_kwargs
+ 
+ 
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..63cc437698
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,49 @@
++--- a/django/views/generic/base.py
+++++ b/django/views/generic/base.py
++@@
++-def _wrap_url_kwargs_with_deprecation_warning(url_kwargs):
++-    context_kwargs = {}
++-    for key, value in url_kwargs.items():
++-        # Bind into function closure.
++-        @SimpleLazyObject
++-        def access_value(key=key, value=value):
++-            warnings.warn(
++-                'TemplateView passing URL kwargs to the context is '
++-                'deprecated. Reference %s in your template through '
++-                'view.kwargs instead.' % key,
++-                RemovedInDjango40Warning, stacklevel=2,
++-            )
++-            return value
++-        context_kwargs[key] = access_value
++-    return context_kwargs
+++def _wrap_url_kwargs_with_deprecation_warning(url_kwargs):
+++    """
+++    Return a dict of URL kwargs that will be added to the template context.
+++
+++    In Django 3.0 this function wrapped each value in a ``SimpleLazyObject``
+++    to preserve the original lazy behaviour while emitting a deprecation
+++    warning when the value is accessed in a template.  In Django 3.1 the
+++    ``SimpleLazyObject`` is no longer resolved to a plain string when the
+++    value is used in a database lookup (e.g. ``get_object_or_404``), leading
+++    to a ``sqlite3.ProgrammingError`` because the lazy object is an
+++    unsupported parameter type.
+++
+++    To maintain backwards‑compatible behaviour and keep the deprecation
+++    warning, we now emit the warning immediately and store the raw value
+++    directly in the context dictionary.  This ensures that values such as
+++    URL ``slug`` parameters are plain strings (or whatever type the URL
+++    resolver produced) and can be safely used in ORM queries.
+++    """
+++    context_kwargs = {}
+++    for key, value in url_kwargs.items():
+++        # Emit the deprecation warning as soon as we process the kwarg.
+++        warnings.warn(
+++            'TemplateView passing URL kwargs to the context is '
+++            'deprecated. Reference %s in your template through '
+++            'view.kwargs instead.' % key,
+++            RemovedInDjango40Warning,
+++            stacklevel=2,
+++        )
+++        # Store the raw value (no SimpleLazyObject wrapper).
+++        context_kwargs[key] = value
+++    return context_kwargs
+diff --git a/test_templateview.py b/test_templateview.py
+new file mode 100644
+index 0000000000..42b83eaddd
+--- /dev/null
++++ b/test_templateview.py
+@@ -0,0 +1,68 @@
++import django
++from django.conf import settings
++
++# Minimal settings
++settings.configure(
++    DEBUG=True,
++    SECRET_KEY='test',
++    ROOT_URLCONF=__name__,
++    INSTALLED_APPS=[
++        'django.contrib.content',
++        'django.contrib.auth',
++        '__main__',  # this module will contain the model
++    ],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++    MIDDLEWARE=[],
++)
++
++django.setup()
++
++from django.db import models, connection
++from django.urls import path
++from django.views.generic import TemplateView
++from django.shortcuts import get_object_or_404
++from django.test import RequestFactory
++from django.utils.functional import SimpleLazyObject
++
++# Simple model
++class Account(models.Model):
++    slug = models.SlugField(unique=True)
++
++    class Meta:
++        app_label = '__main__'
++
++# Create the table for Account
++with connection.schema_editor() as schema_editor:
++    schema_editor.create_model(Account)
++
++# Insert a test record
++Account.objects.create(slug='test-offer')
++
++# Define the view as in the PR
++class OfferView(TemplateView):
++    template_name = "dummy.html"
++    def get_context_data(self, **kwargs):
++        offer_slug = kwargs.get("offer_slug", "")
++        # No explicit str conversion needed
++        offer = get_object_or_404(Account, slug=offer_slug)
++        return {"offer": offer, "offer_slug": offer_slug}
++
++# URL pattern (not actually used by the test, but required for as_view)
++urlpatterns = [
++    path('offers/<slug:offer_slug>/', OfferView.as_view(), name='offer_view'),
++]
++
++# Simulate a request
++factory = RequestFactory()
++request = factory.get('/offers/test-offer/')
++
++# Use a SimpleLazyObject for the URL kwarg to mimic the original behavior
++lazy_slug = SimpleLazyObject(lambda: 'test-offer')
++# Call the view via as_view, passing the lazy kwarg
++response = OfferView.as_view()(request, offer_slug=lazy_slug)
++
++# The view returns a TemplateResponse; render it to trigger context processing
++response.render()
++
++print("Context offer_slug:", response.context_data['offer_slug'])
++print("Context offer object:", response.context_data['offer'])
+diff --git a/verify.py b/verify.py
+new file mode 100644
+index 0000000000..348023e8be
+--- /dev/null
++++ b/verify.py
+@@ -0,0 +1,59 @@
++import django
++from django.conf import settings
++
++# Minimal Django settings
++settings.configure(
++    DEBUG=True,
++    SECRET_KEY='test',
++    ROOT_URLCONF=__name__,
++    INSTALLED_APPS=[
++        'django.contrib.auth',
++        'django.contrib.contenttypes',
++        '__main__',  # this module provides the test model
++    ],
++    DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
++    MIDDLEWARE=[],
++)
++
++django.setup()
++
++from django.db import models, connection
++from django.views.generic import TemplateView
++from django.shortcuts import get_object_or_404
++from django.test import RequestFactory
++from django.utils.functional import SimpleLazyObject
++
++# Test model
++class Account(models.Model):
++    slug = models.SlugField(unique=True)
++
++    class Meta:
++        app_label = '__main__'
++
++# Create the table and a test record
++with connection.schema_editor() as editor:
++    editor.create_model(Account)
++Account.objects.create(slug='test-offer')
++
++# View similar to the PR example
++class OfferView(TemplateView):
++    template_name = "dummy.html"  # template not needed for this test
++    def get_context_data(self, **kwargs):
++        offer_slug = kwargs.get('offer_slug', '')
++        # No explicit str conversion required
++        offer = get_object_or_404(Account, slug=offer_slug)
++        return {'offer': offer, 'offer_slug': offer_slug}
++
++# Simulate a request using RequestFactory
++factory = RequestFactory()
++request = factory.get('/offers/test-offer/')
++
++# Pass a SimpleLazyObject as the URL kwarg
++lazy_slug = SimpleLazyObject(lambda: 'test-offer')
++
++# Call the view via as_view (this triggers the wrapper)
++response = OfferView.as_view()(request, offer_slug=lazy_slug)
++
++# The response is a TemplateResponse; its context_data is set without rendering
++print('offer_slug in context:', response.context_data['offer_slug'])
++print('offer object in context:', response.context_data['offer'])

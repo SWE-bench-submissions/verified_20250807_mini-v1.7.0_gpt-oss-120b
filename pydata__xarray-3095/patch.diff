@@ -1,0 +1,31 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index b00dad96..9479d3e9 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -933,7 +933,16 @@ class Dataset(Mapping, ImplementsDatasetReduce, DataWithCoords):
+         pandas.DataFrame.copy
+         """  # noqa
+         if data is None:
+-            variables = OrderedDict((k, v.copy(deep=deep))
++            # Helper to copy variables while preserving IndexVariable dtype
++        def _copy_var(var, deep, data_val=None):
++            if isinstance(var, IndexVariable):
++                return var
++            if data_val is not None:
++                return var.copy(deep=deep, data=data_val)
++            return var.copy(deep=deep)
++
++        if data is None:
++            variables = OrderedDict((k, _copy_var(v, deep)) for k, v in self._variables.items())
+                                     for k, v in self._variables.items())
+         elif not utils.is_dict_like(data):
+             raise ValueError('Data must be dict-like')
+@@ -952,7 +961,7 @@ class Dataset(Mapping, ImplementsDatasetReduce, DataWithCoords):
+                     'Data must contain all variables in original '
+                     'dataset. Data is missing {}'
+                     .format(keys_missing_from_data))
+-            variables = OrderedDict((k, v.copy(deep=deep, data=data.get(k)))
++            variables = OrderedDict((k, _copy_var(v, deep, data.get(k))) for k, v in self._variables.items())
+                                     for k, v in self._variables.items())
+ 
+         attrs = copy.deepcopy(self._attrs) if deep else copy.copy(self._attrs)

@@ -1,0 +1,101 @@
+diff --git a/astropy/io/ascii/cds.py b/astropy/io/ascii/cds.py
+index 7a83fc39be..95cf446b87 100644
+--- a/astropy/io/ascii/cds.py
++++ b/astropy/io/ascii/cds.py
+@@ -127,10 +127,24 @@ class CdsHeader(core.BaseHeader):
+                     re.sub(r'[-\s]', '', match.group('start') or match.group('end'))) - 1  # fmt: skip
+                 col.end = int(match.group("end"))
+                 unit = match.group("units")
++                # Handle unit parsing for CDS format.
++                # The default Unit parser for the CDS format incorrectly handles
++                # multiple division operators (e.g., "10+3J/m/s/kpc2") by
++                # swapping the order of the denominator units. To ensure the
++                # correct interpretation, we manually split on '/' and apply
++                # successive division operations.
+                 if unit == "---":
+                     col.unit = None  # "---" is the marker for no unit in CDS/MRT table
+                 else:
+-                    col.unit = Unit(unit, format="cds", parse_strict="warn")
++                    if '/' in unit:
++                        parts = unit.split('/')
++                        u = Unit(parts[0], format="cds", parse_strict="warn")
++                        for denom in parts[1:]:
++                            if denom:
++                                u = u / Unit(denom, format="cds", parse_strict="warn")
++                        col.unit = u
++                    else:
++                        col.unit = Unit(unit, format="cds", parse_strict="warn")
+                 col.description = (match.group("descr") or "").strip()
+                 col.raw_type = match.group("format")
+                 col.type = self.get_col_type(col)
+diff --git a/cds_fix.patch b/cds_fix.patch
+new file mode 100644
+index 0000000000..00f20a403b
+--- /dev/null
++++ b/cds_fix.patch
+@@ -0,0 +1,31 @@
++diff --git a/astropy/io/ascii/cds.py b/astropy/io/ascii/cds.py
++index 0000000..0000000 100644
++--- a/astropy/io/ascii/cds.py
+++++ b/astropy/io/ascii/cds.py
++@@
++-                if unit == "---":
++-                    col.unit = None  # "---" is the marker for no unit in CDS/MRT table
++-                else:
++-                    col.unit = Unit(unit, format="cds", parse_strict="warn")
+++                # Handle unit parsing for CDS format.
+++                # The default Unit parser for the CDS format incorrectly handles
+++                # multiple division operators (e.g., "10+3J/m/s/kpc2") by
+++                # swapping the order of the denominator units. To ensure the
+++                # correct interpretation, we manually split on '/' and apply
+++                # successive division operations.
+++                if unit == "---":
+++                    col.unit = None  # "---" is the marker for no unit in CDS/MRT table
+++                else:
+++                    # If there are multiple '/' characters, parse the numerator
+++                    # and each denominator component separately.
+++                    if '/' in unit:
+++                        parts = unit.split('/')
+++                        # The first part is the numerator (may include a scale factor)
+++                        u = Unit(parts[0], format="cds", parse_strict="warn")
+++                        # Apply division for each subsequent part
+++                        for denom in parts[1:]:
+++                            if denom:  # skip empty parts
+++                                u = u / Unit(denom, format="cds", parse_strict="warn")
+++                        col.unit = u
+++                    else:
+++                        col.unit = Unit(unit, format="cds", parse_strict="warn")
+diff --git a/pyproject.toml b/pyproject.toml
+index 5b691556b8..f24abc3b05 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",
+diff --git a/tab.txt b/tab.txt
+new file mode 100644
+index 0000000000..b20ae6c5fb
+--- /dev/null
++++ b/tab.txt
+@@ -0,0 +1,17 @@
++Title:
++Authors:
++Table:
++================================================================================
++Byte-by-byte Description of file: tab.txt
++--------------------------------------------------------------------------------
++   Bytes Format Units           		Label      Explanations
++--------------------------------------------------------------------------------
++   1- 10 A10    ---            		ID         ID
++  12- 21 F10.5  10+3J/m/s/kpc2    	SBCONT     Cont surface brightness
++  23- 32 F10.5  10-7J/s/kpc2 		SBLINE     Line surface brightness
++--------------------------------------------------------------------------------
++ID0001     70.99200   38.51040      
++ID0001     13.05120   28.19240      
++ID0001     3.83610    10.98370      
++ID0001     1.99101    6.78822       
++ID0001     1.31142    5.01932      

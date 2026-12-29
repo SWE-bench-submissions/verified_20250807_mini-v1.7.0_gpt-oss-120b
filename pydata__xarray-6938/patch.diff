@@ -1,0 +1,9 @@
+diff --git a/xarray/core/dataset.py b/xarray/core/dataset.py
+index c775d05c..0bcc506a 100644
+--- a/xarray/core/dataset.py
++++ b/xarray/core/dataset.py
+@@ -8880,3 +8880,4 @@ class Dataset(
+             restore_coord_dims=restore_coord_dims,
+             **indexer_kwargs,
+         )
++# ----------------------------------------------------------------------

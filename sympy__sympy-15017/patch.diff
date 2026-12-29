@@ -1,0 +1,32 @@
+diff --git a/fix_len.patch b/fix_len.patch
+new file mode 100644
+index 0000000000..210b05c95a
+--- /dev/null
++++ b/fix_len.patch
+@@ -0,0 +1,11 @@
++*** Begin Patch
++*** Update File: sympy/tensor/array/ndim_array.py
++@@
++-        return self._loop_size
+++        # For rank-0 (scalar) arrays, the underlying loop size is 0,
+++        # but the array still contains a single element. Return 1 in
+++        # this case to make len() consistent with NumPy and the iterator.
+++        if self.shape == ():
+++            return 1
+++        return self._loop_size
++*** End Patch
+diff --git a/sympy/tensor/array/ndim_array.py b/sympy/tensor/array/ndim_array.py
+index 099b291167..6d037c861e 100644
+--- a/sympy/tensor/array/ndim_array.py
++++ b/sympy/tensor/array/ndim_array.py
+@@ -175,6 +175,10 @@ def __len__(self):
+         9
+ 
+         """
++        # For rank-0 (scalar) arrays, the underlying loop size is 0,
++        # but the single element. Return 1 in this case to make len() consistent with NumPy and the iterator.
++        if self.shape == ():
++            return 1
+         return self._loop_size
+ 
+     @property

@@ -1,0 +1,43 @@
+diff --git a/sympy/printing/lambdarepr.py b/sympy/printing/lambdarepr.py
+index 138ab65601..71113d8cca 100644
+--- a/sympy/printing/lambdarepr.py
++++ b/sympy/printing/lambdarepr.py
+@@ -55,6 +55,17 @@ def _print_ITE(self, expr):
+         return ''.join(result)
+ 
+     def _print_NumberSymbol(self, expr):
++
++        # NOTE: The default LambdaPrinter prints a Rational as p/q which loses precision with mpmath.
++        # This method overrides that behavior for the MpmathPrinter, wrapping numerator and denominator
++        # with mpf to retain arbitrary precision.
++        def _print_Rational(self, expr):
++            """Print a Rational as mpf(p)/mpf(q) for mpmath."""
++            p, q = expr.p, expr.q
++            return f"mpf({p})/mpf({q})"
++
++
++
+         return str(expr)
+ 
+ 
+diff --git a/sympy/printing/pycode.py b/sympy/printing/pycode.py
+index d06901425d..e36355d099 100644
+--- a/sympy/printing/pycode.py
++++ b/sympy/printing/pycode.py
+@@ -317,11 +317,11 @@ class MpmathPrinter(PythonCodePrinter):
+     """
+     printmethod = "_mpmathcode"
+ 
+-    _kf = dict(chain(
+-        _known_functions.items(),
+-        [(k, 'mpmath.' + v) for k, v in _known_functions_mpmath.items()]
+-    ))
+-
++    # Ensure Rational numbers are represented with mpmath precision
++    def _print_Rational(self, expr):
++        """Print a Rational as mpf(p)/mpf(q) for mpmath."""
++        p, q = expr.p, expr.q
++        return f"mpf({p})/mpf({q})"
+     def _print_Float(self, e):
+         # XXX: This does not handle setting mpmath.mp.dps. It is assumed that
+         # the caller of the lambdified function will have set it to sufficient

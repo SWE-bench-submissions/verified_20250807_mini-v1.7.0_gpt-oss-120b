@@ -1,0 +1,51 @@
+diff --git a/astropy/io/fits/connect.py b/astropy/io/fits/connect.py
+index 4b6150f4ac..e20e4c27d8 100644
+--- a/astropy/io/fits/connect.py
++++ b/astropy/io/fits/connect.py
+@@ -69,7 +69,15 @@ def is_fits(origin, filepath, fileobj, *args, **kwargs):
+             (".fits", ".fits.gz", ".fit", ".fit.gz", ".fts", ".fts.gz")
+         ):
+             return True
+-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
++    # ``args`` may be empty when ``identify_format`` calls this function with
++    # only ``origin``, ``filepath`` and ``fileobj``. The previous implementation
++    # accessed ``args[0]`` unconditionally, raising ``IndexError`` for such
++    # calls. Guard against an empty ``args`` tuple and return ``False`` in that
++    # case, preserving the original intent of checking whether the first
++    # positional argument is a known FITS object type.
++    if args:
++        return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
++    return False
+ 
+ 
+ def _decode_mixins(tbl):
+diff --git a/fix_is_fits.patch b/fix_is_fits.patch
+new file mode 100644
+index 0000000000..9540952e60
+--- /dev/null
++++ b/fix_is_fits.patch
+@@ -0,0 +1,13 @@
++--- a/astropy/io/fits/connect.py
+++++ b/astropy/io/fits/connect.py
++@@
++-    return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+++    # ``args`` may be empty when ``identify_format`` calls this function with
+++    # only ``origin``, ``filepath`` and ``fileobj``. The previous implementation
+++    # accessed ``args[0]`` unconditionally, raising ``IndexError`` for such
+++    # calls. Guard against an empty ``args`` tuple and return ``False`` in that
+++    # case, preserving the original intent of checking whether the first
+++    # positional argument is a known FITS object type.
+++    if args:
+++        return isinstance(args[0], (HDUList, TableHDU, BinTableHDU, GroupsHDU))
+++    return False
+diff --git a/pyproject.toml b/pyproject.toml
+index 41865a87d1..922d14bf49 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "wheel",
+             "cython==0.29.30",

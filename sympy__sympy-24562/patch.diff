@@ -1,0 +1,51 @@
+diff --git a/fix_rational.patch b/fix_rational.patch
+new file mode 100644
+index 0000000000..de0172d244
+--- /dev/null
++++ b/fix_rational.patch
+@@ -0,0 +1,26 @@
++*** Begin Patch
++*** Update File: sympy/core/numbers.py
++@@
++-    @cacheit
++-    def __new__(cls, p, q=None, gcd=None):
++-        if q is None:
+++    @cacheit
+++    def __new__(cls, p, q=None, gcd=None):
+++        # Special handling when both numerator and denominator are strings.
+++        # The original implementation would treat the denominator string as a
+++        # decimal rational, leading to incorrect results such as
+++        # Rational('0.5', '100') -> 1/100100. We interpret the denominator as an
+++        # integer when possible.
+++        if isinstance(p, str) and q is not None and isinstance(q, str):
+++            # Parse numerator using the existing Rational logic (handles decimals).
+++            p_val = Rational(p)
+++            # Try to interpret denominator as an integer.
+++            try:
+++                q_val = int(q)
+++            except Exception:
+++                # Fallback to Rational conversion if not a plain integer.
+++                q_val = Rational(q)
+++            return cls(p_val, q_val, gcd)
+++
+++        if q is None:
++*** End Patch
+diff --git a/sympy/core/numbers.py b/sympy/core/numbers.py
+index 52f7ea45ad..42acc54e5e 100644
+--- a/sympy/core/numbers.py
++++ b/sympy/core/numbers.py
+@@ -1587,6 +1587,14 @@ class Rational(Number):
+ 
+     @cacheit
+     def __new__(cls, p, q=None, gcd=None):
++        # Handle both arguments as strings: parse numerator as Rational and denominator as integer
++        if isinstance(p, str) and isinstance(q, str):
++            p_val = Rational(p)
++            try:
++                q_int = int(q)
++            except Exception:
++                q_int = int(Rational(q))
++            return cls(p_val.p, p_val.q * q_int, gcd)
+         if q is None:
+             if isinstance(p, Rational):
+                 return p

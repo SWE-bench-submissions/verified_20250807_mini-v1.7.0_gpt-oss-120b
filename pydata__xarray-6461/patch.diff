@@ -1,0 +1,50 @@
+diff --git a/keep_attrs_fix.patch b/keep_attrs_fix.patch
+new file mode 100644
+index 00000000..b00ecc7b
+--- /dev/null
++++ b/keep_attrs_fix.patch
+@@ -0,0 +1,24 @@
++*** Begin Patch
++*** Update File: xarray/core/computation.py
++@@
++-    if keep_attrs is True:
++-        # keep the attributes of x, the second parameter, by default to
++-        # be consistent with the `where` method of `DataArray` and `Dataset`
++-        keep_attrs = lambda attrs, context: attrs[1]
+++    if keep_attrs is True:
+++        # Keep the attributes of ``x``, the second parameter, by default to be
+++        # consistent with the ``where`` method of ``DataArray`` and ``Dataset``.
+++        #
+++        # ``apply_ufunc`` passes a list ``attrs`` containing the attribute
+++        # dictionaries for each argument that is an ``xarray`` object.
+++        # When ``x`` is a scalar (e.g., a Python ``int`` or ``float``), it does
+++        # not have attributes, and ``attrs`` may contain fewer than three
+++        # entries. The previous implementation unconditionally accessed
+++        # ``attrs[1]``, which raised ``IndexError`` for scalar ``x``.
+++        #
+++        # The corrected behaviour is to return the attributes of ``x`` when
+++        # they exist, otherwise return an empty dictionary. This mirrors the
+++        # behaviour of ``DataArray.where`` where scalar ``x`` simply contributes
+++        # no attributes.
+++        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else {}
++*** End Patch
+diff --git a/xarray/core/computation.py b/xarray/core/computation.py
+index 7676d8e5..bf900f99 100644
+--- a/xarray/core/computation.py
++++ b/xarray/core/computation.py
+@@ -1827,9 +1827,12 @@ def where(cond, x, y, keep_attrs=None):
+         keep_attrs = _get_keep_attrs(default=False)
+ 
+     if keep_attrs is True:
+-        # keep the attributes of x, the second parameter, by default to
+-        # be consistent with the `where` method of `DataArray` and `Dataset`
+-        keep_attrs = lambda attrs, context: attrs[1]
++        # Keep the attributes of ``x`` (the second argument) by default, matching the behaviour of DataArray.where and Dataset.where.
++        # apply_ufunc provides a list ``attrs`` of attribute dicts for each xarray argument.
++        # When ``x`` is a scalar, it has no attributes, so ``attrs`` may be shorter than expected.
++        # The previous implementation accessed attrs[1] unconditionally, causing IndexError.
++        # Return attrs[1] if present, otherwise an empty dict.
++        keep_attrs = lambda attrs, context: attrs[1] if len(attrs) > 1 else {}
+ 
+     # alignment for three arguments is complicated, so don't support it yet
+     return apply_ufunc(

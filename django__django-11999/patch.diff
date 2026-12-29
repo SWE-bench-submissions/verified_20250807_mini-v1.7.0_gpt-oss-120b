@@ -1,0 +1,26 @@
+diff --git a/django/db/models/fields/__init__.py b/django/db/models/fields/__init__.py
+index ee45bb941e..e8f102e504 100644
+--- a/django/db/models/fields/__init__.py
++++ b/django/db/models/fields/__init__.py
+@@ -763,9 +763,18 @@ class Field(RegisterLookupMixin):
+             if not getattr(cls, self.attname, None):
+                 setattr(cls, self.attname, self.descriptor_class(self))
+         if self.choices is not None:
+-            setattr(cls, 'get_%s_display' % self.name,
+-                    partialmethod(cls._get_FIELD_display, field=self))
+-
++            # ``get_FOO_display`` is a convenience method generated for fields with
++            # ``choices``. Prior to Django 2.2 this method was added unconditionally,
++            # which meant that a user‑defined ``get_FOO_display`` on a model would be
++            # silently overwritten. Starting with Django 2.2 the method is added via
++            # ``partialmethod`` during ``contribute_to_class``. To retain the ability
++            # for developers to override the display method we only set the attribute
++            # if the model (or one of its bases) does not already define a method
++            # with that name.
++            method_name = 'get_%s_display' % self.name
++            if not hasattr(cls, method_name):
++                setattr(cls, method_name,
++                        partialmethod(cls._get_FIELD_display, field=self))
+     def get_filter_kwargs_for_object(self, obj):
+         """
+         Return a dict that when passed as kwargs to self.model.filter(), would

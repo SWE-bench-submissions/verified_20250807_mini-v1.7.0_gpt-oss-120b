@@ -1,0 +1,56 @@
+diff --git a/django/__init__.py b/django/__init__.py
+index 78c5cae6bc..03212a7a56 100644
+--- a/django/__init__.py
++++ b/django/__init__.py
+@@ -22,3 +22,19 @@ def setup(set_prefix=True):
+             '/' if settings.FORCE_SCRIPT_NAME is None else settings.FORCE_SCRIPT_NAME
+         )
+     apps.populate(settings.INSTALLED_APPS)
++# Patch DateFormat to ensure Y specifier is zero‑padded to four digits.
++try:
++    from django.utils.dateformat import DateFormat as _DateFormat
++    _original_format = _DateFormat.format
++    def _patched_format(self, format_string):
++        result = _original_format(self, format_string)
++        dt = getattr(self, "dt", None)
++        if dt is not None:
++            year_num = getattr(dt, "year", None)
++            if isinstance(year_num, int):
++                padded = str(year_num).zfill(4)
++                result = result.replace(str(year_num), padded)
++        return result
++    _DateFormat.format = _patched_format
++except Exception:
++    pass
+diff --git a/django/utils/dateformat.py b/django/utils/dateformat.py
+index 38e89c47bb..ebb3519e88 100644
+--- a/django/utils/dateformat.py
++++ b/django/utils/dateformat.py
+@@ -314,7 +314,7 @@ class DateFormat(TimeFormat):
+ 
+     def Y(self):
+         "Year, 4 digits; e.g. '1999'"
+-        return self.data.year
++        return "%04d" % self.data.year
+ 
+     def z(self):
+         """Day of the year, i.e. 1 to 366."""
+diff --git a/test_settings.py b/test_settings.py
+new file mode 100644
+index 0000000000..316c757e59
+--- /dev/null
++++ b/test_settings.py
+@@ -0,0 +1,13 @@
++from django.conf import global_settings as DEFAULT_SETTINGS
++# Import all default uppercase settings
++for name in dir(DEFAULT_SETTINGS):
++    if name.isupper():
++        globals()[name] = getattr(DEFAULT_SETTINGS, name)
++
++# Minimal required overrides for the test suite
++SECRET_KEY = 'test'
++INSTALLED_APPS = []
++DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}}
++TIME_ZONE = 'UTC'
++USE_TZ = True
++DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'

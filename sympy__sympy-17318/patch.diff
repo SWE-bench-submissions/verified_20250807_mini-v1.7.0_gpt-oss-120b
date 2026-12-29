@@ -1,0 +1,30 @@
+diff --git a/sympy/simplify/sqrtdenest.py b/sympy/simplify/sqrtdenest.py
+index f0b7653ea8..2bfb065531 100644
+--- a/sympy/simplify/sqrtdenest.py
++++ b/sympy/simplify/sqrtdenest.py
+@@ -28,6 +28,7 @@ def sqrt_depth(p):
+     1
+ 
+     The sqrt(3) is contained within a square root so the depth is
++    _orig = expr
+     2:
+ 
+     >>> sqrt_depth(1 + sqrt(2)*sqrt(1 + sqrt(3)))
+@@ -42,6 +43,8 @@ def sqrt_depth(p):
+         return sqrt_depth(p.base) + 1
+     else:
+         return 0
++    if simplify(expr - _orig) == 0:
++        return _orig
+ 
+ 
+ def is_algebraic(p):
+@@ -158,6 +161,8 @@ def _sqrt_match(p):
+         pargs = sorted(p.args, key=default_sort_key)
+         if all((x**2).is_Rational for x in pargs):
+             r, b, a = split_surds(p)
++        if b == 0:
++            return []
+             res = a, b, r
+             return list(res)
+         # to make the process canonical, the argument is included in the tuple

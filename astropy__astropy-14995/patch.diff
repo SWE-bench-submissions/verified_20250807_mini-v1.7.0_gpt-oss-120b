@@ -1,0 +1,178 @@
+diff --git a/astropy/nddata/mixins/ndarithmetic.py b/astropy/nddata/mixins/ndarithmetic.py
+index 4153dfccb2..a97024ba12 100644
+--- a/astropy/nddata/mixins/ndarithmetic.py
++++ b/astropy/nddata/mixins/ndarithmetic.py
+@@ -486,46 +486,54 @@ class NDArithmeticMixin:
+         """
+         Calculate the resulting mask.
+ 
+-        This is implemented as the piecewise ``or`` operation if both have a
++        This is implemented as the piecewise or operation if both have a
+         mask.
+ 
+         Parameters
+         ----------
+         operation : callable
+-            see :meth:`NDArithmeticMixin._arithmetic` parameter description.
+-            By default, the ``operation`` will be ignored.
++            see :meth: parameter description.
++            By default, the operation will be ignored.
+ 
+-        operand : `NDData`-like instance
++        operand : -like instance
+             The second operand wrapped in an instance of the same class as
+             self.
+ 
+         handle_mask : callable
+-            see :meth:`NDArithmeticMixin.add`
++            see :meth:
+ 
+         kwds :
+-            Additional parameters given to ``handle_mask``.
++            Additional parameters given to handle_mask.
+ 
+         Returns
+         -------
+         result_mask : any type
+             If only one mask was present this mask is returned.
+-            If neither had a mask ``None`` is returned. Otherwise
+-            ``handle_mask`` must create (and copy) the returned mask.
++            If neither had a mask None is returned. Otherwise
++            handle_mask must create (and copy) the returned mask.
+         """
+-        # If only one mask is present we need not bother about any type checks
+-        if (
+-            self.mask is None and operand is not None and operand.mask is None
+-        ) or handle_mask is None:
++        # If mask handling is disabled, return None.
++        if handle_mask is None:
+             return None
+-        elif self.mask is None and operand is not None:
+-            # Make a copy so there is no reference in the result.
+-            return deepcopy(operand.mask)
+-        elif operand is None:
++
++        # Determine presence of masks on each operand.
++        self_has_mask = self.mask is not None
++        operand_has_mask = operand is not None and getattr(operand, "mask", None) is not None
++
++        # If neither operand has a mask, the result has no mask.
++        if not self_has_mask and not operand_has_mask:
++            return None
++
++        # If only one operand has a mask, return a deepcopy of that mask.
++        if self_has_mask and not operand_has_mask:
+             return deepcopy(self.mask)
+-        else:
+-            # Now lets calculate the resulting mask (operation enforces copy)
+-            return handle_mask(self.mask, operand.mask, **kwds)
++        if operand_has_mask and not self_has_mask:
++            return deepcopy(operand.mask)
+ 
++        # Both operands have masks: combine them using the provided handle_mask.
++        # handle_mask is expected to return a new mask (or a copy) and not
++        # modify the inputs in-place.
++        return handle_mask(self.mask, operand.mask, **kwds)
+     def _arithmetic_wcs(self, operation, operand, compare_wcs, **kwds):
+         """
+         Calculate the resulting wcs.
+diff --git a/fix_mask.patch b/fix_mask.patch
+new file mode 100644
+index 0000000000..fe2926a29e
+--- /dev/null
++++ b/fix_mask.patch
+@@ -0,0 +1,39 @@
++*** Begin Patch
++*** Update File: astropy/nddata/mixins/ndarithmetic.py
++@@
++-        # If only one mask is present we need not bother about any type checks
++-        if (
++-            self.mask is None and operand is not None and operand.mask is None
++-        ) or handle_mask is None:
++-            return None
++-        elif self.mask is None and operand is not None:
++-            # Make a copy so there is no reference in the result.
++-            return deepcopy(operand.mask)
++-        elif operand is None:
++-            return deepcopy(self.mask)
++-        else:
++-            # Now lets calculate the resulting mask (operation enforces copy)
++-            return handle_mask(self.mask, operand.mask, **kwds)
+++        # If mask handling is disabled, return ``None``.
+++        if handle_mask is None:
+++            return None
+++
+++        # Determine presence of masks on each operand.
+++        self_has_mask = self.mask is not None
+++        operand_has_mask = operand is not None and getattr(operand, "mask", None) is not None
+++
+++        # If neither operand has a mask, the result has no mask.
+++        if not self_has_mask and not operand_has_mask:
+++            return None
+++
+++        # If only one operand has a mask, return a deepcopy of that mask.
+++        if self_has_mask and not operand_has_mask:
+++            return deepcopy(self.mask)
+++        if operand_has_mask and not self_has_mask:
+++            return deepcopy(operand.mask)
+++
+++        # Both operands have masks: combine them using the provided ``handle_mask``.
+++        # ``handle_mask`` is expected to return a new mask (or a copy) and not
+++        # modify the inputs in-place.
+++        return handle_mask(self.mask, operand.mask, **kwds)
++*** End Patch
+diff --git a/mask_fix.patch b/mask_fix.patch
+new file mode 100644
+index 0000000000..5099af24db
+--- /dev/null
++++ b/mask_fix.patch
+@@ -0,0 +1,38 @@
++--- a/astropy/nddata/mixins/ndarithmetic.py
+++++ b/astropy/nddata/mixins/ndarithmetic.py
++@@
++-        # If only one mask is present we need not bother about any type checks
++-        if (
++-            self.mask is None and operand is not None and operand.mask is None
++-        ) or handle_mask is None:
++-            return None
++-        elif self.mask is None and operand is not None:
++-            # Make a copy so there is no reference in the result.
++-            return deepcopy(operand.mask)
++-        elif operand is None:
++-            return deepcopy(self.mask)
++-        else:
++-            # Now lets calculate the resulting mask (operation enforces copy)
++-            return handle_mask(self.mask, operand.mask, **kwds)
+++        # If mask handling is disabled, return ``None``.
+++        if handle_mask is None:
+++            return None
+++
+++        # Determine presence of masks on each operand.
+++        self_has_mask = self.mask is not None
+++        operand_has_mask = operand is not None and getattr(operand, "mask", None) is not None
+++
+++        # If neither operand has a mask, the result has no mask.
+++        if not self_has_mask and not operand_has_mask:
+++            return None
+++
+++        # If only one operand has a mask, return a deepcopy of that mask.
+++        if self_has_mask and not operand_has_mask:
+++            return deepcopy(self.mask)
+++        if operand_has_mask and not self_has_mask:
+++            return deepcopy(operand.mask)
+++
+++        # Both operands have masks: combine them using the provided ``handle_mask``.
+++        # ``handle_mask`` is expected to return a new mask (or a copy) and not
+++        # modify the inputs in‑place.
+++        return handle_mask(self.mask, operand.mask, **kwds)
+diff --git a/pyproject.toml b/pyproject.toml
+index 15bb49f22b..dc9c3c5f37 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools",
++requires = ["setuptools==68.0.0",
+             "setuptools_scm>=6.2",
+             "cython==0.29.34",
+             "oldest-supported-numpy",

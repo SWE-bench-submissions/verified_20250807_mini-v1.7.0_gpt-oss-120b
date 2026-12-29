@@ -1,0 +1,82 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index e15e64cde4..bfb0906e56 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -2211,15 +2211,26 @@ class Query(BaseExpression):
+ 
+ def get_order_dir(field, default='ASC'):
+     """
+-    Return the field name and direction for an order specification. For
+-    example, '-foo' is returned as ('foo', 'DESC').
++    Return the field name and direction for an order specification.
+ 
+-    The 'default' param is used to indicate which way no prefix (or a '+'
+-    prefix) should sort. The '-' prefix always sorts the opposite way.
++    The original implementation assumed ``field`` is always a string and
++    accessed ``field[0]`` directly. When ``Meta.ordering`` contains an
++    expression (e.g. an ``F`` object), ``field`` is not subscriptable,
++    causing a ``TypeError`` during query compilation. This function now
++    safely handles non‑string fields by returning the field unchanged and
++    applying the default ordering direction.
++
++    For string specifications, a leading ``-`` indicates descending order;
++    otherwise the ``default`` direction is used.
+     """
+     dirn = ORDER_DIR[default]
+-    if field[0] == '-':
+-        return field[1:], dirn[1]
++    # If the field is a string, we can inspect the prefix.
++    if isinstance(field, str):
++        if field and field[0] == '-' :
++            return field[1:], dirn[1]
++        return field, dirn[0]
++    # Non‑string fields (e.g., expressions) are returned as‑is with the
++    # default direction.
+     return field, dirn[0]
+ 
+ 
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..112b3a63cc
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,39 @@
++--- a/django/db/models/sql/query.py
+++++ b/django/db/models/sql/query.py
++@@
++-def get_order_dir(field, default='ASC'):
++-    """
++-    Return the field name and direction for an order specification. For
++-    example, '-foo' is returned as ('foo', 'DESC').
++-
++-    The 'default' param is used to indicate which way no prefix (or a '+'
++-    prefix) should sort. The '-' prefix always sorts the opposite way.
++-    """
++-    dirn = ORDER_DIR[default]
++-    if field[0] == '-':
++-        return field[1:], dirn[1]
++-    return field, dirn[0]
+++def get_order_dir(field, default='ASC'):
+++    """
+++    Return the field name and direction for an order specification.
+++
+++    The original implementation assumed ``field`` is always a string and
+++    accessed ``field[0]`` directly. When ``Meta.ordering`` contains an
+++    expression (e.g. an ``F`` object), ``field`` is not subscriptable,
+++    causing a ``TypeError`` during query compilation. This
+++    implementation now safely handles non‑string fields by returning
+++    the field unchanged and applying the default ordering
+++    direction.
+++
+++    For string specifications, a leading ``-`` indicates descending
+++    order; otherwise the ``default`` direction is used.
+++    """
+++    dirn = ORDER_DIR[default]
+++    # If the field is a string, inspect the prefix.
+++    if isinstance(field, str):
+++        if field and field[0] == '-':
+++            return field[1:], dirn[1]
+++        return field, dirn[0]
+++    # Non‑string fields (e.g., expressions) are returned as‑is with the
+++    # default direction.
+++    return field, dirn[0]

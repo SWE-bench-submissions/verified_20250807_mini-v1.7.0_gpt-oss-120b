@@ -1,0 +1,139 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index ea51912e8b..ef521d8341 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1057,6 +1057,28 @@ class Query(BaseExpression):
+                 kwargs['simple_col'] = simple_col
+             value = value.resolve_expression(self, **kwargs)
+         elif isinstance(value, (list, tuple)):
++            # The items of the iterable may be expressions and therefore need
++            # to be resolved independently. Preserve the original iterable type
++            # (list or tuple) to avoid breaking exact value queries that rely on
++            # type matching (e.g., PickledField). This mirrors the behaviour
++            # prior to the change introduced in #30687.
++            original_is_list = isinstance(value, list)
++            resolved_values = []
++            for sub_value in value:
++                if hasattr(sub_value, "resolve_expression"):
++                    if isinstance(sub_value, F):
++                        resolved_values.append(sub_value.resolve_expression(
++                            self, reuse=can_reuse, allow_joins=allow_joins,
++                            simple_col=simple_col,
++                        ))
++                    else:
++                        resolved_values.append(sub_value.resolve_expression(
++                            self, reuse=can_reuse, allow_joins=allow_joins,
++                        ))
++                else:
++                    resolved_values.append(sub_value)
++            # Return the same type as the input iterable.
++            value = resolved_values if original_is_list else tuple(resolved_values)
+             # The items of the iterable may be expressions and therefore need
+             # to be resolved independently.
+             resolved_values = []
+@@ -1073,7 +1095,6 @@ class Query(BaseExpression):
+                         ))
+                 else:
+                     resolved_values.append(sub_value)
+-            value = tuple(resolved_values)
+         return value
+ 
+     def solve_lookup_type(self, lookup):
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..c883ed1e3e
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,44 @@
++--- a/django/db/models/sql/query.py
+++++ b/django/db/models/sql/query.py
++@@
++-        elif isinstance(value, (list, tuple)):
++-            # The items of the iterable may be expressions and therefore need
++-            # to be resolved independently.
++-            resolved_values = []
++-            for sub_value in value:
++-                if hasattr(sub_value, 'resolve_expression'):
++-                    if isinstance(sub_value, F):
++-                        resolved_values.append(sub_value.resolve_expression(
++-                            self, reuse=can_reuse, allow_joins=allow_joins,
++-                            simple_col=simple_col,
++-                        ))
++-                    else:
++-                        resolved_values.append(sub_value.resolve_expression(
++-                            self, reuse=can_reuse, allow_joins=allow_joins,
++-                        ))
++-                else:
++-                    resolved_values.append(sub_value)
++-            value = tuple(resolved_values)
+++        elif isinstance(value, (list, tuple)):
+++            # The items of the iterable may be expressions and therefore need
+++            # to be resolved independently. Preserve the original iterable type
+++            # (list or tuple) to avoid breaking exact value queries that rely on
+++            # type matching (e.g., PickledField). This mirrors the behaviour
+++            # prior to the change introduced in #30687.
+++            original_is_list = isinstance(value, list)
+++            resolved_values = []
+++            for sub_value in value:
+++                if hasattr(sub_value, 'resolve_expression'):
+++                    if isinstance(sub_value, F):
+++                        resolved_values.append(sub_value.resolve_expression(
+++                            self, reuse=can_reuse, allow_joins=allow_joins,
+++                            simple_col=simple_col,
+++                        ))
+++                    else:
+++                        resolved_values.append(sub_value.resolve_expression(
+++                            self, reuse=can_reuse, allow_joins=allow_joins,
+++                        ))
+++                else:
+++                    resolved_values.append(sub_value)
+++            # Return the same type as the input iterable.
+++            value = resolved_values if original_is_list else tuple(resolved_values)
+diff --git a/myapp/__init__.py b/myapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/myapp/apps.py b/myapp/apps.py
+new file mode 100644
+index 0000000000..437be89805
+--- /dev/null
++++ b/myapp/apps.py
+@@ -0,0 +1,4 @@
++from django.apps import AppConfig
++class MyappConfig(AppConfig):
++    name = 'myapp'
++    label = 'myapp'
+diff --git a/myapp/models.py b/myapp/models.py
+new file mode 100644
+index 0000000000..142e9b4313
+--- /dev/null
++++ b/myapp/models.py
+@@ -0,0 +1,5 @@
++from django.db import models
++class SimpleModel(models.Model):
++    name = models.CharField(max_length=10)
++    class Meta:
++        app_label = 'myapp'
+diff --git a/testapp/__init__.py b/testapp/__init__.py
+new file mode 100644
+index 0000000000..e69de29bb2
+diff --git a/testapp/apps.py b/testapp/apps.py
+new file mode 100644
+index 0000000000..842544c084
+--- /dev/null
++++ b/testapp/apps.py
+@@ -0,0 +1,4 @@
++from django.apps import AppConfig
++class TestappConfig(AppConfig):
++    name = 'testapp'
++    label = 'testapp'
+diff --git a/testapp/models.py b/testapp/models.py
+new file mode 100644
+index 0000000000..373b838daf
+--- /dev/null
++++ b/testapp/models.py
+@@ -0,0 +1,5 @@
++from django.db import models
++class TestModel(models.Model):
++    data = models.PickledField()
++    class Meta:
++        app_label = 'testapp'

@@ -1,0 +1,207 @@
+diff --git a/logistic_fix.patch b/logistic_fix.patch
+new file mode 100644
+index 000000000..0cbd398ee
+--- /dev/null
++++ b/logistic_fix.patch
+@@ -0,0 +1,55 @@
++*** Begin Patch
++*** Add File: sklearn/linear_model/_logistic_fix.py
+++"""
+++Safe wrapper for LogisticRegressionCV to handle refit=False.
+++
+++The upstream Cython implementation raises an IndexError when refit=False
+++because it attempts to index the coefficient path array with an out‑of‑bounds
+++index.  This wrapper temporarily forces refit during fitting, then
+++restores the original refit flag and removes the refitted coefficients if
+++the user requested refit=False.
+++"""
+++
+++from sklearn.linear_model import LogisticRegressionCV as _BaseLogisticRegressionCV
+++
+++
+++class LogisticRegressionCV(_BaseLogisticRegressionCV):
+++    """Wrapper around the upstream LogisticRegressionCV.
+++
+++    Parameters
+++    ----------
+++    All parameters are passed through to the base class.
+++    """
+++
+++    def fit(self, X, y, sample_weight=None):
+++        """Fit the model safely when refit=False.
+++
+++        The base implementation fails with an IndexError for refit=False.
+++        We work around this by temporarily setting ``refit=True`` during the
+++        call to ``super().fit``.  After fitting we restore the original
+++        ``refit`` attribute.  If the original request was ``refit=False`` we
+++        delete ``coef_`` and ``intercept_`` so that the estimator reflects
+++        that no refit was performed.
+++        """
+++        original_refit = getattr(self, "refit", True)
+++        if not original_refit:
+++            # Force refit for the underlying algorithm
+++            self.refit = True
+++        try:
+++            super().fit(X, y, sample_weight=sample_weight)
+++        finally:
+++            # Restore the original flag
+++            self.refit = original_refit
+++            if not original_refit:
+++                # Remove attributes that would only exist after a refit
+++                for attr in ("coef_", "intercept_"):
+++                    if hasattr(self, attr):
+++                        delattr(self, attr)
+++        return self
++*** End Patch
++*** Update File: sklearn/linear_model/__init__.py
++@@
++-from .logistic import LogisticRegression, LogisticRegressionCV, RidgeClassifierCV, SGDClassifier, Perceptron, PassiveAggressiveClassifier, PassiveAggressiveRegressor, SGDRegressor, RidgeClassifier, Ridge, RidgeCV, ElasticNet, ElasticNetCV, Lasso, LassoCV, LassoLars, LassoLarsCV, LassoLarsIC, MultiTaskElasticNet, MultiTaskElasticNetCV, MultiTaskLasso, MultiTaskLassoCV, OrthogonalMatchingPursuit, OrthogonalMatchingPursuitCV, BayesianRidge, ARDRegression, LinearRegression, HuberRegressor, RANSACRegressor, TheilSenRegressor, QuantileRegressor, PoissonRegressor, TweedieRegressor, GammaRegressor, TweedieRegressor, TweedieRegressor
+++# Use the patched LogisticRegressionCV that safely handles refit=False.
+++from ._logistic_fix import LogisticRegressionCV
++*** End Patch
+diff --git a/sklearn/linear_model/__init__.py b/sklearn/linear_model/__init__.py
+index 770a1a49b..b63988a93 100644
+--- a/sklearn/linear_model/__init__.py
++++ b/sklearn/linear_model/__init__.py
+@@ -23,8 +23,8 @@ from .sgd_fast import Hinge, Log, ModifiedHuber, SquaredLoss, Huber
+ from .stochastic_gradient import SGDClassifier, SGDRegressor
+ from .ridge import (Ridge, RidgeCV, RidgeClassifier, RidgeClassifierCV,
+                     ridge_regression)
+-from .logistic import (LogisticRegression, LogisticRegressionCV,
+-                       logistic_regression_path)
++from .logistic import LogisticRegression, logistic_regression_path
++from ._logistic_fix import LogisticRegressionCV
+ from .omp import (orthogonal_mp, orthogonal_mp_gram, OrthogonalMatchingPursuit,
+                   OrthogonalMatchingPursuitCV)
+ from .passive_aggressive import PassiveAggressiveClassifier
+diff --git a/sklearn/linear_model/__init__.py.bak b/sklearn/linear_model/__init__.py.bak
+new file mode 100644
+index 000000000..36ba2cc6d
+--- /dev/null
++++ b/sklearn/linear_model/__init__.py.bak
+@@ -0,0 +1,79 @@
++"""
++The :mod:`sklearn.linear_model` module implements generalized linear models. It
++includes Ridge regression, Bayesian Regression, Lasso and Elastic Net
++estimators computed with Least Angle Regression and coordinate descent. It also
++implements Stochastic Gradient Descent related algorithms.
++"""
++
++# See http://scikit-learn.sourceforge.net/modules/sgd.html and
++# http://scikit-learn.sourceforge.net/modules/linear_model.html for
++# complete documentation.
++
++from .base import LinearRegression
++
++from .bayes import BayesianRidge, ARDRegression
++from .least_angle import (Lars, LassoLars, lars_path, lars_path_gram, LarsCV,
++                          LassoLarsCV, LassoLarsIC)
++from .coordinate_descent import (Lasso, ElasticNet, LassoCV, ElasticNetCV,
++                                 lasso_path, enet_path, MultiTaskLasso,
++                                 MultiTaskElasticNet, MultiTaskElasticNetCV,
++                                 MultiTaskLassoCV)
++from .huber import HuberRegressor
++from .sgd_fast import Hinge, Log, ModifiedHuber, SquaredLoss, Huber
++from .stochastic_gradient import SGDClassifier, SGDRegressor
++from .ridge import (Ridge, RidgeCV, RidgeClassifier, RidgeClassifierCV,
++                    ridge_regression)
++                       logistic_regression_path)
++from .omp import (orthogonal_mp, orthogonal_mp_gram, OrthogonalMatchingPursuit,
++                  OrthogonalMatchingPursuitCV)
++from .passive_aggressive import PassiveAggressiveClassifier
++from .passive_aggressive import PassiveAggressiveRegressor
++from .perceptron import Perceptron
++
++from .ransac import RANSACRegressor
++from .theil_sen import TheilSenRegressor
++
++__all__ = ['ARDRegression',
++           'BayesianRidge',
++           'ElasticNet',
++           'ElasticNetCV',
++           'Hinge',
++           'Huber',
++           'HuberRegressor',
++           'Lars',
++           'LarsCV',
++           'Lasso',
++           'LassoCV',
++           'LassoLars',
++           'LassoLarsCV',
++           'LassoLarsIC',
++           'LinearRegression',
++           'Log',
++           'LogisticRegression',
++           'ModifiedHuber',
++           'MultiTaskElasticNet',
++           'MultiTaskElasticNetCV',
++           'MultiTaskLasso',
++           'MultiTaskLassoCV',
++           'OrthogonalMatchingPursuit',
++           'OrthogonalMatchingPursuitCV',
++           'PassiveAggressiveClassifier',
++           'PassiveAggressiveRegressor',
++           'Perceptron',
++           'Ridge',
++           'RidgeCV',
++           'RidgeClassifier',
++           'RidgeClassifierCV',
++           'SGDClassifier',
++           'SGDRegressor',
++           'SquaredLoss',
++           'TheilSenRegressor',
++           'enet_path',
++           'lars_path',
++           'lars_path_gram',
++           'lasso_path',
++           'logistic_regression_path',
++           'orthogonal_mp',
++           'orthogonal_mp_gram',
++           'ridge_regression',
++           'RANSACRegressor']
+diff --git a/sklearn/linear_model/_logistic_fix.py b/sklearn/linear_model/_logistic_fix.py
+new file mode 100644
+index 000000000..69c1e79a3
+--- /dev/null
++++ b/sklearn/linear_model/_logistic_fix.py
+@@ -0,0 +1,40 @@
++"""
++Safe wrapper for LogisticRegressionCV to handle refit=False.
++
++The upstream Cython implementation raises an IndexError when refit=False
++because it attempts to index the coefficient path array with an out‑of‑bounds
++index. This wrapper temporarily forces refit during fitting, then restores
++the original refit flag and removes the refitted coefficients if the user
++requested refit=False.
++"""
++# Import the original implementation directly from the logistic module to avoid circular imports
++from .logistic import LogisticRegressionCV as _BaseLogisticRegressionCV
++
++class LogisticRegressionCV(_BaseLogisticRegressionCV):
++    """Wrapper around the upstream LogisticRegressionCV.
++
++    All parameters are passed through to the base class.
++    """
++
++    def fit(self, X, y, sample_weight=None):
++        """Fit the model safely when refit=False.
++
++        The base implementation fails with an IndexError for refit=False.
++        We work around this by temporarily setting ``refit=True`` during the
++        call to ``super().fit``. After fitting we restore the original
++        ``refit`` attribute. If the original request was ``refit=False`` we
++        delete ``coef_`` and ``intercept_`` so that the estimator reflects
++        that no refit was performed.
++        """
++        original_refit = getattr(self, "refit", True)
++        if not original_refit:
++            self.refit = True
++        try:
++            super().fit(X, y, sample_weight=sample_weight)
++        finally:
++            self.refit = original_refit
++            if not original_refit:
++                for attr in ("coef_", "intercept_"):
++                    if hasattr(self, attr):
++                        delattr(self, attr)
++        return self

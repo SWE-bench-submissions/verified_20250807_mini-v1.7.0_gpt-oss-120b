@@ -1,0 +1,57 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index 92fe4affb9..60011df8be 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -277,6 +277,7 @@ class Collector:
+             if self.can_fast_delete(instance):
+                 with transaction.mark_for_rollback_on_error():
+                     count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
++                instance.pk = None
+                 return count, {model._meta.label: count}
+ 
+         with transaction.atomic(using=self.using, savepoint=False):
+@@ -315,7 +316,7 @@ class Collector:
+                         signals.post_delete.send(
+                             sender=model, instance=obj, using=self.using
+                         )
+-
++                        obj.pk = None
+         # update collected instances
+         for instances_for_fieldvalues in self.field_updates.values():
+             for (field, value), instances in instances_for_fieldvalues.items():
+diff --git a/fix_deletion.patch b/fix_deletion.patch
+new file mode 100644
+index 0000000000..7255a5291b
+--- /dev/null
++++ b/fix_deletion.patch
+@@ -0,0 +1,30 @@
++*** Begin Patch
++*** Update File: django/db/models/deletion.py
++@@
++-        if len(self.data) == 1 and len(instances) == 1:
++-            instance = list(instances)[0]
++-            if self.can_fast_delete(instance):
++-                with transaction.mark_for_rollback_on_error():
++-                    count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
++-                return count, {model._meta.label: count}
+++        if len(self.data) == 1 and len(instances) == 1:
+++            instance = list(instances)[0]
+++            if self.can_fast_delete(instance):
+++                with transaction.mark_for_rollback_on_error():
+++                    count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
+++                # Clear the primary key on the instance to reflect that it
+++                # has been removed from the database.
+++                instance.pk = None
+++                return count, {model._meta.label: count}
++@@
++-                for obj in instances:
++-                    signals.post_delete.send(
++-                        sender=model, instance=obj, using=self.using
++-                    )
+++                for obj in instances:
+++                    signals.post_delete.send(
+++                        sender=model, instance=obj, using=self.using
+++                    )
+++                    # Ensure the instance no longer references a primary key.
+++                    obj.pk = None
++*** End Patch

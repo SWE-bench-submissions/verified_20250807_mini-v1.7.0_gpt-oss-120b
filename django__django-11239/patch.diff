@@ -1,0 +1,27 @@
+diff --git a/django/core/management/commands/dbshell.py b/django/core/management/commands/dbshell.py
+index 1cb6b52f04..79c7934e47 100644
+--- a/django/core/management/commands/dbshell.py
++++ b/django/core/management/commands/dbshell.py
+@@ -1,5 +1,6 @@
+ from django.core.management.base import BaseCommand, CommandError
+ from django.db import DEFAULT_DB_ALIAS, connections
++import os
+ 
+ 
+ class Command(BaseCommand):
+@@ -18,6 +19,15 @@ class Command(BaseCommand):
+ 
+     def handle(self, **options):
+         connection = connections[options['database']]
++        # If the backend is PostgreSQL, propagate SSL options to libpq via environment
++        engine = connection.settings_dict.get("ENGINE", "")
++        if "postgresql" in engine:
++            ssl_options = connection.settings_dict.get("OPTIONS", {})
++            env_map = {"sslmode": "PGSSLMODE", "sslrootcert": "PGSSLROOTCERT", "sslcert": "PGSSLCERT", "sslkey": "PGSSLKEY"}
++            for opt_key, env_var in env_map.items():
++                value = ssl_options.get(opt_key)
++                if value:
++                    os.environ[env_var] = os.path.abspath(value)
+         try:
+             connection.client.runshell()
+         except OSError:

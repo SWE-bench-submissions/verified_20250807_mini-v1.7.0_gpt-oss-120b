@@ -1,0 +1,186 @@
+diff --git a/.patch b/.patch
+new file mode 100644
+index 00000000..4a1209b0
+--- /dev/null
++++ b/.patch
+@@ -0,0 +1,58 @@
++*** Begin Patch
++*** Update File: xarray/core/rolling.py
++@@
++-    def __iter__(self) Iterator[tupleRollingKey, DataArray]]:
++-        if self.ndim > 1:
++-            raise ValueError("__iter__ is only supported for 1d-rolling")
++-        stops = np.arange(1, len(self.window_labels) + 1)
++-        starts = stops - int(self.window[0])
++-        starts[: int(self.window[0])] = 0
++-        for (label, start, stop) in zip(self.window_labels, starts, stops):
++-            window = self.obj.isel({self.dim[0]: slice(start, stop)})
++-
++-            counts =.count(dim=self.dim[0])
++-            window = window.where(counts >= self.min_periods)
++-
++-            yield (label, window)
+++    def __iter__(self) -> Iterator[tuple[RollingKey, DataArray]]:
+++        """
+++        Iterate over rolling windows, yielding a tuple of (label, window) for each
+++        position along the rolling dimension.
+++
+++        When ``center=True`` the windows are centered on the label; otherwise they
+++        are left‑aligned (the historic behaviour).  This mirrors the behaviour
+++        of the ``construct`` method and the built‑in ``rolling(...).mean()``.
+++        """
+++        if self.ndim > 1:
+++            raise ValueError("__iter__ is only supported for 1d-rolling")
+++
+++        # total number of positions along the dimension
+++        n = len(self.window_labels)
+++        w = int(self.window[0])
+++
+++        if self.center[0]:
+++            # For centered windows, compute start indices such that the window
+++            # is symmetric around the current label.  Use floor division for
+++            # the left side and ensure we stay within bounds.
+++            half = w // 2
+++            starts = np.arange(n) - half
+++            # Clip starts to the first index (0) and compute stops accordingly.
+++            starts = np.where(starts < 0, 0, starts)
+++            stops = starts + w
+++            # Ensure stops do not exceed the length of the dimension.
+++            stops = np.where(stops > n, n, stops)
+++        else:
+++            # Original left‑aligned behaviour.
+++            stops = np.arange(1, n + 1)
+++            starts = stops - w
+++            starts[:w] = 0
+++
+++        for label, start, stop in zip(self.window_labels, starts, stops):
+++            window = self.obj.isel({self.dim[0]: slice(start, stop)})
+++
+++            # Apply the min_periods mask.
+++            counts = window.count(dim=self.dim[0])
+++            window = window.where(counts >= self.min_periods)
+++
+++            yield (label, window)
++*** End Patch
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 00000000..65b17b96
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,50 @@
++*** Begin Patch
++*** Update File: xarray/core/rolling.py
++@@
++-    def __iter__(self) -> Iterator[tuple[RollingKey, DataArray]]:
++-        if self.ndim > 1:
++-            raise ValueError("__iter__ is only supported for 1d-rolling")
++-        stops = np.arange(1, len(self.window_labels) + 1)
++-        starts = stops - int(self.window[0])
++-        starts[: int(self.window[0])] = 0
++-        for (label, start, stop) in zip(self.window_labels, starts, stops):
++-            window = self.obj.isel({self.dim[0]: slice(start, stop)})
++-
++-            counts = window.count(dim=self.dim[0])
++-            window = window.where(counts >= self.min_periods)
++-
++-            yield (label, window)
+++    def __iter__(self) -> Iterator[tuple[RollingKey, DataArray]]:
+++        """
+++        Iterate over rolling windows, yielding a tuple of (label, window) for each
+++        position along the rolling dimension.
+++
+++        When ``center=True`` the windows are centered on the label; otherwise they
+++        are left‑aligned (the historic behavior). This mirrors the behaviour of
+++        the ``construct`` method and the built‑in ``rolling(...).mean()``.
+++        """
+++        if self.ndim > 1:
+++            raise ValueError("__iter__ is only supported for 1d-rolling")
+++
+++        n = len(self.window_labels)
+++        w = int(self.window[0])
+++
+++        if self.center[0]:
+++            # Centered windows: compute start indices so the window is symmetric.
+++            half = w // 2
+++            starts = np.arange(n) - half
+++            starts = np.where(starts < 0, 0, starts)
+++            stops = starts + w
+++            stops = np.where(stops > n, n, stops)
+++        else:
+++            # Original left‑aligned behaviour.
+++            stops = np.arange(1, n + 1)
+++            starts = stops - w
+++            starts[:w] = 0
+++
+++        for label, start, stop in zip(self.window_labels, starts, stops):
+++            window = self.obj.isel({self.dim[0]: slice(start, stop)})
+++            counts = window.count(dim=self.dim[0])
+++            window = window.where(counts >= self.min_periods)
+++            yield (label, window)
++*** End Patch
+diff --git a/xarray/core/rolling.py b/xarray/core/rolling.py
+index aef290f6..2a4378e1 100644
+--- a/xarray/core/rolling.py
++++ b/xarray/core/rolling.py
+@@ -268,17 +268,56 @@ class DataArrayRolling(Rolling["DataArray"]):
+         self.window_labels = self.obj[self.dim[0]]
+ 
+     def __iter__(self) -> Iterator[tuple[RollingKey, DataArray]]:
++        """
++        Iterate over rolling windows, yielding a tuple of (label, window) for each
++        position along the rolling dimension.
++
++        When ``center=True`` the windows are centered on the label; otherwise they
++        are left‑aligned (the historic behavior). This mirrors the behaviour of
++        the ``construct`` method and the built‑in ``rolling(...).mean()``.
++        """
+         if self.ndim > 1:
+             raise ValueError("__iter__ is only supported for 1d-rolling")
+-        stops = np.arange(1, len(self.window_labels) + 1)
+-        starts = stops - int(self.window[0])
+-        starts[: int(self.window[0])] = 0
+-        for (label, start, stop) in zip(self.window_labels, starts, stops):
++
++        n = len(self.window_labels)
++        w = int(self.window[0])
++
++        if self.center[0]:
++            half = w // 2
++            raw_starts = np.arange(n) - half
++            raw_stops = raw_starts + w
++            starts = np.clip(raw_starts, 0, n)
++            stops = np.clip(raw_stops, 0, n)
++            actual_counts = stops - starts
++        else:
++            stops = np.arange(1, n + 1)
++            starts = stops - w
++            starts[:w] = 0
++            actual_counts = np.full_like(starts, w)
++
++        for label, start, stop, cnt in zip(self.window_labels, starts, stops, actual_counts):
+             window = self.obj.isel({self.dim[0]: slice(start, stop)})
++            window = window.where(cnt >= self.min_periods)
++            yield (label, window)
++            window = window.where(counts >= self.min_periods)
++            yield (label, window)
++        w = int(self.window[0])
++
++        if self.center[0]:
++            half = w // 2
++            starts = np.arange(n) - half
++            starts = np.where(starts < 0, 0, starts)
++            stops = starts + w
++            stops = np.where(stops > n, n, stops)
++        else:
++            stops = np.arange(1, n + 1)
++            starts = stops - w
++            starts[:w] = 0
+ 
++        for label, start, stop in zip(self.window_labels, starts, stops):
++            window = self.obj.isel({self.dim[0]: slice(start, stop)})
+             counts = window.count(dim=self.dim[0])
+             window = window.where(counts >= self.min_periods)
+-
+             yield (label, window)
+ 
+     def construct(

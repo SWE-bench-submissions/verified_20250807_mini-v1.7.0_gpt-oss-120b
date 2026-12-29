@@ -1,0 +1,31 @@
+diff --git a/django/contrib/auth/base_user.py b/django/contrib/auth/base_user.py
+index 5ee30bf59c..b84ccc6ba0 100644
+--- a/django/contrib/auth/base_user.py
++++ b/django/contrib/auth/base_user.py
+@@ -134,11 +134,26 @@ class AbstractBaseUser(models.Model):
+     def get_session_auth_hash(self):
+         """
+         Return an HMAC of the password field.
++
++        This value is used to invalidate sessions when a user changes their
++        password. It is also used to invalidate sessions when the secret key
++        changes.
++
++        Supports ``settings.SECRET_KEY_FALLBACKS`` by using the first fallback
++        key as the secret for the HMAC if present.
+         """
++        from django.conf import settings
++
+         key_salt = "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash"
++        secret = (
++            settings.SECRET_KEY_FALLBACKS[0]
++            if getattr(settings, "SECRET_KEY_FALLBACKS", None)
++            else settings.SECRET_KEY
++        )
+         return salted_hmac(
+             key_salt,
+             self.password,
++            secret=secret,
+             algorithm="sha256",
+         ).hexdigest()
+ 

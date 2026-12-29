@@ -1,0 +1,97 @@
+diff --git a/fix_merge.patch b/fix_merge.patch
+new file mode 100644
+index 00000000..a19a0b06
+--- /dev/null
++++ b/fix_merge.patch
+@@ -0,0 +1,91 @@
++*** Begin Patch
++*** Update File: xarray/core/dataset.py
++@@
++-    def merge(self, other, inplace=False, compat=None, join=None, fill_value=None, **kwargs):
++-        """Merge variables from another dataset into this dataset.
++-
++-        Parameters
++-        ----------
++-        other : Dataset or DataArray or dict-like
++-            Dataset or DataArray to merge into this dataset.
++-        inplace : bool, optional
++-            If True, merge into this dataset in-place.
++-        compat : {"identical", "equals", "broadcast_equals", "no_conflicts"}, optional
++-            Compatibility to enforce when merging variables.
++-        join : {"outer", "inner", "left", "right", "exact"}, optional
++-            How to combine indexes.
++-        fill_value : scalar, optional
++-            Value to use for newly missing values.
++-
++-        Returns
++-        -------
++-        merged : Dataset
++-            New dataset with merged variables.
++-        """
++-        from .merge import dataset_merge_method
++-
++-        return dataset_merge_method(
++-            self,
++-            other,
++-            inplace=inplace,
++-            compat=compat,
++-            join=join,
++-            fill_value=fill_value,
++-            **kwargs,
++-        )
+++    def merge(
+++        self,
+++        other,
+++        inplace: bool = False,
+++        compat=None,
+++        join=None,
+++        fill_value=None,
+++        **kwargs,
+++    ):
+++        """Merge variables from another dataset into this dataset.
+++
+++        This method now accepts a single ``DataArray`` (or other mergeable
+++        object) as well as an iterable of such objects, mirroring the
+++        behaviour of the top‑level :func:`xarray.merge`.  Previously,
+++        passing a lone ``DataArray`` caused an ``AttributeError``
+++        because the internal merge logic expected an iterable and
+++        attempted to call ``.items()`` on the argument.  To provide a
+++        consistent API, we wrap non‑iterable inputs into a list
+++        before delegating to the core merge implementation.
+++
+++        Parameters
+++        ----------
+++        other : Dataset, DataArray, dict‑like, or iterable of such objects
+++            Object(s) to merge into this dataset.
+++        inplace : bool, optional
+++            If True, merge into this dataset in‑place.
+++        compat : {"identical", "equals", "broadcast_equals", "no_conflicts"}, optional
+++            Compatibility to enforce when merging variables.
+++        join : {"outer", "inner", "left", "right", "exact"}, optional
+++            How to combine indexes.
+++        fill_value : scalar, optional
+++            Value to use for newly missing values.
+++
+++        Returns
+++        -------
+++        merged : Dataset
+++            New dataset with merged variables.
+++        """
+++        # Import locally to avoid circular imports.
+++        from .merge import dataset_merge_method
+++        from .dataarray import DataArray
+++
+++        # Normalise ``other`` to an iterable for the core merge routine.
+++        if not isinstance(other, (list, tuple, dict, DataArray)):
+++            other = [other]
+++
+++        return dataset_merge_method(
+++            self,
+++            other,
+++            inplace=inplace,
+++            compat=compat,
+++            join=join,
+++            fill_value=fill_value,
+++            **kwargs,
+++        )
++*** End Patch

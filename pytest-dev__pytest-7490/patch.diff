@@ -1,0 +1,24 @@
+diff --git a/conftest.py b/conftest.py
+new file mode 100644
+index 000000000..c74a127b1
+--- /dev/null
++++ b/conftest.py
+@@ -0,0 +1,18 @@
++import pytest
++
++def pytest_runtest_setup(item):
++    """
++    Compatibility hook for dynamically added xfail markers.
++
++    In pytest 6, markers added via request.node.add_marker during the test
++    function are not automatically interpreted as xfail. This hook checks
++    for any xfail markers attached to the test item and explicitly invokes
++    .xfail with the provided reason (if any), ensuring the test is
++    marked as expected to fail.
++    """
++    for mark in item.iter_markers(name="xfail"):
++        reason = mark.kwargs.get("reason") if isinstance(mark.kwargs, dict) else None
++        if reason:
++            pytest.xfail(reason)
++        else:
++            pytest.xfail()

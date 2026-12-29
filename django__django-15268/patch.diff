@@ -1,0 +1,254 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index c120f5d32d..58e959a9e5 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -101,6 +101,20 @@ class CreateModel(ModelOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return self.name_lower
+ 
+     def references_model(self, name, app_label):
+@@ -283,6 +297,20 @@ class DeleteModel(ModelOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'delete_%s' % self.name_lower
+ 
+ 
+@@ -388,6 +416,20 @@ class RenameModel(ModelOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'rename_%s_%s' % (self.old_name_lower, self.new_name_lower)
+ 
+     def reduce(self, operation, app_label):
+@@ -464,6 +506,20 @@ class AlterModelTable(ModelOptionOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'alter_%s_table' % self.name_lower
+ 
+ 
+@@ -526,6 +582,20 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'alter_%s_%s' % (self.name_lower, self.option_name)
+ 
+ 
+@@ -613,6 +683,20 @@ class AlterOrderWithRespectTo(ModelOptionOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'alter_%s_order_with_respect_to' % self.name_lower
+ 
+ 
+@@ -672,6 +756,20 @@ class AlterModelOptions(ModelOptionOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'alter_%s_options' % self.name_lower
+ 
+ 
+@@ -705,6 +803,20 @@ class AlterModelManagers(ModelOptionOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'alter_%s_managers' % self.name_lower
+ 
+ 
+@@ -767,6 +879,20 @@ class AddIndex(IndexOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return '%s_%s' % (self.model_name_lower, self.index.name.lower())
+ 
+ 
+@@ -810,6 +936,20 @@ class RemoveIndex(IndexOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'remove_%s_%s' % (self.model_name_lower, self.name.lower())
+ 
+ 
+@@ -844,6 +984,20 @@ class AddConstraint(IndexOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return '%s_%s' % (self.model_name_lower, self.constraint.name.lower())
+ 
+ 
+@@ -882,4 +1036,18 @@ class RemoveConstraint(IndexOperation):
+ 
+     @property
+     def migration_name_fragment(self):
++
++    def reduce(self, operation, app_label):
++        """
++        Optimize consecutive AlterTogetherOptionOperation instances.
++        * Same class on same model → keep later operation.
++        * Different together‑option on same model where this clears the option
++          and the later sets it → drop the clear and keep later.
++        """
++        if isinstance(operation, self.__class__) and self.name_lower == operation.name_lower:
++            return [operation]
++        if isinstance(operation, AlterTogetherOptionOperation) and self.name_lower == operation.name_lower:
++            if not self.option_value and operation.option_value:
++                return [operation]
++        return super().reduce(operation, app_label)
+         return 'remove_%s_%s' % (self.model_name_lower, self.name.lower())

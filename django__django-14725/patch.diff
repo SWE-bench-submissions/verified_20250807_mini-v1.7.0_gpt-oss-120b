@@ -1,0 +1,45 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 7effb202e3..04a2aad7e7 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -449,6 +449,11 @@ class BaseModelForm(BaseForm):
+                 f.save_form_data(self.instance, cleaned_data[f.name])
+ 
+     def save(self, commit=True):
++        if not getattr(self, "allow_add", True):
++            #allow creation of objects
++            for form in self.extra_forms:
++                if form.has_changed():
++                    raise ValidationError("Creation of new objects is not allowed.")
+         """
+         Save this form's self.instance object if commit=True. Otherwise, add
+         a save_m2m() method to the form which can be called after the instance
+@@ -564,6 +569,7 @@ def modelform_factory(model, form=ModelForm, fields=None, exclude=None,
+ # ModelFormSets ##############################################################
+ 
+ class BaseModelFormSet(BaseFormSet):
++    allow_add = True
+     """
+     A ``FormSet`` for editing a queryset and/or adding new objects to it.
+     """
+@@ -665,6 +671,11 @@ class BaseModelFormSet(BaseFormSet):
+             obj.delete()
+ 
+     def save(self, commit=True):
++        if not getattr(self, "allow_add", True):
++            #allow creation of objects
++            for form in self.extra_forms:
++                if form.has_changed():
++                    raise ValidationError("Creation of new objects is not allowed.")
+         """
+         Save model instances for every form, adding and changing instances
+         as necessary, and return the list of instances.
+@@ -869,7 +880,7 @@ class BaseModelFormSet(BaseFormSet):
+         super().add_fields(form, index)
+ 
+ 
+-def modelformset_factory(model, form=ModelForm, formfield_callback=None,
++def modelformset_factory(allow_add=True, model, form=ModelForm, formfield_callback=None,
+                          formset=BaseModelFormSet, extra=1, can_delete=False,
+                          can_order=False, max_num=None, fields=None, exclude=None,
+                          widgets=None, validate_max=False, localized_fields=None,

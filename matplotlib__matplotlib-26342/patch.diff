@@ -1,0 +1,26 @@
+diff --git a/lib/matplotlib/contour.py b/lib/matplotlib/contour.py
+index 3f84250b64..7c42afa185 100644
+--- a/lib/matplotlib/contour.py
++++ b/lib/matplotlib/contour.py
+@@ -1090,6 +1090,10 @@ class ContourSet(ContourLabeler, mcoll.Collection):
+         self._paths = [Path.make_compound_path(*map(Path, segs, kinds))
+                        for segs, kinds in zip(allsegs, allkinds)]
+ 
++    
++    def set_paths(self, paths):
++        """Set paths for ContourSet."""
++        super().set_paths(paths)
+         return kwargs
+ 
+     def _make_paths_from_contour_generator(self):
+@@ -1543,6 +1547,10 @@ class QuadContourSet(ContourSet):
+ 
+         self._contour_generator = contour_generator
+ 
++    
++    def set_paths(self, paths):
++        """Set paths for ContourSet."""
++        super().set_paths(paths)
+         return kwargs
+ 
+     def _contour_args(self, args, kwargs):

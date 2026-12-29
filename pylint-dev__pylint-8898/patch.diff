@@ -1,0 +1,45 @@
+diff --git a/pylint/config/argument.py b/pylint/config/argument.py
+index 30a5fd175..5eac040e3 100644
+--- a/pylint/config/argument.py
++++ b/pylint/config/argument.py
+@@ -112,13 +112,36 @@ def _regex_transformer(value: str) -> Pattern[str]:
+ 
+ 
+ def _regexp_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+-    """Transforms a comma separated list of regular expressions."""
++    """Transforms a comma separated list of regular expressions.
++
++    The original implementation used ``_csv_transformer`` which simply splits
++    on commas.  This breaks when a regular expression itself contains a comma,
++    e.g. ``"(foo{1,3})"``.  To make the option robust we allow commas to be
++    escaped with a backslash (``\,``).  The function therefore performs a
++    custom split that respects escaped commas before compiling each pattern.
++    """
+     patterns: list[Pattern[str]] = []
+-    for pattern in _csv_transformer(value):
++    parts: list[str] = []
++    current: list[str] = []
++    escape = False
++    for ch in value:
++        if escape:
++            current.append(ch)
++            escape = False
++        elif ch == "\\":
++            escape = True
++            current.append(ch)
++        elif ch == ",":
++            parts.append("".join(current))
++            current = []
++        else:
++            current.append(ch)
++    parts.append("".join(current))
++    for pattern in parts:
++        if pattern == "":
++            continue
+         patterns.append(_regex_transformer(pattern))
+     return patterns
+-
+-
+ def _regexp_paths_csv_transfomer(value: str) -> Sequence[Pattern[str]]:
+     """Transforms a comma separated list of regular expressions paths."""
+     patterns: list[Pattern[str]] = []

@@ -1,0 +1,154 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 2428218696..7cd11e7573 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -933,10 +933,15 @@ class Model(metaclass=ModelBase):
+                         "%s() prohibited to prevent data loss due to unsaved "
+                         "related object '%s'." % (operation_name, field.name)
+                     )
+-                elif getattr(self, field.attname) is None:
+-                    # Use pk from related object if it has been saved after
+-                    # an assignment.
+-                    setattr(self, field.attname, obj.pk)
++                else:
++                    # If the FK column does not yet match the related object's
++                    # primary key (including cases where it is an empty string
++                    # or stale value), update it. This covers scenarios
++                    # where a related instance is saved after being assigned
++                    # to a parent that already has a default value for the FK.
++                    current_fk = getattr(self, field.attname)
++                    if current_fk != obj.pk:
++                        setattr(self, field.attname, obj.pk)
+                 # If the relationship's pk/to_field was changed, clear the
+                 # cached relationship.
+                 if getattr(obj, field.target_field.attname) != getattr(self, field.attname):
+diff --git a/fix.patch b/fix.patch
+new file mode 100644
+index 0000000000..330a630fb4
+--- /dev/null
++++ b/fix.patch
+@@ -0,0 +1,38 @@
++*** Begin Patch
++*** Update File: django/db/models/base.py
++@@
++-    def save(self, force_insert=False, force_update=False, using=None,
++-             update_fields=None):
+++    def save(self, force_insert=False, force_update=False, using=None,
+++             update_fields=None):
++@@
++-        # If we are updating the model, we need to make sure that the primary
++-        # key is not being changed. This is enforced by the database.
+++        # If we are updating the model, we need to make sure that the primary
+++        # key is not being changed. This is enforced by the database.
+++
+++        # -----------------------------------------------------------------
+++        # Ensure foreign key fields reflect the current primary key of any
+++        # cached related objects.
+++        # -----------------------------------------------------------------
+++        # When a related object is assigned to a FK field before it has a
+++        # primary key (e.g., an unsaved instance with a non‑auto PK), the
+++        # descriptor stores the current value of the related object's PK –
+++        # typically ``None`` or an empty string. If the related object's PK is
+++        # later set and saved, the parent instance's FK column still contains
+++        # the old value, leading to data loss. By synchronising the FK value
+++        # with the related object's PK right before saving the parent, we
+++        # guarantee that the latest PK is persisted.
+++        from django.db.models import ForeignKey
+++        for field in self._meta.concrete_fields:
+++            if isinstance(field, ForeignKey):
+++                try:
+++                    rel_obj = field.get_cached_value(self)
+++                except KeyError:
+++                    continue
+++                if rel_obj is not None:
+++                    pk_attname = rel_obj._meta.pk.get_attname()
+++                    setattr(self, field.attname, getattr(rel_obj, pk_attname))
+++                else:
+++                    setattr(self, field.attname, None)
++*** End Patch
+diff --git a/fix_fk.patch b/fix_fk.patch
+new file mode 100644
+index 0000000000..be319bad06
+--- /dev/null
++++ b/fix_fk.patch
+@@ -0,0 +1,33 @@
++*** Begin Patch
++*** Update File: django/db/models/base.py
++@@
++         for field in self._meta.private_fields:
++             if isinstance(field, ForeignObjectRel):
++                 field.prepare_for_save(self, operation_name)
+++
+++        # -----------------------------------------------------------------
+++        # Ensure that any foreign key fields reflect the current primary key
+++        # of a cached related instance.
+++        #
+++        # When a related object is assigned to a FK field before it has a
+++        # primary key (e.g., an unsaved instance with a non‑auto PK), the
+++        # descriptor stores the current value of the related object's PK,
+++        # which may be ``None`` or an empty string. If the related object's
+++        # PK is later set and saved, the parent instance's FK column still
+++        # contains the old value, leading to data loss. By synchronising the
+++        # FK value with the related object's PK right before the parent is
+++        # saved, we guarantee that the latest PK is persisted.
+++        # -----------------------------------------------------------------
+++        from django.db.models import ForeignKey
+++        for field in self._meta.concrete_fields:
+++            if isinstance(field, ForeignKey):
+++                try:
+++                    rel_obj = field.get_cached_value(self)
+++                except KeyError:
+++                    continue
+++                if rel_obj is not None:
+++                    pk_attname = rel_obj._meta.pk.get_attname()
+++                    setattr(self, field.attname, getattr(rel_obj, pk_attname))
+++                else:
+++                    setattr(self, field.attname, None)
++*** End Patch
+diff --git a/fk_fix.patch b/fk_fix.patch
+new file mode 100644
+index 0000000000..5347206054
+--- /dev/null
++++ b/fk_fix.patch
+@@ -0,0 +1,17 @@
++*** Begin Patch
++*** Update File: django/db/models/base.py
++@@
++-                elif getattr(self, field.attname) is None:
++-                    # Use pk from related object if it has been saved after
++-                    # an assignment.
++-                    setattr(self, field.attname, obj.pk)
+++                else:
+++                    # If the FK column does not yet match the related object's
+++                    # primary key (including cases where it is an empty string
+++                    # or any stale value), update it. This covers scenarios
+++                    # where a related instance is saved after being assigned
+++                    # to a parent that already has a default value for the FK.
+++                    current_fk = getattr(self, field.attname)
+++                    if current_fk != obj.pk:
+++                        setattr(self, field.attname, obj.pk)
++*** End Patch
+diff --git a/fk_update.patch b/fk_update.patch
+new file mode 100644
+index 0000000000..08851cf96b
+--- /dev/null
++++ b/fk_update.patch
+@@ -0,0 +1,18 @@
++diff --git a/django/db/models/base.py b/django/db/models/base.py
++index 0000000..1111111 100644
++--- a/django/db/models/base.py
+++++ b/django/db/models/base.py
++@@
++-                elif getattr(self, field.attname) is None:
++-                    # Use pk from related object if it has been saved after
++-                    # an assignment.
++-                    setattr(self, field.attname, obj.pk)
+++                else:
+++                    # If the FK column does not yet match the related object's
+++                    # primary key (including cases where it is an empty string
+++                    # or stale value), update it. This covers scenarios
+++                    # where a related instance is saved after being assigned
+++                    # to a parent that already has a default value for the FK.
+++                    current_fk = getattr(self, field.attname)
+++                    if current_fk != obj.pk:
+++                        setattr(self, field.attname, obj.pk)

@@ -1,0 +1,53 @@
+diff --git a/django/http/__init__.py b/django/http/__init__.py
+index 491239bf8a..73eff5da34 100644
+--- a/django/http/__init__.py
++++ b/django/http/__init__.py
+@@ -10,6 +10,7 @@ from django.http.response import (
+     HttpResponseServerError, JsonResponse, StreamingHttpResponse,
+ )
+ 
++from . import response_patch
+ __all__ = [
+     'SimpleCookie', 'parse_cookie', 'HttpRequest', 'QueryDict',
+     'RawPostDataException', 'UnreadablePostError',
+diff --git a/django/http/response_patch.py b/django/http/response_patch.py
+new file mode 100644
+index 0000000000..8b03baaf1c
+--- /dev/null
++++ b/django/http/response_patch.py
+@@ -0,0 +1,35 @@
++"""
++Patch for Django HttpResponse to correctly handle memoryview objects.
++"""
++from django.http.response import HttpResponse
++
++def _patched_content_setter(self, value):
++    """
++    Replacement setter for HttpResponse.content that treats memoryview objects
++    as raw bytes. This mirrors the logic in Django's source but adds an
++    explicit check for ``memoryview`` to avoid the default iterable handling
++    which would produce a ``b'<memory at ...>'`` representation.
++    """
++    # Explicitly handle memoryview objects.
++    if isinstance(value, memoryview):
++        content = bytes(value)
++    # Consume iterators upon assignment to allow repeated iteration.
++    elif hasattr(value, '__iter__') and not isinstance(value, (bytes, str)):
++        content = b''.join(self.make_bytes(chunk) for chunk in value)
++        if hasattr(value, 'close'):
++            try:
++                value.close()
++            except Exception:
++                pass
++    else:
++        content = self.make_bytes(value)
++    # Store as a list to support write().
++    self._container = [content]
++
++# Replace the original setter with the patched version.
++HttpResponse.content = property(
++    HttpResponse.content.fget,
++    _patched_content_setter,
++    HttpResponse.content.fdel,
++    HttpResponse.content.__doc__
++)

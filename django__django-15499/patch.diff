@@ -1,0 +1,12 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 90fc31bee5..588e291810 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -756,6 +756,7 @@ class AlterModelManagers(ModelOptionOperation):
+     @property
+     def migration_name_fragment(self):
+         return "alter_%s_managers" % self.name_lower
++    # Enable merging of AlterModelManagers into a preceding CreateModel.\n    # This mirrors the existing optimization for AlterModelOptions.\n    def reduce(self, other, app_label):\n        """Merge this operation into other if possible.\n\n        If other is a CreateModel for the same model, merge the\n        managers definition into its options dict.\n        """\n        # Import lazily to avoid circular imports.\n        from .models import CreateModel  # noqa: E402\n\n        if isinstance(other, CreateModel) and other.name == self.name:\n            if other.options is None:\n                other.options = {}\n            other.options["managers"] = self.managers\n            return other\n        return None
+ 
+ 
+ class IndexOperation(Operation):

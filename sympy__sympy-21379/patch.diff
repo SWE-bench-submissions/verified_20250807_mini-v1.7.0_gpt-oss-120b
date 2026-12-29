@@ -1,0 +1,15 @@
+diff --git a/reproduce_issue.py b/reproduce_issue.py
+new file mode 100644
+index 0000000000..befd2fafb6
+--- /dev/null
++++ b/reproduce_issue.py
+@@ -0,0 +1,9 @@
++import sympy as sp
++from sympy import symbols, exp, sinh, Piecewise
++from sympy.core.cache import clear_cache
++
++x, y, z = symbols('x y z')
++clear_cache()
++expr = sp.exp(sp.sinh(Piecewise((x, y > x), (y, True)) / z))
++print("Attempting subs")
++print(expr.subs({1: 1.0}))
